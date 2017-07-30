@@ -3,9 +3,13 @@
 import sys
 
 from src import config
+from src.application import Application
 
 sys.path.append(config.PROJECT_PATH)
 
 input_text = input("vocab> ")
+app = Application()
 
-print("input given: ", input_text)
+app.process(input_text)
+
+print("Good bye!")
