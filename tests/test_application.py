@@ -1,12 +1,13 @@
 import unittest
 from unittest import mock
-from unittest.mock import patch, call
+from unittest.mock import patch, create_autospec
 
 from src.command import Command
 from src.application import Application
 
 
 class ApplicationTest(unittest.TestCase):
+
     def test_givenInputText_interpretExecuteAndDisplay(self):
         input_text = "dummy read input"
         output_text = "dummy result"
@@ -14,16 +15,17 @@ class ApplicationTest(unittest.TestCase):
 
         app = Application()
 
-        # should I use spec or spec_set or autospec?
-        app.interpret = mock.Mock(return_value=cmd_object)
-        app.execute = mock.Mock(return_value=output_text)
-        app.display = mock.Mock()
+        with patch.object(app, "interpret", autospec=True) as mock_interpret:
+            mock_interpret.return_value = cmd_object
+            with patch.object(app, "execute", autospec=True) as mock_execute:
+                mock_execute.return_value = output_text
+                with patch.object(app, "display", autospec=True):
 
-        app.process(input_text)
+                    app.process(input_text)
 
-        app.interpret.assert_called_once_with(input_text)
-        app.execute.assert_called_once_with(cmd_object)
-        app.display.assert_called_once_with(output_text)
+                    app.interpret.assert_called_once_with(input_text)
+                    app.execute.assert_called_once_with(cmd_object)
+                    app.display.assert_called_once_with(output_text)
 
 
 if __name__ == '__main__':
