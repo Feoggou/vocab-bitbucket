@@ -1,6 +1,5 @@
 import unittest
-from unittest import mock
-from unittest.mock import patch, create_autospec
+from unittest.mock import patch
 
 from src.command import Command
 from src.application import Application
