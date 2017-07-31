@@ -1,9 +1,10 @@
 from src.command import Command
+from src.cmd_add import AddCommand
 
 
 class Application:
     def interpret(self, input_text: str):
-        raise NotImplementedError()
+        return AddCommand()
 
     def execute(self, cmd_object: Command):
         raise NotImplementedError()
