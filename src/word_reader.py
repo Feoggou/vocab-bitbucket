@@ -11,7 +11,7 @@ class WordReader:
 
         self.read_attribute(word_info, "word")
         self.read_attribute(word_info, "origin")
-        self.read_attribute(word_info, "frequency ")
+        self.read_attribute(word_info, "frequency")
         self.read_attribute(word_info, "groups")
         self.read_attribute(word_info, "idioms")
 

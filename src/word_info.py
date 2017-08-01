@@ -19,7 +19,7 @@ class WordInfo:
         return {
             "word": "Word name: ",
             "origin": "Origin: ",
-            "frequency ": "Frequency: ",
+            "frequency": "Frequency: ",
             "groups": "Adding definition group... ",
             "idioms": "Adding idioms... "
         }[attr]
