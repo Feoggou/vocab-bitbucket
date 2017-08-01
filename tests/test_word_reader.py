@@ -7,7 +7,7 @@ from src.word_info import WordInfo
 
 class WordReaderTest(unittest.TestCase):
 
-    def test_read(self):
+    def test_read_word(self):
         reader = WordReader()
         word_info = WordInfo()
         word_info.word = "happy"
