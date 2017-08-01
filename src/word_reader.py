@@ -9,11 +9,8 @@ class WordReader:
     def read(self):
         word_info = WordInfo()
 
-        self.read_attribute(word_info, "word")
-        self.read_attribute(word_info, "origin")
-        self.read_attribute(word_info, "frequency")
-        self.read_attribute(word_info, "groups")
-        self.read_attribute(word_info, "idioms")
+        for attr in word_info.__dict__.keys():
+            self.read_attribute(word_info, attr)
 
         return word_info
 
