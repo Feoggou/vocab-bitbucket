@@ -14,3 +14,12 @@ class WordInfo:
                self.frequency == other.frequency and \
                sorted(self.groups) == sorted(other.groups) and \
                sorted(self.idioms) == sorted(other.idioms)
+
+    def get_prompt_msg(self, attr: str):
+        return {
+            "word": "Word name: ",
+            "origin": "Origin: ",
+            "frequency ": "Frequency: ",
+            "groups": "Adding definition group... ",
+            "idioms": "Adding idioms... "
+        }[attr]
