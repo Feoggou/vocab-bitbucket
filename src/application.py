@@ -7,7 +7,7 @@ class Application:
         return AddCommand()
 
     def execute(self, cmd_object: Command):
-        raise NotImplementedError()
+        cmd_object.execute()
 
     def display(self, text_result):
         raise NotImplementedError()

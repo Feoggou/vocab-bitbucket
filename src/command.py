@@ -1,4 +1,5 @@
 
 
 class Command:
-    pass
+    def execute(self):
+        raise NotImplementedError()

@@ -27,5 +27,15 @@ class ApplicationTest(unittest.TestCase):
                     app.display.assert_called_once_with(output_text)
 
 
+    def test_execute_callsCommandExecute(self):
+        app = Application()
+        cmd_object = Command()
+
+        with patch.object(Command, "execute") as mock_exec:
+            app.execute(cmd_object)
+
+        mock_exec.assert_called_once()
+
+
 if __name__ == '__main__':
     unittest.main()
