@@ -22,8 +22,8 @@ class WordReaderTest(unittest.TestCase):
             result = reader.read()
 
         calls = [
-            call("Word name: "), call("Origin: "), call("Frequency"), call("Adding definition group... "),
-            call("Adding idioms: ")
+            call("Word name: "), call("Origin: "), call("Frequency: "), call("Adding definition group... "),
+            call("Adding idioms... ")
         ]
 
         mock_input.assert_has_calls(calls)

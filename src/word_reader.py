@@ -9,10 +9,14 @@ class WordReader:
     def read(self):
         word_info = WordInfo()
 
-        word_info.word = self.read_input("Word name: ")
-        word_info.origin = self.read_input("Origin: ")
-        word_info.frequency = self.read_input("Frequency")
-        word_info.groups = self.read_input("Adding definition group... ")
-        word_info.idioms = self.read_input("Adding idioms: ")
+        self.read_attribute(word_info, "word", "Word name: ")
+        self.read_attribute(word_info, "origin", "Origin: ")
+        self.read_attribute(word_info, "frequency ", "Frequency: ")
+        self.read_attribute(word_info, "groups", "Adding definition group... ")
+        self.read_attribute(word_info, "idioms", "Adding idioms... ")
 
         return word_info
+
+    def read_attribute(self, word_info: WordInfo, attr: str, prompt_msg: str):
+        value = self.read_input(prompt_msg)
+        setattr(word_info, attr, value)
