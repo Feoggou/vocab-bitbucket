@@ -1,9 +1,11 @@
 from src.command import Command
+from src.word_reader import WordReader
 
 
 class AddCommand(Command):
     def read_details(self):
-        raise NotImplementedError()
+        reader = WordReader()
+        return reader.read()
 
     def save_json(self, details):
         raise NotImplementedError()
