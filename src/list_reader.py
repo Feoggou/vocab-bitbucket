@@ -1,20 +1,18 @@
-from src.def_group import DefGroup
-from src.item_reader import ItemReader
 
 
 class ListReader:
-    def __init__(self, msg):
+    def __init__(self, msg, reader):
         self.msg = msg + "... "
+        self.reader = reader
 
     def read(self):
         items = []
 
-        # works only with strings and ints, not with Groups
-        value = ItemReader(self.msg).read()
+        value = self.reader.read()
 
         while len(value):
             items.append(value)
 
-            value = ItemReader(self.msg).read()
+            value = self.reader.read()
 
         return items
