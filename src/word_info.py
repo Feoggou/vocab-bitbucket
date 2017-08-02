@@ -32,5 +32,5 @@ class WordInfo:
             "origin": ItemReader("Origin"),
             "frequency": ItemReader("Frequency"),
             "groups": DefGroupReader("Adding definition group"),
-            "idioms": DefGroupReader("Adding idioms... ")
+            "idioms": DefGroupReader("Adding idioms")
         }[attr]

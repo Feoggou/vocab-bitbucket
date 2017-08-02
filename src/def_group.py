@@ -13,6 +13,7 @@ class DefGroup:
         self.usefulness = -1
 
     def get_prompt_msg(self, attr: str):
+        # TODO: "gram values" _> "gram value" and move "word forms" above.
         return {
             "gram_values": "Grammatical values... ",    # will be: gram value (Item)
             "word_forms": "Word Forms... ",             # will NOT be

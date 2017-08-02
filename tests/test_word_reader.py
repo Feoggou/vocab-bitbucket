@@ -1,5 +1,5 @@
 import unittest
-from unittest.mock import patch, call
+from unittest.mock import patch, call, ANY
 
 from src.word_reader import WordReader
 from src.group_reader import DefGroupReader
@@ -18,18 +18,18 @@ class WordReaderTest(unittest.TestCase):
         word_info.groups = "defgroups"
         word_info.idioms = "idioms"
 
-        with patch.object(DefGroupReader, "read") as mock_read_group:
+        with patch.object(DefGroupReader, "read", autospec=True) as mock_read_group:
             mock_read_group.side_effect = ["defgroups", "idioms"]
 
-            with patch.object(ItemReader, "read") as mock_input:
+            with patch.object(ItemReader, "read", autospec=True) as mock_input:
                 mock_input.side_effect = ["happy", "", 4, []]
 
                 result = reader.read()
 
-        calls = [call(), call(), call()]
-
-        mock_read_group.assert_has_calls([call(), call()])
+        calls = [call(ANY), call(ANY), call(ANY)]
         mock_input.assert_has_calls(calls)
+
+        mock_read_group.assert_has_calls([call(ANY), call(ANY)])
         self.assertEqual(result, word_info)
 
     def test_readWordAttribute_groups(self):
@@ -37,29 +37,34 @@ class WordReaderTest(unittest.TestCase):
         word_info = WordInfo()
 
         # TODO: consider renaming "groups" -> "definitions"
-        with patch.object(ItemReader, "read") as mock_input:
+        with patch.object(ItemReader, "read", autospec=True) as mock_input:
             mock_input.side_effect = [
                 ["gvalues"], ["wordforms"], "def", ["ex"], ["categ"], ["applies"], ["similar"], "notes", "usefulness"
             ]
             reader.read_attribute(word_info, "groups")
 
         calls = [
-            # TODO: "gram values" _> "gram value" and move "word forms" above.
-            call("Grammatical values... "), call("Word Forms... "), call("Definition: "), call("Examples... "),
-            call("Categories..."), call("Applies to... "), call("Similar words (e.g. synonyms)... "),
-            call("Have any notes? "),
-            call("How much useful do you think this def will be?\n"
-                 "-1 - I'm clueless\n"
-                 "0 - useless\n"
-                 "1 - might fit somewhere\n"
-                 "2 - I could use it\n"
-                 "3 - I would like to use it\n"
-                 "4 - I should use this.\n"
-                 "5 - I must use this.\n"
-                 "\n")
+            call(ANY), call(ANY), call(ANY), call(ANY),
+            call(ANY), call(ANY), call(ANY),
+            call(ANY),
+            call(ANY)
         ]
 
         mock_input.assert_has_calls(calls)
+
+    # def test_readAttribute_idioms(self):
+    #     reader = WordReader()
+    #     word_info = WordInfo()
+    #
+    #     with patch.object(ItemReader, "read") as mock_input:
+    #         mock_input.side_effect = [
+    #             "idiom1", "idiom2"
+    #         ]
+    #         reader.read_attribute(word_info, "idioms")
+    #
+    #     calls = [call("Add idiom:"), call("Add idiom:")]
+    #
+    #     mock_input.assert_has_calls(calls)
 
 
 if __name__ == '__main__':
