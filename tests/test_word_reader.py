@@ -1,7 +1,8 @@
 import unittest
 from unittest.mock import patch, call
 
-from src.word_reader import WordReader, GroupReader
+from src.word_reader import WordReader
+from src.group_reader import GroupReader
 from src.item_reader import ItemReader
 from src.word_info import WordInfo
 
@@ -14,23 +15,20 @@ class WordReaderTest(unittest.TestCase):
         word_info.word = "happy"
         word_info.origin = ""
         word_info.frequency = 4
-        word_info.groups = []
-        word_info.idioms = []
+        word_info.groups = "defgroups"
+        word_info.idioms = "idioms"
 
         with patch.object(GroupReader, "read") as mock_read_group:
-            mock_read_group.return_value = []
+            mock_read_group.side_effect = ["defgroups", "idioms"]
 
-            with patch.object(ItemReader, "read_input") as mock_input:
+            with patch.object(ItemReader, "read") as mock_input:
                 mock_input.side_effect = ["happy", "", 4, []]
 
                 result = reader.read()
 
-        calls = [
-            call("Word name: "), call("Origin: "), call("Frequency: "), 
-            call("Adding idioms... ")
-        ]
+        calls = [call(), call(), call()]
 
-        mock_read_group.assert_called_once_with("Adding definition group... ")
+        mock_read_group.assert_has_calls([call(), call()])
         mock_input.assert_has_calls(calls)
         self.assertEqual(result, word_info)
 
@@ -39,7 +37,7 @@ class WordReaderTest(unittest.TestCase):
         word_info = WordInfo()
 
         # TODO: consider renaming "groups" -> "definitions"
-        with patch.object(ItemReader, "read_input") as mock_input:
+        with patch.object(ItemReader, "read") as mock_input:
             mock_input.side_effect = [
                 ["gvalues"], ["wordforms"], "def", ["ex"], ["categ"], ["applies"], ["similar"], "notes", "usefulness"
             ]

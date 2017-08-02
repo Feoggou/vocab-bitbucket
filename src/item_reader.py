@@ -1,6 +1,8 @@
 
 
 class ItemReader:
-    @staticmethod
-    def read_input(prompt: str):
-        return input(prompt)
+    def __init__(self, msg):
+        self.msg = msg + ": "
+
+    def read(self):
+        return input(self.msg)

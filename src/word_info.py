@@ -1,3 +1,5 @@
+from src.item_reader import ItemReader
+from src.group_reader import GroupReader
 
 
 class WordInfo:
@@ -15,11 +17,20 @@ class WordInfo:
                sorted(self.groups) == sorted(other.groups) and \
                sorted(self.idioms) == sorted(other.idioms)
 
-    def get_prompt_msg(self, attr: str):
+    def __str__(self):
+        return "{\n" + \
+              "word: " + str(self.word) + "\n" + \
+              "origin: " + str(self.origin) + "\n" + \
+              "frequency: " + str(self.frequency) + "\n" + \
+              "groups: " + str(self.groups) + "\n" + \
+              "idioms: " + str(self.idioms) + "\n" + \
+              "}\n"
+
+    def create_reader(self, attr: str):
         return {
-            "word": "Word name: ",
-            "origin": "Origin: ",
-            "frequency": "Frequency: ",
-            "groups": "Adding definition group... ",
-            "idioms": "Adding idioms... "
+            "word": ItemReader("Word name"),
+            "origin": ItemReader("Origin"),
+            "frequency": ItemReader("Frequency"),
+            "groups": GroupReader("Adding definition group"),
+            "idioms": GroupReader("Adding idioms... ")
         }[attr]
