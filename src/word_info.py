@@ -1,5 +1,6 @@
 from src.item_reader import ItemReader
 from src.group_reader import DefGroupReader
+from src.list_reader import ListReader
 
 
 class WordInfo:
@@ -32,5 +33,5 @@ class WordInfo:
             "origin": ItemReader("Origin"),
             "frequency": ItemReader("Frequency"),
             "groups": DefGroupReader("Adding definition group"),
-            "idioms": DefGroupReader("Adding idioms")
+            "idioms": ListReader("Adding idioms")
         }[attr]
