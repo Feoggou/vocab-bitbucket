@@ -1,8 +1,8 @@
-from src.def_group import Group
+from src.def_group import DefGroup
 from src.item_reader import ItemReader
 
 
-class GroupReader:
+class DefGroupReader:
     def __init__(self, msg):
         self.msg = msg + "... "
 
@@ -10,7 +10,7 @@ class GroupReader:
         print(self.msg)
 
     def read(self):
-        group = Group()
+        group = DefGroup()
 
         self.print_msg()
 
@@ -19,7 +19,7 @@ class GroupReader:
 
         return group
 
-    def read_attribute(self, group: Group, attr: str):
+    def read_attribute(self, group: DefGroup, attr: str):
         prompt_msg = group.get_prompt_msg(attr)
 
         value = ItemReader.read(prompt_msg)

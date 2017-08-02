@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch, call
 
 from src.word_reader import WordReader
-from src.group_reader import GroupReader
+from src.group_reader import DefGroupReader
 from src.item_reader import ItemReader
 from src.word_info import WordInfo
 
@@ -18,7 +18,7 @@ class WordReaderTest(unittest.TestCase):
         word_info.groups = "defgroups"
         word_info.idioms = "idioms"
 
-        with patch.object(GroupReader, "read") as mock_read_group:
+        with patch.object(DefGroupReader, "read") as mock_read_group:
             mock_read_group.side_effect = ["defgroups", "idioms"]
 
             with patch.object(ItemReader, "read") as mock_input:

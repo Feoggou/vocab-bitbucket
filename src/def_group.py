@@ -1,6 +1,6 @@
 
 
-class Group:
+class DefGroup:
     def __init__(self):
         self.gram_values = []
         self.word_forms = []
@@ -14,9 +14,9 @@ class Group:
 
     def get_prompt_msg(self, attr: str):
         return {
-            "gram_values": "Grammatical values... ",
-            "word_forms": "Word Forms... ",
-            "definition": "Definition: ",
+            "gram_values": "Grammatical values... ",    # will be: gram value (Item)
+            "word_forms": "Word Forms... ",             # will NOT be
+            "definition": "Definition: ",               # will be [{def, ex, categ, appl, sim, notes, usefulness}, ...]
             "examples": "Examples... ",
             "categories": "Categories...",
             "applies_to": "Applies to... ",
