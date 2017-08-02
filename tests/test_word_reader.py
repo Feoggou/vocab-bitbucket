@@ -32,7 +32,7 @@ class WordReaderTest(unittest.TestCase):
         mock_input.assert_has_calls(calls)
         self.assertEqual(result, word_info)
 
-    def test_readAttribute_groups_ofWord(self):
+    def test_readWordAttribute_groups(self):
         reader = WordReader()
         word_info = WordInfo()
 
