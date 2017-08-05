@@ -16,8 +16,8 @@ class WordInfo(Readable):
 
     def __str__(self):
         return "{\n" + \
-              "root_word: " + str(self.root_word) + "\n" + \
-              "origin: " + str(self.origin) + "\n" + \
+              "root_word: " + self.root_word + "\n" + \
+              "origin: " + self.origin + "\n" + \
               "frequency: " + str(self.frequency) + "\n" + \
               "}\n"
 

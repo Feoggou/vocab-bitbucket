@@ -1,4 +1,5 @@
 from src.list_reader import ListReader
+from src.line_list_reader import LineListReader
 from src.item_reader import ItemReader
 from src.readable import Readable
 
@@ -42,9 +43,9 @@ class DefGroup(Readable):
             "gram_value": ItemReader("Gram Value"),
             "definition": ItemReader("Definition"),
             "examples": ListReader("Examples", ItemReader("Example")),
-            "categories": ListReader("Categories", ItemReader("Category")),
-            "applies_to": ListReader("Applies to", ItemReader("Applies to")),
-            "similar": ListReader("Similar words (e.g. synonyms)", ItemReader("Similar/Synonym")),
+            "categories": LineListReader("Categories"),
+            "applies_to": LineListReader("Applies to"),
+            "similar": LineListReader("Similar words (e.g. synonyms)"),
             "notes": ItemReader("Add Notes"),
             "usefulness": ItemReader("How much useful do you think this def will be?\n"
                                      "-1 - I'm clueless\n"
