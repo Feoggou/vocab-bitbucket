@@ -55,7 +55,7 @@ class ApplicationTest(unittest.TestCase):
         command = app.interpret("display: myword")
 
         self.assertIsInstance(command, DisplayCommand)
-        self.assertEqual(command.arg, "myword")
+        self.assertEqual(command.word, "myword")
 
 
 if __name__ == '__main__':

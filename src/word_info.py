@@ -7,7 +7,7 @@ class WordInfo(Readable):
         Readable.__init__(self)
         self.root_word = self.init_data_member(kwargs, "root_word", "")
         self.origin = self.init_data_member(kwargs, "origin", "")
-        self.frequency = self.init_data_member(kwargs, "frequency", 4)
+        self.frequency = self.init_data_member(kwargs, "frequency", -1)
 
     def __eq__(self, other):
         return self.root_word == other.root_word and \
