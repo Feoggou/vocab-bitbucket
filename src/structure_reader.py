@@ -21,7 +21,8 @@ class StructureReader(Reader):
 
         return structure
 
-    def read_attribute(self, structure: Readable, attr: str):
+    @staticmethod
+    def read_attribute(structure: Readable, attr: str):
         reader = structure.create_reader(attr)
 
         value = reader.read()
