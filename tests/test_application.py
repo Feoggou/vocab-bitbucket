@@ -2,6 +2,8 @@ import unittest
 from unittest.mock import patch
 
 from src.command import Command
+from src.cmd_add import AddCommand
+from src.cmd_display import DisplayCommand
 from src.application import Application
 
 
@@ -26,7 +28,6 @@ class ApplicationTest(unittest.TestCase):
                     app.execute.assert_called_once_with(cmd_object)
                     app.display.assert_called_once_with(output_text)
 
-
     def test_execute_callsCommandExecute(self):
         app = Application()
         cmd_object = Command()
@@ -40,6 +41,21 @@ class ApplicationTest(unittest.TestCase):
 
         mock_exec.assert_called_once()
         self.assertEqual(result, expected_result)
+
+    def test_interpret_inputAdd_createsCommand_add(self):
+        app = Application()
+
+        command = app.interpret("add:")
+
+        self.assertIsInstance(command, AddCommand)
+
+    def test_interpret_inputDisplay_createsCommand_display(self):
+        app = Application()
+
+        command = app.interpret("display: myword")
+
+        self.assertIsInstance(command, DisplayCommand)
+        self.assertEqual(command.arg, "myword")
 
 
 if __name__ == '__main__':

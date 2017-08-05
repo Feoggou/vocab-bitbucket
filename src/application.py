@@ -1,12 +1,21 @@
 from src.command import Command
 from src.cmd_add import AddCommand
+from src.cmd_display import DisplayCommand
+
 from src.word_displayer import WordDisplayer
 
 
 class Application:
     def interpret(self, input_text: str):
-        # TODO: We currently ignore input_text because we have only one command ATM
-        return AddCommand()
+        cmd_name = input_text.split(":")[0].strip()
+        cmd_arg = input_text.split(":")[1].strip()
+
+        switch = {
+            "add": AddCommand,
+            "display": DisplayCommand
+        }
+
+        return switch[cmd_name](cmd_arg) if len(cmd_arg) else switch[cmd_name]()
 
     def execute(self, cmd_object: Command):
         return cmd_object.execute()
