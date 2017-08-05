@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from src.structure_reader import StructureReader
-from src.list_reader import ListReader
+from src.line_list_reader import LineListReader
 from src.item_reader import ItemReader
 from src.word_forms import WordForms
 
@@ -16,7 +16,7 @@ class WordFormsReaderTest(unittest.TestCase):
                                         interj="")
 
         with patch.object(StructureReader, "print_msg"):
-            with patch.object(ListReader, "read", autospec=True) as mock_list:
+            with patch.object(LineListReader, "read", autospec=True) as mock_list:
                 mock_list.side_effect = [
                     ["eater"], ["eatable"], ["eat", "eats", "eating", "ate", "eaten"]
                 ]

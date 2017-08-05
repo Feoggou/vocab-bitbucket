@@ -1,4 +1,4 @@
-from src.list_reader import ListReader
+from src.line_list_reader import LineListReader
 from src.item_reader import ItemReader
 from src.readable import Readable
 
@@ -45,12 +45,12 @@ class WordForms(Readable):
 
     def create_reader(self, attr: str):
         return {
-            "noun": ListReader("Noun (e.g. house, houses)", ItemReader("Noun")),
+            "noun": LineListReader("Noun (e.g. house, houses)"),
             "art": ItemReader("Article"),
-            "adj": ListReader("Adjective (e.g. great, greater, greatest)", ItemReader("Adjective")),
+            "adj": LineListReader("Adjective (e.g. great, greater, greatest)"),
             "pron": ItemReader("Pronoun"),
             "num": ItemReader("Numeral"),
-            "verb": ListReader("Verb (e.g. eat, eats, ate, eaten, eating", ItemReader("Verb")),
+            "verb": LineListReader("Verb (e.g. eat, eats, ate, eaten, eating"),
             "adv":  ItemReader("Adjective (e.g. shyly, from adj shy)"),
             "prep": ItemReader("Preposition"),
             "conj": ItemReader("Conjunction"),
