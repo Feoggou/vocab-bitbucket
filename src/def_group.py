@@ -1,9 +1,11 @@
 from src.list_reader import ListReader
 from src.item_reader import ItemReader
+from src.readable import Readable
 
 
-class DefGroup:
+class DefGroup(Readable):
     def __init__(self, **kwargs):
+        Readable.__init__(self)
         self.gram_values = self.init_data_member(kwargs, "gram_values", [])
         self.word_forms = self.init_data_member(kwargs, "word_forms", [])
         self.definition = self.init_data_member(kwargs, "definition", "")

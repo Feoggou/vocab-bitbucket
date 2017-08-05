@@ -1,10 +1,12 @@
 from src.item_reader import ItemReader
 from src.group_reader import DefGroupReader
 from src.list_reader import ListReader
+from src.readable import Readable
 
 
-class WordInfo:
+class WordInfo(Readable):
     def __init__(self):
+        Readable.__init__(self)
         self.word = ""
         self.origin = ""
         self.frequency = 4

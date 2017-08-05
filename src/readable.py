@@ -1,0 +1,30 @@
+
+
+class Readable:
+    def __init__(self):
+        pass
+
+    def __str__(self):
+        """Convert this Readable struct into a string representation
+
+        Like, {
+        a=4
+        b=3
+        c="something"
+        d=["yes", "no"]
+        }
+        """
+        raise NotImplementedError()
+
+    def __eq__(self, other):
+        """Compare the contents of two Readables
+
+        Make sure that it compares contents, not references (e.g. list items, not list references)
+        """
+        raise NotImplementedError()
+
+    def create_reader(self, attr: str):  # -> Reader:
+        """Crete a reader that can use the builtin "input" function to fill the value for the named attribute of this
+        data structure.
+        """
+        raise NotImplementedError()
