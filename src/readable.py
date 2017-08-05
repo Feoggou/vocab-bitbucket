@@ -29,3 +29,7 @@ class Readable:
         data structure.
         """
         raise NotImplementedError()
+
+    @staticmethod
+    def init_data_member(kwargs, keyname: str, default_value):
+        return default_value if keyname not in kwargs.keys() else kwargs[keyname]

@@ -18,12 +18,8 @@ class WordReaderTest(unittest.TestCase):
         """
 
         reader = StructureReader(WordInfo)
-        expected_word_info = WordInfo()
-        expected_word_info.root_word = "happy"
-        expected_word_info.origin = ""
-        expected_word_info.frequency = 4
-        expected_word_info.groups = ["defgroup1", "defgroup2", "defgroup3"]
-        expected_word_info.idioms = ["idiom1", "idiom2"]
+        expected_word_info = WordInfo(root_word="happy", origin="", frequency=4, groups=[
+            "defgroup1", "defgroup2", "defgroup3"], idioms=["idiom1", "idiom2"])
 
         with patch.object(ListReader, "read", autospec=True) as mock_read_group:
             mock_read_group.side_effect = [["defgroup1", "defgroup2", "defgroup3"], ["idiom1", "idiom2"]]

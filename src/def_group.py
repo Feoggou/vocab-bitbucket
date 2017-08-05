@@ -16,10 +16,6 @@ class DefGroup(Readable):
         self.notes = self.init_data_member(kwargs, "notes", "")
         self.usefulness = self.init_data_member(kwargs, "usefulness", -1)
 
-    @staticmethod
-    def init_data_member(kwargs, keyname: str, default_value):
-        return default_value if keyname not in kwargs.keys() else kwargs[keyname]
-
     def __str__(self):
         return "{\n" + \
                "gram_values = " + str(self.gram_values) + "\n" + \
