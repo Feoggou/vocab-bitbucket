@@ -20,8 +20,8 @@ class DefGroupReader:
         return group
 
     def read_attribute(self, group: DefGroup, attr: str):
-        prompt_msg = group.get_prompt_msg(attr)
+        reader = group.create_reader(attr)
 
-        value = ItemReader(prompt_msg).read()
+        value = reader.read()
 
         setattr(group, attr, value)
