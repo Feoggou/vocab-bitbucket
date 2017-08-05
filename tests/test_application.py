@@ -31,10 +31,15 @@ class ApplicationTest(unittest.TestCase):
         app = Application()
         cmd_object = Command()
 
+        expected_result = "dummy_result"
+
         with patch.object(Command, "execute") as mock_exec:
-            app.execute(cmd_object)
+            mock_exec.return_value = expected_result
+
+            result = app.execute(cmd_object)
 
         mock_exec.assert_called_once()
+        self.assertEqual(result, expected_result)
 
 
 if __name__ == '__main__':

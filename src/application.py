@@ -8,8 +8,7 @@ class Application:
         return AddCommand()
 
     def execute(self, cmd_object: Command):
-        # TODO: must return result or smth
-        cmd_object.execute()
+        return cmd_object.execute()
 
     def display(self, text_result):
         raise NotImplementedError()
