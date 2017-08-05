@@ -1,27 +1,29 @@
-from src.def_group import DefGroup
+from src.readable import Readable
 from src.reader import Reader
 
 
-class DefGroupReader(Reader):
-    def __init__(self, msg):
-        self.msg = msg + "... "
+class StructureReader(Reader):
+    def __init__(self, cls, msg=""):
+        self.msg = msg + "... " if len(msg) > 0 else ""
+        self.Class = cls
 
     def print_msg(self):
-        print(self.msg)
+        if len(self.msg) > 0:
+            print(self.msg)
 
     def read(self):
-        group = DefGroup()
+        structure = self.Class()
 
         self.print_msg()
 
-        for attr in group.__dict__.keys():
-            self.read_attribute(group, attr)
+        for attr in structure.__dict__.keys():
+            self.read_attribute(structure, attr)
 
-        return group
+        return structure
 
-    def read_attribute(self, group: DefGroup, attr: str):
-        reader = group.create_reader(attr)
+    def read_attribute(self, structure: Readable, attr: str):
+        reader = structure.create_reader(attr)
 
         value = reader.read()
 
-        setattr(group, attr, value)
+        setattr(structure, attr, value)

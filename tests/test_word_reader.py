@@ -1,8 +1,7 @@
 import unittest
 from unittest.mock import patch, call, ANY
 
-from src.word_reader import WordReader
-from src.group_reader import DefGroupReader
+from src.group_reader import StructureReader
 from src.list_reader import ListReader
 from src.item_reader import ItemReader
 from src.word_info import WordInfo
@@ -18,7 +17,7 @@ class WordReaderTest(unittest.TestCase):
         Expected behavior: must call the 'read' method on each attribute of word_info
         """
 
-        reader = WordReader()
+        reader = StructureReader(WordInfo)
         expected_word_info = WordInfo()
         expected_word_info.word = "happy"
         expected_word_info.origin = ""
@@ -39,7 +38,7 @@ class WordReaderTest(unittest.TestCase):
 
     # TODO: will remove the "idioms attribute - usually has gram value and all the rest.
     def test_readAttribute_idioms(self):
-        reader = WordReader()
+        reader = StructureReader(WordInfo)
         word_info = WordInfo()
 
         with patch.object(ItemReader, "read", autospec=True) as mock_input:
@@ -53,11 +52,11 @@ class WordReaderTest(unittest.TestCase):
         mock_input.assert_has_calls(calls)
 
     def test_readattribute_readsListOfGroups(self):
-        reader = WordReader()
+        reader = StructureReader(WordInfo)
         word_info = WordInfo()
         word_info.groups = None
 
-        with patch.object(DefGroupReader, "read", autospec=True) as mock_read_group:
+        with patch.object(StructureReader, "read", autospec=True) as mock_read_group:
             mock_read_group.side_effect = ["defgroup1", "defgroup2", "defgroup3", None]
 
             reader.read_attribute(word_info, "groups")
@@ -68,12 +67,12 @@ class WordReaderTest(unittest.TestCase):
         self.assertEqual(word_info.groups, ["defgroup1", "defgroup2", "defgroup3"])
 
     def test_readAttribute_defGroup(self):
-        reader = DefGroupReader("Group")
+        reader = StructureReader(DefGroup, "Group")
         expected_def_group = DefGroup(gram_values=["gvalues"], word_forms=["wordforms"], definition="def",
                                       examples=["ex"], categories=["categ"], applies_to=["applies"],
                                       similar=["similar"], notes="notes", usefulness=3)
 
-        with patch.object(DefGroupReader, "print_msg"):
+        with patch.object(StructureReader, "print_msg"):
             # TODO: consider renaming "groups" -> "definitions"
             with patch.object(ListReader, "read", autospec=True) as mock_list:
                 mock_list.side_effect = [
