@@ -100,6 +100,16 @@ class WordReaderTest(unittest.TestCase):
         self.assertIsInstance(structure_reader, StructureReader)
         self.assertIs(def_group, DefGroup)
 
+    def test_whenInputIs_emptyLine_ItemReaderReturns_None(self):
+        item_reader = ItemReader("")
+
+        with patch('src.item_reader.input') as mock_input:
+            mock_input.return_value = ""
+
+            actual = item_reader.read()
+
+        self.assertEqual(actual, None)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -6,4 +6,5 @@ class ItemReader(Reader):
         self.msg = msg + ": "
 
     def read(self):
-        return input(self.msg)
+        value = input(self.msg)
+        return value if len(value) else None
