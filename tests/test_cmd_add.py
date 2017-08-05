@@ -8,30 +8,21 @@ from src.def_group import DefGroup
 
 
 class AddCommandTest(unittest.TestCase):
-    def test_readDetails_calls_wordReader(self):
-        cmd_add = AddCommand()
-        word_info = WordInfo()
 
-        with patch.object(StructureReader, "read") as mock_word_reader:
-            mock_word_reader.return_value = word_info
-
-            # NOTE: result is a tuple. Will test only result[0] = WordInfo
-            result = cmd_add.read_details()
-
-        mock_word_reader.assert_has_calls([call(), call()])
-        self.assertEqual(word_info, result[0])
-
-    def test_readDetails_calls_wordReaderForDefGroup_returnsJson(self):
+    def test_readDetails_calls_wordReaderForDefGroupAlso_returnsTheObjects(self):
         cmd_add = AddCommand()
 
+        expected_word_info = WordInfo()
+        expected_def_group = DefGroup()
+
         with patch.object(StructureReader, "read") as mock_word_reader:
-            mock_word_reader.side_effect = [WordInfo(), DefGroup()]
+            mock_word_reader.side_effect = [expected_word_info, expected_def_group]
 
             word_info, def_group = cmd_add.read_details()
 
         mock_word_reader.assert_has_calls([call(), call()])
-        self.assertIsInstance(word_info, WordInfo)
-        self.assertIsInstance(def_group, DefGroup)
+        self.assertEqual(word_info, expected_word_info)
+        self.assertEqual(def_group, expected_def_group)
 
 
 if __name__ == '__main__':
