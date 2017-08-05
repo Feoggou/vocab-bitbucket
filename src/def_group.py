@@ -1,16 +1,20 @@
 
 
 class DefGroup:
-    def __init__(self):
-        self.gram_values = []
-        self.word_forms = []
-        self.definition = []
-        self.examples = []
-        self.categories = []
-        self.applies_to = []
-        self.similar = []
-        self.notes = ""
-        self.usefulness = -1
+    def __init__(self, **kwargs):
+        self.gram_values = self.init_data_member(kwargs, "gram_values", [])
+        self.word_forms = self.init_data_member(kwargs, "word_forms", [])
+        self.definition = self.init_data_member(kwargs, "definition", [])
+        self.examples = self.init_data_member(kwargs, "examples", [])
+        self.categories = self.init_data_member(kwargs, "categories", [])
+        self.applies_to = self.init_data_member(kwargs, "applies_to", [])
+        self.similar = self.init_data_member(kwargs, "similar", [])
+        self.notes = self.init_data_member(kwargs, "notes", "")
+        self.usefulness = self.init_data_member(kwargs, "usefulness", -1)
+
+    @staticmethod
+    def init_data_member(kwargs, keyname: str, default_value):
+        return default_value if keyname not in kwargs.keys() else kwargs[keyname]
 
     def __str__(self):
         return "{\n" + \

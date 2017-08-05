@@ -69,21 +69,14 @@ class WordReaderTest(unittest.TestCase):
 
     def test_readAttribute_defGroup(self):
         reader = DefGroupReader("Group")
-        expected_def_group = DefGroup()
-        expected_def_group.gram_values = ["gvalues"]
-        expected_def_group.word_forms = ["wordforms"]
-        expected_def_group.definition = "def"
-        expected_def_group.examples = ["ex"]
-        expected_def_group.categories = ["categ"]
-        expected_def_group.applies_to = ["applies"]
-        expected_def_group.similar = ["similar"]
-        expected_def_group.notes = "notes"
-        expected_def_group.usefulness = 3
+        expected_def_group = DefGroup(gram_values=["gvalues"], word_forms=["wordforms"], definition=["def"],
+                                      examples=["ex"], categories=["categ"], applies_to=["applies"],
+                                      similar=["similar"], notes="notes", usefulness=3)
 
         # TODO: consider renaming "groups" -> "definitions"
         with patch.object(ItemReader, "read", autospec=True) as mock_item:
             mock_item.side_effect = [
-                ["gvalues"], ["wordforms"], "def", ["ex"], ["categ"], ["applies"], ["similar"], "notes", 3
+                ["gvalues"], ["wordforms"], ["def"], ["ex"], ["categ"], ["applies"], ["similar"], "notes", 3
             ]
             group = reader.read()
 
