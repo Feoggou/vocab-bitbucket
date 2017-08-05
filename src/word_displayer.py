@@ -26,7 +26,8 @@ class WordDisplayer:
         print("o) " + self.def_group.definition)
 
         examples = ["- " + x for x in self.def_group.examples]
-        print("\n".join(examples))
+        if len(examples):
+            print("\n".join(examples))
 
         if len(self.def_group.notes):
             print("\nNOTE: " + self.def_group.notes)

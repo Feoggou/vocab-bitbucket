@@ -3,8 +3,8 @@ import json
 
 from src import config
 from src.command import Command
-from src.word_displayer import WordDisplayer
 from src.word_info import WordInfo
+from src.def_group import DefGroup
 
 
 class DisplayCommand(Command):
@@ -20,13 +20,11 @@ class DisplayCommand(Command):
 
         return json_obj
 
-    # def display(self, word_info: WordInfo):
-    #     displayer = WordDisplayer(word_info)
-    #     displayer()
-
     def execute(self):
         json_obj = self.load_json(self.word)
         word_info = WordInfo(**json_obj)
-        # self.display(word_info)
 
-        return word_info
+        def_group_json = json_obj["def_groups"][0]
+        def_group = DefGroup(**def_group_json)
+
+        return word_info, def_group
