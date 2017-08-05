@@ -9,23 +9,22 @@ from src.def_group import DefGroup
 class WordInfo(Readable):
     def __init__(self):
         Readable.__init__(self)
-        self.word = ""
+        self.root_word = ""
         self.origin = ""
         self.frequency = 4
         self.groups = []
         self.idioms = []
 
     def __eq__(self, other):
-        return self.word == other.word and \
+        return self.root_word == other.root_word and \
                self.origin == other.origin and \
                self.frequency == other.frequency and \
                sorted(self.groups) == sorted(other.groups) and \
                sorted(self.idioms) == sorted(other.idioms)
 
     def __str__(self):
-        # TODO: rename "word" -> "root_word"
         return "{\n" + \
-              "word: " + str(self.word) + "\n" + \
+              "root_word: " + str(self.root_word) + "\n" + \
               "origin: " + str(self.origin) + "\n" + \
               "frequency: " + str(self.frequency) + "\n" + \
               "groups: " + str(self.groups) + "\n" + \
@@ -34,7 +33,7 @@ class WordInfo(Readable):
 
     def create_reader(self, attr: str):
         return {
-            "word": ItemReader("Word name"),
+            "root_word": ItemReader("Root Word"),
             "origin": ItemReader("Origin"),
             "frequency": ItemReader("Frequency"),
             "groups": ListReader("Adding groups of definitions", StructureReader(DefGroup, "Def Group")),

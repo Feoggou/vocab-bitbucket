@@ -19,7 +19,7 @@ class WordReaderTest(unittest.TestCase):
 
         reader = StructureReader(WordInfo)
         expected_word_info = WordInfo()
-        expected_word_info.word = "happy"
+        expected_word_info.root_word = "happy"
         expected_word_info.origin = ""
         expected_word_info.frequency = 4
         expected_word_info.groups = ["defgroup1", "defgroup2", "defgroup3"]
