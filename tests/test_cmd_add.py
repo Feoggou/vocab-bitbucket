@@ -15,12 +15,11 @@ class AddCommandTest(unittest.TestCase):
         expected_word_info = WordInfo()
         expected_def_group = DefGroup()
 
-        with patch.object(StructureReader, "read") as mock_word_reader:
+        with patch.object(StructureReader, "read", autospec=True) as mock_word_reader:
             mock_word_reader.side_effect = [expected_word_info, expected_def_group]
 
             word_info, def_group = cmd_add.read_details()
 
-        mock_word_reader.assert_has_calls([call(), call()])
         self.assertEqual(word_info, expected_word_info)
         self.assertEqual(def_group, expected_def_group)
 
