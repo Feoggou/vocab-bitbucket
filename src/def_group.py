@@ -7,10 +7,34 @@ class DefGroup:
         self.definition = []
         self.examples = []
         self.categories = []
-        self.applies_to = ""
+        self.applies_to = []
         self.similar = []
         self.notes = ""
         self.usefulness = -1
+
+    def __str__(self):
+        return "{\n" + \
+               "gram_values = " + str(self.gram_values) + "\n" + \
+               "word_forms = " + str(self.word_forms) + "\n"  \
+               "definition = " + str(self.definition) + "\n" + \
+               "examples = " + str(self.examples) + "\n" + \
+               "categories = " + str(self.categories) + "\n" + \
+               "applies_to = " + str(self.applies_to) + "\n" + \
+               "similar = " + str(self.similar) + "\n" + \
+               "notes = " + str(self.notes) + "\n" \
+               "usefulness = " + str(self.usefulness) + "\n" \
+               "}\n"
+
+    def __eq__(self, other):
+        return set(self.gram_values) == set(other.gram_values) and \
+               set(self.word_forms) == set(other.word_forms) and \
+               set(self.definition) == set(other.definition) and \
+               set(self.examples) == set(other.examples) and \
+               set(self.categories) == set(other.categories) and \
+               set(self.applies_to) == set(other.applies_to) and \
+               set(self.similar) == set(other.similar) and \
+               self.notes == other.notes and \
+               self.usefulness == other.usefulness
 
     def get_prompt_msg(self, attr: str):
         # TODO: "gram values" _> "gram value" and move "word forms" above.

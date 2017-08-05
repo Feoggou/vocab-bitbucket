@@ -6,70 +6,89 @@ from src.group_reader import DefGroupReader
 from src.list_reader import ListReader
 from src.item_reader import ItemReader
 from src.word_info import WordInfo
+from src.def_group import DefGroup
 
 
 class WordReaderTest(unittest.TestCase):
 
     def test_read_word(self):
+        """
+        Input: an empty word_info and a WordReader()
+        Output: The word_info is filled with info
+        Expected behavior: must call the 'read' method on each attribute of word_info
+        """
+
         reader = WordReader()
-        word_info = WordInfo()
-        word_info.word = "happy"
-        word_info.origin = ""
-        word_info.frequency = 4
-        word_info.groups = "defgroups"
-        word_info.idioms = "idioms"
+        expected_word_info = WordInfo()
+        expected_word_info.word = "happy"
+        expected_word_info.origin = ""
+        expected_word_info.frequency = 4
+        expected_word_info.groups = ["defgroup1", "defgroup2", "defgroup3"]
+        expected_word_info.idioms = ["idiom1", "idiom2"]
 
-        with patch.object(DefGroupReader, "read", autospec=True) as mock_read_group:
-            mock_read_group.return_value = "defgroups"
+        with patch.object(ListReader, "read", autospec=True) as mock_read_group:
+            mock_read_group.side_effect = [["defgroup1", "defgroup2", "defgroup3"], ["idiom1", "idiom2"]]
 
-            with patch.object(ListReader, "read", autospec=True) as mock_read_list:
-                mock_read_list.return_value = "idioms"
+            with patch.object(ItemReader, "read", autospec=True) as mock_item:
+                mock_item.side_effect = ["happy", "", 4, []]
 
-                with patch.object(ItemReader, "read", autospec=True) as mock_input:
-                    mock_input.side_effect = ["happy", "", 4, []]
+                result = reader.read()
 
-                    result = reader.read()
+        self.assertEqual(result, expected_word_info,
+                         "\n\nexpected={}\nactual={}\n\n".format(str(expected_word_info), str(result)))
 
-        calls = [call(ANY), call(ANY), call(ANY)]
-        mock_input.assert_has_calls(calls)
-
-        mock_read_group.assert_called_once()
-        mock_read_list.assert_called_once()
-        self.assertEqual(result, word_info)
-
-    def test_readWordAttribute_groups(self):
-        reader = WordReader()
-        word_info = WordInfo()
-
-        # TODO: consider renaming "groups" -> "definitions"
-        with patch.object(ItemReader, "read", autospec=True) as mock_input:
-            mock_input.side_effect = [
-                ["gvalues"], ["wordforms"], "def", ["ex"], ["categ"], ["applies"], ["similar"], "notes", "usefulness"
-            ]
-            reader.read_attribute(word_info, "groups")
-
-        calls = [
-            call(ANY), call(ANY), call(ANY), call(ANY),
-            call(ANY), call(ANY), call(ANY),
-            call(ANY),
-            call(ANY)
-        ]
-
-        mock_input.assert_has_calls(calls)
-
+    # TODO: will remove the "idioms attribute - usually has gram value and all the rest.
     def test_readAttribute_idioms(self):
         reader = WordReader()
         word_info = WordInfo()
 
         with patch.object(ItemReader, "read", autospec=True) as mock_input:
             mock_input.side_effect = [
-                "idiom1", "idiom2", ""
+                "idiom1", "idiom2", None
             ]
             reader.read_attribute(word_info, "idioms")
 
         calls = [call(ANY), call(ANY), call(ANY)]
 
         mock_input.assert_has_calls(calls)
+
+    def test_readattribute_readsListOfGroups(self):
+        reader = WordReader()
+        word_info = WordInfo()
+        word_info.groups = None
+
+        with patch.object(DefGroupReader, "read", autospec=True) as mock_read_group:
+            mock_read_group.side_effect = ["defgroup1", "defgroup2", "defgroup3", None]
+
+            reader.read_attribute(word_info, "groups")
+
+        calls = [call(ANY), call(ANY), call(ANY)]
+        mock_read_group.assert_has_calls(calls)
+
+        self.assertEqual(word_info.groups, ["defgroup1", "defgroup2", "defgroup3"])
+
+    def test_readAttribute_defGroup(self):
+        reader = DefGroupReader("Group")
+        expected_def_group = DefGroup()
+        expected_def_group.gram_values = ["gvalues"]
+        expected_def_group.word_forms = ["wordforms"]
+        expected_def_group.definition = "def"
+        expected_def_group.examples = ["ex"]
+        expected_def_group.categories = ["categ"]
+        expected_def_group.applies_to = ["applies"]
+        expected_def_group.similar = ["similar"]
+        expected_def_group.notes = "notes"
+        expected_def_group.usefulness = 3
+
+        # TODO: consider renaming "groups" -> "definitions"
+        with patch.object(ItemReader, "read", autospec=True) as mock_item:
+            mock_item.side_effect = [
+                ["gvalues"], ["wordforms"], "def", ["ex"], ["categ"], ["applies"], ["similar"], "notes", 3
+            ]
+            group = reader.read()
+
+        self.assertEqual(group, expected_def_group,
+                         "\nactual={}\nexpected={}\n\n".format(str(group), str(expected_def_group)))
 
 
 if __name__ == '__main__':

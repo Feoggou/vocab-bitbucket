@@ -10,7 +10,7 @@ class ListReader:
 
         value = self.reader.read()
 
-        while len(value):
+        while value is not None:
             items.append(value)
 
             value = self.reader.read()
