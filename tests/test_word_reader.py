@@ -73,12 +73,13 @@ class WordReaderTest(unittest.TestCase):
                                       examples=["ex"], categories=["categ"], applies_to=["applies"],
                                       similar=["similar"], notes="notes", usefulness=3)
 
-        # TODO: consider renaming "groups" -> "definitions"
-        with patch.object(ItemReader, "read", autospec=True) as mock_item:
-            mock_item.side_effect = [
-                ["gvalues"], ["wordforms"], ["def"], ["ex"], ["categ"], ["applies"], ["similar"], "notes", 3
-            ]
-            group = reader.read()
+        with patch.object(DefGroupReader, "print_msg"):
+            # TODO: consider renaming "groups" -> "definitions"
+            with patch.object(ItemReader, "read", autospec=True) as mock_item:
+                mock_item.side_effect = [
+                    ["gvalues"], ["wordforms"], ["def"], ["ex"], ["categ"], ["applies"], ["similar"], "notes", 3
+                ]
+                group = reader.read()
 
         self.assertEqual(group, expected_def_group,
                          "\nactual={}\nexpected={}\n\n".format(str(group), str(expected_def_group)))
