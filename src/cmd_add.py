@@ -16,6 +16,7 @@ class AddCommand(Command):
         # TODO: Will be multiple DefGroup-s
         def_group = StructureReader(DefGroup).read()
 
+        print("Word Forms...")
         word_forms = StructureReader(WordForms).read()
 
         return word_info, def_group, word_forms

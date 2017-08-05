@@ -51,7 +51,7 @@ class WordForms(Readable):
             "pron": ItemReader("Pronoun"),
             "num": ItemReader("Numeral"),
             "verb": LineListReader("Verb (e.g. eat, eats, ate, eaten, eating"),
-            "adv":  ItemReader("Adjective (e.g. shyly, from adj shy)"),
+            "adv":  ItemReader("Adverb (e.g. shyly, from adj shy)"),
             "prep": ItemReader("Preposition"),
             "conj": ItemReader("Conjunction"),
             "interj": ItemReader("Interjection"),
