@@ -21,6 +21,7 @@ class WordInfo(Readable):
                sorted(self.idioms) == sorted(other.idioms)
 
     def __str__(self):
+        # TODO: rename "word" -> "root_word"
         return "{\n" + \
               "word: " + str(self.word) + "\n" + \
               "origin: " + str(self.origin) + "\n" + \

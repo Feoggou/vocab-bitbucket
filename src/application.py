@@ -4,9 +4,11 @@ from src.cmd_add import AddCommand
 
 class Application:
     def interpret(self, input_text: str):
+        # TODO: We currently ignore input_text because we have only one command ATM
         return AddCommand()
 
     def execute(self, cmd_object: Command):
+        # TODO: must return result or smth
         cmd_object.execute()
 
     def display(self, text_result):
