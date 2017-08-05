@@ -7,6 +7,7 @@ from src.command import Command
 from src.structure_reader import StructureReader
 from src.word_info import WordInfo
 from src.def_group import DefGroup
+from src.word_forms import WordForms
 
 
 class AddCommand(Command):
@@ -15,13 +16,16 @@ class AddCommand(Command):
         # TODO: Will be multiple DefGroup-s
         def_group = StructureReader(DefGroup).read()
 
-        return word_info, def_group
+        word_forms = StructureReader(WordForms).read()
 
-    def save_json(self, word_info, def_group):
+        return word_info, def_group, word_forms
+
+    def save_json(self, word_info, def_group, word_forms):
         root_word = word_info.root_word
 
         json_object = copy.deepcopy(word_info.__dict__)
         json_object["def_groups"] = [copy.deepcopy(def_group.__dict__)]
+        json_object["word_forms"] = [copy.deepcopy(word_forms.__dict__)]
 
         file_name = root_word + ".word"
         full_name = os.path.join(config.OUTPUT_JSON_DIR, file_name)
@@ -30,7 +34,7 @@ class AddCommand(Command):
             json.dump(json_object, f, indent=4, sort_keys=True, ensure_ascii=False)
 
     def execute(self):
-        word_info, def_group = self.read_details()
-        self.save_json(word_info, def_group)
+        word_info, def_group, word_forms = self.read_details()
+        self.save_json(word_info, def_group, word_forms)
 
-        return word_info, def_group
+        return word_info, def_group, word_forms
