@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch, call, ANY
 
-from src.group_reader import StructureReader
+from src.structure_reader import StructureReader
 from src.list_reader import ListReader
 from src.item_reader import ItemReader
 from src.word_info import WordInfo

@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from src.cmd_add import AddCommand
-from src.word_reader import WordReader
+from src.structure_reader import StructureReader
 from src.word_info import WordInfo
 
 
@@ -12,7 +12,7 @@ class AddCommandTest(unittest.TestCase):
         cmd_add = AddCommand()
         word_info = WordInfo()
 
-        with patch.object(WordReader, "read") as mock_word_reader:
+        with patch.object(StructureReader, "read") as mock_word_reader:
             mock_word_reader.return_value = word_info
 
             result = cmd_add.read_details()

@@ -1,10 +1,11 @@
 from src.command import Command
-from src.word_reader import WordReader
+from src.structure_reader import StructureReader
+from src.word_info import WordInfo
 
 
 class AddCommand(Command):
     def read_details(self):
-        reader = WordReader()
+        reader = StructureReader(WordInfo)
         return reader.read()
 
     def save_json(self, details):
