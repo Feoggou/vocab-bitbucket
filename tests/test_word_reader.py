@@ -88,6 +88,18 @@ class WordReaderTest(unittest.TestCase):
         self.assertEqual(group, expected_def_group,
                          "\nactual={}\nexpected={}\n\n".format(str(group), str(expected_def_group)))
 
+    def test_readerFor_DefGroups_is_listOfStructureOfDefGroup(self):
+        word_info = WordInfo()
+
+        list_reader = word_info.create_reader("groups")
+
+        structure_reader = list_reader.reader
+        def_group = structure_reader.Class
+
+        self.assertIsInstance(list_reader, ListReader)
+        self.assertIsInstance(structure_reader, StructureReader)
+        self.assertIs(def_group, DefGroup)
+
 
 if __name__ == '__main__':
     unittest.main()
