@@ -6,8 +6,7 @@ from src.readable import Readable
 class DefGroup(Readable):
     def __init__(self, **kwargs):
         Readable.__init__(self)
-        self.gram_values = self.init_data_member(kwargs, "gram_values", [])
-        self.word_forms = self.init_data_member(kwargs, "word_forms", [])
+        self.gram_value = self.init_data_member(kwargs, "gram_value", "")
         self.definition = self.init_data_member(kwargs, "definition", "")
         self.examples = self.init_data_member(kwargs, "examples", [])
         self.categories = self.init_data_member(kwargs, "categories", [])
@@ -18,8 +17,7 @@ class DefGroup(Readable):
 
     def __str__(self):
         return "{\n" + \
-               "gram_values = " + str(self.gram_values) + "\n" + \
-               "word_forms = " + str(self.word_forms) + "\n" + \
+               "gram_value = " + self.gram_value + "\n" + \
                "definition = " + self.definition + "\n" + \
                "examples = " + str(self.examples) + "\n" + \
                "categories = " + str(self.categories) + "\n" + \
@@ -30,8 +28,7 @@ class DefGroup(Readable):
                "}\n"
 
     def __eq__(self, other):
-        return set(self.gram_values) == set(other.gram_values) and \
-               set(self.word_forms) == set(other.word_forms) and \
+        return self.gram_value == other.gram_value and \
                self.definition == other.definition and \
                set(self.examples) == set(other.examples) and \
                set(self.categories) == set(other.categories) and \
@@ -41,16 +38,14 @@ class DefGroup(Readable):
                self.usefulness == other.usefulness
 
     def create_reader(self, attr: str):
-        # TODO: "gram values" _> "gram value" and move "word forms" above.
         return {
-            "gram_values": ListReader("Grammatical values", ItemReader("Gram Value")),    # will be: gram value (Item)
-            "word_forms": ListReader("Word Forms", ItemReader("Word Form")),             # will NOT be
-            "definition": ItemReader("Definition"),               # will be [{def, ex, categ, appl, sim, notes, usefulness}, ...]
+            "gram_value": ItemReader("Gram Value"),
+            "definition": ItemReader("Definition"),
             "examples": ListReader("Examples", ItemReader("Example")),
             "categories": ListReader("Categories", ItemReader("Category")),
             "applies_to": ListReader("Applies to", ItemReader("Applies to")),
             "similar": ListReader("Similar words (e.g. synonyms)", ItemReader("Similar/Synonym")),
-            "notes": ItemReader("Have any notes? "),
+            "notes": ItemReader("Add Notes"),
             "usefulness": ItemReader("How much useful do you think this def will be?\n"
                                      "-1 - I'm clueless\n"
                                      "0 - useless\n"

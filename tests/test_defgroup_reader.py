@@ -11,7 +11,7 @@ class DefGroupReaderTest(unittest.TestCase):
 
     def test_readAttribute_defGroup(self):
         reader = StructureReader(DefGroup, "Group")
-        expected_def_group = DefGroup(gram_values=["gvalues"], word_forms=["wordforms"], definition="def",
+        expected_def_group = DefGroup(gram_value="gvalue", definition="def",
                                       examples=["ex"], categories=["categ"], applies_to=["applies"],
                                       similar=["similar"], notes="notes", usefulness=3)
 
@@ -19,12 +19,12 @@ class DefGroupReaderTest(unittest.TestCase):
             # TODO: consider renaming "groups" -> "definitions"
             with patch.object(ListReader, "read", autospec=True) as mock_list:
                 mock_list.side_effect = [
-                    ["gvalues"], ["wordforms"], ["ex"], ["categ"], ["applies"], ["similar"]
+                    ["ex"], ["categ"], ["applies"], ["similar"]
                 ]
 
                 with patch.object(ItemReader, "read", autospec=True) as mock_item:
                     mock_item.side_effect = [
-                        "def", "notes", 3
+                        "gvalue", "def", "notes", 3
                     ]
                     group = reader.read()
 

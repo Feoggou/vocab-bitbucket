@@ -20,13 +20,13 @@ class WordDisplayer:
         print("[frequency = " + self.word_info.frequency + "/5]\n")
 
         # DEF_GROUP here
-        self.colored(", ".join(self.def_group.gram_values), config.COLOR_BOLDRED)
+        self.colored(self.def_group.gram_value, config.COLOR_BOLDRED)
         print("o) " + self.def_group.definition)
 
         examples = ["- " + x for x in self.def_group.examples]
         if len(examples):
             print("\n".join(examples))
 
-        if len(self.def_group.notes):
+        if self.def_group.notes is not None:
             print("\nNOTE: " + self.def_group.notes)
 
