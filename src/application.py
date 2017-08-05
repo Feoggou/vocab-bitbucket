@@ -1,5 +1,6 @@
 from src.command import Command
 from src.cmd_add import AddCommand
+from src.word_displayer import WordDisplayer
 
 
 class Application:
@@ -11,7 +12,8 @@ class Application:
         return cmd_object.execute()
 
     def display(self, text_result):
-        raise NotImplementedError()
+        displayer = WordDisplayer(text_result)
+        displayer()
 
     def process(self, input_text: str):
         cmd_object = self.interpret(input_text)
