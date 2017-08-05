@@ -1,3 +1,4 @@
+from src.reader import Reader
 
 
 class Readable:
@@ -23,7 +24,7 @@ class Readable:
         """
         raise NotImplementedError()
 
-    def create_reader(self, attr: str):  # -> Reader:
+    def create_reader(self, attr: str) -> Reader:
         """Crete a reader that can use the builtin "input" function to fill the value for the named attribute of this
         data structure.
         """

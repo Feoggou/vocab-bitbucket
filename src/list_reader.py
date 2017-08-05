@@ -1,6 +1,7 @@
+from src.reader import Reader
 
 
-class ListReader:
+class ListReader(Reader):
     def __init__(self, msg, reader):
         self.msg = msg + "... "
         self.reader = reader

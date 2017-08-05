@@ -1,8 +1,8 @@
 from src.def_group import DefGroup
-from src.item_reader import ItemReader
+from src.reader import Reader
 
 
-class DefGroupReader:
+class DefGroupReader(Reader):
     def __init__(self, msg):
         self.msg = msg + "... "
 

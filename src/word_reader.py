@@ -1,7 +1,8 @@
 from src.word_info import WordInfo
+from src.reader import Reader
 
 
-class WordReader:
+class WordReader(Reader):
 
     def read(self):
         word_info = WordInfo()
