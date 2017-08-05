@@ -18,50 +18,17 @@ class WordReaderTest(unittest.TestCase):
         """
 
         reader = StructureReader(WordInfo)
-        expected_word_info = WordInfo(root_word="happy", origin="", frequency=4, groups=[
-            "defgroup1", "defgroup2", "defgroup3"], idioms=["idiom1", "idiom2"])
+        expected_word_info = WordInfo(root_word="happy", origin="", frequency=4)
 
-        with patch.object(ListReader, "read", autospec=True) as mock_read_group:
-            mock_read_group.side_effect = [["defgroup1", "defgroup2", "defgroup3"], ["idiom1", "idiom2"]]
+        with patch.object(ItemReader, "read", autospec=True) as mock_item:
+            mock_item.side_effect = ["happy", "", 4, []]
 
-            with patch.object(ItemReader, "read", autospec=True) as mock_item:
-                mock_item.side_effect = ["happy", "", 4, []]
-
-                result = reader.read()
+            result = reader.read()
 
         self.assertEqual(result, expected_word_info,
                          "\n\nexpected={}\nactual={}\n\n".format(str(expected_word_info), str(result)))
 
-    # TODO: will remove the "idioms attribute - usually has gram value and all the rest.
-    def test_readAttribute_idioms(self):
-        reader = StructureReader(WordInfo)
-        word_info = WordInfo()
-
-        with patch.object(ItemReader, "read", autospec=True) as mock_input:
-            mock_input.side_effect = [
-                "idiom1", "idiom2", None
-            ]
-            reader.read_attribute(word_info, "idioms")
-
-        calls = [call(ANY), call(ANY), call(ANY)]
-
-        mock_input.assert_has_calls(calls)
-
-    def test_readattribute_readsListOfGroups(self):
-        reader = StructureReader(WordInfo)
-        word_info = WordInfo()
-        word_info.groups = None
-
-        with patch.object(StructureReader, "read", autospec=True) as mock_read_group:
-            mock_read_group.side_effect = ["defgroup1", "defgroup2", "defgroup3", None]
-
-            reader.read_attribute(word_info, "groups")
-
-        calls = [call(ANY), call(ANY), call(ANY)]
-        mock_read_group.assert_has_calls(calls)
-
-        self.assertEqual(word_info.groups, ["defgroup1", "defgroup2", "defgroup3"])
-
+    # TODO: move to its own test file
     def test_readAttribute_defGroup(self):
         reader = StructureReader(DefGroup, "Group")
         expected_def_group = DefGroup(gram_values=["gvalues"], word_forms=["wordforms"], definition="def",
@@ -83,18 +50,6 @@ class WordReaderTest(unittest.TestCase):
 
         self.assertEqual(group, expected_def_group,
                          "\nactual={}\nexpected={}\n\n".format(str(group), str(expected_def_group)))
-
-    def test_readerFor_DefGroups_is_listOfStructureOfDefGroup(self):
-        word_info = WordInfo()
-
-        list_reader = word_info.create_reader("groups")
-
-        structure_reader = list_reader.reader
-        def_group = structure_reader.Class
-
-        self.assertIsInstance(list_reader, ListReader)
-        self.assertIsInstance(structure_reader, StructureReader)
-        self.assertIs(def_group, DefGroup)
 
     def test_whenInputIs_emptyLine_ItemReaderReturns_None(self):
         item_reader = ItemReader("")
