@@ -17,12 +17,10 @@ class WordDisplayer:
         self.colored(self.word_info.root_word, config.COLOR_BOLDBLACK)
         print("[origin = " + self.word_info.origin + "]")
         # NOTE: word frequency max = 5
-        print("[frequency = " + self.word_info.frequency + "/5]")
-        print("\n")
+        print("[frequency = " + self.word_info.frequency + "/5]\n")
 
         # DEF_GROUP here
         self.colored(", ".join(self.def_group.gram_values), config.COLOR_BOLDRED)
-        self.colored("[ " + ", ".join(self.def_group.word_forms) + " ]", config.COLOR_RED)
         print("o) " + self.def_group.definition)
 
         examples = ["- " + x for x in self.def_group.examples]
