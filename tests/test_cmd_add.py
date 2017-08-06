@@ -6,7 +6,7 @@ from src.word_data import WordData
 from tests.deep_copy_mock import DeepCopyMock
 
 
-class ExecuteTest(unittest.TestCase):
+class AddCommandTest(unittest.TestCase):
 
     def test_executeAdd_readsDetails_savesJson_returnsJson(self):
         addCmd  = AddCommand()
