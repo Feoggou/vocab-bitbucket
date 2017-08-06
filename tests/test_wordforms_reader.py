@@ -12,13 +12,12 @@ class WordFormsReaderTest(unittest.TestCase):
     @patch.object(LineListReader, "read", autospec=True)
     @patch.object(ItemReader, "read", autospec=True)
     def test_readAttribute_defGroup(self, mock_item, mock_list):
-        mock_item.side_effect = ["", "<nothing>", "", "", "", "", ""]
-        mock_list.side_effect = [["eater"], ["eatable"], ["eat", "eats", "eating", "ate", "eaten"]]
+        mock_item.side_effect = ["<dummy>"]
+        mock_list.side_effect = [["eater"], ["eatable"], ["eat", "eats", "eating", "ate", "eaten"], ["boo"]]
 
         reader = StructureReader(WordForms, "Word Forms")
-        expected_word_forms = WordForms(noun=["eater"], art="", adj=["eatable"], pron="<nothing>", num="",
-                                        verb=["eat", "eats", "eating", "ate", "eaten"], adv="", prep="", conj="",
-                                        interj="")
+        expected_word_forms = WordForms(noun=["eater"], adj=["eatable"], verb=["eat", "eats", "eating", "ate", "eaten"],
+                                        adv="<dummy>", others=["boo"])
 
         with patch.object(StructureReader, "print_msg"):
             group = reader.read()
