@@ -1,5 +1,5 @@
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, ANY
 
 from src.cmd_update_def import UpdateDefCommand
 from src.structure_reader import StructureReader
@@ -101,10 +101,10 @@ class UpdateCommandMethodsTest(unittest.TestCase):
         update_cmd = UpdateDefCommand(word_name)
         word_data = WordData(word_name)
 
-        with patch.object(WordSaver, "save") as mock_save:
+        with patch.object(WordSaver, "save", autospec=True) as mock_save:
             update_cmd.save_word_data(word_data)
 
-        mock_save.assert_called_once_with(word_data)
+        mock_save.assert_called_once_with(ANY, word_data)
 
 
 if __name__ == "__main__":
