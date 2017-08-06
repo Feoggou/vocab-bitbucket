@@ -20,5 +20,10 @@ class UpdateDefCommand(Command):
     def execute(self):
         group = self.create_group()
         json_object = self.load_json()
-        json_object["def_groups"] = [group]
+
+        if "def_groups" not in json_object.keys():
+            json_object["def_groups"] = [group]
+        else:
+            json_object["def_groups"].append(group)
+
         self.save_json(json_object)
