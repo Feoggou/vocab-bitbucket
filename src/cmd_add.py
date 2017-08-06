@@ -6,27 +6,23 @@ from src import config
 from src.command import Command
 from src.structure_reader import StructureReader
 from src.word_info import WordInfo
-from src.def_group import DefGroup
 from src.word_forms import WordForms
-from src.idiom_group import IdiomGroup
 
 from src.word_data import WordData
 
 
 class AddCommand(Command):
+    def _read_details(self, word_data):
+        raise NotImplementedError()
+
     def read_details(self):
         word_data = WordData()
 
         word_data.word_info = StructureReader(WordInfo).read()
-        # TODO: Will be multiple DefGroup-s
-        word_data.def_group = StructureReader(DefGroup).read()
+        self._read_details(word_data)
 
         print("Word Forms...")
         word_data.word_forms = StructureReader(WordForms).read()
-
-        # TODO: Will be multiple IdiomGroup-s
-        print("Idiom...")
-        word_data.idiom_group = StructureReader(IdiomGroup).read()
 
         return word_data
 

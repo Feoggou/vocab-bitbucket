@@ -2,7 +2,8 @@ import unittest
 from unittest.mock import patch
 
 from src.command import Command
-from src.cmd_add import AddCommand
+from src.cmd_add_def import AddDefCommand
+from src.cmd_add_idiom import AddIdiomCommand
 from src.cmd_display import DisplayCommand
 from src.application import Application
 
@@ -42,13 +43,6 @@ class ApplicationTest(unittest.TestCase):
         mock_exec.assert_called_once()
         self.assertEqual(result, expected_result)
 
-    def test_interpret_inputAdd_createsCommand_add(self):
-        app = Application()
-
-        command = app.interpret("add:")
-
-        self.assertIsInstance(command, AddCommand)
-
     def test_interpret_inputDisplay_createsCommand_display(self):
         app = Application()
 
@@ -56,6 +50,20 @@ class ApplicationTest(unittest.TestCase):
 
         self.assertIsInstance(command, DisplayCommand)
         self.assertEqual(command.word, "myword")
+
+    def test_interpretInput_addDef_createsCommand_addDef(self):
+        app = Application()
+
+        command = app.interpret("add def:")
+
+        self.assertIsInstance(command, AddDefCommand)
+
+    def test_interpretInput_addIdiom_createsCommand_addIdiom(self):
+        app = Application()
+
+        command = app.interpret("add idiom:")
+
+        self.assertIsInstance(command, AddIdiomCommand)
 
 
 if __name__ == '__main__':
