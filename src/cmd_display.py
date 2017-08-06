@@ -25,6 +25,9 @@ class DisplayCommand(Command):
         word_info = WordInfo(**json_obj)
 
         def_group_json = json_obj["def_groups"][0]
-        def_group = DefGroup(**def_group_json)
+        idiom_group_json = json_obj["idiom_groups"][0]
 
-        return word_info, def_group
+        def_group = DefGroup(**def_group_json)
+        idiom_group = DefGroup(**idiom_group_json)
+
+        return word_info, def_group, idiom_group

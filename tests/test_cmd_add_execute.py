@@ -17,7 +17,7 @@ class ExecuteTest(unittest.TestCase):
     def test_executeAdd_readsDetails_savesJson_returnsJson(self):
         addCmd  = AddCommand()
 
-        details = ("word_info", "def_group", "word_forms")
+        details = ("word_info", "def_group", "word_forms", "idiom_group")
 
         with patch.object(AddCommand, "read_details", autospec=True) as mock_read:
             mock_read.return_value = details
@@ -26,7 +26,7 @@ class ExecuteTest(unittest.TestCase):
                 result = addCmd.execute()
 
         mock_read.assert_called_once()
-        mock_save.assert_called_once_with(details[0], details[1], details[2])
+        mock_save.assert_called_once_with(details[0], details[1], details[2], details[3])
 
         self.assertEqual(details, result)
 

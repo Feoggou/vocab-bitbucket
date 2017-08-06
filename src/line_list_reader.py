@@ -8,6 +8,6 @@ class LineListReader(ItemReader):
     def read(self):
         value = super().read()
 
-        items = value.split(" ")
+        items = value.split(", ")
 
         return items

@@ -1,0 +1,30 @@
+from src.item_reader import ItemReader
+
+from src.def_group import DefGroup
+
+
+class IdiomGroup(DefGroup):
+    def __init__(self, **kwargs):
+        self.idiom = self.init_data_member(kwargs, "idiom", "")
+
+        DefGroup.__init__(self)
+
+    def __str__(self):
+        text = super().__str__()
+        result = text[0:2] + \
+            "idiom = " + self.idiom + "\n" + \
+            text[2:-1]
+
+        return result
+
+    def __eq__(self, other):
+        return super().__eq__(other) and \
+            self.idiom == other.idiom
+
+    def create_reader(self, attr: str):
+        try:
+            return super().create_reader(attr)
+        except KeyError:
+            return {
+                "idiom": ItemReader("Idiom")
+            }[attr]
