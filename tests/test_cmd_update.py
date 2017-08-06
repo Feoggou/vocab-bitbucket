@@ -7,11 +7,11 @@ from src.cmd_update_def import UpdateDefCommand
 class UpdateCommandTest(unittest.TestCase):
 
     def setUp(self):
-        self.my_def_group = "<my_defg_roup>"
+        self.my_def_group = "<my_def_group>"
 
         self.patcher_create_group = patch.object(UpdateDefCommand, "create_group", autospec=True)
         self.mock_create_group = self.patcher_create_group.start()
-        self.mock_create_group.return_value = "<my_defg_roup>"
+        self.mock_create_group.return_value = self.my_def_group
 
         self.patcher_save_json = patch.object(UpdateDefCommand, "save_json", autospec=True)
         self.mock_save_json = self.patcher_save_json.start()
