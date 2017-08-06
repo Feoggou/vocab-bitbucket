@@ -1,6 +1,7 @@
 from src.command import Command
 
 from src.def_group import DefGroup
+from src.word_data import WordData
 
 
 class UpdateDefCommand(Command):
@@ -11,19 +12,21 @@ class UpdateDefCommand(Command):
     def create_group(self) -> DefGroup:
         raise NotImplementedError()
 
-    def load_json(self):
+    def load_word_data(self) -> WordData:
         raise NotImplementedError()
 
-    def save_json(self, json_object: dict):
+    def save_word_data(self, json_object: WordData):
         raise NotImplementedError()
 
     def execute(self):
         group = self.create_group()
-        json_object = self.load_json()
+        word_data = self.load_word_data()
 
-        if "def_groups" not in json_object.keys():
-            json_object["def_groups"] = [group]
+        if word_data.def_group is None:
+            word_data.def_group = [group]
         else:
-            json_object["def_groups"].append(group)
+            word_data.def_group.append(group)
 
-        self.save_json(json_object)
+        self.save_word_data(word_data)
+
+        return word_data

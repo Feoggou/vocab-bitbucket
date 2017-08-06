@@ -9,8 +9,7 @@ class WordData:
         self.idiom_group = idiom_group
 
     def __eq__(self, other):
-        return self.root_word == other.root_word and \
-            self.word_info == other.word_info and \
-            self.word_forms == other.word_forms and \
-            self.def_group == other.def_group and \
-            self.idiom_group == other.idiom_group
+        return self.__dict__ == other.__dict__
+
+    def __str__(self):
+        return str(self.__dict__)
