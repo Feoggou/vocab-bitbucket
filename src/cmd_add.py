@@ -12,11 +12,14 @@ from src.word_data import WordData
 
 
 class AddCommand(Command):
+    def __init__(self, root_word: str):
+        self.root_word = root_word
+
     def _read_details(self, word_data):
         raise NotImplementedError()
 
     def read_details(self):
-        word_data = WordData()
+        word_data = WordData(self.root_word)
 
         word_data.word_info = StructureReader(WordInfo).read()
         self._read_details(word_data)
@@ -30,6 +33,7 @@ class AddCommand(Command):
         raise NotImplementedError()
 
     def save_json(self, word_data: WordData):
+        # TODO: I want to save root_word in the json file also
         root_word = word_data.word_info.root_word
 
         json_object = copy.deepcopy(word_data.word_info.__dict__)

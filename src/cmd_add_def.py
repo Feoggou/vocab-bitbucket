@@ -7,8 +7,8 @@ from src.word_data import WordData
 
 
 class AddDefCommand(AddCommand):
-    def __init__(self):
-        AddCommand.__init__(self)
+    def __init__(self, root_word: str):
+        AddCommand.__init__(self, root_word)
 
     def _read_details(self, word_data: WordData):
         print("\nAdding Definition...")

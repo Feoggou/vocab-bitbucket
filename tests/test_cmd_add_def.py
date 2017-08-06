@@ -12,9 +12,11 @@ from src.word_data import WordData
 class AddCommandTest(unittest.TestCase):
 
     def test_readDetails_calls_wordReaderFor_allGroups_and_returnsTheObjects(self):
-        cmd_add = AddDefCommand()
+        root_word = "<dummy>"
+        cmd_add = AddDefCommand(root_word)
 
-        expected_word_data = WordData(word_info=WordInfo(), word_forms=WordForms(), def_group=DefGroup())
+        expected_word_data = WordData(root_word=root_word, word_info=WordInfo(), word_forms=WordForms(),
+                                      def_group=DefGroup())
 
         with patch.object(StructureReader, "read", autospec=True) as mock_word_reader:
             mock_word_reader.side_effect = [

@@ -24,6 +24,7 @@ class DisplayCommand(Command):
         return json_obj
 
     def execute(self):
+        # TODO: I want to load the "root word" from the file also -- and check it against file name?
         word_data = WordData()
         json_obj = self.load_json(self.word)
 

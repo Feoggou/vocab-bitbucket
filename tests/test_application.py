@@ -53,6 +53,7 @@ class ApplicationTest(unittest.TestCase):
         self.assertIsInstance(command, DisplayCommand)
         self.assertEqual(command.word, "myword")
 
+    @unittest.skip("not ready")
     def test_interpretInput_addDef_createsCommand_addDef(self):
         app = Application()
 
@@ -60,6 +61,15 @@ class ApplicationTest(unittest.TestCase):
 
         self.assertIsInstance(command, AddDefCommand)
 
+    def test_interpretInput_addDef_createsCommand_addDef_withWord(self):
+        app = Application()
+
+        command = app.interpret("add def: myword")
+
+        self.assertIsInstance(command, AddDefCommand)
+        self.assertEqual(command.root_word, "myword")
+
+    @unittest.skip("not ready")
     def test_interpretInput_addIdiom_createsCommand_addIdiom(self):
         app = Application()
 
