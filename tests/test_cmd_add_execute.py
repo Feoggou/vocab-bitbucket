@@ -1,16 +1,9 @@
 import unittest
-from unittest.mock import patch, MagicMock
-from copy import deepcopy
+from unittest.mock import patch
 
 from src.cmd_add import AddCommand
 from src.word_data import WordData
-
-
-class DeepCopyMock(MagicMock):
-    def __call__(self, *args, **kwargs):
-        args = deepcopy(args)
-        kwargs = deepcopy(kwargs)
-        return super(DeepCopyMock, self).__call__(*args, **kwargs)
+from tests.deep_copy_mock import DeepCopyMock
 
 
 class ExecuteTest(unittest.TestCase):
