@@ -1,13 +1,14 @@
-from src.word_info import WordInfo
-from src.def_group import DefGroup
 from src import config
+
+from src.word_data import WordData
 
 
 class WordDisplayer:
-    def __init__(self, word_info: WordInfo, def_group: DefGroup, word_forms, idiom_group):
-        self.word_info = word_info
-        self.def_group = def_group
-        self.idiom_group = idiom_group
+    def __init__(self, word_data: WordData):
+        self.word_info = word_data.word_info
+        self.word_forms = word_data.word_forms
+        self.def_group = word_data.def_group
+        self.idiom_group = word_data.idiom_group
 
     @staticmethod
     def colored(text: str, color):

@@ -3,6 +3,7 @@ from src.cmd_add import AddCommand
 from src.cmd_display import DisplayCommand
 
 from src.word_displayer import WordDisplayer
+from src.word_data import WordData
 
 
 class Application:
@@ -20,11 +21,11 @@ class Application:
     def execute(self, cmd_object: Command):
         return cmd_object.execute()
 
-    def display(self, results):
-        displayer = WordDisplayer(*results)
+    def display(self, word_data: WordData):
+        displayer = WordDisplayer(word_data)
         displayer()
 
     def process(self, input_text: str):
         cmd_object = self.interpret(input_text)
-        results = self.execute(cmd_object)
-        self.display(results)
+        word_data = self.execute(cmd_object)
+        self.display(word_data)
