@@ -4,6 +4,7 @@ from src.def_group import DefGroup
 from src.word_data import WordData
 from src.structure_reader import StructureReader
 from src.word_loader import WordLoader
+from src.word_saver import WordSaver
 
 
 class UpdateDefCommand(Command):
@@ -17,11 +18,10 @@ class UpdateDefCommand(Command):
         return StructureReader(DefGroup).read()
 
     def load_word_data(self) -> WordData:
-        word_loader = WordLoader()
-        return word_loader.load(self.root_word)
+        return WordLoader().load(self.root_word)
 
-    def save_word_data(self, json_object: WordData):
-        raise NotImplementedError()
+    def save_word_data(self, word_data: WordData):
+        WordSaver().save(word_data)
 
     def execute(self):
         group = self.create_group()

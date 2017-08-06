@@ -5,6 +5,7 @@ from src.cmd_update_def import UpdateDefCommand
 from src.structure_reader import StructureReader
 from src.word_data import WordData
 from src.word_loader import WordLoader
+from src.word_saver import WordSaver
 
 
 class UpdateCommandTest(unittest.TestCase):
@@ -94,6 +95,16 @@ class UpdateCommandMethodsTest(unittest.TestCase):
 
         mock_load.assert_called_once_with(word_name)
         self.assertEqual(result, word_data)
+
+    def test_saveWordData_calls_wordSaver(self):
+        word_name = "myword"
+        update_cmd = UpdateDefCommand(word_name)
+        word_data = WordData(word_name)
+
+        with patch.object(WordSaver, "save") as mock_save:
+            update_cmd.save_word_data(word_data)
+
+        mock_save.assert_called_once_with(word_data)
 
 
 if __name__ == "__main__":
