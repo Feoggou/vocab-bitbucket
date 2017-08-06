@@ -80,9 +80,10 @@ class ApplicationTest(unittest.TestCase):
     def test_interpretInput_updateDef_createsCommand_updateDef(self):
         app = Application()
 
-        command = app.interpret("update def:")
+        command = app.interpret("update def: myword")
 
         self.assertIsInstance(command, UpdateDefCommand)
+        self.assertEqual(command.root_word, "myword")
 
 
 if __name__ == '__main__':
