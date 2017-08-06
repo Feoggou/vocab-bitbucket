@@ -4,6 +4,8 @@ from unittest.mock import patch
 from src.command import Command
 from src.cmd_add_def import AddDefCommand
 from src.cmd_add_idiom import AddIdiomCommand
+from src.cmd_update_def import UpdateDefCommand
+
 from src.cmd_display import DisplayCommand
 from src.application import Application
 
@@ -64,6 +66,13 @@ class ApplicationTest(unittest.TestCase):
         command = app.interpret("add idiom:")
 
         self.assertIsInstance(command, AddIdiomCommand)
+
+    def test_interpretInput_updateDef_createsCommand_updateDef(self):
+        app = Application()
+
+        command = app.interpret("update def:")
+
+        self.assertIsInstance(command, UpdateDefCommand)
 
 
 if __name__ == '__main__':

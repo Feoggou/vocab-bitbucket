@@ -1,0 +1,4 @@
+
+
+class UpdateDefCommand:
+    pass
