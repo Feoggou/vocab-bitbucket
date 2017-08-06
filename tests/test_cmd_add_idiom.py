@@ -14,10 +14,7 @@ class AddCommandTest(unittest.TestCase):
     def test_readDetails_calls_wordReaderFor_allGroups_and_returnsTheObjects(self):
         cmd_add = AddIdiomCommand()
 
-        expected_word_data = WordData()
-        expected_word_data.word_info = WordInfo()
-        expected_word_data.word_forms = WordForms()
-        expected_word_data.idiom_group = IdiomGroup()
+        expected_word_data = WordData(word_info=WordInfo(), word_forms=WordForms(), idiom_group=IdiomGroup())
 
         with patch.object(StructureReader, "read", autospec=True) as mock_word_reader:
             mock_word_reader.side_effect = [
