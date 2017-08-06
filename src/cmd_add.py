@@ -26,12 +26,14 @@ class AddCommand(Command):
 
         return word_data
 
+    def _build_json_for_specific_item(self, json_object: dict, word_data: WordData):
+        raise NotImplementedError()
+
     def save_json(self, word_data: WordData):
         root_word = word_data.word_info.root_word
 
         json_object = copy.deepcopy(word_data.word_info.__dict__)
-        json_object["def_groups"] = [copy.deepcopy(word_data.def_group.__dict__)]
-        json_object["idiom_groups"] = [copy.deepcopy(word_data.idiom_group.__dict__)]
+        self._build_json_for_specific_item(json_object, word_data)
         json_object["word_forms"] = copy.deepcopy(word_data.word_forms.__dict__)
 
         file_name = root_word + ".word"

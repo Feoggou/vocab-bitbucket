@@ -30,11 +30,14 @@ class DisplayCommand(Command):
         word_data.word_info = WordInfo(**json_obj)
 
         word_forms_json = json_obj["word_forms"]
-        def_group_json = json_obj["def_groups"][0]
-        idiom_group_json = json_obj["idiom_groups"][0]
+        if "def_groups" in json_obj.keys():
+            def_group_json = json_obj["def_groups"][0]
+            word_data.def_group = DefGroup(**def_group_json)
 
-        word_data.def_group = DefGroup(**def_group_json)
-        word_data.idiom_group = IdiomGroup(**idiom_group_json)
+        if "idiom_groups" in json_obj.keys():
+            idiom_group_json = json_obj["idiom_groups"][0]
+            word_data.idiom_group = IdiomGroup(**idiom_group_json)
+
         word_data.word_forms = WordForms(**word_forms_json)
 
         return word_data

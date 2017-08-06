@@ -25,6 +25,8 @@ class WordDisplayer:
         if def_group.notes is not None:
             print("\nNOTE: " + def_group.notes)
 
+        print("\n")
+
     def print_idiom_group(self, idiom_group):
         self.colored(idiom_group.gram_value, config.COLOR_BOLDRED)
 
@@ -37,6 +39,8 @@ class WordDisplayer:
         if idiom_group.notes is not None:
             print("\nNOTE: " + idiom_group.notes)
 
+        print("\n")
+
     def __call__(self):
         print("\n")
         self.colored(self.word_info.root_word, config.COLOR_BOLDBLACK)
@@ -47,10 +51,10 @@ class WordDisplayer:
         print("[frequency = " + frequency_text + "/5]\n")
 
         # DEF_GROUP here
-        self.print_def_group(self.def_group)
-
-        print("\n")
+        if self.def_group is not None:
+            self.print_def_group(self.def_group)
 
         # IDIOM_GROUP here
-        self.colored("Idioms", config.COLOR_BOLDBLACK)
-        self.print_idiom_group(self.idiom_group)
+        if self.idiom_group is not None:
+            self.colored("Idioms", config.COLOR_BOLDBLACK)
+            self.print_idiom_group(self.idiom_group)

@@ -1,3 +1,5 @@
+import copy
+
 from src.cmd_add import AddCommand
 from src.structure_reader import StructureReader
 from src.def_group import DefGroup
@@ -13,3 +15,5 @@ class AddDefCommand(AddCommand):
 
         word_data.def_group = StructureReader(DefGroup).read()
 
+    def _build_json_for_specific_item(self, json_object: dict, word_data: WordData):
+        json_object["def_groups"] = [copy.deepcopy(word_data.def_group.__dict__)]
