@@ -10,23 +10,21 @@ from src.def_group import DefGroup
 
 class DefGroupReaderTest(unittest.TestCase):
 
-    def test_readAttribute_defGroup(self):
+    @patch.object(LineListReader, "read", autospec=True)
+    @patch.object(ListReader, "read", autospec=True)
+    @patch.object(ItemReader, "read", autospec=True)
+    def test_readAttribute_defGroup(self, mock_item, mock_list, mock_line_list):
+        mock_item.side_effect = ["gvalue", "def", "notes", 3]
+        mock_list.side_effect = [["ex1", "ex2"]]
+        mock_line_list.side_effect = [["categ1", "categ2"], ["applies"], ["similar"]]
+
         reader = StructureReader(DefGroup, "Group")
         expected_def_group = DefGroup(gram_value="gvalue", definition="def",
                                       examples=["ex1", "ex2"], categories=["categ1", "categ2"], applies_to=["applies"],
                                       similar=["similar"], notes="notes", usefulness=3)
 
         with patch.object(StructureReader, "print_msg"):
-            # TODO: consider renaming "groups" -> "definitions"
-            with patch.object(LineListReader, "read", autospec=True) as mock_list:
-                mock_list.side_effect = [["categ1", "categ2"], ["applies"], ["similar"]]
-
-                with patch.object(ListReader, "read", autospec=True) as mock_list:
-                    mock_list.side_effect = [["ex1", "ex2"]]
-
-                    with patch.object(ItemReader, "read", autospec=True) as mock_item:
-                        mock_item.side_effect = ["gvalue", "def", "notes", 3]
-                        group = reader.read()
+            group = reader.read()
 
         self.assertEqual(group, expected_def_group,
                          "\nactual={}\nexpected={}\n\n".format(str(group), str(expected_def_group)))
