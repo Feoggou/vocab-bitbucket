@@ -9,7 +9,7 @@ class WordData:
         self.idiom_group = idiom_group
 
     def __eq__(self, other):
-        return self.__dict__ == other.__dict__
+        return other is not None and self.__dict__ == other.__dict__
 
     def __str__(self):
         return str(self.__dict__)

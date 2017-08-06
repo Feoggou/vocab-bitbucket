@@ -2,7 +2,9 @@ import unittest
 from unittest.mock import patch
 
 from src.cmd_update_def import UpdateDefCommand
+from src.structure_reader import StructureReader
 from src.word_data import WordData
+from src.word_loader import WordLoader
 
 
 class UpdateCommandTest(unittest.TestCase):
@@ -65,6 +67,33 @@ class UpdateCommandTest(unittest.TestCase):
             result = self.update_cmd.execute()
 
         self.assertEqual(result, new_word_data, msg="\n\nActual={}\nExpected={}\n".format(result, new_word_data))
+
+
+class UpdateCommandMethodsTest(unittest.TestCase):
+    def test_createGroup_calls_structureReader(self):
+        update_cmd = UpdateDefCommand("root_word")
+        expected_read = "<dummy>"
+
+        with patch.object(StructureReader, "read", autospec=True) as mock_read:
+            mock_read.return_value = expected_read
+
+            result = update_cmd.create_group()
+
+        mock_read.assert_called_once()
+        self.assertEqual(result, expected_read)
+
+    def test_loadWordData_calls_wordLoader(self):
+        word_name = "myword"
+        update_cmd = UpdateDefCommand(word_name)
+        word_data = WordData(word_name)
+
+        with patch.object(WordLoader, "load") as mock_load:
+            mock_load.return_value = word_data
+
+            result = update_cmd.load_word_data()
+
+        mock_load.assert_called_once_with(word_name)
+        self.assertEqual(result, word_data)
 
 
 if __name__ == "__main__":
