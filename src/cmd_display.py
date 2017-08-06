@@ -5,6 +5,7 @@ from src import config
 from src.command import Command
 from src.word_info import WordInfo
 from src.def_group import DefGroup
+from src.idiom_group import IdiomGroup
 from src.word_forms import WordForms
 from src.word_data import WordData
 
@@ -33,7 +34,7 @@ class DisplayCommand(Command):
         idiom_group_json = json_obj["idiom_groups"][0]
 
         word_data.def_group = DefGroup(**def_group_json)
-        word_data.idiom_group = DefGroup(**idiom_group_json)
+        word_data.idiom_group = IdiomGroup(**idiom_group_json)
         word_data.word_forms = WordForms(**word_forms_json)
 
         return word_data

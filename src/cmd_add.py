@@ -36,7 +36,7 @@ class AddCommand(Command):
         json_object = copy.deepcopy(word_data.word_info.__dict__)
         json_object["def_groups"] = [copy.deepcopy(word_data.def_group.__dict__)]
         json_object["idiom_groups"] = [copy.deepcopy(word_data.idiom_group.__dict__)]
-        json_object["word_forms"] = [copy.deepcopy(word_data.word_forms.__dict__)]
+        json_object["word_forms"] = copy.deepcopy(word_data.word_forms.__dict__)
 
         file_name = root_word + ".word"
         full_name = os.path.join(config.OUTPUT_JSON_DIR, file_name)
