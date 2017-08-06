@@ -11,7 +11,7 @@ from src.word_data import WordData
 class Application:
     def interpret(self, input_text: str):
         cmd_name = input_text.split(":")[0].strip()
-        cmd_arg = input_text.split(":")[1].strip()
+        word_name = input_text.split(":")[1].strip()
 
         switch = {
             "add def": AddDefCommand,
@@ -20,7 +20,7 @@ class Application:
             "display": DisplayCommand
         }
 
-        return switch[cmd_name](cmd_arg) if len(cmd_arg) else switch[cmd_name]()
+        return switch[cmd_name](word_name) if len(word_name) else switch[cmd_name]()
 
     def execute(self, cmd_object: Command):
         return cmd_object.execute()
