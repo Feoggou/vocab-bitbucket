@@ -19,19 +19,13 @@ class DefGroupReaderTest(unittest.TestCase):
         with patch.object(StructureReader, "print_msg"):
             # TODO: consider renaming "groups" -> "definitions"
             with patch.object(LineListReader, "read", autospec=True) as mock_list:
-                mock_list.side_effect = [
-                    ["categ1", "categ2"], ["applies"], ["similar"]
-                ]
+                mock_list.side_effect = [["categ1", "categ2"], ["applies"], ["similar"]]
 
                 with patch.object(ListReader, "read", autospec=True) as mock_list:
-                    mock_list.side_effect = [
-                        ["ex1", "ex2"]
-                    ]
+                    mock_list.side_effect = [["ex1", "ex2"]]
 
                     with patch.object(ItemReader, "read", autospec=True) as mock_item:
-                        mock_item.side_effect = [
-                            "gvalue", "def", "notes", 3
-                        ]
+                        mock_item.side_effect = ["gvalue", "def", "notes", 3]
                         group = reader.read()
 
         self.assertEqual(group, expected_def_group,
