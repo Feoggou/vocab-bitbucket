@@ -1,7 +1,9 @@
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, ANY
 
+from src.word_builder import WordBuilder
 from src.word_loader import WordLoader
+from src.word_info import WordInfo
 from src.word import Word
 
 
@@ -24,9 +26,38 @@ class WordLoaderTest(unittest.TestCase):
                 word = word_loader.load(word_name)
 
         mock_read.assert_called_once_with(word_name)
-        mock_build.assert_called_once_with(loaded_json)
+        mock_build.assert_called_once_with(word_name, loaded_json)
 
         self.assertEqual(word, expected_word)
+
+    def test_build(self):
+        word_loader = WordLoader()
+        json_object = {"dummy": "object"}
+        word_name = "myword"
+
+        expected_word = Word(root_word=word_name, word_info=WordInfo(origin="<origin>", frequency=3),
+                             word_forms="<word_forms", def_group=["<def_group>"], idiom_group=["<idiom_group>"])
+
+        with patch.object(WordBuilder, "build_info", autospec=True) as mock_build_info:
+            mock_build_info.return_value = WordInfo(origin="<origin>", frequency=3)
+
+            with patch.object(WordBuilder, "build_forms", autospec=True) as mock_build_forms:
+                mock_build_forms.return_value = "<word_forms"
+
+                with patch.object(WordBuilder, "build_def_groups", autospec=True) as mock_build_defs:
+                    mock_build_defs.return_value = ["<def_group>"]
+
+                    with patch.object(WordBuilder, "build_idiom_groups", autospec=True) as mock_build_idioms:
+                        mock_build_idioms.return_value = ["<idiom_group>"]
+
+                        word = word_loader.build(word_name, json_object)
+
+        mock_build_info.assert_called_once_with(ANY, json_object)
+        mock_build_forms.assert_called_once_with(ANY, json_object)
+        mock_build_defs.assert_called_once_with(ANY, json_object)
+        mock_build_idioms.assert_called_once_with(ANY, json_object)
+
+        self.assertEqual(word, expected_word, "\n\nActual={}\nExpected={}\n".format(word, expected_word))
 
 
 if __name__ == "__main__":
