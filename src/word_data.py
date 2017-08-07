@@ -1,6 +1,6 @@
 
 
-class WordData:
+class Word:
     def __init__(self, root_word, word_info=None, word_forms=None, def_group=None, idiom_group=None):
         self.root_word = root_word
         self.word_info = word_info

@@ -1,6 +1,6 @@
-from src.word_data import WordData
+from src.word_data import Word
 
 
 class Command:
-    def execute(self) -> WordData:
+    def execute(self) -> Word:
         raise NotImplementedError()

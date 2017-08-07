@@ -1,7 +1,7 @@
 from src.command import Command
 
 from src.def_group import DefGroup
-from src.word_data import WordData
+from src.word_data import Word
 from src.structure_reader import StructureReader
 from src.word_loader import WordLoader
 from src.word_saver import WordSaver
@@ -17,21 +17,21 @@ class UpdateDefCommand(Command):
 
         return StructureReader(DefGroup).read()
 
-    def load_word_data(self) -> WordData:
+    def load_word(self) -> Word:
         return WordLoader().load(self.root_word)
 
-    def save_word_data(self, word_data: WordData):
-        WordSaver().save(word_data)
+    def save_word(self, word: Word):
+        WordSaver().save(word)
 
     def execute(self):
         group = self.create_group()
-        word_data = self.load_word_data()
+        word = self.load_word()
 
-        if word_data.def_group is None:
-            word_data.def_group = [group]
+        if word.def_group is None:
+            word.def_group = [group]
         else:
-            word_data.def_group.append(group)
+            word.def_group.append(group)
 
-        self.save_word_data(word_data)
+        self.save_word(word)
 
-        return word_data
+        return word

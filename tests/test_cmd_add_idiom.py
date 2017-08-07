@@ -6,7 +6,7 @@ from src.structure_reader import StructureReader
 from src.word_info import WordInfo
 from src.word_forms import WordForms
 from src.idiom_group import IdiomGroup
-from src.word_data import WordData
+from src.word_data import Word
 
 
 class AddCommandTest(unittest.TestCase):
@@ -15,19 +15,19 @@ class AddCommandTest(unittest.TestCase):
         root_word = "<dummy"
         cmd_add = AddIdiomCommand(root_word)
 
-        expected_word_data = WordData(root_word=root_word, word_info=WordInfo(), word_forms=WordForms(),
-                                      idiom_group=IdiomGroup())
+        expected_word = Word(root_word=root_word, word_info=WordInfo(), word_forms=WordForms(),
+                                  idiom_group=IdiomGroup())
 
         with patch.object(StructureReader, "read", autospec=True) as mock_word_reader:
             mock_word_reader.side_effect = [
-                expected_word_data.word_info, expected_word_data.idiom_group, expected_word_data.word_forms
+                expected_word.word_info, expected_word.idiom_group, expected_word.word_forms
             ]
 
-            word_data = cmd_add.read_details()
+            word = cmd_add.read_details()
 
-        self.assertEqual(word_data.word_info, expected_word_data.word_info)
-        self.assertEqual(word_data.word_forms, expected_word_data.word_forms)
-        self.assertEqual(word_data.idiom_group, expected_word_data.idiom_group)
+        self.assertEqual(word.word_info, expected_word.word_info)
+        self.assertEqual(word.word_forms, expected_word.word_forms)
+        self.assertEqual(word.idiom_group, expected_word.idiom_group)
 
 
 if __name__ == '__main__':
