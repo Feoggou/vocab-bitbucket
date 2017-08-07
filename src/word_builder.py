@@ -1,14 +1,32 @@
+from src.word_info import WordInfo
+from src.word_forms import WordForms
+from src.def_group import DefGroup
+from src.idiom_group import IdiomGroup
 
 
+# TODO: Add unit tests?
 class WordBuilder:
     def build_info(self, json_object: dict):
-        raise NotImplementedError()
+        word_info = WordInfo(**json_object)
+        return word_info
 
     def build_forms(self, json_object: dict):
-        raise NotImplementedError()
+        json_forms = json_object["word_forms"]
+        word_forms = WordForms(**json_forms)
+        return word_forms
 
     def build_def_groups(self, json_object: dict):
-        raise NotImplementedError()
+        if "def_groups" not in json_object.keys():
+            return None
+
+        def_groups_json = json_object["def_groups"]
+        def_groups = [DefGroup(**item) for item in def_groups_json]
+        return def_groups
 
     def build_idiom_groups(self, json_object: dict):
-        raise NotImplementedError()
+        if "idiom_groups" not in json_object.keys():
+            return None
+
+        idiom_groups_json = json_object["idiom_groups"]
+        idiom_groups = [IdiomGroup(**item) for item in idiom_groups_json]
+        return idiom_groups
