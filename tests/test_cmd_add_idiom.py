@@ -6,7 +6,7 @@ from src.structure_reader import StructureReader
 from src.word_info import WordInfo
 from src.word_forms import WordForms
 from src.idiom_group import IdiomGroup
-from src.word_data import Word
+from src.word import Word
 
 
 class AddCommandTest(unittest.TestCase):

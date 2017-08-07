@@ -3,7 +3,7 @@ import copy
 from src.cmd_add import AddCommand
 from src.structure_reader import StructureReader
 from src.def_group import DefGroup
-from src.word_data import Word
+from src.word import Word
 
 
 class AddDefCommand(AddCommand):

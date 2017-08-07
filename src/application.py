@@ -5,7 +5,7 @@ from src.cmd_update_def import UpdateDefCommand
 from src.cmd_display import DisplayCommand
 
 from src.word_displayer import WordDisplayer
-from src.word_data import Word
+from src.word import Word
 
 
 class Application:

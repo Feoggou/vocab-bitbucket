@@ -1,4 +1,4 @@
-from src.word_data import Word
+from src.word import Word
 
 
 class WordSaver:

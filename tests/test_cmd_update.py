@@ -3,7 +3,7 @@ from unittest.mock import patch, ANY
 
 from src.cmd_update_def import UpdateDefCommand
 from src.structure_reader import StructureReader
-from src.word_data import Word
+from src.word import Word
 from src.word_loader import WordLoader
 from src.word_saver import WordSaver
 

@@ -8,7 +8,7 @@ from src.structure_reader import StructureReader
 from src.word_info import WordInfo
 from src.word_forms import WordForms
 
-from src.word_data import Word
+from src.word import Word
 
 
 class AddCommand(Command):

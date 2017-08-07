@@ -1,7 +1,7 @@
 from src.command import Command
 
 from src.def_group import DefGroup
-from src.word_data import Word
+from src.word import Word
 from src.structure_reader import StructureReader
 from src.word_loader import WordLoader
 from src.word_saver import WordSaver

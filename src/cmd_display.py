@@ -7,7 +7,7 @@ from src.word_info import WordInfo
 from src.def_group import DefGroup
 from src.idiom_group import IdiomGroup
 from src.word_forms import WordForms
-from src.word_data import Word
+from src.word import Word
 
 
 class DisplayCommand(Command):

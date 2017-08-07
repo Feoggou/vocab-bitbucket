@@ -1,6 +1,6 @@
 from src import config
 
-from src.word_data import Word
+from src.word import Word
 
 
 class WordDisplayer:

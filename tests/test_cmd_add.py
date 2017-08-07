@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from src.cmd_add import AddCommand
-from src.word_data import Word
+from src.word import Word
 from src.structure_reader import StructureReader
 
 from tests.deep_copy_mock import DeepCopyMock

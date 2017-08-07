@@ -3,7 +3,7 @@ import copy
 from src.cmd_add import AddCommand
 from src.structure_reader import StructureReader
 from src.idiom_group import IdiomGroup
-from src.word_data import Word
+from src.word import Word
 
 
 class AddIdiomCommand(AddCommand):
