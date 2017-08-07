@@ -24,8 +24,8 @@ class UpdateDefCommand(Command):
         WordSaver().save(word)
 
     def execute(self):
-        group = self.create_group()
         word = self.load_word()
+        group = self.create_group()
 
         if word.def_group is None:
             word.def_group = [group]
