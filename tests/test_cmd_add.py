@@ -15,7 +15,7 @@ class AddCommandTest(unittest.TestCase):
         addCmd = AddCommand(word_name)
 
         expected_word = Word(root_word=word_name, word_info="word_info", word_forms="word_forms",
-                                  def_group="def_group", idiom_group="idiom_group")
+                             def_groups=["def_group"], idiom_groups=["idiom_group"])
 
         with patch.object(AddCommand, "read_details", autospec=True) as mock_read:
             mock_read.return_value = expected_word

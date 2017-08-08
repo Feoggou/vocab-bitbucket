@@ -27,10 +27,10 @@ class UpdateDefCommand(Command):
         word = self.load_word()
         group = self.create_group()
 
-        if word.def_group is None:
-            word.def_group = [group]
+        if word.def_groups is None:
+            word.def_groups = [group]
         else:
-            word.def_group.append(group)
+            word.def_groups.append(group)
 
         self.save_word(word)
 

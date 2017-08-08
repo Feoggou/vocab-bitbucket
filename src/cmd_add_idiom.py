@@ -13,7 +13,7 @@ class AddIdiomCommand(AddCommand):
     def _read_details(self, word: Word):
         print("\nAdding Idiom...")
 
-        word.idiom_group = [StructureReader(IdiomGroup).read()]
+        word.idiom_groups = [StructureReader(IdiomGroup).read()]
 
     def _build_json_for_specific_item(self, json_object: dict, word: Word):
-        json_object["idiom_groups"] = [copy.deepcopy(word.idiom_group.__dict__)]
+        json_object["idiom_groups"] = [copy.deepcopy(word.idiom_groups.__dict__)]

@@ -34,7 +34,7 @@ class UpdateCommandTest(unittest.TestCase):
 
     def test_updateDef_createsDefGroup_loadsJsonFile_updatesJson_andSavesFile(self):
         old_word = Word(self.word_name)
-        new_word = Word(self.word_name, def_group=[self.my_def_group])
+        new_word = Word(self.word_name, def_groups=[self.my_def_group])
 
         with patch.object(UpdateDefCommand, "load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
@@ -46,9 +46,8 @@ class UpdateCommandTest(unittest.TestCase):
         self.mock_save_word.assert_called_once_with(self.update_cmd, new_word)
 
     def test_updateDef_whenOneItemExisted(self):
-        # TODO: Word needs to have data member "def_groups", not "def_group"
-        old_word = Word(self.word_name, def_group=["dummy_defgroup"])
-        new_word = Word(self.word_name, def_group=["dummy_defgroup", self.my_def_group])
+        old_word = Word(self.word_name, def_groups=["dummy_defgroup"])
+        new_word = Word(self.word_name, def_groups=["dummy_defgroup", self.my_def_group])
 
         with patch.object(UpdateDefCommand, "load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
@@ -59,7 +58,7 @@ class UpdateCommandTest(unittest.TestCase):
 
     def test_updateDef_hadNoDefGroup_returns_wordDataObject(self):
         old_word = Word(self.word_name)
-        new_word = Word(self.word_name, def_group=[self.my_def_group])
+        new_word = Word(self.word_name, def_groups=[self.my_def_group])
 
         with patch.object(UpdateDefCommand, "load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word

@@ -15,18 +15,17 @@ class AddCommandTest(unittest.TestCase):
         root_word = "<dummy>"
         cmd_add = AddDefCommand(root_word)
 
-        expected_word = Word(root_word=root_word, word_info=WordInfo(), word_forms=WordForms(),
-                                  def_group=DefGroup())
+        expected_word = Word(root_word=root_word, word_info=WordInfo(), word_forms=WordForms(), def_groups=[DefGroup()])
 
         with patch.object(StructureReader, "read", autospec=True) as mock_word_reader:
             mock_word_reader.side_effect = [
-                expected_word.word_info, expected_word.def_group, expected_word.word_forms
+                expected_word.word_info, expected_word.def_groups[0], expected_word.word_forms
             ]
 
             word = cmd_add.read_details()
 
         self.assertEqual(word.word_info, expected_word.word_info)
-        self.assertEqual(word.def_group, expected_word.def_group)
+        self.assertEqual(word.def_groups, expected_word.def_groups)
         self.assertEqual(word.word_forms, expected_word.word_forms)
 
 

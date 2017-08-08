@@ -16,18 +16,18 @@ class AddCommandTest(unittest.TestCase):
         cmd_add = AddIdiomCommand(root_word)
 
         expected_word = Word(root_word=root_word, word_info=WordInfo(), word_forms=WordForms(),
-                                  idiom_group=IdiomGroup())
+                             idiom_groups=[IdiomGroup()])
 
         with patch.object(StructureReader, "read", autospec=True) as mock_word_reader:
             mock_word_reader.side_effect = [
-                expected_word.word_info, expected_word.idiom_group, expected_word.word_forms
+                expected_word.word_info, expected_word.idiom_groups[0], expected_word.word_forms
             ]
 
             word = cmd_add.read_details()
 
         self.assertEqual(word.word_info, expected_word.word_info)
         self.assertEqual(word.word_forms, expected_word.word_forms)
-        self.assertEqual(word.idiom_group, expected_word.idiom_group)
+        self.assertEqual(word.idiom_groups, expected_word.idiom_groups)
 
 
 if __name__ == '__main__':

@@ -8,8 +8,8 @@ class WordDisplayer:
         self.word_name = word.root_word
         self.word_info = word.word_info
         self.word_forms = word.word_forms
-        self.def_group = word.def_group
-        self.idiom_group = word.idiom_group
+        self.def_groups = word.def_groups
+        self.idiom_groups = word.idiom_groups
 
     @staticmethod
     def colored(text: str, color):
@@ -51,14 +51,14 @@ class WordDisplayer:
         frequency_text = self.word_info.frequency if self.word_info.frequency is not None else "??"
         print("[frequency = " + frequency_text + "/5]\n")
 
-        # DEF_GROUP here
-        if self.def_group is not None:
-            for group in self.def_group:
+        # DEF_GROUPS here
+        if self.def_groups is not None:
+            for group in self.def_groups:
                 self.print_def_group(group)
 
-        # IDIOM_GROUP here
-        if self.idiom_group is not None:
+        # IDIOM_GROUPS here
+        if self.idiom_groups is not None:
             self.colored("Idioms", config.COLOR_BOLDBLACK)
 
-            for group in self.idiom_group:
+            for group in self.idiom_groups:
                 self.print_idiom_group(group)
