@@ -2,6 +2,7 @@ from src.command import Command
 from src.cmd_add_def import AddDefCommand
 from src.cmd_add_idiom import AddIdiomCommand
 from src.cmd_update_def import UpdateDefCommand
+from src.cmd_update_idioms import UpdateIdiomsCommand
 from src.cmd_display import DisplayCommand
 
 from src.word_displayer import WordDisplayer
@@ -13,10 +14,12 @@ class Application:
         cmd_name = input_text.split(":")[0].strip()
         word_name = input_text.split(":")[1].strip()
 
+        # TODO: Rename "add" -> "new" and "update" -> "add"
         switch = {
             "add def": AddDefCommand,
             "add idiom": AddIdiomCommand,
             "update def": UpdateDefCommand,
+            "update idiom": UpdateIdiomsCommand,
             "display": DisplayCommand
         }
 
