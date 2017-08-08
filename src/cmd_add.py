@@ -7,6 +7,7 @@ from src.command import Command
 from src.structure_reader import StructureReader
 from src.word_info import WordInfo
 from src.word_forms import WordForms
+from src.word_saver import WordSaver
 
 from src.word import Word
 
@@ -34,17 +35,8 @@ class AddCommand(Command):
 
     def save_json(self, word: Word):
         # TODO: I want to save root_word in the json file also
-        root_word = word.word_info.root_word
-
-        json_object = copy.deepcopy(word.word_info.__dict__)
-        self._build_json_for_specific_item(json_object, word)
-        json_object["word_forms"] = copy.deepcopy(word.word_forms.__dict__)
-
-        file_name = root_word + ".word"
-        full_name = os.path.join(config.OUTPUT_JSON_DIR, file_name)
-
-        with open(full_name, "w", encoding="utf-8") as f:
-            json.dump(json_object, f, indent=4, sort_keys=True, ensure_ascii=False)
+        saver = WordSaver()
+        saver.save(word)
 
     def execute(self):
         word = self.read_details()

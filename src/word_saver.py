@@ -8,12 +8,12 @@ from src.json_extractor import JsonExtractor
 
 class WordSaver:
     def extract_json(self, word: Word) -> dict:
-        extractor = JsonExtractor()
+        extractor = JsonExtractor(word)
 
-        extractor.extract_info(word)
-        extractor.extract_forms(word)
-        extractor.extract_def_groups(word)
-        extractor.extract_idiom_groups(word)
+        extractor.extract_info()
+        extractor.extract_forms()
+        extractor.extract_def_groups()
+        extractor.extract_idiom_groups()
 
         return extractor.fetch_result()
 

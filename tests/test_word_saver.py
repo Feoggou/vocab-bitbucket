@@ -45,10 +45,10 @@ class WordSaverTest(unittest.TestCase):
 
                             json_object = word_saver.extract_json(word)
 
-        mock_info.assert_called_once_with(word)
-        mock_forms.assert_called_once_with(word)
-        mock_def_groups.assert_called_once_with(word)
-        mock_idiom_groups.assert_called_once_with(word)
+        mock_info.assert_called_once()
+        mock_forms.assert_called_once()
+        mock_def_groups.assert_called_once()
+        mock_idiom_groups.assert_called_once()
 
         self.assertEqual(json_object, expected_json_object)
 
