@@ -1,10 +1,10 @@
 from src.word import Word
-from src.json_extractor import WordExtractor
+from src.json_extractor import JsonExtractor
 
 
 class WordSaver:
     def extract_json(self, word: Word) -> dict:
-        extractor = WordExtractor()
+        extractor = JsonExtractor()
 
         extractor.extract_info(word)
         extractor.extract_forms(word)

@@ -1,7 +1,7 @@
 from src.word import Word
 
 
-class WordExtractor:
+class JsonExtractor:
     def extract_info(self, word: Word):
         raise NotImplementedError()
 
