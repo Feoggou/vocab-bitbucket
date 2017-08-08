@@ -9,17 +9,18 @@ from src.word import Word
 class WordSaverTest(unittest.TestCase):
     def test_save_extractsJsons_savesFile(self):
         word_saver = WordSaver()
-        word = Word(root_word="myword")
+        word_name = "myword"
+        word = Word(root_word=word_name)
 
         json_object = "<dummy>"
 
-        with patch.object(WordSaver, "extract_json", autospec=True) as mock_extract:
+        with patch.object(WordSaver, "extract_json") as mock_extract:
             mock_extract.return_value = json_object
-            with patch.object(WordSaver, "save_file", autospec=True) as mock_save_file:
+            with patch.object(WordSaver, "save_file") as mock_save_file:
                 word_saver.save(word)
 
-        mock_extract.assert_called_once_with(word_saver, word)
-        mock_save_file.assert_called_once_with(word_saver, json_object)
+        mock_extract.assert_called_once_with(word)
+        mock_save_file.assert_called_once_with(word_name, json_object)
 
     def test_extract_json(self):
         word_saver = WordSaver()
