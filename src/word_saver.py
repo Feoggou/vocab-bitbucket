@@ -1,9 +1,17 @@
 from src.word import Word
+from src.word_extractor import WordExtractor
 
 
 class WordSaver:
-    def extract_json(self, word: Word):
-        raise NotImplementedError()
+    def extract_json(self, word: Word) -> dict:
+        extractor = WordExtractor()
+
+        extractor.extract_info(word)
+        extractor.extract_forms(word)
+        extractor.extract_def_groups(word)
+        extractor.extract_idiom_groups(word)
+
+        return extractor.fetch_result()
 
     def save_file(self, json_object: dict):
         raise NotImplementedError()
