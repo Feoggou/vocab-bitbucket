@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from src.word_saver import WordSaver
-from src.word_extractor import WordExtractor
+from src.json_extractor import WordExtractor
 from src.word import Word
 
 

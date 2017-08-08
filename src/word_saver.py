@@ -1,5 +1,5 @@
 from src.word import Word
-from src.word_extractor import WordExtractor
+from src.json_extractor import WordExtractor
 
 
 class WordSaver:
