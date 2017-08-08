@@ -51,7 +51,7 @@ class ApplicationTest(unittest.TestCase):
         command = app.interpret("display: myword")
 
         self.assertIsInstance(command, DisplayCommand)
-        self.assertEqual(command.word, "myword")
+        self.assertEqual(command.word_name, "myword")
 
     def test_interpretInput_addDef_createsCommand_addDef_withWord(self):
         app = Application()

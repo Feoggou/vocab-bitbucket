@@ -5,6 +5,7 @@ from src.word import Word
 
 class WordDisplayer:
     def __init__(self, word: Word):
+        self.word_name = word.root_word
         self.word_info = word.word_info
         self.word_forms = word.word_forms
         self.def_group = word.def_group
@@ -30,7 +31,7 @@ class WordDisplayer:
     def print_idiom_group(self, idiom_group):
         self.colored(idiom_group.gram_value, config.COLOR_BOLDRED)
 
-        print(self.idiom_group.idiom + " = " + idiom_group.definition)
+        print(idiom_group.idiom + " = " + idiom_group.definition)
 
         examples = ["- " + x for x in idiom_group.examples]
         if len(examples):
@@ -43,7 +44,7 @@ class WordDisplayer:
 
     def __call__(self):
         print("\n")
-        self.colored(self.word_info.root_word, config.COLOR_BOLDBLACK)
+        self.colored(self.word_name, config.COLOR_BOLDBLACK)
         origin_text = self.word_info.origin if self.word_info.origin is not None else "??"
         print("[origin = " + origin_text + "]")
         # NOTE: word frequency max = 5
@@ -52,9 +53,12 @@ class WordDisplayer:
 
         # DEF_GROUP here
         if self.def_group is not None:
-            self.print_def_group(self.def_group)
+            for group in self.def_group:
+                self.print_def_group(group)
 
         # IDIOM_GROUP here
         if self.idiom_group is not None:
             self.colored("Idioms", config.COLOR_BOLDBLACK)
-            self.print_idiom_group(self.idiom_group)
+
+            for group in self.idiom_group:
+                self.print_idiom_group(group)
