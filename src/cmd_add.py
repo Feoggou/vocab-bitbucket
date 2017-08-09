@@ -1,8 +1,3 @@
-import os
-import json
-import copy
-
-from src import config
 from src.command import Command
 from src.structure_reader import StructureReader
 from src.word_info import WordInfo
