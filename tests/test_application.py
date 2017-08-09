@@ -5,9 +5,14 @@ from src.command import Command
 from src.cmd_new_def import NewDefCommand
 from src.cmd_new_idiom import NewIdiomCommand
 from src.cmd_add_def import AddDefCommand
+
 from src.cmd_add_categ import AddCategCommand
 from src.cmd_add_similar import AddSimilarCommand
 from src.cmd_add_applies import AddAppliesCommand
+
+from src.cmd_show_categ import ShowCategCommand
+from src.cmd_show_similar import ShowSimilarCommand
+from src.cmd_show_applies import ShowAppliesCommand
 
 from src.cmd_add_idioms import AddIdiomsCommand
 
@@ -113,6 +118,27 @@ class ApplicationTest(unittest.TestCase):
 
         self.assertIsInstance(command, AddAppliesCommand)
         self.assertEqual(command.applies_name, "add-applies")
+
+    def test_interpretInput_showCateg_createsCommand_showCateg(self):
+        app = Application()
+
+        command = app.interpret("show categ:")
+
+        self.assertIsInstance(command, ShowCategCommand)
+
+    def test_interpretInput_showSimilar_createsCommand_showSimilar(self):
+        app = Application()
+
+        command = app.interpret("show similar:")
+
+        self.assertIsInstance(command, ShowSimilarCommand)
+
+    def test_interpretInput_showApplies_createsCommand_showAppliesTo(self):
+        app = Application()
+
+        command = app.interpret("show applies:")
+
+        self.assertIsInstance(command, ShowAppliesCommand)
 
 
 if __name__ == '__main__':
