@@ -11,37 +11,37 @@ from src.word_saver import WordSaver
 # TODO AddDefCommand -> AddCommand
 class AddCommandTest(unittest.TestCase):
     def test_createGroup_calls_structureReader(self):
-        update_cmd = AddDefCommand("root_word")
+        add_cmd = AddDefCommand("root_word")
         expected_read = "<dummy>"
 
         with patch.object(StructureReader, "read", autospec=True) as mock_read:
             mock_read.return_value = expected_read
 
-            result = update_cmd.create_group()
+            result = add_cmd.create_group()
 
         mock_read.assert_called_once()
         self.assertEqual(result, expected_read)
 
     def test_loadWordData_calls_wordLoader(self):
         word_name = "myword"
-        update_cmd = AddDefCommand(word_name)
+        add_cmd = AddDefCommand(word_name)
         word = Word(word_name)
 
         with patch.object(WordLoader, "load") as mock_load:
             mock_load.return_value = word
 
-            result = update_cmd.load_word()
+            result = add_cmd.load_word()
 
         mock_load.assert_called_once_with(word_name)
         self.assertEqual(result, word)
 
     def test_saveWordData_calls_wordSaver(self):
         word_name = "myword"
-        update_cmd = AddDefCommand(word_name)
+        add_cmd = AddDefCommand(word_name)
         word = Word(word_name)
 
         with patch.object(WordSaver, "save", autospec=True) as mock_save:
-            update_cmd.save_word(word)
+            add_cmd.save_word(word)
 
         mock_save.assert_called_once_with(ANY, word)
 

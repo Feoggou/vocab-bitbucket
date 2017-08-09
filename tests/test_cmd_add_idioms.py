@@ -18,44 +18,44 @@ class AddIdiomsCommandTest(unittest.TestCase):
         self.mock_save_word = self.patcher_save_word.start()
 
         self.word_name = "myword"
-        self.update_cmd = AddIdiomsCommand(self.word_name)
+        self.add_cmd = AddIdiomsCommand(self.word_name)
 
     def tearDown(self):
         self.patcher_create_group.stop()
         self.patcher_save_word.stop()
 
-    def test_updateDef_createsIdiomGroup_loadsJsonFile_updatesJson_andSavesFile(self):
+    def test_addDef_createsIdiomGroup_loadsJsonFile_updatesJson_andSavesFile(self):
         old_word = Word(self.word_name)
         new_word = Word(self.word_name, idiom_groups=[self.my_idiom_group])
 
         with patch.object(AddIdiomsCommand, "load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
 
-            self.update_cmd.execute()
+            self.add_cmd.execute()
 
         self.mock_create_group.assert_called_once()
         mock_load.assert_called_once()
-        self.mock_save_word.assert_called_once_with(self.update_cmd, new_word)
+        self.mock_save_word.assert_called_once_with(self.add_cmd, new_word)
 
-    def test_updateIdiom_whenOneItemExisted(self):
+    def test_addIdiom_whenOneItemExisted(self):
         old_word = Word(self.word_name, idiom_groups=["dummy_group"])
         new_word = Word(self.word_name, idiom_groups=["dummy_group", self.my_idiom_group])
 
         with patch.object(AddIdiomsCommand, "load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
 
-            self.update_cmd.execute()
+            self.add_cmd.execute()
 
-        self.mock_save_word.assert_called_once_with(self.update_cmd, new_word)
+        self.mock_save_word.assert_called_once_with(self.add_cmd, new_word)
 
-    def test_updateIdiom_hadNoDefGroup_returns_wordDataObject(self):
+    def test_addIdiom_hadNoDefGroup_returns_wordDataObject(self):
         old_word = Word(self.word_name)
         new_word = Word(self.word_name, idiom_groups=[self.my_idiom_group])
 
         with patch.object(AddIdiomsCommand, "load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
 
-            result = self.update_cmd.execute()
+            result = self.add_cmd.execute()
 
         self.assertEqual(result, new_word, msg="\n\nActual={}\nExpected={}\n".format(result, new_word))
 
