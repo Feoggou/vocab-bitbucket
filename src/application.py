@@ -1,6 +1,6 @@
 from src.command import Command
-from src.cmd_new_def import AddDefCommand
-from src.cmd_new_idiom import AddIdiomCommand
+from src.cmd_new_def import NewDefCommand
+from src.cmd_new_idiom import NewIdiomCommand
 from src.cmd_update_def import UpdateDefCommand
 from src.cmd_update_idioms import UpdateIdiomsCommand
 from src.cmd_display import DisplayCommand
@@ -16,8 +16,8 @@ class Application:
 
         # TODO: Rename "add" -> "new" and "update" -> "add"
         switch = {
-            "add def": AddDefCommand,
-            "add idiom": AddIdiomCommand,
+            "add def": NewDefCommand,
+            "add idiom": NewIdiomCommand,
             "update def": UpdateDefCommand,
             "update idiom": UpdateIdiomsCommand,
             "display": DisplayCommand

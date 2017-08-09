@@ -7,7 +7,7 @@ from src.word_saver import WordSaver
 from src.word import Word
 
 
-class AddCommand(Command):
+class NewCommand(Command):
     def __init__(self, root_word: str):
         self.root_word = root_word
 
