@@ -3,6 +3,8 @@ from src.cmd_new_def import NewDefCommand
 from src.cmd_new_idiom import NewIdiomCommand
 from src.cmd_add_def import AddDefCommand
 from src.cmd_add_idioms import AddIdiomsCommand
+from src.cmd_add_categ import AddCategCommand
+
 from src.cmd_display import DisplayCommand
 
 from src.word_displayer import WordDisplayer
@@ -20,6 +22,7 @@ class Application:
             "new idiom": NewIdiomCommand,
             "add def": AddDefCommand,
             "add idiom": AddIdiomsCommand,
+            "add categ": AddCategCommand,
             "display": DisplayCommand
         }
 
