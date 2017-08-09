@@ -14,7 +14,7 @@ class Application:
         cmd_name = input_text.split(":")[0].strip()
         word_name = input_text.split(":")[1].strip()
 
-        # TODO: Rename "add" -> "new" and "update" -> "add"
+        # TODO: Rename "update" -> "add"
         switch = {
             "new def": NewDefCommand,
             "new idiom": NewIdiomCommand,

@@ -13,7 +13,7 @@ class NewCommandTest(unittest.TestCase):
 
     def test_readDetails_calls_wordReaderFor_allGroups_and_returnsTheObjects(self):
         root_word = "<dummy"
-        cmd_add = NewIdiomCommand(root_word)
+        cmd_new = NewIdiomCommand(root_word)
 
         expected_word = Word(root_word=root_word, word_info=WordInfo(), word_forms=WordForms(),
                              idiom_groups=[IdiomGroup()])
@@ -23,7 +23,7 @@ class NewCommandTest(unittest.TestCase):
                 expected_word.word_info, expected_word.idiom_groups[0], expected_word.word_forms
             ]
 
-            word = cmd_add.read_details()
+            word = cmd_new.read_details()
 
         self.assertEqual(word.word_info, expected_word.word_info)
         self.assertEqual(word.word_forms, expected_word.word_forms)

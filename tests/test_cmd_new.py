@@ -10,9 +10,9 @@ from tests.deep_copy_mock import DeepCopyMock
 
 class NewCommandTest(unittest.TestCase):
 
-    def test_executeAdd_readsDetails_savesJson_returnsJson(self):
+    def test_execute_readsDetails_savesJson_returnsJson(self):
         word_name = "<dummy_word>"
-        addCmd = NewCommand(word_name)
+        newCmd = NewCommand(word_name)
 
         expected_word = Word(root_word=word_name, word_info="word_info", word_forms="word_forms",
                              def_groups=["def_group"], idiom_groups=["idiom_group"])
@@ -21,7 +21,7 @@ class NewCommandTest(unittest.TestCase):
             mock_read.return_value = expected_word
 
             with patch.object(NewCommand, "save_json", new_callable=DeepCopyMock) as mock_save:
-                result = addCmd.execute()
+                result = newCmd.execute()
 
         mock_read.assert_called_once()
         mock_save.assert_called_once_with(expected_word)
@@ -30,11 +30,11 @@ class NewCommandTest(unittest.TestCase):
 
     def test_readDetails_createsWordData_withRootWord(self):
         expected_root_word = "<dummy>"
-        addCmd = NewCommand(expected_root_word)
+        newCmd = NewCommand(expected_root_word)
 
         with patch.object(NewCommand, "_read_details"):
             with patch.object(StructureReader, "read"):
-                word = addCmd.read_details()
+                word = newCmd.read_details()
 
         self.assertEqual(word.root_word, expected_root_word)
 
