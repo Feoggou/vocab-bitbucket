@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from src.cmd_update_idioms import UpdateIdiomsCommand
+from src.cmd_add_idioms import UpdateIdiomsCommand
 from src.word import Word
 
 

@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch, ANY
 
-from src.cmd_update_def import UpdateDefCommand
+from src.cmd_add_def import UpdateDefCommand
 from src.structure_reader import StructureReader
 from src.word import Word
 from src.word_loader import WordLoader

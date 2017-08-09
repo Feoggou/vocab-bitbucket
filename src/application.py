@@ -1,8 +1,8 @@
 from src.command import Command
 from src.cmd_new_def import NewDefCommand
 from src.cmd_new_idiom import NewIdiomCommand
-from src.cmd_update_def import UpdateDefCommand
-from src.cmd_update_idioms import UpdateIdiomsCommand
+from src.cmd_add_def import UpdateDefCommand
+from src.cmd_add_idioms import UpdateIdiomsCommand
 from src.cmd_display import DisplayCommand
 
 from src.word_displayer import WordDisplayer

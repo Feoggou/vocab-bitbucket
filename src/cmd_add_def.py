@@ -1,4 +1,4 @@
-from src.cmd_update import UpdateCommand
+from src.cmd_add import UpdateCommand
 from src.def_group import DefGroup
 from src.word import Word
 from src.structure_reader import StructureReader
