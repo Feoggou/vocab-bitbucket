@@ -5,7 +5,7 @@ from src.cmd_add_idioms import AddIdiomsCommand
 from src.word import Word
 
 
-class UpdateIdiomsCommandTest(unittest.TestCase):
+class AddIdiomsCommandTest(unittest.TestCase):
 
     def setUp(self):
         self.my_idiom_group = "<my_idioms_group>"

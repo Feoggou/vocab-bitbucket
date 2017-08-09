@@ -9,7 +9,7 @@ from src.word_saver import WordSaver
 
 
 # TODO AddDefCommand -> AddCommand
-class UpdateCommandTest(unittest.TestCase):
+class AddCommandTest(unittest.TestCase):
     def test_createGroup_calls_structureReader(self):
         update_cmd = AddDefCommand("root_word")
         expected_read = "<dummy>"

@@ -5,7 +5,7 @@ from src.cmd_add_def import AddDefCommand
 from src.word import Word
 
 
-class UpdateDefsCommandTest(unittest.TestCase):
+class AddDefsCommandTest(unittest.TestCase):
 
     def setUp(self):
         self.my_def_group = "<my_def_group>"
