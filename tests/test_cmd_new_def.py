@@ -9,7 +9,7 @@ from src.word_forms import WordForms
 from src.word import Word
 
 
-class AddCommandTest(unittest.TestCase):
+class NewCommandTest(unittest.TestCase):
 
     def test_readDetails_calls_wordReaderFor_allGroups_and_returnsTheObjects(self):
         root_word = "<dummy>"
