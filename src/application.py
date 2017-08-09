@@ -38,4 +38,6 @@ class Application:
     def process(self, input_text: str):
         cmd_object = self.interpret(input_text)
         word = self.execute(cmd_object)
-        self.display(word)
+
+        if word is not None:
+            self.display(word)
