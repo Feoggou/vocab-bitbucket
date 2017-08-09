@@ -16,8 +16,8 @@ class Application:
 
         # TODO: Rename "add" -> "new" and "update" -> "add"
         switch = {
-            "add def": NewDefCommand,
-            "add idiom": NewIdiomCommand,
+            "new def": NewDefCommand,
+            "new idiom": NewIdiomCommand,
             "update def": UpdateDefCommand,
             "update idiom": UpdateIdiomsCommand,
             "display": DisplayCommand

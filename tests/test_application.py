@@ -57,7 +57,7 @@ class ApplicationTest(unittest.TestCase):
     def test_interpretInput_addDef_createsCommand_addDef_withWord(self):
         app = Application()
 
-        command = app.interpret("add def: myword")
+        command = app.interpret("new def: myword")
 
         self.assertIsInstance(command, NewDefCommand)
         self.assertEqual(command.root_word, "myword")
@@ -65,7 +65,7 @@ class ApplicationTest(unittest.TestCase):
     def test_interpretInput_addIdiom_createsCommand_addIdiom_withWord(self):
         app = Application()
 
-        command = app.interpret("add idiom: myword")
+        command = app.interpret("new idiom: myword")
 
         self.assertIsInstance(command, NewIdiomCommand)
         self.assertEqual(command.root_word, "myword")
