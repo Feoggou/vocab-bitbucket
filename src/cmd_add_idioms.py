@@ -1,13 +1,13 @@
-from src.cmd_add import UpdateCommand
+from src.cmd_add import AddCommand
 from src.idiom_group import IdiomGroup
 from src.word import Word
 from src.structure_reader import StructureReader
 
 
-class UpdateIdiomsCommand(UpdateCommand):
+class AddIdiomsCommand(AddCommand):
 
     def __init__(self, root_word):
-        UpdateCommand.__init__(self, root_word)
+        AddCommand.__init__(self, root_word)
 
     def create_group(self) -> IdiomGroup:
         print("Adding Idiom group...")

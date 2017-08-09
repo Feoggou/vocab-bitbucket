@@ -4,8 +4,8 @@ from unittest.mock import patch
 from src.command import Command
 from src.cmd_new_def import NewDefCommand
 from src.cmd_new_idiom import NewIdiomCommand
-from src.cmd_add_def import UpdateDefCommand
-from src.cmd_add_idioms import UpdateIdiomsCommand
+from src.cmd_add_def import AddDefCommand
+from src.cmd_add_idioms import AddIdiomsCommand
 
 from src.cmd_display import DisplayCommand
 from src.application import Application
@@ -73,17 +73,17 @@ class ApplicationTest(unittest.TestCase):
     def test_interpretInput_updateDef_createsCommand_updateDef(self):
         app = Application()
 
-        command = app.interpret("update def: myword")
+        command = app.interpret("add def: myword")
 
-        self.assertIsInstance(command, UpdateDefCommand)
+        self.assertIsInstance(command, AddDefCommand)
         self.assertEqual(command.root_word, "myword")
 
     def test_interpretInput_updateIdiom_createsCommand_updateIdiom(self):
         app = Application()
 
-        command = app.interpret("update idiom: myword")
+        command = app.interpret("add idiom: myword")
 
-        self.assertIsInstance(command, UpdateIdiomsCommand)
+        self.assertIsInstance(command, AddIdiomsCommand)
         self.assertEqual(command.root_word, "myword")
 
 

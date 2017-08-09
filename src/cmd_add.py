@@ -5,7 +5,7 @@ from src.word_loader import WordLoader
 from src.word_saver import WordSaver
 
 
-class UpdateCommand(Command):
+class AddCommand(Command):
 
     def __init__(self, root_word):
         self.root_word = root_word

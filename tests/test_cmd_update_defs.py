@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from src.cmd_add_def import UpdateDefCommand
+from src.cmd_add_def import AddDefCommand
 from src.word import Word
 
 
@@ -10,15 +10,15 @@ class UpdateDefsCommandTest(unittest.TestCase):
     def setUp(self):
         self.my_def_group = "<my_def_group>"
 
-        self.patcher_create_group = patch.object(UpdateDefCommand, "create_group", autospec=True)
+        self.patcher_create_group = patch.object(AddDefCommand, "create_group", autospec=True)
         self.mock_create_group = self.patcher_create_group.start()
         self.mock_create_group.return_value = self.my_def_group
 
-        self.patcher_save_word = patch.object(UpdateDefCommand, "save_word", autospec=True)
+        self.patcher_save_word = patch.object(AddDefCommand, "save_word", autospec=True)
         self.mock_save_word = self.patcher_save_word.start()
 
         self.word_name = "myword"
-        self.update_cmd = UpdateDefCommand(self.word_name)
+        self.update_cmd = AddDefCommand(self.word_name)
 
     def tearDown(self):
         self.patcher_create_group.stop()
@@ -33,7 +33,7 @@ class UpdateDefsCommandTest(unittest.TestCase):
         old_word = Word(self.word_name)
         new_word = Word(self.word_name, def_groups=[self.my_def_group])
 
-        with patch.object(UpdateDefCommand, "load_word", autospec=True) as mock_load:
+        with patch.object(AddDefCommand, "load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
 
             self.update_cmd.execute()
@@ -46,7 +46,7 @@ class UpdateDefsCommandTest(unittest.TestCase):
         old_word = Word(self.word_name, def_groups=["dummy_defgroup"])
         new_word = Word(self.word_name, def_groups=["dummy_defgroup", self.my_def_group])
 
-        with patch.object(UpdateDefCommand, "load_word", autospec=True) as mock_load:
+        with patch.object(AddDefCommand, "load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
 
             self.update_cmd.execute()
@@ -57,7 +57,7 @@ class UpdateDefsCommandTest(unittest.TestCase):
         old_word = Word(self.word_name)
         new_word = Word(self.word_name, def_groups=[self.my_def_group])
 
-        with patch.object(UpdateDefCommand, "load_word", autospec=True) as mock_load:
+        with patch.object(AddDefCommand, "load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
 
             result = self.update_cmd.execute()

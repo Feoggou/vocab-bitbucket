@@ -1,8 +1,8 @@
 from src.command import Command
 from src.cmd_new_def import NewDefCommand
 from src.cmd_new_idiom import NewIdiomCommand
-from src.cmd_add_def import UpdateDefCommand
-from src.cmd_add_idioms import UpdateIdiomsCommand
+from src.cmd_add_def import AddDefCommand
+from src.cmd_add_idioms import AddIdiomsCommand
 from src.cmd_display import DisplayCommand
 
 from src.word_displayer import WordDisplayer
@@ -18,8 +18,8 @@ class Application:
         switch = {
             "new def": NewDefCommand,
             "new idiom": NewIdiomCommand,
-            "update def": UpdateDefCommand,
-            "update idiom": UpdateIdiomsCommand,
+            "add def": AddDefCommand,
+            "add idiom": AddIdiomsCommand,
             "display": DisplayCommand
         }
 

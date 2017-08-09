@@ -1,17 +1,17 @@
 import unittest
 from unittest.mock import patch, ANY
 
-from src.cmd_add_def import UpdateDefCommand
+from src.cmd_add_def import AddDefCommand
 from src.structure_reader import StructureReader
 from src.word import Word
 from src.word_loader import WordLoader
 from src.word_saver import WordSaver
 
 
-# TODO UpdateDefCommand -> UpdateCommand
+# TODO AddDefCommand -> AddCommand
 class UpdateCommandTest(unittest.TestCase):
     def test_createGroup_calls_structureReader(self):
-        update_cmd = UpdateDefCommand("root_word")
+        update_cmd = AddDefCommand("root_word")
         expected_read = "<dummy>"
 
         with patch.object(StructureReader, "read", autospec=True) as mock_read:
@@ -24,7 +24,7 @@ class UpdateCommandTest(unittest.TestCase):
 
     def test_loadWordData_calls_wordLoader(self):
         word_name = "myword"
-        update_cmd = UpdateDefCommand(word_name)
+        update_cmd = AddDefCommand(word_name)
         word = Word(word_name)
 
         with patch.object(WordLoader, "load") as mock_load:
@@ -37,7 +37,7 @@ class UpdateCommandTest(unittest.TestCase):
 
     def test_saveWordData_calls_wordSaver(self):
         word_name = "myword"
-        update_cmd = UpdateDefCommand(word_name)
+        update_cmd = AddDefCommand(word_name)
         word = Word(word_name)
 
         with patch.object(WordSaver, "save", autospec=True) as mock_save:
