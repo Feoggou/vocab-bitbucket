@@ -2,8 +2,8 @@ import unittest
 from unittest.mock import patch
 
 from src.command import Command
-from src.cmd_add_def import AddDefCommand
-from src.cmd_add_idiom import AddIdiomCommand
+from src.cmd_new_def import AddDefCommand
+from src.cmd_new_idiom import AddIdiomCommand
 from src.cmd_update_def import UpdateDefCommand
 from src.cmd_update_idioms import UpdateIdiomsCommand
 

@@ -1,19 +1,19 @@
 import copy
 
-from src.cmd_add import AddCommand
+from src.cmd_new import AddCommand
 from src.structure_reader import StructureReader
-from src.idiom_group import IdiomGroup
+from src.def_group import DefGroup
 from src.word import Word
 
 
-class AddIdiomCommand(AddCommand):
+class AddDefCommand(AddCommand):
     def __init__(self, root_word: str):
         AddCommand.__init__(self, root_word)
 
     def _read_details(self, word: Word):
-        print("\nAdding Idiom...")
+        print("\nAdding Definition...")
 
-        word.idiom_groups = [StructureReader(IdiomGroup).read()]
+        word.def_groups = [StructureReader(DefGroup).read()]
 
     def _build_json_for_specific_item(self, json_object: dict, word: Word):
-        json_object["idiom_groups"] = [copy.deepcopy(word.idiom_groups.__dict__)]
+        json_object["def_groups"] = [copy.deepcopy(word.def_groups.__dict__)]
