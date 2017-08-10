@@ -17,6 +17,8 @@ from src.cmd_show_applies import ShowAppliesCommand
 from src.cmd_add_idioms import AddIdiomsCommand
 
 from src.cmd_display import DisplayCommand
+from src.cmd_help import HelpCommand
+
 from src.application import Application
 
 
@@ -139,6 +141,13 @@ class ApplicationTest(unittest.TestCase):
         command = app.interpret("show applies:")
 
         self.assertIsInstance(command, ShowAppliesCommand)
+
+    def test_interpretInput_help_createsCommand_help(self):
+        app = Application()
+
+        command = app.interpret("help:")
+
+        self.assertIsInstance(command, HelpCommand)
 
 
 if __name__ == '__main__':

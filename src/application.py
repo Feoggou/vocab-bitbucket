@@ -1,19 +1,6 @@
 from src.command import Command
-from src.cmd_new_def import NewDefCommand
-from src.cmd_new_idiom import NewIdiomCommand
-from src.cmd_add_def import AddDefCommand
-from src.cmd_add_idioms import AddIdiomsCommand
 
-from src.cmd_add_categ import AddCategCommand
-from src.cmd_add_similar import AddSimilarCommand
-from src.cmd_add_applies import AddAppliesCommand
-
-from src.cmd_show_categ import ShowCategCommand
-from src.cmd_show_similar import ShowSimilarCommand
-from src.cmd_show_applies import ShowAppliesCommand
-
-from src.cmd_display import DisplayCommand
-
+from src.all_commands import ALL_COMMANDS
 from src.word_displayer import WordDisplayer
 from src.word import Word
 
@@ -23,22 +10,7 @@ class Application:
         cmd_name = input_text.split(":")[0].strip()
         word_name = input_text.split(":")[1].strip()
 
-        # TODO: Rename "update" -> "add"
-        switch = {
-            "new def": NewDefCommand,
-            "new idiom": NewIdiomCommand,
-            "add def": AddDefCommand,
-            "add idiom": AddIdiomsCommand,
-            "add categ": AddCategCommand,
-            "add similar": AddSimilarCommand,
-            "add applies": AddAppliesCommand,
-            "show categ": ShowCategCommand,
-            "show similar": ShowSimilarCommand,
-            "show applies": ShowAppliesCommand,
-            "display": DisplayCommand
-        }
-
-        return switch[cmd_name](word_name) if len(word_name) else switch[cmd_name]()
+        return ALL_COMMANDS[cmd_name](word_name) if len(word_name) else ALL_COMMANDS[cmd_name]()
 
     def execute(self, cmd_object: Command):
         return cmd_object.execute()
