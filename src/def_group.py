@@ -6,6 +6,9 @@ from src.readable import Readable
 from src.gram_value_reader import GramValueReader
 from src.non_empty_reader import NonEmptyReader
 from src.usefulness_reader import UsefulnessReader
+from src.categories_reader import CategReader
+from src.similar_reader import SimilarReader
+from src.applies_reader import AppliesReader
 
 
 class DefGroup(Readable):
@@ -48,9 +51,9 @@ class DefGroup(Readable):
             "gram_value": GramValueReader("Gram Value"),
             "definition": NonEmptyReader("Definition"),
             "examples": ListReader("Examples", ItemReader("Example")),
-            "categories": LineListReader("Categories"),
-            "applies_to": LineListReader("Applies to"),
-            "similar": LineListReader("Similar words (e.g. synonyms)"),
+            "categories": CategReader("Categories"),
+            "applies_to": AppliesReader("Applies to"),
+            "similar": SimilarReader("Similar words (e.g. synonyms)"),
             "notes": ItemReader("Add Notes"),
             "usefulness": UsefulnessReader("How useful you think this def will be")
         }[attr]
