@@ -1,17 +1,27 @@
-import os
-
-from src import config
-
 from src.command import Command
+
+COMMAND_HELP = {
+            "new def": "Creates a new dictionary file, named by the root word, where it writes one definition.\n"
+                       "\t\t\tNOTE: It assumes the file does not already exist.",
+            "new idiom": "Creates a new dictionary file, named by the root word, where it writes one idiom.\n"
+                         "\t\t\tNOTE: It assumes the file does not already exist.",
+            "add def": "Adds one definition to an existing file, named by the root word",
+            "add idiom": "Adds one idiom to an existing file, named by the root word",
+            "add categ": "Appends a Category word in the category file",
+            "add similar": "Appends a Similar word in the category file",
+            "add applies": "Appends an Applies To word in the category file",
+            "show categ": "Show what Categories we have available",
+            "show similar": "Show what Similars we have available",
+            "show applies": "Show what Applies To-s we have available",
+            "display": "Displays contents of a definitions file, as colored text",
+            "help": "Shows this help"
+        }
 
 
 class HelpCommand(Command):
     def execute(self):
-        applies_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".applies")
+        text_items = ["{:20}{}".format(cmd, COMMAND_HELP[cmd]) for cmd in COMMAND_HELP.keys()]
 
-        with open(applies_file_name, "r") as f:
-            text = f.read()
-
-        print("; ".join(text.split("\n")))
+        print("\n".join(text_items) + "\n")
 
         return None
