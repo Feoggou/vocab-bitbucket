@@ -52,13 +52,5 @@ class DefGroup(Readable):
             "applies_to": LineListReader("Applies to"),
             "similar": LineListReader("Similar words (e.g. synonyms)"),
             "notes": ItemReader("Add Notes"),
-            "usefulness": UsefulnessReader("How much useful do you think this def will be?\n"
-                                           "-1 - I'm clueless\n"
-                                           "0 - useless\n"
-                                           "1 - might fit somewhere\n"
-                                           "2 - I could use it\n"
-                                           "3 - I would like to use it\n"
-                                           "4 - I should use this.\n"
-                                           "5 - I must use this.\n"
-                                           "\n")
+            "usefulness": UsefulnessReader("How useful you think this def will be")
         }[attr]
