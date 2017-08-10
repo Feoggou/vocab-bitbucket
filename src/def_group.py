@@ -17,6 +17,7 @@ class DefGroup(Readable):
         self.usefulness = self.init_data_member(kwargs, "usefulness", -1)
 
     def __str__(self):
+        # str(self.__dict__)
         return "{\n" + \
                "gram_value = " + self.gram_value + "\n" + \
                "definition = " + self.definition + "\n" + \
