@@ -1,4 +1,5 @@
 from src.item_reader import ItemReader
+from src.frequency_reader import FrequencyReader
 from src.readable import Readable
 
 
@@ -21,5 +22,5 @@ class WordInfo(Readable):
     def create_reader(self, attr: str):
         return {
             "origin": ItemReader("Origin"),
-            "frequency": ItemReader("Frequency"),
+            "frequency": FrequencyReader("Frequency"),
         }[attr]
