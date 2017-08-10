@@ -11,7 +11,7 @@ class NewDefCommand(NewCommand):
         NewCommand.__init__(self, root_word)
 
     def _read_details(self, word: Word):
-        print("\nAdding Definition...")
+        print("\nAdding Definition...\n")
 
         word.def_groups = [StructureReader(DefGroup).read()]
 

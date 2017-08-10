@@ -3,6 +3,10 @@ from src.line_list_reader import LineListReader
 from src.item_reader import ItemReader
 from src.readable import Readable
 
+from src.gram_value_reader import GramValueReader
+from src.non_empty_reader import NonEmptyReader
+from src.usefulness_reader import UsefulnessReader
+
 
 class DefGroup(Readable):
     def __init__(self, **kwargs):
@@ -41,20 +45,20 @@ class DefGroup(Readable):
 
     def create_reader(self, attr: str):
         return {
-            "gram_value": ItemReader("Gram Value"),
-            "definition": ItemReader("Definition"),
+            "gram_value": GramValueReader("Gram Value"),
+            "definition": NonEmptyReader("Definition"),
             "examples": ListReader("Examples", ItemReader("Example")),
             "categories": LineListReader("Categories"),
             "applies_to": LineListReader("Applies to"),
             "similar": LineListReader("Similar words (e.g. synonyms)"),
             "notes": ItemReader("Add Notes"),
-            "usefulness": ItemReader("How much useful do you think this def will be?\n"
-                                     "-1 - I'm clueless\n"
-                                     "0 - useless\n"
-                                     "1 - might fit somewhere\n"
-                                     "2 - I could use it\n"
-                                     "3 - I would like to use it\n"
-                                     "4 - I should use this.\n"
-                                     "5 - I must use this.\n"
-                                     "\n")
+            "usefulness": UsefulnessReader("How much useful do you think this def will be?\n"
+                                           "-1 - I'm clueless\n"
+                                           "0 - useless\n"
+                                           "1 - might fit somewhere\n"
+                                           "2 - I could use it\n"
+                                           "3 - I would like to use it\n"
+                                           "4 - I should use this.\n"
+                                           "5 - I must use this.\n"
+                                           "\n")
         }[attr]
