@@ -19,7 +19,7 @@ class SearchCommand(Command):
             word = self.read_file(f)
 
             if self.word in word.word_forms:
-                return word.word_forms
+                return set(word.word_forms)
 
     def search_files(self, word_forms: list):
         raise NotImplementedError()

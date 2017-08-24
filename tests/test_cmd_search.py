@@ -23,7 +23,6 @@ class SearchCommandTest(unittest.TestCase):
         self.assertEqual(results, expected_results)
 
     def test_extractWordForms_returnsForms_ofFirstFileThatMatches_inputWord(self):
-        # TODO: if have multiple forms with the same name, will return each only once
         # TODO: will ignore the word forms of the following files
         search_cmd = SearchCommand("f3")
 
@@ -40,8 +39,23 @@ class SearchCommandTest(unittest.TestCase):
 
         mock_enum.assert_called_once()
         mock_read.assert_has_calls([call("file1"), call("file2")])
-        self.assertEqual(result, ["f3", "f4"])
+        self.assertEqual(result, {"f3", "f4"})
 
+    def test_extractWordForms_ifWordHasDuplicateForms_returnUnique(self):
+        search_cmd = SearchCommand("f2")
+
+        word = Word("word1", word_forms=["f1", "f2", "f2", "f1"])
+
+        with patch.object(search_cmd, "enumerate_files", autospec=True) as mock_enum:
+            mock_enum.return_value = ["file1"]
+            with patch.object(search_cmd, "read_file", autospec=True) as mock_read:
+                mock_read.side_effect = [word]
+
+                result = search_cmd.extract_word_forms()
+
+        mock_enum.assert_called_once()
+        mock_read.assert_has_calls([call("file1")])
+        self.assertEqual(result, {"f1", "f2"})
 
 if __name__ == "__main__":
     unittest.main()
