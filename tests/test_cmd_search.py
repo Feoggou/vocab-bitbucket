@@ -1,12 +1,13 @@
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, call
 
 from src.cmd_search import SearchCommand
+from src.word import Word
 
 
 class SearchCommandTest(unittest.TestCase):
     def test_searchWord_extractsWordForms_parseFiles_returnsResults(self):
-        search_cmd = SearchCommand()
+        search_cmd = SearchCommand("<dummy_word>")
         word_forms = ["word_form1", "word_form2"]
         expected_results = ["r1", "r2", "r3"]
 
@@ -21,15 +22,25 @@ class SearchCommandTest(unittest.TestCase):
         mock_search_files.assert_called_once_with(word_forms)
         self.assertEqual(results, expected_results)
 
-    def test_extractWordForms_from_inputWord(self):
-        # 1. search for first file that has input_word in word_forms
-        # 2. read Word object
-        # 3. return word_forms as set()
-        search_cmd = SearchCommand()
+    def test_extractWordForms_returnsForms_ofFirstFileThatMatches_inputWord(self):
+        # TODO: if have multiple forms with the same name, will return each only once
+        # TODO: will ignore the word forms of the following files
+        search_cmd = SearchCommand("f3")
 
-        result = search_cmd.extract_word_forms()
+        word1 = Word("word1", word_forms=["f1", "f2"])
+        word2 = Word("word2", word_forms=["f3", "f4"])
+        word3 = Word("word3", word_forms=["f5", "f6"])
 
-        self.assertEqual(result, ["word_form1", "word_form2"])
+        with patch.object(search_cmd, "enumerate_files", autospec=True) as mock_enum:
+            mock_enum.return_value = ["file1", "file2", "file3"]
+            with patch.object(search_cmd, "read_file", autospec=True) as mock_read:
+                mock_read.side_effect = [word1, word2, word3]
+
+                result = search_cmd.extract_word_forms()
+
+        mock_enum.assert_called_once()
+        mock_read.assert_has_calls([call("file1"), call("file2")])
+        self.assertEqual(result, ["f3", "f4"])
 
 
 if __name__ == "__main__":
