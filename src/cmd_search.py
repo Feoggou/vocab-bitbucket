@@ -1,4 +1,8 @@
+import os
+
 from src.command import Command
+from src.word_loader import WordLoader
+from src import config
 
 
 class SearchCommand(Command):
@@ -7,10 +11,11 @@ class SearchCommand(Command):
         self.word = word
 
     def enumerate_files(self):
-        raise NotImplementedError()
+        return sorted(os.listdir(config.OUTPUT_JSON_DIR))
 
     def read_file(self, file: str):
-        raise NotImplementedError()
+        loader = WordLoader()
+        return loader.load(file)
 
     def extract_word_forms(self):
         found_files = self.enumerate_files()

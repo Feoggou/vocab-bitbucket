@@ -3,6 +3,8 @@ from unittest.mock import patch, call
 
 from src.cmd_search import SearchCommand
 from src.word import Word
+from src.word_loader import WordLoader
+from src import config
 
 
 class SearchCommandTest(unittest.TestCase):
@@ -73,6 +75,30 @@ class SearchCommandTest(unittest.TestCase):
         mock_enum.assert_called_once()
         mock_read.assert_has_calls([call("file1")])
         self.assertEqual(result, {"f1", "f2"})
+
+    def test_enumerateFiles_listsFilesOrdered(self):
+        search_cmd = SearchCommand("<dummy>")
+
+        with patch("os.listdir") as mock_list:
+            mock_list.return_value = ["file2", "file3", "file1"]
+
+            found_files = search_cmd.enumerate_files()
+
+        mock_list.assert_called_once_with(config.OUTPUT_JSON_DIR)
+        self.assertEqual(found_files, ["file1", "file2", "file3"])
+
+    def test_readFile_callsWordLoader(self):
+        root_word_name ="<root_word>"
+        cmd_search = SearchCommand("<word>")
+        word = Word(root_word_name)
+
+        with patch.object(WordLoader, "load") as mock_loader:
+            mock_loader.return_value = word
+
+            result = cmd_search.read_file(root_word_name)
+
+        mock_loader.assert_called_once_with(root_word_name)
+        self.assertEqual(result, word)
 
 if __name__ == "__main__":
     unittest.main()
