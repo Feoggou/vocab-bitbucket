@@ -11,7 +11,14 @@ class SearchCommand(Command):
         self.word = word
 
     def match_word(self, found_word, word_forms: list):
-        raise NotImplementedError()
+        match = []
+
+        for form in word_forms:
+            for def_group in found_word.def_groups:
+                if form in def_group.definition:
+                    match.append(def_group.definition)
+
+        return list(set(match))
 
     def enumerate_files(self):
         return sorted(os.listdir(config.OUTPUT_JSON_DIR))
