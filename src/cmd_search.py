@@ -10,6 +10,9 @@ class SearchCommand(Command):
         # TODO: word or expression
         self.word = word
 
+    def match_word(self, found_word, word_forms: list):
+        raise NotImplementedError()
+
     def enumerate_files(self):
         return sorted(os.listdir(config.OUTPUT_JSON_DIR))
 
@@ -27,7 +30,16 @@ class SearchCommand(Command):
                 return set(word.word_forms)
 
     def search_files(self, word_forms: list):
-        raise NotImplementedError()
+        results = []
+
+        for f in self.enumerate_files():
+            found_word = self.read_file(f)
+
+            match = self.match_word(found_word, word_forms)
+            if match is not None:
+                results += match
+
+        return results
 
     def execute(self):
         word_forms = self.extract_word_forms()

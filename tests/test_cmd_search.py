@@ -100,5 +100,29 @@ class SearchCommandTest(unittest.TestCase):
         mock_loader.assert_called_once_with(root_word_name)
         self.assertEqual(result, word)
 
+    def test_searchFiles_findsDefs_matchingEitherWordForm(self):
+        cmd_search = SearchCommand("<dummy_word>")
+        word_forms = ["eat", "ate", "eaten"]
+
+        word1 = Word("word1")
+        word2 = Word("word2")
+        word3 = Word("word3")
+        word4 = Word("word4")
+
+        with patch.object(cmd_search, "enumerate_files", autospec=True) as mock_enum:
+            mock_enum.return_value = ["file1", "file2", "file3", "file4"]
+            with patch.object(cmd_search, "read_file", autospec=True) as mock_read:
+                mock_read.side_effect = [word1, word2, word3, word4]
+                with patch.object(cmd_search, "match_word", autospec=True) as mock_match:
+                    mock_match.side_effect = [None, ["match_def1", "match_def2"], ["match_def3"], None]
+
+                    result = cmd_search.search_files(word_forms)
+
+        mock_enum.assert_called_once()
+        mock_read.assert_has_calls([call("file1"), call("file2"), call("file3"), call("file4")])
+        mock_match.assert_has_calls([call(word1, word_forms), call(word2, word_forms), call(word3, word_forms),
+                                     call(word4, word_forms)])
+        self.assertEqual(result, ["match_def1", "match_def2", "match_def3"])
+
 if __name__ == "__main__":
     unittest.main()
