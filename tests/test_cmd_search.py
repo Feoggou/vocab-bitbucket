@@ -23,7 +23,6 @@ class SearchCommandTest(unittest.TestCase):
         self.assertEqual(results, expected_results)
 
     def test_extractWordForms_returnsForms_ofFirstFileThatMatches_inputWord(self):
-        # TODO: will ignore the word forms of the following files
         search_cmd = SearchCommand("f3")
 
         word1 = Word("word1", word_forms=["f1", "f2"])
@@ -50,6 +49,24 @@ class SearchCommandTest(unittest.TestCase):
             mock_enum.return_value = ["file1"]
             with patch.object(search_cmd, "read_file", autospec=True) as mock_read:
                 mock_read.side_effect = [word]
+
+                result = search_cmd.extract_word_forms()
+
+        mock_enum.assert_called_once()
+        mock_read.assert_has_calls([call("file1")])
+        self.assertEqual(result, {"f1", "f2"})
+
+    def test_extractWordForms_ignoreLaterFilesThatHave_matchingWordInfo(self):
+        search_cmd = SearchCommand("f2")
+
+        word1 = Word("word1", word_forms=["f1", "f2"])
+        word2 = Word("word2", word_forms=["f2", "f3"])
+        word3 = Word("word3", word_forms=["f4", "f2"])
+
+        with patch.object(search_cmd, "enumerate_files", autospec=True) as mock_enum:
+            mock_enum.return_value = ["file1", "file2", "file3"]
+            with patch.object(search_cmd, "read_file", autospec=True) as mock_read:
+                mock_read.side_effect = [word1, word2, word3]
 
                 result = search_cmd.extract_word_forms()
 
