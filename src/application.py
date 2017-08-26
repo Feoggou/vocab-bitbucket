@@ -9,6 +9,8 @@ from src.cmd_add_categ import AddCategCommand
 from src.cmd_add_similar import AddSimilarCommand
 from src.cmd_add_applies import AddAppliesCommand
 
+from src.cmd_search import SearchCommand
+
 from src.cmd_show_categ import ShowCategCommand
 from src.cmd_show_similar import ShowSimilarCommand
 from src.cmd_show_applies import ShowAppliesCommand
@@ -33,6 +35,7 @@ class Application:
             "add categ": AddCategCommand,
             "add similar": AddSimilarCommand,
             "add applies": AddAppliesCommand,
+            "search": SearchCommand,
             "show categ": ShowCategCommand,
             "show similar": ShowSimilarCommand,
             "show applies": ShowAppliesCommand,

@@ -10,6 +10,8 @@ from src.cmd_add_categ import AddCategCommand
 from src.cmd_add_similar import AddSimilarCommand
 from src.cmd_add_applies import AddAppliesCommand
 
+from src.cmd_search import SearchCommand
+
 from src.cmd_show_categ import ShowCategCommand
 from src.cmd_show_similar import ShowSimilarCommand
 from src.cmd_show_applies import ShowAppliesCommand
@@ -148,6 +150,14 @@ class ApplicationTest(unittest.TestCase):
         command = app.interpret("help:")
 
         self.assertIsInstance(command, HelpCommand)
+
+    def test_interpretInput_searchWord_createsCommand_showWord(self):
+        app = Application()
+
+        command = app.interpret("search: myword")
+
+        self.assertIsInstance(command, SearchCommand)
+        self.assertEqual(command.word, "myword")
 
 
 if __name__ == '__main__':
