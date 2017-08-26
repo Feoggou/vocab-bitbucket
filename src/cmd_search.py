@@ -21,7 +21,7 @@ class SearchCommand(Command):
 
         return list(set(match))
 
-    def enumerate_files(self) -> list:
+    def get_vocab_files(self) -> list:
         return sorted(os.listdir(config.OUTPUT_JSON_DIR))
 
     def read_file(self, file: str) -> Word:
@@ -29,7 +29,7 @@ class SearchCommand(Command):
         return loader.load(file)
 
     def extract_word_forms(self) -> list:
-        found_files = self.enumerate_files()
+        found_files = self.get_vocab_files()
 
         for f in found_files:
             word = self.read_file(f)
@@ -40,7 +40,7 @@ class SearchCommand(Command):
     def search_files(self, word_forms: list) -> list:
         results = []
 
-        for f in self.enumerate_files():
+        for f in self.get_vocab_files():
             found_word = self.read_file(f)
 
             match = self.match_word(found_word, word_forms)

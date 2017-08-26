@@ -33,7 +33,7 @@ class SearchCommandTest(unittest.TestCase):
         word2 = Word("word2", word_forms=["f3", "f4"])
         word3 = Word("word3", word_forms=["f5", "f6"])
 
-        with patch.object(search_cmd, "enumerate_files", autospec=True) as mock_enum:
+        with patch.object(search_cmd, "get_vocab_files", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1", "file2", "file3"]
             with patch.object(search_cmd, "read_file", autospec=True) as mock_read:
                 mock_read.side_effect = [word1, word2, word3]
@@ -49,7 +49,7 @@ class SearchCommandTest(unittest.TestCase):
 
         word = Word("word1", word_forms=["f1", "f2", "f2", "f1"])
 
-        with patch.object(search_cmd, "enumerate_files", autospec=True) as mock_enum:
+        with patch.object(search_cmd, "get_vocab_files", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1"]
             with patch.object(search_cmd, "read_file", autospec=True) as mock_read:
                 mock_read.side_effect = [word]
@@ -67,7 +67,7 @@ class SearchCommandTest(unittest.TestCase):
         word2 = Word("word2", word_forms=["f2", "f3"])
         word3 = Word("word3", word_forms=["f4", "f2"])
 
-        with patch.object(search_cmd, "enumerate_files", autospec=True) as mock_enum:
+        with patch.object(search_cmd, "get_vocab_files", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1", "file2", "file3"]
             with patch.object(search_cmd, "read_file", autospec=True) as mock_read:
                 mock_read.side_effect = [word1, word2, word3]
@@ -84,7 +84,7 @@ class SearchCommandTest(unittest.TestCase):
         with patch("os.listdir") as mock_list:
             mock_list.return_value = ["file2", "file3", "file1"]
 
-            found_files = search_cmd.enumerate_files()
+            found_files = search_cmd.get_vocab_files()
 
         mock_list.assert_called_once_with(config.OUTPUT_JSON_DIR)
         self.assertEqual(found_files, ["file1", "file2", "file3"])
@@ -111,7 +111,7 @@ class SearchCommandTest(unittest.TestCase):
         word3 = Word("word3")
         word4 = Word("word4")
 
-        with patch.object(cmd_search, "enumerate_files", autospec=True) as mock_enum:
+        with patch.object(cmd_search, "get_vocab_files", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1", "file2", "file3", "file4"]
             with patch.object(cmd_search, "read_file", autospec=True) as mock_read:
                 mock_read.side_effect = [word1, word2, word3, word4]
