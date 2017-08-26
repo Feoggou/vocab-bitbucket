@@ -42,7 +42,7 @@ class SearchCommandTest(unittest.TestCase):
 
         mock_enum.assert_called_once()
         mock_read.assert_has_calls([call("file1"), call("file2")])
-        self.assertEqual(result, {"f3", "f4"})
+        self.assertEqual(set(result), {"f3", "f4"})
 
     def test_extractWordForms_ifWordHasDuplicateForms_returnUnique(self):
         search_cmd = SearchCommand("f2")
@@ -58,7 +58,7 @@ class SearchCommandTest(unittest.TestCase):
 
         mock_enum.assert_called_once()
         mock_read.assert_has_calls([call("file1")])
-        self.assertEqual(result, {"f1", "f2"})
+        self.assertEqual(set(result), {"f1", "f2"})
 
     def test_extractWordForms_ignoreLaterFilesThatHave_matchingWordInfo(self):
         search_cmd = SearchCommand("f2")
@@ -76,7 +76,7 @@ class SearchCommandTest(unittest.TestCase):
 
         mock_enum.assert_called_once()
         mock_read.assert_has_calls([call("file1")])
-        self.assertEqual(result, {"f1", "f2"})
+        self.assertEqual(set(result), {"f1", "f2"})
 
     def test_enumerateFiles_listsFilesOrdered(self):
         search_cmd = SearchCommand("<dummy>")

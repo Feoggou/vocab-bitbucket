@@ -2,6 +2,7 @@ import os
 
 from src.command import Command
 from src.word_loader import WordLoader
+from src.word import Word
 from src import config
 
 
@@ -10,7 +11,7 @@ class SearchCommand(Command):
         # TODO: word or expression
         self.word = word
 
-    def match_word(self, found_word, word_forms: list):
+    def match_word(self, found_word, word_forms: list) -> list:
         match = []
 
         for form in word_forms:
@@ -20,23 +21,23 @@ class SearchCommand(Command):
 
         return list(set(match))
 
-    def enumerate_files(self):
+    def enumerate_files(self) -> list:
         return sorted(os.listdir(config.OUTPUT_JSON_DIR))
 
-    def read_file(self, file: str):
+    def read_file(self, file: str) -> Word:
         loader = WordLoader()
         return loader.load(file)
 
-    def extract_word_forms(self):
+    def extract_word_forms(self) -> list:
         found_files = self.enumerate_files()
 
         for f in found_files:
             word = self.read_file(f)
 
             if self.word in word.word_forms:
-                return set(word.word_forms)
+                return list(set(word.word_forms))
 
-    def search_files(self, word_forms: list):
+    def search_files(self, word_forms: list) -> list:
         results = []
 
         for f in self.enumerate_files():
