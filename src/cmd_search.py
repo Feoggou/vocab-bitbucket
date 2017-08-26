@@ -21,11 +21,12 @@ class SearchCommand(Command):
 
         return list(set(match))
 
-    def get_vocab_files(self) -> list:
-        return sorted([x for x in os.listdir(config.OUTPUT_JSON_DIR) if x.endswith(".word")])
+    @staticmethod
+    def get_vocab_words() -> list:
+        return sorted([x.rstrip(".word") for x in os.listdir(config.OUTPUT_JSON_DIR) if x.endswith(".word")])
 
     def extract_word_forms(self) -> list:
-        found_files = self.get_vocab_files()
+        found_files = self.get_vocab_words()
 
         for f in found_files:
             word = WordLoader().load(f)
@@ -38,7 +39,7 @@ class SearchCommand(Command):
     def search_files(self, word_forms: list) -> list:
         results = []
 
-        for f in self.get_vocab_files():
+        for f in self.get_vocab_words():
             found_word = WordLoader().load(f)
 
             match = self.match_word(found_word, word_forms)
