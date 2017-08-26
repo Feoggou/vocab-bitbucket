@@ -24,16 +24,14 @@ class SearchCommand(Command):
     def get_vocab_files(self) -> list:
         return sorted(os.listdir(config.OUTPUT_JSON_DIR))
 
-    def read_file(self, file: str) -> Word:
-        loader = WordLoader()
-        return loader.load(file)
-
     def extract_word_forms(self) -> list:
         found_files = self.get_vocab_files()
 
         for f in found_files:
-            word = self.read_file(f)
+            word = WordLoader().load(f)
 
+            # TODO: In the future, perhaps we want to take the word forms from ALL vocab files,
+            #       not only from the first match. We might also need a better way than "brute force"
             if self.word in word.word_forms:
                 return list(set(word.word_forms))
 
@@ -41,7 +39,7 @@ class SearchCommand(Command):
         results = []
 
         for f in self.get_vocab_files():
-            found_word = self.read_file(f)
+            found_word = WordLoader().load(f)
 
             match = self.match_word(found_word, word_forms)
             if match is not None:

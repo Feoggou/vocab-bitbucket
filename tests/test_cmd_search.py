@@ -35,13 +35,13 @@ class SearchCommandTest(unittest.TestCase):
 
         with patch.object(search_cmd, "get_vocab_files", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1", "file2", "file3"]
-            with patch.object(search_cmd, "read_file", autospec=True) as mock_read:
-                mock_read.side_effect = [word1, word2, word3]
+            with patch.object(WordLoader, "load") as mock_load:
+                mock_load.side_effect = [word1, word2, word3]
 
                 result = search_cmd.extract_word_forms()
 
         mock_enum.assert_called_once()
-        mock_read.assert_has_calls([call("file1"), call("file2")])
+        mock_load.assert_has_calls([call("file1"), call("file2")])
         self.assertEqual(set(result), {"f3", "f4"})
 
     def test_extractWordForms_ifWordHasDuplicateForms_returnUnique(self):
@@ -51,13 +51,13 @@ class SearchCommandTest(unittest.TestCase):
 
         with patch.object(search_cmd, "get_vocab_files", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1"]
-            with patch.object(search_cmd, "read_file", autospec=True) as mock_read:
-                mock_read.side_effect = [word]
+            with patch.object(WordLoader, "load") as mock_load:
+                mock_load.side_effect = [word]
 
                 result = search_cmd.extract_word_forms()
 
         mock_enum.assert_called_once()
-        mock_read.assert_has_calls([call("file1")])
+        mock_load.assert_has_calls([call("file1")])
         self.assertEqual(set(result), {"f1", "f2"})
 
     def test_extractWordForms_ignoreLaterFilesThatHave_matchingWordInfo(self):
@@ -69,13 +69,13 @@ class SearchCommandTest(unittest.TestCase):
 
         with patch.object(search_cmd, "get_vocab_files", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1", "file2", "file3"]
-            with patch.object(search_cmd, "read_file", autospec=True) as mock_read:
-                mock_read.side_effect = [word1, word2, word3]
+            with patch.object(WordLoader, "load") as mock_load:
+                mock_load.side_effect = [word1, word2, word3]
 
                 result = search_cmd.extract_word_forms()
 
         mock_enum.assert_called_once()
-        mock_read.assert_has_calls([call("file1")])
+        mock_load.assert_has_calls([call("file1")])
         self.assertEqual(set(result), {"f1", "f2"})
 
     def test_enumerateFiles_listsFilesOrdered(self):
@@ -89,19 +89,6 @@ class SearchCommandTest(unittest.TestCase):
         mock_list.assert_called_once_with(config.OUTPUT_JSON_DIR)
         self.assertEqual(found_files, ["file1", "file2", "file3"])
 
-    def test_readFile_callsWordLoader(self):
-        root_word_name ="<root_word>"
-        cmd_search = SearchCommand("<word>")
-        word = Word(root_word_name)
-
-        with patch.object(WordLoader, "load") as mock_loader:
-            mock_loader.return_value = word
-
-            result = cmd_search.read_file(root_word_name)
-
-        mock_loader.assert_called_once_with(root_word_name)
-        self.assertEqual(result, word)
-
     def test_searchFiles_findsDefs_matchingEitherWordForm(self):
         cmd_search = SearchCommand("<dummy_word>")
         word_forms = ["eat", "ate", "eaten"]
@@ -113,15 +100,15 @@ class SearchCommandTest(unittest.TestCase):
 
         with patch.object(cmd_search, "get_vocab_files", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1", "file2", "file3", "file4"]
-            with patch.object(cmd_search, "read_file", autospec=True) as mock_read:
-                mock_read.side_effect = [word1, word2, word3, word4]
+            with patch.object(WordLoader, "load") as mock_load:
+                mock_load.side_effect = [word1, word2, word3, word4]
                 with patch.object(cmd_search, "match_word", autospec=True) as mock_match:
                     mock_match.side_effect = [None, ["match_def1", "match_def2"], ["match_def3"], None]
 
                     result = cmd_search.search_files(word_forms)
 
         mock_enum.assert_called_once()
-        mock_read.assert_has_calls([call("file1"), call("file2"), call("file3"), call("file4")])
+        mock_load.assert_has_calls([call("file1"), call("file2"), call("file3"), call("file4")])
         mock_match.assert_has_calls([call(word1, word_forms), call(word2, word_forms), call(word3, word_forms),
                                      call(word4, word_forms)])
         self.assertEqual(result, ["match_def1", "match_def2", "match_def3"])
