@@ -22,7 +22,7 @@ class SearchCommand(Command):
         return list(set(match))
 
     def get_vocab_files(self) -> list:
-        return sorted(os.listdir(config.OUTPUT_JSON_DIR))
+        return sorted([x for x in os.listdir(config.OUTPUT_JSON_DIR) if x.endswith(".word")])
 
     def extract_word_forms(self) -> list:
         found_files = self.get_vocab_files()

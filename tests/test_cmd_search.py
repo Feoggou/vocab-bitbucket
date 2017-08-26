@@ -78,16 +78,27 @@ class SearchCommandTest(unittest.TestCase):
         mock_load.assert_has_calls([call("file1")])
         self.assertEqual(set(result), {"f1", "f2"})
 
-    def test_enumerateFiles_listsFilesOrdered(self):
+    def test_getFiles_listsFilesOrdered(self):
         search_cmd = SearchCommand("<dummy>")
 
         with patch("os.listdir") as mock_list:
-            mock_list.return_value = ["file2", "file3", "file1"]
+            mock_list.return_value = ["file2.word", "file3.word", "file1.word"]
 
             found_files = search_cmd.get_vocab_files()
 
         mock_list.assert_called_once_with(config.OUTPUT_JSON_DIR)
-        self.assertEqual(found_files, ["file1", "file2", "file3"])
+        self.assertEqual(found_files, ["file1.word", "file2.word", "file3.word"])
+
+    def test_getFiles_listsOnlyVocabFiles(self):
+        search_cmd = SearchCommand("<dummy>")
+
+        with patch("os.listdir") as mock_list:
+            mock_list.return_value = ["a.word", "b.txt", ".files", "c.word"]
+
+            found_files = search_cmd.get_vocab_files()
+
+        mock_list.assert_called_once_with(config.OUTPUT_JSON_DIR)
+        self.assertEqual(found_files, ["a.word", "c.word"])
 
     def test_searchFiles_findsDefs_matchingEitherWordForm(self):
         cmd_search = SearchCommand("<dummy_word>")
