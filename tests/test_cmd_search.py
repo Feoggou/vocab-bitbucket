@@ -143,11 +143,11 @@ class SearchCommandTest(unittest.TestCase):
 
         match = cmd_search.match_word(found_word, word_forms)
 
-        self.assertEqual(match, list({
+        self.assertEqual(set(match), {
             "I just ate my breakfast",
             "I will eat you!",
             "I have been eaten alive."
-        }))
+        })
 
 if __name__ == "__main__":
     unittest.main()
