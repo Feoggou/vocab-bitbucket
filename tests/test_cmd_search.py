@@ -4,6 +4,7 @@ from unittest.mock import patch, call
 from src.cmd_search import SearchCommand
 from src.word import Word
 from src.word_loader import WordLoader
+from src.word_matcher import WordMatcher
 
 from src.word_not_found import WordNotFoundError
 
@@ -73,15 +74,14 @@ class SearchCommandTest(unittest.TestCase):
             mock_enum.return_value = ["file1", "file2", "file3", "file4"]
             with patch.object(WordLoader, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3, word4]
-                with patch.object(cmd_search, "match_word", autospec=True) as mock_match:
-                    mock_match.side_effect = [[], ["match_def1", "match_def2"], ["match_def3"], []]
+                with patch.object(WordMatcher, "find_matches") as mock_matches:
+                    mock_matches.side_effect = [[], ["match_def1", "match_def2"], ["match_def3"], []]
 
                     result = cmd_search.search_files(word_forms)
 
         mock_enum.assert_called_once()
         mock_load.assert_has_calls([call("file1"), call("file2"), call("file3"), call("file4")])
-        mock_match.assert_has_calls([call(word1, word_forms), call(word2, word_forms), call(word3, word_forms),
-                                     call(word4, word_forms)])
+        mock_matches.assert_has_calls([call(), call(), call(), call()])
         self.assertEqual(result.get_items(), ["match_def1", "match_def2", "match_def3"])
 
 if __name__ == "__main__":
