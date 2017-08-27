@@ -9,7 +9,7 @@ class WordForms(Readable):
         self.noun = self.init_data_member(kwargs, "noun", [])
         self.adj = self.init_data_member(kwargs, "adj", [])
         self.verb = self.init_data_member(kwargs, "verb", [])
-        self.adv = self.init_data_member(kwargs, "adv", "")
+        self.adv = self.init_data_member(kwargs, "adv", [])
         self.others = self.init_data_member(kwargs, "others", [])
 
     def __str__(self):
@@ -17,7 +17,7 @@ class WordForms(Readable):
                "noun= " + str(self.noun) + "\n" + \
                "adj = " + str(self.adj) + "\n" + \
                "verb = " + str(self.verb) + "\n" + \
-               "adv = " + self.adv + "\n" + \
+               "adv = " + str(self.adv) + "\n" + \
                "others = " + str(self.others) + "\n" + \
                "}\n"
 
@@ -25,8 +25,27 @@ class WordForms(Readable):
         return set(self.noun) == set(other.noun) and \
                set(self.adj) == set(other.adj) and \
                set(self.verb) == set(other.verb) and \
-               self.adv == other.adv and \
-               self.others == other.others
+               set(self.adv) == set(other.adv) and \
+               set(self.others) == set(other.others)
+
+    def get(self):
+        result = set()
+        if len(self.noun):
+            result.update([self.noun])
+
+        if len(self.adj):
+            result.update([self.adj])
+
+        if len(self.verb):
+            result.update([self.verb])
+
+        if len(self.adv):
+            result.update([self.adv])
+
+        if len(self.others):
+            result.update([self.others])
+
+        return result
 
     def create_reader(self, attr: str):
         return {

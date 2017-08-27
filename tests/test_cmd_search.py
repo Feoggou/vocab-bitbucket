@@ -5,6 +5,7 @@ from src.cmd_search import SearchCommand
 from src.word import Word
 from src.def_group import DefGroup
 from src.word_loader import WordLoader
+from src.word_forms import WordForms
 
 from src import config
 
@@ -29,9 +30,9 @@ class SearchCommandTest(unittest.TestCase):
     def test_extractWordForms_returnsForms_ofFirstFileThatMatches_inputWord(self):
         search_cmd = SearchCommand("f3")
 
-        word1 = Word("word1", word_forms=["f1", "f2"])
-        word2 = Word("word2", word_forms=["f3", "f4"])
-        word3 = Word("word3", word_forms=["f5", "f6"])
+        word1 = Word("word1", word_forms=WordForms(noun="f1", verb="f2"))
+        word2 = Word("word2", word_forms=WordForms(noun="f3", verb="f4"))
+        word3 = Word("word3", word_forms=WordForms(noun="f5", verb="f6"))
 
         with patch.object(search_cmd, "get_vocab_words", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1", "file2", "file3"]
@@ -47,7 +48,7 @@ class SearchCommandTest(unittest.TestCase):
     def test_extractWordForms_ifWordHasDuplicateForms_returnUnique(self):
         search_cmd = SearchCommand("f2")
 
-        word = Word("word1", word_forms=["f1", "f2", "f2", "f1"])
+        word = Word("word1", word_forms=WordForms(noun="f1", adj="f2", verb="f2", adv="f1"))
 
         with patch.object(search_cmd, "get_vocab_words", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1"]
@@ -63,9 +64,9 @@ class SearchCommandTest(unittest.TestCase):
     def test_extractWordForms_ignoreLaterFilesThatHave_matchingWordInfo(self):
         search_cmd = SearchCommand("f2")
 
-        word1 = Word("word1", word_forms=["f1", "f2"])
-        word2 = Word("word2", word_forms=["f2", "f3"])
-        word3 = Word("word3", word_forms=["f4", "f2"])
+        word1 = Word("word1", word_forms=WordForms(noun="f1", verb="f2"))
+        word2 = Word("word2", word_forms=WordForms(noun="f2", verb="f3"))
+        word3 = Word("word3", word_forms=WordForms(noun="f4", verb="f2"))
 
         with patch.object(search_cmd, "get_vocab_words", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1", "file2", "file3"]

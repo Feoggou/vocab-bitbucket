@@ -2,7 +2,7 @@ import os
 
 from src.command import Command
 from src.word_loader import WordLoader
-from src.word import Word
+from src.word_forms import WordForms
 from src import config
 
 
@@ -23,18 +23,18 @@ class SearchCommand(Command):
 
     @staticmethod
     def get_vocab_words() -> list:
-        return sorted([x.rstrip(".word") for x in os.listdir(config.OUTPUT_JSON_DIR) if x.endswith(".word")])
+        return sorted([x.replace(".word", "") for x in os.listdir(config.OUTPUT_JSON_DIR) if x.endswith(".word")])
 
     def extract_word_forms(self) -> list:
-        found_files = self.get_vocab_words()
+        found_words = self.get_vocab_words()
 
-        for f in found_files:
+        for f in found_words:
             word = WordLoader().load(f)
 
             # TODO: In the future, perhaps we want to take the word forms from ALL vocab files,
             #       not only from the first match. We might also need a better way than "brute force"
-            if self.word in word.word_forms:
-                return list(set(word.word_forms))
+            if self.word in word.word_forms.get():
+                return list(set(word.word_forms.get()))
 
     def search_files(self, word_forms: list) -> list:
         results = []

@@ -1,7 +1,10 @@
+from src.word_info import WordInfo
+from src.word_forms import WordForms
 
 
 class Word:
-    def __init__(self, root_word, word_info=None, word_forms=None, def_groups=None, idiom_groups=None):
+    def __init__(self, root_word, word_info: WordInfo=None, word_forms: WordForms=None,
+                 def_groups: list=None, idiom_groups: list=None):
         self.root_word = root_word
         self.word_info = word_info
         self.word_forms = word_forms

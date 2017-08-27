@@ -28,7 +28,7 @@ class WordLoader:
 
         return word
 
-    def load(self, word_name: str):
+    def load(self, word_name: str) -> Word:
         json_object = self.read_file(word_name)
         word = self.build(word_name, json_object)
 
