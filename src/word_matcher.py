@@ -15,6 +15,10 @@ class WordMatcher:
 
         return list(set(matches))
 
+    @staticmethod
+    def match(definition: str, word_form: str):
+        return definition if word_form in definition else None
+
     def _find_matches_in_groups(self, groups):
         matches = []
 
@@ -22,7 +26,9 @@ class WordMatcher:
             return matches
 
         for form in self.word_forms:
-            new_matches = [group.definition for group in groups if form in group.definition]
+            new_matches = [self.match(group.definition, form) for group in groups]
+            new_matches = [x for x in new_matches if x is not None]
+
             matches += new_matches
 
         return matches
