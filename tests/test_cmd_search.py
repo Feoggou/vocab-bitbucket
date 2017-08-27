@@ -136,7 +136,7 @@ class SearchCommandTest(unittest.TestCase):
         mock_load.assert_has_calls([call("file1"), call("file2"), call("file3"), call("file4")])
         mock_match.assert_has_calls([call(word1, word_forms), call(word2, word_forms), call(word3, word_forms),
                                      call(word4, word_forms)])
-        self.assertEqual(result, ["match_def1", "match_def2", "match_def3"])
+        self.assertEqual(result.get_items(), ["match_def1", "match_def2", "match_def3"])
 
     def test_match_word(self):
         cmd_search = SearchCommand("<dummy_word>")
