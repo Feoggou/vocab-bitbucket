@@ -23,6 +23,13 @@ class SearchCommand(Command):
                     if form in def_group.definition:
                         matches.append(def_group.definition)
 
+            if found_word.idiom_groups is not None:
+                for idiom_group in found_word.idiom_groups:
+                    if form in idiom_group.definition:
+                        matches.append(idiom_group.definition)
+
+            # TODO: find by idiom name also.
+
         return list(set(matches))
 
     @staticmethod
