@@ -17,11 +17,15 @@ class WordMatcher:
         return list(set(matches))
 
     @staticmethod
+    def colored(text: str):
+        return config.COLOR_BOLDRED + text + config.COLOR_RESET
+
+    @staticmethod
     def match(definition: str, word_form: str):
         if word_form not in definition:
             return None
 
-        match_item = definition.replace(word_form, config.COLOR_BOLDRED + word_form + config.COLOR_RESET)
+        match_item = definition.replace(word_form, WordMatcher.colored(word_form))
         return match_item
 
     def _find_matches_in_groups(self, groups):
