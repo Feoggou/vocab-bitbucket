@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch, ANY
 
-from src.word_builder import WordBuilder
+from src.groups.word_builder import WordBuilder
 from src.word_loader import WordLoader
 from src.groups.word_info import WordInfo
 from src.word import Word
