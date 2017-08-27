@@ -1,7 +1,8 @@
 import unittest
 from unittest.mock import patch
 
-from src.commands.cmd_new_def import WordDefCreator
+from src.word_creator import WordDefCreator
+
 from src.reader.structure_reader import StructureReader
 from src.groups.word_info import WordInfo
 from src.groups.def_group import DefGroup

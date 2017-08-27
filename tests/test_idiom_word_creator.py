@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from src.commands.cmd_new_idiom import WordIdiomCreator
+from src.word_creator import WordIdiomCreator
 from src.reader.structure_reader import StructureReader
 from src.groups.word_info import WordInfo
 from src.groups.word_forms import WordForms

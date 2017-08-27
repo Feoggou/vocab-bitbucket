@@ -1,7 +1,5 @@
 from src.commands.command import Command
 
-from src.commands.cmd_new_def import NewDefCommand
-from src.commands.cmd_new_idiom import NewIdiomCommand
 from src.commands.cmd_new_bare import NewBareCommand
 from src.commands.cmd_add_def import AddDefCommand
 from src.commands.cmd_add_idioms import AddIdiomsCommand
@@ -29,13 +27,13 @@ from src.invalid_command import InvalidCommandError
 
 class Application:
     def interpret(self, input_text: str):
+        # TODO: what if input was written without ":"?
+        # TODO: Add command quit / exit
         cmd_name = input_text.split(":")[0].strip()
         word_name = input_text.split(":")[1].strip()
 
         COMMAND_MAP = {
-            "new": NewBareCommand,
-            "new def": NewDefCommand,
-            "new idiom": NewIdiomCommand,
+            "add": NewBareCommand,
             "add def": AddDefCommand,
             "add idiom": AddIdiomsCommand,
             "add categ": AddCategCommand,

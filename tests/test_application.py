@@ -3,8 +3,6 @@ from unittest.mock import patch
 
 from src.commands.command import Command
 from src.commands.cmd_new_bare import NewBareCommand
-from src.commands.cmd_new_def import NewDefCommand
-from src.commands.cmd_new_idiom import NewIdiomCommand
 from src.commands.cmd_add_def import AddDefCommand
 
 from src.commands.cmd_add_categ import AddCategCommand
@@ -68,22 +66,6 @@ class ApplicationTest(unittest.TestCase):
         self.assertIsInstance(command, DisplayCommand)
         self.assertEqual(command.word_name, "myword")
 
-    def test_interpretInput_newDef_createsCommand_newDef_withWord(self):
-        app = Application()
-
-        command = app.interpret("new def: myword")
-
-        self.assertIsInstance(command, NewDefCommand)
-        self.assertEqual(command.root_word, "myword")
-
-    def test_interpretInput_newIdiom_createsCommand_newIdiom_withWord(self):
-        app = Application()
-
-        command = app.interpret("new idiom: myword")
-
-        self.assertIsInstance(command, NewIdiomCommand)
-        self.assertEqual(command.root_word, "myword")
-
     def test_interpretInput_addDef_createsCommand_addDef(self):
         app = Application()
 
@@ -95,7 +77,7 @@ class ApplicationTest(unittest.TestCase):
     def test_interpretInput_new_createsCommand_newBare(self):
         app = Application()
 
-        command = app.interpret("new: myword")
+        command = app.interpret("add: myword")
 
         self.assertIsInstance(command, NewBareCommand)
         self.assertEqual(command.root_word, "myword")
