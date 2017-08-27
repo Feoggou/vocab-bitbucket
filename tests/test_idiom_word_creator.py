@@ -9,7 +9,7 @@ from src.groups.idiom_group import IdiomGroup
 from src.word import Word
 
 
-class NewCommandTest(unittest.TestCase):
+class WordIdiomCreatorTest(unittest.TestCase):
 
     def test_readDetails_calls_wordReaderFor_allGroups_and_returnsTheObjects(self):
         root_word = "<dummy"

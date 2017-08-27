@@ -8,7 +8,7 @@ from src.reader.structure_reader import StructureReader
 from tests.deep_copy_mock import DeepCopyMock
 
 
-class NewCommandTest(unittest.TestCase):
+class WordCreatorTest(unittest.TestCase):
 
     def test_execute_readsDetails_savesJson_returnsJson(self):
         word_name = "<dummy_word>"
