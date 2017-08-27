@@ -31,19 +31,19 @@ class WordForms(Readable):
     def get(self):
         result = set()
         if len(self.noun):
-            result.update([self.noun])
+            result.update(self.noun)
 
         if len(self.adj):
-            result.update([self.adj])
+            result.update(self.adj)
 
         if len(self.verb):
-            result.update([self.verb])
+            result.update(self.verb)
 
         if len(self.adv):
-            result.update([self.adv])
+            result.update(self.adv)
 
         if len(self.others):
-            result.update([self.others])
+            result.update(self.others)
 
         return result
 

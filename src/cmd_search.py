@@ -33,8 +33,9 @@ class SearchCommand(Command):
 
             # TODO: In the future, perhaps we want to take the word forms from ALL vocab files,
             #       not only from the first match. We might also need a better way than "brute force"
-            if self.word in word.word_forms.get():
-                return list(set(word.word_forms.get()))
+            word_forms = word.word_forms.get()
+            if self.word in word_forms:
+                return list(set(word_forms))
 
     def search_files(self, word_forms: list) -> list:
         results = []
