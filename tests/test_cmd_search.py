@@ -128,7 +128,7 @@ class SearchCommandTest(unittest.TestCase):
             with patch.object(WordLoader, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3, word4]
                 with patch.object(cmd_search, "match_word", autospec=True) as mock_match:
-                    mock_match.side_effect = [None, ["match_def1", "match_def2"], ["match_def3"], None]
+                    mock_match.side_effect = [[], ["match_def1", "match_def2"], ["match_def3"], []]
 
                     result = cmd_search.search_files(word_forms)
 
@@ -160,6 +160,14 @@ class SearchCommandTest(unittest.TestCase):
             "I will eat you!",
             "I have been eaten alive."
         })
+
+    def test_matchWord_whenWordIsBare_returnsEmpty(self):
+        cmd_search = SearchCommand("<dummy_word>")
+        word_forms = ["eat", "ate", "eaten"]
+        found_word = Word("<root_word>")
+
+        matches = cmd_search.match_word(found_word, word_forms)
+        self.assertEqual(matches, [])
 
 if __name__ == "__main__":
     unittest.main()

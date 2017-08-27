@@ -18,9 +18,10 @@ class SearchCommand(Command):
         match = []
 
         for form in word_forms:
-            for def_group in found_word.def_groups:
-                if form in def_group.definition:
-                    match.append(def_group.definition)
+            if found_word.def_groups is not None:
+                for def_group in found_word.def_groups:
+                    if form in def_group.definition:
+                        match.append(def_group.definition)
 
         return list(set(match))
 
@@ -47,7 +48,7 @@ class SearchCommand(Command):
             found_word = WordLoader().load(f)
 
             match = self.match_word(found_word, word_forms)
-            if match is not None:
+            if len(match):
                 results += match
 
         return results
