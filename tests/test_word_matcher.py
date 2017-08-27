@@ -7,7 +7,7 @@ from src.groups.idiom_group import IdiomGroup
 
 
 class WordMatcherTest(unittest.TestCase):
-    def test_match_word_returnDefGroups(self):
+    def test_whenHaveDefGroups_returnMatchingDefGroups(self):
         word_forms = ["eat", "ate", "eaten"]
 
         def_groups = [
@@ -30,7 +30,7 @@ class WordMatcherTest(unittest.TestCase):
             "I have been eaten alive."
         })
 
-    def test_matchWord_returnIdiomGroups(self):
+    def test_whenHaveIdiomGroups_returnMatchingIdiomGroups(self):
         word_forms = ["eat", "ate", "eaten"]
 
         idiom_groups = [
@@ -53,7 +53,7 @@ class WordMatcherTest(unittest.TestCase):
             "I have been eaten alive."
         })
 
-    def test_matchWord_whenWordIsBare_returnsEmpty(self):
+    def test_whenWordIsBare_returnsEmptyList(self):
         word_forms = ["eat", "ate", "eaten"]
         found_word = Word("<root_word>")
 
