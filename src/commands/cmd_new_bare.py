@@ -1,9 +1,11 @@
-from src.commands.cmd_new import NewCommand
+from src.commands.command import Command
+from src.word_creator import BareWordCreator
 
 
-class NewBareCommand(NewCommand):
-    def __init__(self, root_word: str):
-        NewCommand.__init__(self, root_word)
+class NewBareCommand(Command):
+    def __init__(self, root_word):
+        self.root_word = root_word
+        self.creator = BareWordCreator(root_word)
 
-    def _read_details(self, word):
-        pass
+    def execute(self):
+        self.creator.execute()

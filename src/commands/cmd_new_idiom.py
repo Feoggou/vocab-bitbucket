@@ -1,15 +1,11 @@
-from src.commands.cmd_new import NewCommand
-from src.reader.structure_reader import StructureReader
-from src.groups.idiom_group import IdiomGroup
-from src.word import Word
+from src.commands.command import Command
+from src.word_creator import WordIdiomCreator
 
 
-class NewIdiomCommand(NewCommand):
-    def __init__(self, root_word: str):
-        NewCommand.__init__(self, root_word)
+class NewIdiomCommand(Command):
+    def __init__(self, root_word):
+        self.root_word = root_word
+        self.creator = WordIdiomCreator(root_word)
 
-    def _read_details(self, word: Word):
-        print("\nAdding Idiom...")
-
-        word.idiom_groups = [StructureReader(IdiomGroup).read()]
-
+    def execute(self):
+        self.creator.execute()

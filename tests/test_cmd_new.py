@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from src.commands.cmd_new import NewCommand
+from src.word_creator import WordCreator
 from src.word import Word
 from src.reader.structure_reader import StructureReader
 
@@ -12,15 +12,15 @@ class NewCommandTest(unittest.TestCase):
 
     def test_execute_readsDetails_savesJson_returnsJson(self):
         word_name = "<dummy_word>"
-        newCmd = NewCommand(word_name)
+        newCmd = WordCreator(word_name)
 
         expected_word = Word(root_word=word_name, word_info="word_info", word_forms="word_forms",
                              def_groups=["def_group"], idiom_groups=["idiom_group"])
 
-        with patch.object(NewCommand, "read_details", autospec=True) as mock_read:
+        with patch.object(WordCreator, "read_details", autospec=True) as mock_read:
             mock_read.return_value = expected_word
 
-            with patch.object(NewCommand, "save_json", new_callable=DeepCopyMock) as mock_save:
+            with patch.object(WordCreator, "save_json", new_callable=DeepCopyMock) as mock_save:
                 result = newCmd.execute()
 
         mock_read.assert_called_once()
@@ -30,9 +30,9 @@ class NewCommandTest(unittest.TestCase):
 
     def test_readDetails_createsWordData_withRootWord(self):
         expected_root_word = "<dummy>"
-        newCmd = NewCommand(expected_root_word)
+        newCmd = WordCreator(expected_root_word)
 
-        with patch.object(NewCommand, "_read_details"):
+        with patch.object(WordCreator, "_read_details"):
             with patch.object(StructureReader, "read"):
                 word = newCmd.read_details()
 

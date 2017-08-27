@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from src.commands.cmd_new_def import NewDefCommand
+from src.commands.cmd_new_def import WordDefCreator
 from src.reader.structure_reader import StructureReader
 from src.groups.word_info import WordInfo
 from src.groups.def_group import DefGroup
@@ -13,7 +13,7 @@ class NewCommandTest(unittest.TestCase):
 
     def test_readDetails_calls_wordReaderFor_allGroups_and_returnsTheObjects(self):
         root_word = "<dummy>"
-        cmd_new = NewDefCommand(root_word)
+        cmd_new = WordDefCreator(root_word)
 
         expected_word = Word(root_word=root_word, word_info=WordInfo(), word_forms=WordForms(), def_groups=[DefGroup()])
 
