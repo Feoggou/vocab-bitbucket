@@ -3,20 +3,27 @@ from unittest.mock import patch
 
 from src.structure_reader import StructureReader
 from src.list_reader import ListReader
-from src.line_list_reader import LineListReader
+from src.categories_reader import CategReader
+from src.applies_reader import AppliesReader
+from src.similar_reader import SimilarReader
+
 from src.item_reader import ItemReader
 from src.def_group import DefGroup
 
 
 class DefGroupReaderTest(unittest.TestCase):
 
-    @patch.object(LineListReader, "read", autospec=True)
+    @patch.object(SimilarReader, "read", autospec=True)
+    @patch.object(AppliesReader, "read", autospec=True)
+    @patch.object(CategReader, "read", autospec=True)
     @patch.object(ListReader, "read", autospec=True)
     @patch.object(ItemReader, "read", autospec=True)
-    def test_readAttribute_defGroup(self, mock_item, mock_list, mock_line_list):
+    def test_readAttribute_defGroup(self, mock_item, mock_list, mock_categ, mock_applies, mock_similar):
         mock_item.side_effect = ["noun", "def", "notes", "3"]
         mock_list.side_effect = [["ex1", "ex2"]]
-        mock_line_list.side_effect = [["categ1", "categ2"], ["applies"], ["similar"]]
+        mock_categ.return_value = ["categ1", "categ2"]
+        mock_applies.return_value = ["applies"]
+        mock_similar.return_value = ["similar"]
 
         reader = StructureReader(DefGroup, "Group")
         expected_def_group = DefGroup(gram_value="noun", definition="def",
