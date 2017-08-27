@@ -1,4 +1,4 @@
-from src.command import Command
+from src.commands.command import Command
 from src.word_loader import WordLoader
 from src.search_result import SearchResult
 

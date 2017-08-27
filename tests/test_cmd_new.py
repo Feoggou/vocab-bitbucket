@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from src.cmd_new import NewCommand
+from src.commands.cmd_new import NewCommand
 from src.word import Word
 from src.structure_reader import StructureReader
 

@@ -1,4 +1,4 @@
-from src.command import Command
+from src.commands.command import Command
 
 COMMAND_HELP = {
             "new def": "Creates a new dictionary file, named by the root word, where it writes one definition.\n"

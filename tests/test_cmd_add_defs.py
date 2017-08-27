@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from src.cmd_add_def import AddDefCommand
+from src.commands.cmd_add_def import AddDefCommand
 from src.word import Word
 
 

@@ -1,4 +1,4 @@
-from src.cmd_add import AddCommand
+from src.commands.cmd_add import AddCommand
 from src.idiom_group import IdiomGroup
 from src.word import Word
 from src.structure_reader import StructureReader

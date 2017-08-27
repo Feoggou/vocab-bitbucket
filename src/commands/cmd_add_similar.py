@@ -2,7 +2,7 @@ import os
 
 from src import config
 
-from src.command import Command
+from src.commands.command import Command
 
 
 class AddSimilarCommand(Command):

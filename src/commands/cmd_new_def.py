@@ -1,6 +1,4 @@
-import copy
-
-from src.cmd_new import NewCommand
+from src.commands.cmd_new import NewCommand
 from src.structure_reader import StructureReader
 from src.def_group import DefGroup
 from src.word import Word

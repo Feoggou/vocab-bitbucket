@@ -1,26 +1,26 @@
 import unittest
 from unittest.mock import patch
 
-from src.command import Command
-from src.cmd_new_bare import NewBareCommand
-from src.cmd_new_def import NewDefCommand
-from src.cmd_new_idiom import NewIdiomCommand
-from src.cmd_add_def import AddDefCommand
+from src.commands.command import Command
+from src.commands.cmd_new_bare import NewBareCommand
+from src.commands.cmd_new_def import NewDefCommand
+from src.commands.cmd_new_idiom import NewIdiomCommand
+from src.commands.cmd_add_def import AddDefCommand
 
-from src.cmd_add_categ import AddCategCommand
-from src.cmd_add_similar import AddSimilarCommand
-from src.cmd_add_applies import AddAppliesCommand
+from src.commands.cmd_add_categ import AddCategCommand
+from src.commands.cmd_add_similar import AddSimilarCommand
+from src.commands.cmd_add_applies import AddAppliesCommand
 
-from src.cmd_search import SearchCommand
+from src.commands.cmd_search import SearchCommand
 
-from src.cmd_show_categ import ShowCategCommand
-from src.cmd_show_similar import ShowSimilarCommand
-from src.cmd_show_applies import ShowAppliesCommand
+from src.commands.cmd_show_categ import ShowCategCommand
+from src.commands.cmd_show_similar import ShowSimilarCommand
+from src.commands.cmd_show_applies import ShowAppliesCommand
 
-from src.cmd_add_idioms import AddIdiomsCommand
+from src.commands.cmd_add_idioms import AddIdiomsCommand
 
-from src.cmd_display import DisplayCommand
-from src.cmd_help import HelpCommand
+from src.commands.cmd_display import DisplayCommand
+from src.commands.cmd_help import HelpCommand
 
 from src.application import Application
 

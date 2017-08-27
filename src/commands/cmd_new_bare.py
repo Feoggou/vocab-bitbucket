@@ -1,4 +1,4 @@
-from src.cmd_new import NewCommand
+from src.commands.cmd_new import NewCommand
 
 
 class NewBareCommand(NewCommand):
