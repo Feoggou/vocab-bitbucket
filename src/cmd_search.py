@@ -3,6 +3,9 @@ import os
 from src.command import Command
 from src.word_loader import WordLoader
 from src.word_forms import WordForms
+
+from src.word_not_found import WordNotFoundError
+
 from src import config
 
 
@@ -51,6 +54,10 @@ class SearchCommand(Command):
 
     def execute(self):
         word_forms = self.extract_word_forms()
+
+        if word_forms is None:
+            raise WordNotFoundError(self.word)
+
         results = self.search_files(word_forms)
 
         return results

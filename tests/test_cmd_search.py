@@ -7,6 +7,8 @@ from src.def_group import DefGroup
 from src.word_loader import WordLoader
 from src.word_forms import WordForms
 
+from src.word_not_found import WordNotFoundError
+
 from src import config
 
 
@@ -26,6 +28,17 @@ class SearchCommandTest(unittest.TestCase):
         mock_extract.assert_called_once()
         mock_search_files.assert_called_once_with(word_forms)
         self.assertEqual(results, expected_results)
+
+    def test_whenExtractWordsReturnsEmpty_searchWord_raisesException(self):
+        search_cmd = SearchCommand("myword")
+
+        with self.assertRaises(WordNotFoundError) as error:
+            with patch.object(search_cmd, "extract_word_forms", autospec=True) as mock_extract:
+                mock_extract.return_value = None
+
+                search_cmd.execute()
+
+        self.assertEqual(error.exception.word_name, "myword")
 
     def test_extractWordForms_returnsForms_ofFirstFileThatMatches_inputWord(self):
         search_cmd = SearchCommand("f3")
