@@ -24,6 +24,8 @@ from src.word_displayer import WordDisplayer
 from src.search_result import SearchResult
 from src.search_result_displayer import SearchResultDisplayer
 
+from src.invalid_command import InvalidCommandError
+
 
 class Application:
     def interpret(self, input_text: str):
@@ -46,6 +48,9 @@ class Application:
             "display": DisplayCommand,
             "help": HelpCommand
         }
+
+        if cmd_name not in COMMAND_MAP.keys():
+            raise InvalidCommandError(cmd_name)
 
         return COMMAND_MAP[cmd_name](word_name) if len(word_name) else COMMAND_MAP[cmd_name]()
 
