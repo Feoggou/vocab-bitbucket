@@ -6,4 +6,5 @@ class SearchResultDisplayer:
         self.result = search_result
 
     def __call__(self):
-        pass
+        for item in self.result.get_items():
+            print(item)
