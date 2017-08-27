@@ -1,11 +1,19 @@
 from src.commands.command import Command
 from src.word_updater import WordIdiomsUpdater
+from src.word_creator import WordIdiomCreator
+
+from src import utilities
 
 
 class AddIdiomsCommand(Command):
     def __init__(self, root_word):
         self.root_word = root_word
-        self.updater = WordIdiomsUpdater(root_word)
+
+        all_words = utilities.get_vocab_words()
+        if self.root_word in all_words:
+            self.impl = WordIdiomsUpdater(root_word)
+        else:
+            self.impl = WordIdiomCreator(root_word)
 
     def execute(self):
-        self.updater.execute()
+        self.impl.execute()
