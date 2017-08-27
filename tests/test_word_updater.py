@@ -1,47 +1,46 @@
 import unittest
 from unittest.mock import patch, ANY
 
-from src.commands.cmd_add_def import AddDefCommand
+from src.word_updater import WordDefUpdater
 from src.reader.structure_reader import StructureReader
 from src.word import Word
 from src.word_loader import WordLoader
 from src.word_saver import WordSaver
 
 
-# TODO AddDefCommand -> AddCommand
-class AddCommandTest(unittest.TestCase):
+class WordUpdaterTest(unittest.TestCase):
     def test_createGroup_calls_structureReader(self):
-        add_cmd = AddDefCommand("root_word")
+        updater = WordDefUpdater("root_word")
         expected_read = "<dummy>"
 
         with patch.object(StructureReader, "read", autospec=True) as mock_read:
             mock_read.return_value = expected_read
 
-            result = add_cmd.create_group()
+            result = updater.create_group()
 
         mock_read.assert_called_once()
         self.assertEqual(result, expected_read)
 
     def test_loadWordData_calls_wordLoader(self):
         word_name = "myword"
-        add_cmd = AddDefCommand(word_name)
+        updater = WordDefUpdater(word_name)
         word = Word(word_name)
 
         with patch.object(WordLoader, "load") as mock_load:
             mock_load.return_value = word
 
-            result = add_cmd.load_word()
+            result = updater.load_word()
 
         mock_load.assert_called_once_with(word_name)
         self.assertEqual(result, word)
 
     def test_saveWordData_calls_wordSaver(self):
         word_name = "myword"
-        add_cmd = AddDefCommand(word_name)
+        updater = WordDefUpdater(word_name)
         word = Word(word_name)
 
         with patch.object(WordSaver, "save", autospec=True) as mock_save:
-            add_cmd.save_word(word)
+            updater.save_word(word)
 
         mock_save.assert_called_once_with(ANY, word)
 
