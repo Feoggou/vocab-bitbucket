@@ -1,6 +1,6 @@
 from src.commands.command import Command
 from src.word_loader import WordLoader
-from src.search_result import SearchResult
+from src.search_result import SearchResult, ResultInWord
 
 from src.word_matcher import WordMatcher
 from src.word import Word
@@ -20,7 +20,8 @@ class SearchCommand(Command):
     def search_in_word(self, found_word: Word, word_forms: list):
         matches = WordMatcher(found_word, word_forms).find_matches()
         if len(matches):
-            self.results += matches
+            new_item = ResultInWord(found_word.root_word, matches)
+            self.results.append(new_item)
 
     def search_files(self, word_forms: list) -> SearchResult:
         self.results = []

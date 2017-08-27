@@ -8,6 +8,7 @@ from src.word_matcher import WordMatcher
 from src.word_forms_extractor import WordFormsExtractor
 
 from src.word_not_found import WordNotFoundError
+from src.search_result import ResultInWord
 
 
 class SearchCommandTest(unittest.TestCase):
@@ -39,6 +40,7 @@ class SearchCommandTest(unittest.TestCase):
         self.assertEqual(error.exception.word_name, "myword")
 
     # TODO: consider removal
+    @unittest.skip("")
     def test_searchFiles_getsWords_callsMatcher(self):
         cmd_search = SearchCommand("<dummy_word>")
         word_forms = ["eat", "ate", "eaten"]
@@ -76,12 +78,28 @@ class SearchCommandTest(unittest.TestCase):
             with patch.object(WordLoader, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3, word4]
                 with patch.object(cmd_search, "search_in_word", autospec=True) as mock_search:
-                    result = cmd_search.search_files(word_forms)
+                    cmd_search.search_files(word_forms)
 
         mock_enum.assert_called_once()
         mock_load.assert_has_calls([call("file1"), call("file2"), call("file3"), call("file4")])
         mock_search.assert_has_calls([call(word1, word_forms), call(word2, word_forms), call(word3, word_forms),
                                       call(word4, word_forms)])
+
+    def test_searchInWord_returns_resultInWord(self):
+        cmd_search = SearchCommand("<dummy>")
+        word_forms = ["eat", "ate", "eaten"]
+        found_word = Word("word1")
+
+        matching_definitions = ["dummy_def1", "dummy_def2"]
+        expected = ResultInWord(found_word.root_word, matching_definitions)
+
+        with patch.object(WordMatcher, "find_matches") as mock_matches:
+            mock_matches.return_value = matching_definitions
+
+            cmd_search.search_in_word(found_word, word_forms)
+
+        self.assertEqual(len(cmd_search.results), 1)
+        self.assertEqual(cmd_search.results[0], expected)
 
 if __name__ == "__main__":
     unittest.main()
