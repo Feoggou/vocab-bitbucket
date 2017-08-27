@@ -1,4 +1,5 @@
 from src.word import Word
+from src import config
 
 
 class WordMatcher:
@@ -17,7 +18,11 @@ class WordMatcher:
 
     @staticmethod
     def match(definition: str, word_form: str):
-        return definition if word_form in definition else None
+        if word_form not in definition:
+            return None
+
+        match_item = definition.replace(word_form, config.COLOR_BOLDRED + word_form + config.COLOR_RESET)
+        return match_item
 
     def _find_matches_in_groups(self, groups):
         matches = []
