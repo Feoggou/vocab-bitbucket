@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 from src.reader.structure_reader import StructureReader
 from src.reader.item_reader import ItemReader
-from src.word_info import WordInfo
+from src.groups.word_info import WordInfo
 
 
 class WordReaderTest(unittest.TestCase):

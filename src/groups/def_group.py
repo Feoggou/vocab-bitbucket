@@ -1,6 +1,6 @@
 from src.reader.list_reader import ListReader
 from src.reader.item_reader import ItemReader
-from src.readable import Readable
+from src.groups.readable import Readable
 
 from src.reader.gram_value_reader import GramValueReader
 from src.reader.non_empty_reader import NonEmptyReader

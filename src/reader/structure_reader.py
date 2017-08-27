@@ -1,4 +1,4 @@
-from src.readable import Readable
+from src.groups.readable import Readable
 from src.reader.reader import Reader
 
 

@@ -3,9 +3,9 @@ from unittest.mock import patch
 
 from src.commands.cmd_new_idiom import NewIdiomCommand
 from src.reader.structure_reader import StructureReader
-from src.word_info import WordInfo
-from src.word_forms import WordForms
-from src.idiom_group import IdiomGroup
+from src.groups.word_info import WordInfo
+from src.groups.word_forms import WordForms
+from src.groups.idiom_group import IdiomGroup
 from src.word import Word
 
 

@@ -2,8 +2,8 @@ import unittest
 
 from src.word_matcher import WordMatcher
 from src.word import Word
-from src.def_group import DefGroup
-from src.idiom_group import IdiomGroup
+from src.groups.def_group import DefGroup
+from src.groups.idiom_group import IdiomGroup
 
 
 class WordMatcherTest(unittest.TestCase):

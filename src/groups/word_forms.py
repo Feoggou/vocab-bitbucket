@@ -1,5 +1,5 @@
 from src.reader.line_list_reader import LineListReader
-from src.readable import Readable
+from src.groups.readable import Readable
 
 
 class WordForms(Readable):

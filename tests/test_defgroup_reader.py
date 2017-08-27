@@ -8,7 +8,7 @@ from src.reader.applies_reader import AppliesReader
 from src.reader.similar_reader import SimilarReader
 
 from src.reader.item_reader import ItemReader
-from src.def_group import DefGroup
+from src.groups.def_group import DefGroup
 
 
 class DefGroupReaderTest(unittest.TestCase):

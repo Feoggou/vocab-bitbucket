@@ -1,5 +1,5 @@
 from src.commands.cmd_add import AddCommand
-from src.idiom_group import IdiomGroup
+from src.groups.idiom_group import IdiomGroup
 from src.word import Word
 from src.reader.structure_reader import StructureReader
 

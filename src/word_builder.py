@@ -1,7 +1,7 @@
-from src.word_info import WordInfo
-from src.word_forms import WordForms
-from src.def_group import DefGroup
-from src.idiom_group import IdiomGroup
+from src.groups.word_info import WordInfo
+from src.groups.word_forms import WordForms
+from src.groups.def_group import DefGroup
+from src.groups.idiom_group import IdiomGroup
 
 
 # TODO: Add unit tests?

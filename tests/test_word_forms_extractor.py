@@ -3,7 +3,7 @@ from unittest.mock import patch, call
 
 from src.word import Word
 from src.word_loader import WordLoader
-from src.word_forms import WordForms
+from src.groups.word_forms import WordForms
 from src.word_forms_extractor import WordFormsExtractor
 
 

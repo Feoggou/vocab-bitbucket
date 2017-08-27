@@ -1,5 +1,5 @@
-from src.word_info import WordInfo
-from src.word_forms import WordForms
+from src.groups.word_info import WordInfo
+from src.groups.word_forms import WordForms
 
 
 class Word:
