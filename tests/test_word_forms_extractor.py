@@ -15,7 +15,7 @@ class WordFormsExtractorTest(unittest.TestCase):
         word2 = Word("word2", word_forms=WordForms(noun=["f3"], verb=["f4"]))
         word3 = Word("word3", word_forms=WordForms(noun=["f5"], verb=["f6"]))
 
-        with patch.object(search_cmd, "get_vocab_words", autospec=True) as mock_enum:
+        with patch("src.utilities.get_vocab_words", autospec=True) as mock_enum:
             mock_enum.return_value = ["wordfile1", "wordfile2", "wordfile3"]
             with patch.object(WordLoader, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3]
@@ -31,7 +31,7 @@ class WordFormsExtractorTest(unittest.TestCase):
 
         word = Word("word1", word_forms=WordForms(noun=["f1"], adj=["f2"], verb=["f2"], adv=["f1"]))
 
-        with patch.object(search_cmd, "get_vocab_words", autospec=True) as mock_enum:
+        with patch("src.utilities.get_vocab_words", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1"]
             with patch.object(WordLoader, "load") as mock_load:
                 mock_load.side_effect = [word]
@@ -49,7 +49,7 @@ class WordFormsExtractorTest(unittest.TestCase):
         word2 = Word("word2", word_forms=WordForms(noun=["f2"], verb=["f3"]))
         word3 = Word("word3", word_forms=WordForms(noun=["f4"], verb=["f2"]))
 
-        with patch.object(search_cmd, "get_vocab_words", autospec=True) as mock_enum:
+        with patch("src.utilities.get_vocab_words", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1", "file2", "file3"]
             with patch.object(WordLoader, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3]

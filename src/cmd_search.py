@@ -1,5 +1,3 @@
-import os
-
 from src.command import Command
 from src.word_loader import WordLoader
 from src.search_result import SearchResult
@@ -7,7 +5,7 @@ from src.word_matcher import WordMatcher
 
 from src.word_not_found import WordNotFoundError
 
-from src import config
+from src import utilities
 
 
 class SearchCommand(Command):
@@ -15,12 +13,8 @@ class SearchCommand(Command):
         # TODO: word or expression
         self.word = word
 
-    @staticmethod
-    def get_vocab_words() -> list:
-        return sorted([x.replace(".word", "") for x in os.listdir(config.OUTPUT_JSON_DIR) if x.endswith(".word")])
-
     def extract_word_forms(self) -> list:
-        found_words = self.get_vocab_words()
+        found_words = utilities.get_vocab_words()
 
         for f in found_words:
             word = WordLoader().load(f)
@@ -34,7 +28,7 @@ class SearchCommand(Command):
     def search_files(self, word_forms: list) -> SearchResult:
         results = []
 
-        for f in self.get_vocab_words():
+        for f in utilities.get_vocab_words():
             found_word = WordLoader().load(f)
 
             matches = WordMatcher(found_word, word_forms).find_matches()

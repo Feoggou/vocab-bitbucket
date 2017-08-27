@@ -8,8 +8,6 @@ from src.word_matcher import WordMatcher
 
 from src.word_not_found import WordNotFoundError
 
-from src import config
-
 
 class SearchCommandTest(unittest.TestCase):
     def test_searchWord_extractsWordForms_parseFiles_returnsResults(self):
@@ -39,28 +37,6 @@ class SearchCommandTest(unittest.TestCase):
 
         self.assertEqual(error.exception.word_name, "myword")
 
-    def test_getVocabWords_returnsWordsOrdered(self):
-        search_cmd = SearchCommand("<dummy>")
-
-        with patch("os.listdir") as mock_list:
-            mock_list.return_value = ["myword2.word", "myword3.word", "myword1.word"]
-
-            found_files = search_cmd.get_vocab_words()
-
-        mock_list.assert_called_once_with(config.OUTPUT_JSON_DIR)
-        self.assertEqual(found_files, ["myword1", "myword2", "myword3"])
-
-    def test_getVocabWords_returnsWords_onlyForVocabFiles(self):
-        search_cmd = SearchCommand("<dummy>")
-
-        with patch("os.listdir") as mock_list:
-            mock_list.return_value = ["a.word", "b.txt", ".files", "c.word"]
-
-            found_files = search_cmd.get_vocab_words()
-
-        mock_list.assert_called_once_with(config.OUTPUT_JSON_DIR)
-        self.assertEqual(found_files, ["a", "c"])
-
     def test_searchFiles_findsDefs_matchingEitherWordForm(self):
         cmd_search = SearchCommand("<dummy_word>")
         word_forms = ["eat", "ate", "eaten"]
@@ -70,7 +46,7 @@ class SearchCommandTest(unittest.TestCase):
         word3 = Word("word3")
         word4 = Word("word4")
 
-        with patch.object(cmd_search, "get_vocab_words", autospec=True) as mock_enum:
+        with patch("src.utilities.get_vocab_words", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1", "file2", "file3", "file4"]
             with patch.object(WordLoader, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3, word4]
