@@ -9,17 +9,20 @@ class WordMatcher:
     def find_matches(self):
         matches = []
 
-        for form in self.word_forms:
-            if self.word.def_groups is not None:
-                for def_group in self.word.def_groups:
-                    if form in def_group.definition:
-                        matches.append(def_group.definition)
-
-            if self.word.idiom_groups is not None:
-                for idiom_group in self.word.idiom_groups:
-                    if form in idiom_group.definition:
-                        matches.append(idiom_group.definition)
-
-                        # TODO: find by idiom name also.
+        matches += self._find_matches_in_groups(self.word.def_groups)
+        matches += self._find_matches_in_groups(self.word.idiom_groups)
+        # TODO: find by idiom name also.
 
         return list(set(matches))
+
+    def _find_matches_in_groups(self, groups):
+        matches = []
+
+        if groups is None:
+            return matches
+
+        for form in self.word_forms:
+            new_matches = [group.definition for group in groups if form in group.definition]
+            matches += new_matches
+
+        return matches
