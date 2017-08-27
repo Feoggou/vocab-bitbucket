@@ -1,6 +1,5 @@
-from src.word import Word
 
 
 class Command:
-    def execute(self) -> Word:
+    def execute(self):
         raise NotImplementedError()

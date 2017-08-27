@@ -19,8 +19,10 @@ from src.cmd_show_applies import ShowAppliesCommand
 from src.cmd_display import DisplayCommand
 from src.cmd_help import HelpCommand
 
-from src.word_displayer import WordDisplayer
 from src.word import Word
+from src.word_displayer import WordDisplayer
+from src.search_result import SearchResult
+from src.search_result_displayer import SearchResultDisplayer
 
 
 class Application:
@@ -50,13 +52,19 @@ class Application:
     def execute(self, cmd_object: Command):
         return cmd_object.execute()
 
-    def display(self, word: Word):
-        displayer = WordDisplayer(word)
+    def display(self, result):
+        displayer = None
+
+        if isinstance(result, Word):
+            displayer = WordDisplayer(result)
+        elif isinstance(result, SearchResult):
+            displayer = SearchResultDisplayer(result)
+
         displayer()
 
     def process(self, input_text: str):
         cmd_object = self.interpret(input_text)
-        word = self.execute(cmd_object)
+        result = self.execute(cmd_object)
 
-        if word is not None:
-            self.display(word)
+        if result is not None:
+            self.display(result)
