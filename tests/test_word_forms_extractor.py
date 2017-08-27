@@ -1,15 +1,15 @@
 import unittest
 from unittest.mock import patch, call
 
-from src.cmd_search import SearchCommand
 from src.word import Word
 from src.word_loader import WordLoader
 from src.word_forms import WordForms
+from src.word_forms_extractor import WordFormsExtractor
 
 
 class WordFormsExtractorTest(unittest.TestCase):
     def test_extractWordForms_returnsForms_ofFirstFileThatMatches_inputWord(self):
-        search_cmd = SearchCommand("f3")
+        extractor = WordFormsExtractor("f3")
 
         word1 = Word("word1", word_forms=WordForms(noun=["f1"], verb=["f2"]))
         word2 = Word("word2", word_forms=WordForms(noun=["f3"], verb=["f4"]))
@@ -20,14 +20,14 @@ class WordFormsExtractorTest(unittest.TestCase):
             with patch.object(WordLoader, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3]
 
-                result = search_cmd.extract_word_forms()
+                result = extractor.extract()
 
         mock_enum.assert_called_once()
         mock_load.assert_has_calls([call("wordfile1"), call("wordfile2")])
         self.assertEqual(set(result), {"f3", "f4"})
 
     def test_extractWordForms_ifWordHasDuplicateForms_returnUnique(self):
-        search_cmd = SearchCommand("f2")
+        extractor = WordFormsExtractor("f2")
 
         word = Word("word1", word_forms=WordForms(noun=["f1"], adj=["f2"], verb=["f2"], adv=["f1"]))
 
@@ -36,14 +36,14 @@ class WordFormsExtractorTest(unittest.TestCase):
             with patch.object(WordLoader, "load") as mock_load:
                 mock_load.side_effect = [word]
 
-                result = search_cmd.extract_word_forms()
+                result = extractor.extract()
 
         mock_enum.assert_called_once()
         mock_load.assert_has_calls([call("file1")])
         self.assertEqual(set(result), {"f1", "f2"})
 
     def test_extractWordForms_ignoreLaterFilesThatHave_matchingWordInfo(self):
-        search_cmd = SearchCommand("f2")
+        extractor = WordFormsExtractor("f2")
 
         word1 = Word("word1", word_forms=WordForms(noun=["f1"], verb=["f2"]))
         word2 = Word("word2", word_forms=WordForms(noun=["f2"], verb=["f3"]))
@@ -54,7 +54,7 @@ class WordFormsExtractorTest(unittest.TestCase):
             with patch.object(WordLoader, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3]
 
-                result = search_cmd.extract_word_forms()
+                result = extractor.extract()
 
         mock_enum.assert_called_once()
         mock_load.assert_has_calls([call("file1")])

@@ -5,6 +5,7 @@ from src.cmd_search import SearchCommand
 from src.word import Word
 from src.word_loader import WordLoader
 from src.word_matcher import WordMatcher
+from src.word_forms_extractor import WordFormsExtractor
 
 from src.word_not_found import WordNotFoundError
 
@@ -15,7 +16,7 @@ class SearchCommandTest(unittest.TestCase):
         word_forms = ["word_form1", "word_form2"]
         expected_results = ["r1", "r2", "r3"]
 
-        with patch.object(search_cmd, "extract_word_forms", autospec=True) as mock_extract:
+        with patch.object(WordFormsExtractor, "extract", autospec=True) as mock_extract:
             mock_extract.return_value = word_forms
             with patch.object(search_cmd, "search_files", autospec=True) as mock_search_files:
                 mock_search_files.return_value = expected_results
@@ -30,7 +31,7 @@ class SearchCommandTest(unittest.TestCase):
         search_cmd = SearchCommand("myword")
 
         with self.assertRaises(WordNotFoundError) as error:
-            with patch.object(search_cmd, "extract_word_forms", autospec=True) as mock_extract:
+            with patch.object(WordFormsExtractor, "extract", autospec=True) as mock_extract:
                 mock_extract.return_value = None
 
                 search_cmd.execute()

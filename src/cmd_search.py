@@ -1,7 +1,9 @@
 from src.command import Command
 from src.word_loader import WordLoader
 from src.search_result import SearchResult
+
 from src.word_matcher import WordMatcher
+from src.word_forms_extractor import WordFormsExtractor
 
 from src.word_not_found import WordNotFoundError
 
@@ -12,18 +14,6 @@ class SearchCommand(Command):
     def __init__(self, word: str):
         # TODO: word or expression
         self.word = word
-
-    def extract_word_forms(self) -> list:
-        found_words = utilities.get_vocab_words()
-
-        for f in found_words:
-            word = WordLoader().load(f)
-
-            # TODO: In the future, perhaps we want to take the word forms from ALL vocab files,
-            #       not only from the first match. We might also need a better way than "brute force"
-            word_forms = word.word_forms.get()
-            if self.word in word_forms:
-                return list(set(word_forms))
 
     def search_files(self, word_forms: list) -> SearchResult:
         results = []
@@ -38,7 +28,7 @@ class SearchCommand(Command):
         return SearchResult(results)
 
     def execute(self):
-        word_forms = self.extract_word_forms()
+        word_forms = WordFormsExtractor(self.word).extract()
 
         if word_forms is None:
             raise WordNotFoundError(self.word)
