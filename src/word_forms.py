@@ -52,6 +52,6 @@ class WordForms(Readable):
             "noun": LineListReader("Noun (e.g. house, houses)"),
             "adj": LineListReader("Adjective (e.g. great, greater, greatest)"),
             "verb": LineListReader("Verb (e.g. eat, eats, ate, eaten, eating"),
-            "adv":  ItemReader("Adverb (e.g. shyly, from adj shy)"),
+            "adv":  LineListReader("Adverb (e.g. shyly, from adj shy)"),
             "others": LineListReader("Others"),
         }[attr]
