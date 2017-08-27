@@ -1,8 +1,8 @@
 import unittest
 from unittest.mock import patch
 
-from src.structure_reader import StructureReader
-from src.line_list_reader import LineListReader
+from src.reader.structure_reader import StructureReader
+from src.reader.line_list_reader import LineListReader
 from src.word_forms import WordForms
 
 

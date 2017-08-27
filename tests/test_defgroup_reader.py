@@ -1,13 +1,13 @@
 import unittest
 from unittest.mock import patch
 
-from src.structure_reader import StructureReader
-from src.list_reader import ListReader
-from src.categories_reader import CategReader
-from src.applies_reader import AppliesReader
-from src.similar_reader import SimilarReader
+from src.reader.structure_reader import StructureReader
+from src.reader.list_reader import ListReader
+from src.reader.categories_reader import CategReader
+from src.reader.applies_reader import AppliesReader
+from src.reader.similar_reader import SimilarReader
 
-from src.item_reader import ItemReader
+from src.reader.item_reader import ItemReader
 from src.def_group import DefGroup
 
 

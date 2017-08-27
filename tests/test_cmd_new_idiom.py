@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from src.commands.cmd_new_idiom import NewIdiomCommand
-from src.structure_reader import StructureReader
+from src.reader.structure_reader import StructureReader
 from src.word_info import WordInfo
 from src.word_forms import WordForms
 from src.idiom_group import IdiomGroup

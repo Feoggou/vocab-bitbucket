@@ -1,4 +1,4 @@
-from src.non_empty_reader import NonEmptyReader
+from src.reader.non_empty_reader import NonEmptyReader
 
 from src.def_group import DefGroup
 

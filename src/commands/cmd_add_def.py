@@ -1,7 +1,7 @@
 from src.commands.cmd_add import AddCommand
 from src.def_group import DefGroup
 from src.word import Word
-from src.structure_reader import StructureReader
+from src.reader.structure_reader import StructureReader
 
 
 class AddDefCommand(AddCommand):

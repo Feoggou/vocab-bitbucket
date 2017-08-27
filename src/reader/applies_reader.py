@@ -1,7 +1,7 @@
 import os
 
 from src import config
-from src.line_list_reader import LineListReader
+from src.reader.line_list_reader import LineListReader
 
 
 class AppliesReader(LineListReader):

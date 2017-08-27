@@ -1,5 +1,5 @@
 from src.commands.command import Command
-from src.structure_reader import StructureReader
+from src.reader.structure_reader import StructureReader
 from src.word_info import WordInfo
 from src.word_forms import WordForms
 from src.word_saver import WordSaver

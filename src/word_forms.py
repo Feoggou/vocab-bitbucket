@@ -1,5 +1,4 @@
-from src.line_list_reader import LineListReader
-from src.item_reader import ItemReader
+from src.reader.line_list_reader import LineListReader
 from src.readable import Readable
 
 

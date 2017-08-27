@@ -1,5 +1,5 @@
 from src.readable import Readable
-from src.reader import Reader
+from src.reader.reader import Reader
 
 
 class StructureReader(Reader):

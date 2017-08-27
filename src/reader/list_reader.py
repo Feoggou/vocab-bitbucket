@@ -1,4 +1,4 @@
-from src.reader import Reader
+from src.reader.reader import Reader
 
 
 class ListReader(Reader):

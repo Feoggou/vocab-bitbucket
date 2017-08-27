@@ -1,4 +1,4 @@
-from src.item_reader import ItemReader
+from src.reader.item_reader import ItemReader
 
 
 class NonEmptyReader(ItemReader):

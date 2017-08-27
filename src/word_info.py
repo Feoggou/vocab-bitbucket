@@ -1,5 +1,5 @@
-from src.item_reader import ItemReader
-from src.frequency_reader import FrequencyReader
+from src.reader.item_reader import ItemReader
+from src.reader.frequency_reader import FrequencyReader
 from src.readable import Readable
 
 
