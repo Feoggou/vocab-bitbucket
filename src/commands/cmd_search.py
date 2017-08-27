@@ -3,6 +3,7 @@ from src.word_loader import WordLoader
 from src.search_result import SearchResult
 
 from src.word_matcher import WordMatcher
+from src.word import Word
 from src.word_forms_extractor import WordFormsExtractor
 
 from src.word_not_found import WordNotFoundError
@@ -14,18 +15,22 @@ class SearchCommand(Command):
     def __init__(self, word: str):
         # TODO: word or expression
         self.word = word
+        self.results = []
+
+    def search_in_word(self, found_word: Word, word_forms: list):
+        matches = WordMatcher(found_word, word_forms).find_matches()
+        if len(matches):
+            self.results += matches
 
     def search_files(self, word_forms: list) -> SearchResult:
-        results = []
+        self.results = []
 
         for f in utilities.get_vocab_words():
             found_word = WordLoader().load(f)
 
-            matches = WordMatcher(found_word, word_forms).find_matches()
-            if len(matches):
-                results += matches
+            self.search_in_word(found_word, word_forms)
 
-        return SearchResult(results)
+        return SearchResult(self.results)
 
     def execute(self):
         word_forms = WordFormsExtractor(self.word).extract()
