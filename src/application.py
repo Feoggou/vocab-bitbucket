@@ -22,7 +22,7 @@ from src.word_displayer import WordDisplayer
 from src.search_result import SearchResult
 from src.search_result_displayer import SearchResultDisplayer
 
-from src.invalid_command import InvalidCommandError
+from src.errors import InvalidCommandError
 
 
 class Application:

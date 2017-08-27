@@ -6,7 +6,7 @@ from src.word_matcher import WordMatcher
 from src.word import Word
 from src.word_forms_extractor import WordFormsExtractor
 
-from src.word_not_found import WordNotFoundError
+from src.errors import WordNotFoundError
 
 from src import utilities
 

@@ -5,8 +5,7 @@ import os
 
 from src import config
 from src.application import Application
-from src.word_not_found import WordNotFoundError
-from src.invalid_command import InvalidCommandError
+from src.errors import WordNotFoundError, InvalidCommandError
 
 sys.path.append(config.PROJECT_PATH)
 

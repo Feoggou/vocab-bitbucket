@@ -7,7 +7,7 @@ from src.word_loader import WordLoader
 from src.word_matcher import WordMatcher
 from src.word_forms_extractor import WordFormsExtractor
 
-from src.word_not_found import WordNotFoundError
+from src.errors import WordNotFoundError
 from src.search_result import ResultInWord
 
 
