@@ -25,9 +25,6 @@ class NewCommand(Command):
 
         return word
 
-    def _build_json_for_specific_item(self, json_object: dict, word: Word):
-        raise NotImplementedError()
-
     def save_json(self, word: Word):
         # TODO: I want to save root_word in the json file also
         saver = WordSaver()

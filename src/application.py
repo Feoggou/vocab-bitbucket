@@ -2,6 +2,7 @@ from src.command import Command
 
 from src.cmd_new_def import NewDefCommand
 from src.cmd_new_idiom import NewIdiomCommand
+from src.cmd_new_bare import NewBareCommand
 from src.cmd_add_def import AddDefCommand
 from src.cmd_add_idioms import AddIdiomsCommand
 
@@ -28,6 +29,7 @@ class Application:
         word_name = input_text.split(":")[1].strip()
 
         COMMAND_MAP = {
+            "new": NewBareCommand,
             "new def": NewDefCommand,
             "new idiom": NewIdiomCommand,
             "add def": AddDefCommand,

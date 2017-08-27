@@ -14,6 +14,3 @@ class NewDefCommand(NewCommand):
         print("\nAdding Definition...\n")
 
         word.def_groups = [StructureReader(DefGroup).read()]
-
-    def _build_json_for_specific_item(self, json_object: dict, word: Word):
-        json_object["def_groups"] = [copy.deepcopy(word.def_groups.__dict__)]
