@@ -38,7 +38,7 @@ class SearchCommandTest(unittest.TestCase):
 
         self.assertEqual(error.exception.word_name, "myword")
 
-    def test_searchFiles_findsDefs_matchingEitherWordForm(self):
+    def test_searchFiles_getsWords_callsMatcher(self):
         cmd_search = SearchCommand("<dummy_word>")
         word_forms = ["eat", "ate", "eaten"]
 
