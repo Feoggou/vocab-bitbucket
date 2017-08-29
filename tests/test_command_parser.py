@@ -36,9 +36,9 @@ class CommandParserTest(unittest.TestCase):
     def test_command_withObject(self):
         parser = CommandParser()
 
-        cmd = parser.parse("add def: object")
+        cmd = parser.parse("add: object")
 
-        self.assertIsInstance(cmd, AddDefCommand)
+        self.assertIsInstance(cmd, NewBareCommand)
         self.assertEqual(cmd.options, None)
         self.assertEqual(cmd.object, "object")
 
@@ -69,6 +69,15 @@ class CommandParserTest(unittest.TestCase):
 
         with self.assertRaises(BadlyFormattedCommand) as e:
             parser.parse(bad_command_name)
+
+    def test_commandWithObject_1option(self):
+        parser = CommandParser()
+
+        cmd = parser.parse("search gram=vb: object")
+
+        self.assertIsInstance(cmd, SearchCommand)
+        self.assertEqual(cmd.options, {"gram": "vb"})
+        self.assertEqual(cmd.object, "object")
 
 
 if __name__ == "__main__":

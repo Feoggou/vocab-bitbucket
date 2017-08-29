@@ -4,11 +4,11 @@ from src.word_loader import WordLoader
 
 class DisplayCommand(Command):
     def __init__(self, arg):
-        self.word_name = arg
+        Command.__init__(self, arg)
 
     def execute(self):
         # TODO: I want to load the "root word" from the file also -- and check it against file name?
         loader = WordLoader()
-        word = loader.load(self.word_name)
+        word = loader.load(self.object)
 
         return word

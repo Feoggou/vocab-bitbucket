@@ -3,10 +3,11 @@
 class Command:
     def __init__(self, object: str=""):
         self._object = object
+        self._options = None
 
     @property
     def options(self):
-        return None
+        return self._options
 
     @property
     def object(self):

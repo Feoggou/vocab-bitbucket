@@ -35,7 +35,18 @@ class Line:
         return self._items[index].strip()
 
     def get_command_name(self) -> str:
-        return self._items[0]
+        cmd_with_options = self._items[0].split(" ")
+        cmd_name = cmd_with_options[0]
+
+        return cmd_name
+
+    def get_options(self):
+        cmd_with_options = self._items[0].split(" ")
+        if len(cmd_with_options) > 1:
+            option = cmd_with_options[1].split("=")
+            return {option[0]: option[1]}
+
+        return None
 
     def get_object_name(self) -> str:
         if self._have_item_object():
@@ -70,13 +81,17 @@ class CommandParser:
 
         cmd_name = line.get_command_name()
         obj = line.get_object_name()
+        options = line.get_options()
 
         if cmd_name not in COMMAND_MAP.keys():
             raise CommandNotFoundError(cmd_name)
 
         # TODO: what if we don't provide an object to a command that requires one, or inverse?
         if len(obj):
-            cmd = COMMAND_MAP[cmd_name](obj)
+            if options is not None:
+                cmd = COMMAND_MAP[cmd_name](obj, options)
+            else:
+                cmd = COMMAND_MAP[cmd_name](obj)
         else:
             cmd = COMMAND_MAP[cmd_name]()
 

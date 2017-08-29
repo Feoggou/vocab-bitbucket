@@ -64,7 +64,7 @@ class ApplicationTest(unittest.TestCase):
         command = app.interpret("display: myword")
 
         self.assertIsInstance(command, DisplayCommand)
-        self.assertEqual(command.word_name, "myword")
+        self.assertEqual(command.object, "myword")
 
     def test_interpretInput_addDef_createsCommand_addDef(self):
         app = Application()
@@ -88,7 +88,7 @@ class ApplicationTest(unittest.TestCase):
         command = app.interpret("add idiom: myword")
 
         self.assertIsInstance(command, AddIdiomsCommand)
-        self.assertEqual(command.root_word, "myword")
+        self.assertEqual(command.object, "myword")
 
     def test_interpretInput_addCateg_createsCommand_addCateg(self):
         app = Application()
@@ -96,7 +96,7 @@ class ApplicationTest(unittest.TestCase):
         command = app.interpret("add categ: new-categ-item")
 
         self.assertIsInstance(command, AddCategCommand)
-        self.assertEqual(command.categ_name, "new-categ-item")
+        self.assertEqual(command.object, "new-categ-item")
 
     def test_interpretInput_addSimilar_createsCommand_addSimilar(self):
         app = Application()
@@ -104,7 +104,7 @@ class ApplicationTest(unittest.TestCase):
         command = app.interpret("add similar: add-similar")
 
         self.assertIsInstance(command, AddSimilarCommand)
-        self.assertEqual(command.similar_name, "add-similar")
+        self.assertEqual(command.object, "add-similar")
 
     def test_interpretInput_addApplies_createsCommand_addAppliesTo(self):
         app = Application()
@@ -112,7 +112,7 @@ class ApplicationTest(unittest.TestCase):
         command = app.interpret("add applies: add-applies")
 
         self.assertIsInstance(command, AddAppliesCommand)
-        self.assertEqual(command.applies_name, "add-applies")
+        self.assertEqual(command.object, "add-applies")
 
     def test_interpretInput_showCateg_createsCommand_showCateg(self):
         app = Application()
