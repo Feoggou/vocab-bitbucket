@@ -21,7 +21,7 @@ from src.commands.cmd_quit import QuitCommand
 from src.errors import CommandNotFoundError, BadlyFormattedCommand
 
 
-class Line:
+class LineParser:
     def __init__(self, line: str):
         self._items = line.split(":")
 
@@ -35,24 +35,33 @@ class Line:
         return self._items[index].strip()
 
     def get_command_name(self) -> str:
-        cmd_with_options = self._items[0].split(" ")
-        cmd_name = cmd_with_options[0]
-
-        return cmd_name
+        return CommandWithOptionsParser(self._items[0]).get_command_name()
 
     def get_options(self):
-        cmd_with_options = self._items[0].split(" ")
-        if len(cmd_with_options) > 1:
-            option = cmd_with_options[1].split("=")
-            return {option[0]: option[1]}
-
-        return None
+        return CommandWithOptionsParser(self._items[0]).get_options()
 
     def get_object_name(self) -> str:
         if self._have_item_object():
             return self._get_item(1)
 
         return ""
+
+
+class CommandWithOptionsParser:
+    def __init__(self, line: str):
+        self._cmd_with_options = line.split(" ")
+
+    def get_command_name(self) -> str:
+        cmd_name = self._cmd_with_options[0]
+
+        return cmd_name
+
+    def get_options(self):
+        if len(self._cmd_with_options) > 1:
+            option = self._cmd_with_options[1].split("=")
+            return {option[0]: option[1]}
+
+        return None
 
 
 class CommandParser:
@@ -74,7 +83,7 @@ class CommandParser:
             "quit": QuitCommand,
         }
 
-        line = Line(text_line)
+        line = LineParser(text_line)
 
         if line.have_too_many_colons():
             raise BadlyFormattedCommand(msg="Too many colons")
