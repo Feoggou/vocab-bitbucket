@@ -18,6 +18,8 @@ from src.commands.cmd_display import DisplayCommand
 from src.commands.cmd_help import HelpCommand
 from src.commands.cmd_quit import QuitCommand
 
+from src.errors import CommandNotFoundError
+
 
 class CommandParser:
     def parse(self, line: str) -> Command:
@@ -44,6 +46,9 @@ class CommandParser:
         if len(items) > 1:
             obj = items[1].strip()
         # TODO: badly formatted command? e.g. no ":" or too many?
+
+        if cmd_name not in COMMAND_MAP.keys():
+            raise CommandNotFoundError(cmd_name)
 
         if len(obj):
             cmd = COMMAND_MAP[cmd_name](obj)

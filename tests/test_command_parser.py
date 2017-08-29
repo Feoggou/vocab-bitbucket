@@ -2,6 +2,7 @@ import unittest
 
 
 from src.commands.command_parser import *
+from src.errors import *
 
 
 class CommandParserTest(unittest.TestCase):
@@ -40,6 +41,26 @@ class CommandParserTest(unittest.TestCase):
         self.assertIsInstance(cmd, AddDefCommand)
         self.assertEqual(cmd.options, None)
         self.assertEqual(cmd.object, "object")
+
+    def test_UnknownCommand_simple(self):
+        parser = CommandParser()
+
+        bad_command_name = "sdfsfdr"
+
+        with self.assertRaises(CommandNotFoundError) as e:
+            parser.parse(bad_command_name)
+
+        self.assertEqual(e.exception.cmd_name, "sdfsfdr")
+
+    def test_UnknownCommand_withObject(self):
+        parser = CommandParser()
+
+        bad_command_name = "sdfsfdr: object"
+
+        with self.assertRaises(CommandNotFoundError) as e:
+            parser.parse(bad_command_name)
+
+        self.assertEqual(e.exception.cmd_name, "sdfsfdr")
 
 
 if __name__ == "__main__":

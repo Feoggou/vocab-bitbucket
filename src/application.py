@@ -22,7 +22,7 @@ from src.word_displayer import WordDisplayer
 from src.search_result import SearchResult
 from src.search_result_displayer import SearchResultDisplayer
 
-from src.errors import InvalidCommandError
+from src.errors import CommandNotFoundError
 
 
 class Application:
@@ -48,7 +48,7 @@ class Application:
         }
 
         if cmd_name not in COMMAND_MAP.keys():
-            raise InvalidCommandError(cmd_name)
+            raise CommandNotFoundError(cmd_name)
 
         return COMMAND_MAP[cmd_name](word_name) if len(word_name) else COMMAND_MAP[cmd_name]()
 
