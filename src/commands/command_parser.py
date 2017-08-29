@@ -18,11 +18,35 @@ from src.commands.cmd_display import DisplayCommand
 from src.commands.cmd_help import HelpCommand
 from src.commands.cmd_quit import QuitCommand
 
-from src.errors import CommandNotFoundError
+from src.errors import CommandNotFoundError, BadlyFormattedCommand
+
+
+class Line:
+    def __init__(self, line: str):
+        self._items = line.split(":")
+
+    def have_too_many_colons(self) -> bool:
+        return len(self._items) > 2
+
+    def _have_item_object(self) -> bool:
+        return len(self._items) > 1
+
+    def _get_item(self, index: int):
+        return self._items[index].strip()
+
+    def get_command_name(self) -> str:
+        return self._items[0]
+
+    def get_object_name(self) -> str:
+        if self._have_item_object():
+            return self._get_item(1)
+
+        return ""
 
 
 class CommandParser:
-    def parse(self, line: str) -> Command:
+
+    def parse(self, text_line: str) -> Command:
         COMMAND_MAP = {
             "add": NewBareCommand,
             "add def": AddDefCommand,
@@ -39,17 +63,18 @@ class CommandParser:
             "quit": QuitCommand,
         }
 
-        items = line.split(":")
-        cmd_name = items[0]
-        obj = ""
+        line = Line(text_line)
 
-        if len(items) > 1:
-            obj = items[1].strip()
-        # TODO: badly formatted command? e.g. no ":" or too many?
+        if line.have_too_many_colons():
+            raise BadlyFormattedCommand(msg="Too many colons")
+
+        cmd_name = line.get_command_name()
+        obj = line.get_object_name()
 
         if cmd_name not in COMMAND_MAP.keys():
             raise CommandNotFoundError(cmd_name)
 
+        # TODO: what if we don't provide an object to a command that requires one, or inverse?
         if len(obj):
             cmd = COMMAND_MAP[cmd_name](obj)
         else:

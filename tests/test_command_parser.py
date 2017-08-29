@@ -24,7 +24,7 @@ class CommandParserTest(unittest.TestCase):
         self.assertEqual(cmd.options, None)
         self.assertEqual(cmd.object, "")
 
-    def test_simpleCommand_withColumn(self):
+    def test_simpleCommand_withColon(self):
         parser = CommandParser()
 
         cmd = parser.parse("quit:")
@@ -61,6 +61,14 @@ class CommandParserTest(unittest.TestCase):
             parser.parse(bad_command_name)
 
         self.assertEqual(e.exception.cmd_name, "sdfsfdr")
+
+    def test_badlyFormattedCommand_tooManyColons(self):
+        parser = CommandParser()
+
+        bad_command_name = "add def: object:"
+
+        with self.assertRaises(BadlyFormattedCommand) as e:
+            parser.parse(bad_command_name)
 
 
 if __name__ == "__main__":

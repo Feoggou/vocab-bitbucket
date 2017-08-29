@@ -10,5 +10,9 @@ class WordNotFoundError(Exception):
         self.word_name = word_name
 
 
-# TODO: BadFormattedCommand
+class BadlyFormattedCommand(Exception):
+    def __init__(self, *args, **kwargs):
+        Exception(args, kwargs)
+
+
 # TODO: WordNotFound (for display)
