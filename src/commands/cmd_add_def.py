@@ -7,10 +7,10 @@ from src import utilities
 
 class AddDefCommand(Command):
     def __init__(self, root_word):
-        self.root_word = root_word
+        Command.__init__(self, root_word)
 
         all_words = utilities.get_vocab_words()
-        if self.root_word in all_words:
+        if self.object in all_words:
             self.impl = WordDefUpdater(root_word)
         else:
             self.impl = WordDefCreator(root_word)
