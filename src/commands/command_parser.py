@@ -35,10 +35,16 @@ class LineParser:
         return self._items[index].strip()
 
     def get_command_name(self) -> str:
-        return CommandWithOptionsParser(self._items[0]).get_command_name()
+        parser = CommandWithOptionsParser(self._items[0])
+        parser.parse()
+
+        return parser.command
 
     def get_options(self):
-        return CommandWithOptionsParser(self._items[0]).get_options()
+        parser = CommandWithOptionsParser(self._items[0])
+        parser.parse()
+
+        return parser.options
 
     def get_object_name(self) -> str:
         if self._have_item_object():
@@ -49,19 +55,70 @@ class LineParser:
 
 class CommandWithOptionsParser:
     def __init__(self, line: str):
-        self._cmd_with_options = line.split(" ")
+        self.line = line
+        self._options = None
+        self._command = None
 
-    def get_command_name(self) -> str:
-        cmd_name = self._cmd_with_options[0]
+    @staticmethod
+    def _have_option_in(text: str):
+        return "=" in text
 
-        return cmd_name
+    def _parse_command(self):
+        if not self._have_option_in(self.line):
+            return self.line
 
-    def get_options(self):
-        if len(self._cmd_with_options) > 1:
-            option = self._cmd_with_options[1].split("=")
-            return {option[0]: option[1]}
+        items = self.line.split(" ")
+        cmd = ""
 
-        return None
+        for item in items:
+            if self._have_option_in(item):
+                break
+
+            cmd += item
+
+        return cmd
+
+    def _parse_options(self, options_text: str):
+        options_text = options_text.strip()
+
+        if len(options_text) == 0:
+            return None
+
+        items = options_text.split(" ")
+        opts = {}
+
+        for option in items:
+            pair = option.split("=")
+            key = pair[0]
+            value = pair[1]
+
+            if len(key) == 0 or len(value) == 0:
+                raise BadlyFormattedCommand()
+
+            opts.update({key: value})
+
+        if len(opts) == 0:
+            opts = None
+
+        return opts
+
+    def parse(self):
+        self._options = {}
+
+        self._command = self._parse_command()
+        # what if command == ""?
+        assert len(self._command)
+
+        options_text = self.line[len(self._command):]
+        self._options = self._parse_options(options_text)
+
+    @property
+    def command(self) -> str:
+        return self._command
+
+    @property
+    def options(self) -> dict:
+        return self._options
 
 
 class CommandParser:
