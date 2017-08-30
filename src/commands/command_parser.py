@@ -1,3 +1,6 @@
+import re
+
+
 from src.commands.command import Command
 
 from src.commands.cmd_new_bare import NewBareCommand
@@ -78,16 +81,46 @@ class CommandWithOptionsParser:
 
         return cmd
 
+    @staticmethod
+    def index_of_next_option(text: str):
+        m = re.search(r'[ "]', text)
+        assert m is not None
+
+        idx = m.start()
+        if text[idx] == " ":
+            return idx
+
+        if '"' not in text[idx+1:]:
+            # todo
+            raise LookupError()
+
+        opening_quotes = text.index('"')
+        ending_quotes = text.index('"', opening_quotes + 1)
+
+        return ending_quotes + 1
+
+    @staticmethod
+    def next_option(options_text: str):
+        text = options_text
+
+        while len(text):
+            if " " not in text:
+                yield text
+                return
+            else:
+                idx = CommandWithOptionsParser.index_of_next_option(text)
+                yield text[:idx]
+                text = text[idx+1:]
+
     def _parse_options(self, options_text: str):
         options_text = options_text.strip()
 
         if len(options_text) == 0:
             return None
 
-        items = options_text.split(" ")
         opts = {}
 
-        for option in items:
+        for option in self.next_option(options_text):
             pair = option.split("=")
             key = pair[0]
             value = pair[1]
@@ -95,6 +128,7 @@ class CommandWithOptionsParser:
             if len(key) == 0 or len(value) == 0:
                 raise BadlyFormattedCommand()
 
+            value = value.replace('"', '')
             opts.update({key: value})
 
         if len(opts) == 0:
