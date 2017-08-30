@@ -106,8 +106,8 @@ class CommandWithOptionsParser:
         self._options = {}
 
         self._command = self._parse_command()
-        # what if command == ""?
-        assert len(self._command)
+        if len(self._command) == 0:
+            raise BadlyFormattedCommand()
 
         options_text = self.line[len(self._command):]
         self._options = self._parse_options(options_text)

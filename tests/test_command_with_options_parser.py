@@ -34,7 +34,7 @@ class CommandWithOptionsParserTest(unittest.TestCase):
         self.assertEqual(parser.command, "search")
         self.assertEqual(parser.options, {"gram": "vb", "categ": "mycateg", "similar": "mysim"})
 
-    def test_command_optionWithoutValue_raisesException(self):
+    def test_command_optionWithoutValue_raisesError(self):
         parser = CommandWithOptionsParser("search gram=")
 
         with self.assertRaises(BadlyFormattedCommand):
@@ -57,7 +57,12 @@ class CommandWithOptionsParserTest(unittest.TestCase):
         self.assertEqual(parser.command, "add def")
         self.assertEqual(parser.options, None)
 
-    # subcommands + options
+    def test_commandWithEqual_raisesError(self):
+        parser = CommandWithOptionsParser("option=value")
+
+        with self.assertRaises(BadlyFormattedCommand):
+            parser.parse()
+
     # options with quotes
     # command like "search=yes" should be interpreted as cmd name = "search=yes"
 
