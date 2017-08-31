@@ -1,0 +1,102 @@
+import re
+
+from src.errors import *
+
+
+class CommandWithOptionsParser:
+    def __init__(self, line: str):
+        self.line = line
+        self._options = None
+        self._command = None
+
+    @staticmethod
+    def _have_option_in(text: str):
+        return "=" in text
+
+    def _parse_command(self):
+        if not self._have_option_in(self.line):
+            return self.line
+
+        items = self.line.split(" ")
+        cmd = ""
+
+        for item in items:
+            if self._have_option_in(item):
+                break
+
+            cmd += item
+
+        return cmd
+
+    @staticmethod
+    def index_of_next_option(text: str):
+        m = re.search(r'[ "]', text)
+        assert m is not None
+
+        idx = m.start()
+        if text[idx] == " ":
+            return idx
+
+        if '"' not in text[idx+1:]:
+            # todo
+            raise LookupError()
+
+        opening_quotes = text.index('"')
+        ending_quotes = text.index('"', opening_quotes + 1)
+
+        return ending_quotes + 1
+
+    @staticmethod
+    def next_option(options_text: str):
+        text = options_text
+
+        while len(text):
+            if " " not in text:
+                yield text
+                return
+            else:
+                idx = CommandWithOptionsParser.index_of_next_option(text)
+                yield text[:idx]
+                text = text[idx+1:]
+
+    def _parse_options(self, options_text: str):
+        options_text = options_text.strip()
+
+        if len(options_text) == 0:
+            return None
+
+        opts = {}
+
+        for option in self.next_option(options_text):
+            pair = option.split("=")
+            key = pair[0]
+            value = pair[1]
+
+            if len(key) == 0 or len(value) == 0:
+                raise BadlyFormattedCommand()
+
+            value = value.replace('"', '')
+            opts.update({key: value})
+
+        if len(opts) == 0:
+            opts = None
+
+        return opts
+
+    def parse(self):
+        self._options = {}
+
+        self._command = self._parse_command()
+        if len(self._command) == 0:
+            raise BadlyFormattedCommand()
+
+        options_text = self.line[len(self._command):]
+        self._options = self._parse_options(options_text)
+
+    @property
+    def command(self) -> str:
+        return self._command
+
+    @property
+    def options(self) -> dict:
+        return self._options

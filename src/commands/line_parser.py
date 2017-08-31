@@ -1,0 +1,33 @@
+from src.commands.command_with_options_parser import CommandWithOptionsParser
+
+
+class LineParser:
+    def __init__(self, line: str):
+        self._items = line.split(":")
+
+    def have_too_many_colons(self) -> bool:
+        return len(self._items) > 2
+
+    def _have_item_object(self) -> bool:
+        return len(self._items) > 1
+
+    def _get_item(self, index: int):
+        return self._items[index].strip()
+
+    def get_command_name(self) -> str:
+        parser = CommandWithOptionsParser(self._items[0])
+        parser.parse()
+
+        return parser.command
+
+    def get_options(self):
+        parser = CommandWithOptionsParser(self._items[0])
+        parser.parse()
+
+        return parser.options
+
+    def get_object_name(self) -> str:
+        if self._have_item_object():
+            return self._get_item(1)
+
+        return ""

@@ -1,7 +1,7 @@
 import unittest
 
 
-from src.commands.command_parser import *
+from src.commands.command_with_options_parser import *
 from src.errors import *
 
 
