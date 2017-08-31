@@ -42,6 +42,9 @@ class SearchCommand(Command):
                 "frequency": FrequencyFilter,
             }
 
+            if key not in all_filters.keys():
+                print("Bad option. Available are:\n", str(all_filters.keys()))
+
             # TODO: if wrong key?
             filters.append(all_filters[key])
 
