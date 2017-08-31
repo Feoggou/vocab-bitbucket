@@ -14,7 +14,7 @@ from src import utilities
 
 class SearchCommand(Command):
     def __init__(self, word: str, options: dict=None):
-        Command.__init__(self, word)
+        Command.__init__(self, word, options)
         # TODO: word or expression
         self.word = word
         self.results = []
@@ -43,11 +43,20 @@ class SearchCommand(Command):
     def get_filters(self):
         return self._filters
 
+    def apply_filters(self, word: Word):
+        return word
+
     @staticmethod
-    def search_in_word(found_word: Word, word_forms: list):
-        matches = DefContentMatcher(found_word, word_forms).find_matches()
+    def find_matches(in_word: Word, word_forms: list):
+        matches = DefContentMatcher(in_word, word_forms).find_matches()
         if len(matches) == 0:
             return None
+        return matches
+
+    def search_in_word(self, found_word: Word, word_forms: list):
+        found_word = self.apply_filters(found_word)
+
+        matches = self.find_matches(found_word, word_forms)
 
         new_item = FoundInWord(found_word.root_word, matches)
         return new_item

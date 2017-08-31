@@ -1,9 +1,9 @@
 
 
 class Command:
-    def __init__(self, object: str=""):
+    def __init__(self, object: str="", opts: dict=None):
         self._object = object
-        self._options = None
+        self._options = opts
 
     @property
     def options(self):

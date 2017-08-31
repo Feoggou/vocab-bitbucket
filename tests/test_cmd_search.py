@@ -1,5 +1,5 @@
 import unittest
-from unittest.mock import patch, call
+from unittest.mock import patch, call, ANY
 
 from src.commands.cmd_search import SearchCommand
 from src.word import Word
@@ -126,6 +126,21 @@ class SearchCommandTest(unittest.TestCase):
 
         self.assertEqual(len(filters), 1)
         self.assertEqual(filters[0], expected_filter)
+
+    def test_searchInWord_useFilter_matches(self):
+        cmd_search = SearchCommand("<dummy>")
+        found_word = Word("word1", def_groups=["group_matched", "group_unmatched"])
+        filtered_word = Word("word1", def_groups=["group_matched"])
+
+        with patch.object(SearchCommand, "find_matches") as mock_matches:
+            mock_matches.return_value = []
+            with patch.object(SearchCommand, "apply_filters") as mock_apply_filters:
+                mock_apply_filters.return_value = filtered_word
+
+                cmd_search.search_in_word(found_word, ["dummy_word_forms"])
+
+        mock_apply_filters.assert_called_once_with(found_word)
+        mock_matches.assert_called_once_with(filtered_word, ANY)
 
 if __name__ == "__main__":
     unittest.main()
