@@ -76,7 +76,7 @@ class CommandParserTest(unittest.TestCase):
         cmd = parser.parse("search gram=vb: object")
 
         self.assertIsInstance(cmd, SearchCommand)
-        self.assertEqual(cmd.options.gram_value, "vb")
+        self.assertEqual(cmd.options, {"gram": "vb"})
         self.assertEqual(cmd.object, "object")
 
 

@@ -11,30 +11,6 @@ from src.errors import WordNotFoundError
 from src import utilities
 
 
-class SearchOptions:
-    def __init__(self, gram: str=None, applies_to: str=None, categ: str=None, similar: str=None):
-        self._gram = gram
-        self._applies_to = applies_to
-        self._categ = categ
-        self._similar = similar
-
-    @property
-    def gram_value(self):
-        return self._gram
-
-    @property
-    def applies_to(self):
-        return self._applies_to
-
-    @property
-    def category(self):
-        return self._categ
-
-    @property
-    def similar_word(self):
-        return self._similar
-
-
 class SearchCommand(Command):
     def __init__(self, word: str, options: dict=None):
         Command.__init__(self, word)
@@ -42,9 +18,7 @@ class SearchCommand(Command):
         self.word = word
         self.results = []
 
-        self._options = None
-        if options is not None:
-            self._options = SearchOptions(**options)
+        self._options = options
 
     @staticmethod
     def search_in_word(found_word: Word, word_forms: list):
