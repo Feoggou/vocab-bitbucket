@@ -33,6 +33,13 @@ class SearchCommand(Command):
 
             all_filters = {
                 "gram": GramValueFilter(value),
+                "categ": CategFilter,
+                "categort": CategFilter,
+                "applies": AppliesToFilter,
+                "similar": SimilarFilter,
+                "usefulness": UsefulnessFilter,
+                "freq": FrequencyFilter,
+                "frequency": FrequencyFilter,
             }
 
             # TODO: if wrong key?
