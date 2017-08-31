@@ -44,6 +44,9 @@ class SearchCommand(Command):
         return self._filters
 
     def apply_filters(self, word: Word):
+        for f in self._filters:
+            word = f.do(word)
+
         return word
 
     @staticmethod
