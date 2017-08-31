@@ -27,3 +27,17 @@ class GramValueFilter(SearchFilter):
 
         word.def_groups = new_def_groups
         return word
+
+
+class CategFilter(SearchFilter):
+    def __init__(self, value: str):
+        SearchFilter.__init__(self, value)
+
+    def __eq__(self, other):
+        return self.__dict__ == other.__dict__
+
+    def do(self, word: Word):
+        new_def_groups = [d for d in word.def_groups if self.value in d.categories]
+
+        word.def_groups = new_def_groups
+        return word
