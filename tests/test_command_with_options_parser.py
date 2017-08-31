@@ -87,13 +87,12 @@ class CommandWithOptionsParserTest(unittest.TestCase):
         self.assertEqual(parser.command, "search")
         self.assertEqual(parser.options, {"categ": "my categ"})
 
-    # too many spaces, e.g. 'categ="my   categ"'
-    #                       'categ = "my categ"'
-    #                       ' categ  =  "my categ"'
-    #                       'categ = " my categ "  similar = " my similar "'
-    #                       'categ="my categ' --- quote not ended
-    #                       'categ="my categ similar=my similar"'
-    #                       'categ="my categ similar="my similar'
+    def test_commandWith_multiwordQuotedOption_manyWhitespaces_inQuotes(self):
+        parser = CommandWithOptionsParser("search categ=\"my   categ\"")
+        parser.parse()
+
+        self.assertEqual(parser.command, "search")
+        self.assertEqual(parser.options, {"categ": "my   categ"})
 
 
 if __name__ == "__main__":
