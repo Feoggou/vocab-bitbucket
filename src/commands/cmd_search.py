@@ -5,6 +5,7 @@ from src.search_result import SearchResult, FoundInWord
 from src.word_matcher import DefContentMatcher
 from src.word import Word
 from src.word_forms_extractor import WordFormsExtractor
+from src.search_filter import *
 
 from src.errors import WordNotFoundError
 
@@ -18,7 +19,29 @@ class SearchCommand(Command):
         self.word = word
         self.results = []
 
-        self._options = options
+        self._filters = self.create_filters(options)
+
+    @staticmethod
+    def create_filters(options: dict):
+        filters = []
+
+        if options is None or len(options) == 0:
+            return filters
+
+        for key in options.keys():
+            value = options[key]
+
+            all_filters = {
+                "gram": GramValueFilter(value),
+            }
+
+            # TODO: if wrong key?
+            filters.append(all_filters[key])
+
+        return filters
+
+    def get_filters(self):
+        return self._filters
 
     @staticmethod
     def search_in_word(found_word: Word, word_forms: list):

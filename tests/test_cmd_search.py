@@ -9,6 +9,7 @@ from src.word_forms_extractor import WordFormsExtractor
 
 from src.errors import WordNotFoundError
 from src.search_result import FoundInWord
+from src.search_filter import *
 
 
 class SearchCommandTest(unittest.TestCase):
@@ -99,6 +100,32 @@ class SearchCommandTest(unittest.TestCase):
             result = cmd_search.search_in_word(found_word, word_forms)
 
         self.assertEqual(result, expected)
+
+    def test_noOptions_creates_noFilters(self):
+        cmd_search = SearchCommand("<dummy>")
+
+        filters = cmd_search.get_filters()
+
+        self.assertEqual(len(filters), 0)
+
+    def test_whenHaveOptions_calls_createFilters(self):
+        expected_filters = ["filter1", "filter2", "filter3"]
+
+        with patch.object(SearchCommand, "create_filters") as mock_create_filters:
+            mock_create_filters.return_value = expected_filters
+
+            cmd_search = SearchCommand("<dummyword> gram=vb categ=mycateg")
+
+        mock_create_filters.assert_called_once()
+        self.assertEqual(cmd_search.get_filters(), expected_filters)
+
+    def test_createFilter(self):
+        expected_filter = GramValueFilter("vb")
+
+        filters = SearchCommand.create_filters({"gram": "vb"})
+
+        self.assertEqual(len(filters), 1)
+        self.assertEqual(filters[0], expected_filter)
 
 if __name__ == "__main__":
     unittest.main()
