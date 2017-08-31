@@ -10,8 +10,8 @@ class CommandWithOptionsParser:
         self._command = None
 
     @staticmethod
-    def _have_option_in(text: str):
-        return "=" in text
+    def _have_option_in(item: str):
+        return "=" in item
 
     def _parse_command(self):
         if not self._have_option_in(self.line):
@@ -90,8 +90,11 @@ class CommandWithOptionsParser:
         if len(self._command) == 0:
             raise BadlyFormattedCommand()
 
-        options_text = self.line[len(self._command):]
+        options_text = self._line_without_command_name()
         self._options = self._parse_options(options_text)
+
+    def _line_without_command_name(self):
+        return self.line[len(self._command):]
 
     @property
     def command(self) -> str:
