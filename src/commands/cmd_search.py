@@ -1,6 +1,6 @@
 from src.commands.command import Command
 from src.word_loader import WordLoader
-from src.search_result import SearchResult, ResultInWord
+from src.search_result import SearchResult, FoundInWord
 
 from src.word_matcher import WordMatcher
 from src.word import Word
@@ -36,7 +36,7 @@ class Options:
 
 
 class SearchCommand(Command):
-    def __init__(self, word: str, options: Options=None):
+    def __init__(self, word: str, options: dict=None):
         Command.__init__(self, word)
         # TODO: word or expression
         self.word = word
@@ -46,7 +46,7 @@ class SearchCommand(Command):
     def search_in_word(self, found_word: Word, word_forms: list):
         matches = WordMatcher(found_word, word_forms).find_matches()
         if len(matches):
-            new_item = ResultInWord(found_word.root_word, matches)
+            new_item = FoundInWord(found_word.root_word, matches)
             self.results.append(new_item)
 
     def search_files(self, word_forms: list) -> SearchResult:

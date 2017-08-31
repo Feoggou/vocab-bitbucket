@@ -1,6 +1,6 @@
 
 
-class ResultInWord:
+class FoundInWord:
     def __init__(self, word_name: str, matching_defs: list):
         self.word_name = word_name
         self.matching_defs = matching_defs

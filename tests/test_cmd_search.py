@@ -8,7 +8,7 @@ from src.word_matcher import WordMatcher
 from src.word_forms_extractor import WordFormsExtractor
 
 from src.errors import WordNotFoundError
-from src.search_result import ResultInWord
+from src.search_result import FoundInWord
 
 
 class SearchCommandTest(unittest.TestCase):
@@ -91,7 +91,7 @@ class SearchCommandTest(unittest.TestCase):
         found_word = Word("word1")
 
         matching_definitions = ["dummy_def1", "dummy_def2"]
-        expected = ResultInWord(found_word.root_word, matching_definitions)
+        expected = FoundInWord(found_word.root_word, matching_definitions)
 
         with patch.object(WordMatcher, "find_matches") as mock_matches:
             mock_matches.return_value = matching_definitions

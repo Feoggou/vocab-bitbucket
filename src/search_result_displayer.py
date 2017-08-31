@@ -1,4 +1,4 @@
-from src.search_result import SearchResult, ResultInWord
+from src.search_result import SearchResult, FoundInWord
 
 from src import config
 
@@ -8,7 +8,7 @@ class SearchResultDisplayer:
         self.result = search_result
 
     @staticmethod
-    def _output_results_in_word(item: ResultInWord):
+    def _output_results_in_word(item: FoundInWord):
         print(config.COLOR_GREEN + item.word_name + config.COLOR_RESET + ":")
 
         for definition in item.matching_defs:
