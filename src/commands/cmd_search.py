@@ -2,7 +2,7 @@ from src.commands.command import Command
 from src.word_loader import WordLoader
 from src.search_result import SearchResult, FoundInWord
 
-from src.word_matcher import WordMatcher
+from src.word_matcher import DefContentMatcher
 from src.word import Word
 from src.word_forms_extractor import WordFormsExtractor
 
@@ -47,7 +47,7 @@ class SearchCommand(Command):
             self._options = SearchOptions(**options)
 
     def search_in_word(self, found_word: Word, word_forms: list):
-        matches = WordMatcher(found_word, word_forms).find_matches()
+        matches = DefContentMatcher(found_word, word_forms).find_matches()
         if len(matches):
             new_item = FoundInWord(found_word.root_word, matches)
             self.results.append(new_item)

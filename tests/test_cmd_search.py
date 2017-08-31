@@ -4,7 +4,7 @@ from unittest.mock import patch, call
 from src.commands.cmd_search import SearchCommand
 from src.word import Word
 from src.word_loader import WordLoader
-from src.word_matcher import WordMatcher
+from src.word_matcher import DefContentMatcher
 from src.word_forms_extractor import WordFormsExtractor
 
 from src.errors import WordNotFoundError
@@ -54,7 +54,7 @@ class SearchCommandTest(unittest.TestCase):
             mock_enum.return_value = ["file1", "file2", "file3", "file4"]
             with patch.object(WordLoader, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3, word4]
-                with patch.object(WordMatcher, "find_matches") as mock_matches:
+                with patch.object(DefContentMatcher, "find_matches") as mock_matches:
                     mock_matches.side_effect = [[], ["match_def1", "match_def2"], ["match_def3"], []]
 
                     result = cmd_search.search_files(word_forms)
@@ -93,7 +93,7 @@ class SearchCommandTest(unittest.TestCase):
         matching_definitions = ["dummy_def1", "dummy_def2"]
         expected = FoundInWord(found_word.root_word, matching_definitions)
 
-        with patch.object(WordMatcher, "find_matches") as mock_matches:
+        with patch.object(DefContentMatcher, "find_matches") as mock_matches:
             mock_matches.return_value = matching_definitions
 
             cmd_search.search_in_word(found_word, word_forms)

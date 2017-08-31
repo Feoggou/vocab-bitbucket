@@ -2,7 +2,7 @@ from src.word import Word
 from src import config
 
 
-class WordMatcher:
+class DefContentMatcher:
     def __init__(self, found_word: Word, word_forms: list):
         self.word = found_word
         self.word_forms = word_forms
@@ -25,7 +25,7 @@ class WordMatcher:
         if word_form not in definition:
             return None
 
-        match_item = definition.replace(word_form, WordMatcher.colored(word_form))
+        match_item = definition.replace(word_form, DefContentMatcher.colored(word_form))
         return match_item
 
     def _find_matches_in_groups(self, groups):

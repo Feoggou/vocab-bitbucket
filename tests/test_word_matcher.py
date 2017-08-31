@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from src.word_matcher import WordMatcher
+from src.word_matcher import DefContentMatcher
 from src.word import Word
 from src.groups.def_group import DefGroup
 from src.groups.idiom_group import IdiomGroup
@@ -25,9 +25,9 @@ class WordMatcherTest(unittest.TestCase):
         ]
 
         found_word = Word("<root>", def_groups=def_groups)
-        matcher = WordMatcher(found_word, word_forms)
+        matcher = DefContentMatcher(found_word, word_forms)
 
-        with patch.object(WordMatcher, "colored", new=not_colored_text):
+        with patch.object(DefContentMatcher, "colored", new=not_colored_text):
             matches = matcher.find_matches()
 
         self.assertEqual(set(matches), {
@@ -49,9 +49,9 @@ class WordMatcherTest(unittest.TestCase):
         ]
 
         found_word = Word("<root>", idiom_groups=idiom_groups)
-        matcher = WordMatcher(found_word, word_forms)
+        matcher = DefContentMatcher(found_word, word_forms)
 
-        with patch.object(WordMatcher, "colored", new=not_colored_text):
+        with patch.object(DefContentMatcher, "colored", new=not_colored_text):
             matches = matcher.find_matches()
 
         self.assertEqual(set(matches), {
@@ -64,7 +64,7 @@ class WordMatcherTest(unittest.TestCase):
         word_forms = ["eat", "ate", "eaten"]
         found_word = Word("<root_word>")
 
-        matcher = WordMatcher(found_word, word_forms)
+        matcher = DefContentMatcher(found_word, word_forms)
         matches = matcher.find_matches()
 
         self.assertEqual(matches, [])
