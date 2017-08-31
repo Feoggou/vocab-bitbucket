@@ -46,21 +46,26 @@ class SearchCommand(Command):
         if options is not None:
             self._options = SearchOptions(**options)
 
-    def search_in_word(self, found_word: Word, word_forms: list):
+    @staticmethod
+    def search_in_word(found_word: Word, word_forms: list):
         matches = DefContentMatcher(found_word, word_forms).find_matches()
-        if len(matches):
-            new_item = FoundInWord(found_word.root_word, matches)
-            self.results.append(new_item)
+        if len(matches) == 0:
+            return None
+
+        new_item = FoundInWord(found_word.root_word, matches)
+        return new_item
 
     def search_files(self, word_forms: list) -> SearchResult:
-        self.results = []
+        results = []
 
         for f in utilities.get_vocab_words():
             found_word = WordLoader().load(f)
 
-            self.search_in_word(found_word, word_forms)
+            new_item = self.search_in_word(found_word, word_forms)
+            if new_item is not None:
+                results.append(new_item)
 
-        return SearchResult(self.results)
+        return SearchResult(results)
 
     def execute(self):
         word_forms = WordFormsExtractor(self.word).extract()

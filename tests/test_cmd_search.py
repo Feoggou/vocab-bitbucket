@@ -96,10 +96,9 @@ class SearchCommandTest(unittest.TestCase):
         with patch.object(DefContentMatcher, "find_matches") as mock_matches:
             mock_matches.return_value = matching_definitions
 
-            cmd_search.search_in_word(found_word, word_forms)
+            result = cmd_search.search_in_word(found_word, word_forms)
 
-        self.assertEqual(len(cmd_search.results), 1)
-        self.assertEqual(cmd_search.results[0], expected)
+        self.assertEqual(result, expected)
 
 if __name__ == "__main__":
     unittest.main()
