@@ -2,8 +2,8 @@ from src import config
 
 
 class SearchMethod:
-    def __init__(self, word_name):
-        self._word_name = word_name
+    def __init__(self, what):
+        self._what = what
 
     # TODO: move to utilities
     @staticmethod
