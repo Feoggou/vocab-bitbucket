@@ -82,6 +82,7 @@ class FrequencyFilter(SearchFilter):
         return int(frequency) >= int(self.value)
 
     def do(self, word: Word):
+        # TODO: what if have no def groups and no idiom groups?
         # TODO: what if not convertible to int?
         if not self._match(word.word_info.frequency):
             word.def_groups = []
