@@ -276,7 +276,7 @@ class SearchFilterTest(unittest.TestCase):
 
         self.assertEqual(filtered_word, word)
 
-    def test_defGroupFilter_whenDefGroupsIsNone_returnsWord(self):
+    def test_defGroupFilter_whenDefGroupsAndIdiomGroups_areNone_returnsWord(self):
         word = Word("<dummy>", def_groups=None)
 
         filter = DefGroupFilter("4", lambda x: True)
