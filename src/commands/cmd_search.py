@@ -33,13 +33,13 @@ class SearchCommand(Command):
 
             all_filters = {
                 "gram": GramValueFilter(value),
-                "categ": CategFilter,
-                "categort": CategFilter,
-                "applies": AppliesToFilter,
-                "similar": SimilarFilter,
-                "usefulness": UsefulnessFilter,
-                "freq": FrequencyFilter,
-                "frequency": FrequencyFilter,
+                "categ": CategFilter(value),
+                "categort": CategFilter(value),
+                "applies": AppliesToFilter(value),
+                "similar": SimilarFilter(value),
+                "usefulness": UsefulnessFilter(value),
+                "freq": FrequencyFilter(value),
+                "frequency": FrequencyFilter(value),
             }
 
             if key not in all_filters.keys():
