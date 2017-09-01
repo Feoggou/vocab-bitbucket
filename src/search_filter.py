@@ -1,95 +1,68 @@
 from src.word import Word
+from src.groups.def_group import DefGroup
 
 
 class SearchFilter:
     def __init__(self, value: str):
         self.value = value
 
+    def __eq__(self, other):
+        return self.__dict__ == other.__dict__
+
     def do(self, word: Word):
         raise NotImplementedError()
 
 
-class GramValueFilter(SearchFilter):
-    def __init__(self, value: str):
+class DefGroupFilter(SearchFilter):
+    def __init__(self, value: str, condition):
         SearchFilter.__init__(self, value)
+        self._condition = condition
 
-    def __eq__(self, other):
-        return self.__dict__ == other.__dict__
+    def do(self, word: Word):
+        # TODO: idioms group?
+        # TODO: def_group / idiom_group doesn't exist.
+        new_def_groups = [d for d in word.def_groups if self._condition(d)]
 
-    def _matches(self, group_gram_value: str):
+        word.def_groups = new_def_groups
+        return word
+
+
+class GramValueFilter(DefGroupFilter):
+    def __init__(self, value: str):
+        DefGroupFilter.__init__(self, value, self._matches)
+
+    def _matches(self, def_group: DefGroup):
         if self.value == "vb":
-            return group_gram_value == "vt" or group_gram_value == "vi"
+            return def_group.gram_value == "vt" or def_group.gram_value == "vi"
 
-        return group_gram_value == self.value
-
-    def do(self, word: Word):
-        new_def_groups = [d for d in word.def_groups if self._matches(d.gram_value)]
-
-        word.def_groups = new_def_groups
-        return word
+        return def_group.gram_value == self.value
 
 
-class CategFilter(SearchFilter):
+class CategFilter(DefGroupFilter):
     def __init__(self, value: str):
-        SearchFilter.__init__(self, value)
-
-    def __eq__(self, other):
-        return self.__dict__ == other.__dict__
-
-    def do(self, word: Word):
-        new_def_groups = [d for d in word.def_groups if self.value in d.categories]
-
-        word.def_groups = new_def_groups
-        return word
+        DefGroupFilter.__init__(self, value, lambda def_group: self.value in def_group.categories)
 
 
-class AppliesToFilter(SearchFilter):
+class AppliesToFilter(DefGroupFilter):
     def __init__(self, value: str):
-        SearchFilter.__init__(self, value)
-
-    def __eq__(self, other):
-        return self.__dict__ == other.__dict__
-
-    def do(self, word: Word):
-        new_def_groups = [d for d in word.def_groups if self.value in d.applies_to]
-
-        word.def_groups = new_def_groups
-        return word
+        DefGroupFilter.__init__(self, value, lambda def_group: self.value in def_group.applies_to)
 
 
-class SimilarFilter(SearchFilter):
+class SimilarFilter(DefGroupFilter):
     def __init__(self, value: str):
-        SearchFilter.__init__(self, value)
-
-    def __eq__(self, other):
-        return self.__dict__ == other.__dict__
-
-    def do(self, word: Word):
-        new_def_groups = [d for d in word.def_groups if self.value in d.similar]
-
-        word.def_groups = new_def_groups
-        return word
+        DefGroupFilter.__init__(self, value, lambda def_group: self.value in def_group.similar)
 
 
-class UsefulnessFilter(SearchFilter):
+class UsefulnessFilter(DefGroupFilter):
     def __init__(self, value: str):
-        SearchFilter.__init__(self, value)
+        DefGroupFilter.__init__(self, value, self._matches)
 
-    def __eq__(self, other):
-        return self.__dict__ == other.__dict__
-
-    def _match(self, usefulness: str):
+    def _matches(self, def_group: DefGroup):
         if self.value == "-1" or self.value == "0":
-            return usefulness == self.value
+            return def_group.usefulness == self.value
 
-        return int(usefulness) >= int(self.value)
-
-    def do(self, word: Word):
         # TODO: what if not convertible to int?
-        new_def_groups = [d for d in word.def_groups if self._match(d.usefulness)]
-
-        word.def_groups = new_def_groups
-        return word
+        return int(def_group.usefulness) >= int(self.value)
 
 
 class FrequencyFilter(SearchFilter):
