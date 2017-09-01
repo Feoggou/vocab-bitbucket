@@ -266,6 +266,23 @@ class SearchFilterTest(unittest.TestCase):
 
         self.assertEqual(filtered_word, word)
 
+    def test_defGroupFilter_whenGroupsIsNotNone_returnsWord(self):
+        def_groups = [DefGroup(definition="def1")]
+        word = Word("<dummy>", def_groups=def_groups)
+
+        filter = DefGroupFilter("4", lambda x: True)
+        filtered_word = filter.do(word)
+
+        self.assertEqual(filtered_word, word)
+
+    def test_defGroupFilter_whenGroupsIsNone_returnsWord(self):
+        word = Word("<dummy>", def_groups=None)
+
+        filter = DefGroupFilter("4", lambda x: True)
+        filtered_word = filter.do(word)
+
+        self.assertEqual(filtered_word, word)
+
 
 if __name__ == "__main__":
     unittest.main()

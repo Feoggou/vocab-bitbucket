@@ -20,7 +20,10 @@ class DefGroupFilter(SearchFilter):
 
     def do(self, word: Word):
         # TODO: idioms group?
-        # TODO: def_group / idiom_group doesn't exist.
+        # TODO: idiom_group doesn't exist.
+        if word.def_groups is None:
+            return word
+
         new_def_groups = [d for d in word.def_groups if self._condition(d)]
 
         word.def_groups = new_def_groups

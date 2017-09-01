@@ -70,6 +70,9 @@ class SearchCommand(Command):
         found_word = self.apply_filters(found_word)
 
         matches = self.find_matches(found_word, word_forms)
+        # TODO: not unit test for this!
+        if matches is None:
+            return None
 
         new_item = FoundInWord(found_word.root_word, matches)
         return new_item
