@@ -1,10 +1,12 @@
 from src.word import Word
 
+from src.search_method import SearchMethod
+
 
 class DefContentMatcher:
-    def __init__(self, found_word: Word, search_by):
+    def __init__(self, found_word: Word, search_method: SearchMethod):
         self.word = found_word
-        self.search_by = search_by
+        self.search_method = search_method
 
     def find_matches(self):
         matches = []
@@ -19,4 +21,4 @@ class DefContentMatcher:
         if groups is None:
             return []
 
-        return self.search_by.find_matches_in_groups(groups)
+        return self.search_method.find_matches_in_groups(groups)

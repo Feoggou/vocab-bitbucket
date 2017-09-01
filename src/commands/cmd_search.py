@@ -5,16 +5,13 @@ from src.search_result import SearchResult, FoundInWord
 from src.word_matcher import DefContentMatcher
 from src.search_filter import *
 from src.search_by_wordforms import SearchByWordForms
+from src.search_method import NoSearchMethod
 
 from src import utilities
 
 
-class NoSearchMethod:
-    pass
-
-
 class SearchCommand(Command):
-    def __init__(self, word: str, options: dict=None, search_by=NoSearchMethod):
+    def __init__(self, word: str, options: dict=None, search_method=NoSearchMethod):
         Command.__init__(self, word, options)
         # TODO: word or expression
         self.word = word
@@ -22,9 +19,9 @@ class SearchCommand(Command):
 
         self._filters = self.create_filters(options)
 
-        self._search_by = search_by
-        if self._search_by is None:
-            self._search_by = self._create_search_method(word)
+        self._search_method = search_method
+        if self._search_method is None:
+            self._search_method = self._create_search_method(word)
 
     @staticmethod
     def _create_search_method(word: str):
@@ -69,7 +66,7 @@ class SearchCommand(Command):
         return word
 
     def find_matches(self, in_word: Word):
-        matches = DefContentMatcher(in_word, self._search_by).find_matches()
+        matches = DefContentMatcher(in_word, self._search_method).find_matches()
         if len(matches) == 0:
             return None
         return matches
