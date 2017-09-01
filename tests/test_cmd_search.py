@@ -2,7 +2,6 @@ import unittest
 from unittest.mock import patch, call, ANY
 
 from src.commands.cmd_search import SearchCommand
-from src.word import Word
 from src.word_loader import WordLoader
 from src.word_matcher import DefContentMatcher
 from src.word_forms_extractor import WordFormsExtractor

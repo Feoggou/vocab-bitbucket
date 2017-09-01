@@ -7,7 +7,7 @@ class SearchFilter:
         self.value = value
 
     def __eq__(self, other):
-        return self.__dict__ == other.__dict__
+        return self.value == other.value and type(self) == type(other)
 
     def do(self, word: Word):
         raise NotImplementedError()
