@@ -10,7 +10,7 @@ from src.search_method import NoSearchMethod
 from src import utilities
 
 
-class SearchCommand(Command):
+class Search(Command):
     def __init__(self, word: str, options: dict=None, search_method=NoSearchMethod):
         Command.__init__(self, word, options)
         # TODO: word or expression
