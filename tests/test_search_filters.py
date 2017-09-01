@@ -2,6 +2,7 @@ import unittest
 
 from src.search_filter import *
 from src.groups.def_group import DefGroup
+from src.groups.idiom_group import IdiomGroup
 from src.groups.word_info import WordInfo
 
 
@@ -266,7 +267,7 @@ class SearchFilterTest(unittest.TestCase):
 
         self.assertEqual(filtered_word, word)
 
-    def test_defGroupFilter_whenGroupsIsNotNone_returnsWord(self):
+    def test_defGroupFilter_whenDefGroupsIsNotNone_returnsWord(self):
         def_groups = [DefGroup(definition="def1")]
         word = Word("<dummy>", def_groups=def_groups)
 
@@ -275,13 +276,24 @@ class SearchFilterTest(unittest.TestCase):
 
         self.assertEqual(filtered_word, word)
 
-    def test_defGroupFilter_whenGroupsIsNone_returnsWord(self):
+    def test_defGroupFilter_whenDefGroupsIsNone_returnsWord(self):
         word = Word("<dummy>", def_groups=None)
 
         filter = DefGroupFilter("4", lambda x: True)
         filtered_word = filter.do(word)
 
         self.assertEqual(filtered_word, word)
+
+    def test_defGroupFilter_whenIdiomsGroupsIsNotNone(self):
+        idiom_groups = [IdiomGroup(definition="def1"), IdiomGroup(definition="def2")]
+        word = Word("<dummy>", idiom_groups=idiom_groups)
+
+        expected_word = Word("<dummy>", idiom_groups=[IdiomGroup(definition="def2")])
+
+        filter = DefGroupFilter("4", lambda x: x.definition == "def2")
+        filtered_word = filter.do(word)
+
+        self.assertEqual(filtered_word, expected_word)
 
 
 if __name__ == "__main__":
