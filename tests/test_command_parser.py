@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 
 from src.commands.command_parser import *
@@ -73,7 +74,8 @@ class CommandParserTest(unittest.TestCase):
     def test_commandWithObject_1option(self):
         parser = CommandParser()
 
-        cmd = parser.parse("search gram=vb: object")
+        with patch.object(SearchCommand, "_create_search_method"):
+            cmd = parser.parse("search gram=vb: object")
 
         self.assertIsInstance(cmd, SearchCommand)
         self.assertEqual(cmd.options, {"gram": "vb"})

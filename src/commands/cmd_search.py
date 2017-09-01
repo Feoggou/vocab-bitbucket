@@ -1,27 +1,23 @@
 from src.commands.command import Command
-from src.word_loader import WordLoader
-from src.search_result import SearchResult, FoundInWord
-
-from src.word_matcher import DefContentMatcher
 from src.search_filter import *
 from src.search_by_wordforms import SearchByWordForms
 from src.search_method import NoSearchMethod
 
-from src import utilities
+from src.search import Search
 
 
-class Search(Command):
+class SearchCommand(Command):
+    # TODO: the "search_method" parameter must be removed from here.
     def __init__(self, word: str, options: dict=None, search_method=NoSearchMethod):
         Command.__init__(self, word, options)
         # TODO: word or expression
         self.word = word
-        self.results = []
 
-        self._filters = self.create_filters(options)
+        # TODO: search method must be computed based on 'word' -- if it's word or expression
+        search_method = self._create_search_method(word)
 
-        self._search_method = search_method
-        if self._search_method is None:
-            self._search_method = self._create_search_method(word)
+        filters = self.create_filters(options)
+        self._searcher = Search(word, filters, search_method)
 
     @staticmethod
     def _create_search_method(word: str):
@@ -56,45 +52,5 @@ class Search(Command):
 
         return filters
 
-    def get_filters(self):
-        return self._filters
-
-    def apply_filters(self, word: Word):
-        for f in self._filters:
-            word = f.do(word)
-
-        return word
-
-    def find_matches(self, in_word: Word):
-        matches = DefContentMatcher(in_word, self._search_method).find_matches()
-        if len(matches) == 0:
-            return None
-        return matches
-
-    def search_in_word(self, found_word: Word):
-        found_word = self.apply_filters(found_word)
-
-        matches = self.find_matches(found_word)
-        # TODO: not unit test for this!
-        if matches is None:
-            return None
-
-        new_item = FoundInWord(found_word.root_word, matches)
-        return new_item
-
-    def search_files(self) -> SearchResult:
-        results = []
-
-        for f in utilities.get_vocab_words():
-            found_word = WordLoader().load(f)
-
-            new_item = self.search_in_word(found_word)
-            if new_item is not None:
-                results.append(new_item)
-
-        return SearchResult(results)
-
     def execute(self):
-        search_result = self.search_files()
-
-        return search_result
+        return self._searcher.execute()

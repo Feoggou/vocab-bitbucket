@@ -145,7 +145,8 @@ class ApplicationTest(unittest.TestCase):
     def test_interpretInput_searchWord_createsCommand_showWord(self):
         app = Application()
 
-        command = app.interpret("search: myword")
+        with patch.object(SearchCommand, "_create_search_method"):
+            command = app.interpret("search: myword")
 
         self.assertIsInstance(command, SearchCommand)
         self.assertEqual(command.word, "myword")
