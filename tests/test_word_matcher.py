@@ -6,6 +6,8 @@ from src.word import Word
 from src.groups.def_group import DefGroup
 from src.groups.idiom_group import IdiomGroup
 
+from src.search_by_wordforms import SearchByWordForms
+
 
 def not_colored_text(text: str):
     return text
@@ -25,9 +27,9 @@ class WordMatcherTest(unittest.TestCase):
         ]
 
         found_word = Word("<root>", def_groups=def_groups)
-        matcher = DefContentMatcher(found_word, word_forms)
+        matcher = DefContentMatcher(found_word, word_forms, SearchByWordForms("<dummy>"))
 
-        with patch.object(DefContentMatcher, "colored", new=not_colored_text):
+        with patch.object(SearchByWordForms, "_colored", new=not_colored_text):
             matches = matcher.find_matches()
 
         self.assertEqual(set(matches), {
@@ -49,9 +51,9 @@ class WordMatcherTest(unittest.TestCase):
         ]
 
         found_word = Word("<root>", idiom_groups=idiom_groups)
-        matcher = DefContentMatcher(found_word, word_forms)
+        matcher = DefContentMatcher(found_word, word_forms, SearchByWordForms("<dummy>"))
 
-        with patch.object(DefContentMatcher, "colored", new=not_colored_text):
+        with patch.object(SearchByWordForms, "_colored", new=not_colored_text):
             matches = matcher.find_matches()
 
         self.assertEqual(set(matches), {
@@ -64,7 +66,7 @@ class WordMatcherTest(unittest.TestCase):
         word_forms = ["eat", "ate", "eaten"]
         found_word = Word("<root_word>")
 
-        matcher = DefContentMatcher(found_word, word_forms)
+        matcher = DefContentMatcher(found_word, word_forms, SearchByWordForms("<dummy>"))
         matches = matcher.find_matches()
 
         self.assertEqual(matches, [])
