@@ -295,6 +295,19 @@ class SearchFilterTest(unittest.TestCase):
 
         self.assertEqual(filtered_word, expected_word)
 
+    def test_defGroupFilter_whenDefGroupsAndIdiomGroups_areNotNone(self):
+        def_groups = [DefGroup(gram_value="vt"), DefGroup(gram_value="noun")]
+        idiom_groups = [IdiomGroup(gram_value="noun"), IdiomGroup(gram_value="vi")]
+        word = Word("<dummy>", def_groups=def_groups, idiom_groups=idiom_groups)
+
+        expected_word = Word("<dummy>", def_groups=[DefGroup(gram_value="noun")],
+                             idiom_groups=[IdiomGroup(gram_value="noun")])
+
+        filter = DefGroupFilter("4", lambda x: x.gram_value == "noun")
+        filtered_word = filter.do(word)
+
+        self.assertEqual(filtered_word, expected_word)
+
 
 if __name__ == "__main__":
     unittest.main()
