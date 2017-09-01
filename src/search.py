@@ -15,9 +15,6 @@ class Search:
         self._filters = filters
         self._search_method = search_method
 
-    def get_filters(self):
-        return self._filters
-
     def apply_filters(self, word: Word):
         for f in self._filters:
             word = f.do(word)

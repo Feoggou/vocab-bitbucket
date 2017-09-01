@@ -12,7 +12,7 @@ from src.search_filter import *
 from src.search_by_wordforms import SearchByWordForms
 
 
-class SearchCommandTest(unittest.TestCase):
+class SearchTest(unittest.TestCase):
     def test_searchWord_extractsWordForms_parseFiles_returnsResults(self):
         search_cmd = Search("<dummy_word>", filters=[])
         expected_results = ["r1", "r2", "r3"]
@@ -88,34 +88,6 @@ class SearchCommandTest(unittest.TestCase):
             result = cmd_search.search_in_word(found_word)
 
         self.assertEqual(result, expected)
-
-    def test_noOptions_creates_noFilters(self):
-        cmd_search = Search("<dummy>", filters=[])
-
-        filters = cmd_search.get_filters()
-
-        self.assertEqual(len(filters), 0)
-
-    @unittest.skip("")
-    def test_whenHaveOptions_calls_createFilters(self):
-        expected_filters = ["filter1", "filter2", "filter3"]
-
-        with patch.object(Search, "create_filters") as mock_create_filters:
-            mock_create_filters.return_value = expected_filters
-
-            cmd_search = Search("<dummyword> gram=vb categ=mycateg", filters=[])
-
-        mock_create_filters.assert_called_once()
-        self.assertEqual(cmd_search.get_filters(), expected_filters)
-
-    @unittest.skip("")
-    def test_createFilter(self):
-        expected_filter = GramValueFilter("vb")
-
-        filters = Search.create_filters({"gram": "vb"})
-
-        self.assertEqual(len(filters), 1)
-        self.assertEqual(filters[0], expected_filter)
 
     def test_searchInWord_useFilter_matches(self):
         cmd_search = Search("<dummy>", filters=[])
