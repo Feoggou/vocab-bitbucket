@@ -27,10 +27,12 @@ class WordMatcherTest(unittest.TestCase):
         ]
 
         found_word = Word("<root>", def_groups=def_groups)
-        matcher = DefContentMatcher(found_word, word_forms, SearchByWordForms("<dummy>"))
 
-        with patch.object(SearchByWordForms, "_colored", new=not_colored_text):
-            matches = matcher.find_matches()
+        with patch.object(SearchByWordForms, "_what_to_search_for") as mock_word_forms:
+            mock_word_forms.return_value = word_forms
+            with patch.object(SearchByWordForms, "_colored", new=not_colored_text):
+                matcher = DefContentMatcher(found_word, SearchByWordForms("<dummy_root_word>"))
+                matches = matcher.find_matches()
 
         self.assertEqual(set(matches), {
             "I just ate my breakfast",
@@ -51,10 +53,12 @@ class WordMatcherTest(unittest.TestCase):
         ]
 
         found_word = Word("<root>", idiom_groups=idiom_groups)
-        matcher = DefContentMatcher(found_word, word_forms, SearchByWordForms("<dummy>"))
 
-        with patch.object(SearchByWordForms, "_colored", new=not_colored_text):
-            matches = matcher.find_matches()
+        with patch.object(SearchByWordForms, "_what_to_search_for") as mock_word_forms:
+            mock_word_forms.return_value = word_forms
+            with patch.object(SearchByWordForms, "_colored", new=not_colored_text):
+                matcher = DefContentMatcher(found_word, SearchByWordForms("<dummy>"))
+                matches = matcher.find_matches()
 
         self.assertEqual(set(matches), {
             "I just ate my breakfast",
@@ -66,8 +70,11 @@ class WordMatcherTest(unittest.TestCase):
         word_forms = ["eat", "ate", "eaten"]
         found_word = Word("<root_word>")
 
-        matcher = DefContentMatcher(found_word, word_forms, SearchByWordForms("<dummy>"))
-        matches = matcher.find_matches()
+        with patch.object(SearchByWordForms, "_what_to_search_for") as mock_word_forms:
+            mock_word_forms.return_value = word_forms
+
+            matcher = DefContentMatcher(found_word, SearchByWordForms("<dummy>"))
+            matches = matcher.find_matches()
 
         self.assertEqual(matches, [])
 

@@ -9,15 +9,26 @@ from src.search_by_wordforms import SearchByWordForms
 from src import utilities
 
 
+class NoSearchMethod:
+    pass
+
+
 class SearchCommand(Command):
-    def __init__(self, word: str, options: dict=None):
+    def __init__(self, word: str, options: dict=None, search_by=NoSearchMethod):
         Command.__init__(self, word, options)
         # TODO: word or expression
         self.word = word
         self.results = []
 
         self._filters = self.create_filters(options)
-        self._search_by = SearchByWordForms(word)
+
+        self._search_by = search_by
+        if self._search_by is None:
+            self._search_by = self._create_search_method(word)
+
+    @staticmethod
+    def _create_search_method(word: str):
+        return SearchByWordForms(word)
 
     @staticmethod
     def create_filters(options: dict):
@@ -57,16 +68,16 @@ class SearchCommand(Command):
 
         return word
 
-    def find_matches(self, in_word: Word, what):
-        matches = DefContentMatcher(in_word, what, self._search_by).find_matches()
+    def find_matches(self, in_word: Word):
+        matches = DefContentMatcher(in_word, self._search_by).find_matches()
         if len(matches) == 0:
             return None
         return matches
 
-    def search_in_word(self, found_word: Word, what):
+    def search_in_word(self, found_word: Word):
         found_word = self.apply_filters(found_word)
 
-        matches = self.find_matches(found_word, what)
+        matches = self.find_matches(found_word)
         # TODO: not unit test for this!
         if matches is None:
             return None
@@ -74,21 +85,19 @@ class SearchCommand(Command):
         new_item = FoundInWord(found_word.root_word, matches)
         return new_item
 
-    def search_files(self, what) -> SearchResult:
+    def search_files(self) -> SearchResult:
         results = []
 
         for f in utilities.get_vocab_words():
             found_word = WordLoader().load(f)
 
-            new_item = self.search_in_word(found_word, what)
+            new_item = self.search_in_word(found_word)
             if new_item is not None:
                 results.append(new_item)
 
         return SearchResult(results)
 
     def execute(self):
-        what = self._search_by.what_to_search_for()
-
-        search_result = self.search_files(what)
+        search_result = self.search_files()
 
         return search_result

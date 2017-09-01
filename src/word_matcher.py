@@ -1,11 +1,9 @@
 from src.word import Word
-from src import config
 
 
 class DefContentMatcher:
-    def __init__(self, found_word: Word, word_forms: list, search_by):
+    def __init__(self, found_word: Word, search_by):
         self.word = found_word
-        self.word_forms = word_forms
         self.search_by = search_by
 
     def find_matches(self):
@@ -21,4 +19,4 @@ class DefContentMatcher:
         if groups is None:
             return []
 
-        return self.search_by.find_matches_in_groups(self.word_forms, groups)
+        return self.search_by.find_matches_in_groups(groups)

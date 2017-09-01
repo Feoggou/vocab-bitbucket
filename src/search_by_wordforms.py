@@ -7,11 +7,13 @@ from src.errors import *
 class SearchByWordForms:
     def __init__(self, word_name: str):
         self._word_name = word_name
+        self._word_forms = self._what_to_search_for(word_name)
 
-    def what_to_search_for(self):
-        word_forms = WordFormsExtractor(self._word_name).extract()
+    @staticmethod
+    def _what_to_search_for(word_name: str):
+        word_forms = WordFormsExtractor(word_name).extract()
         if word_forms is None:
-            raise WordNotFoundError(self._word_name)
+            raise WordNotFoundError(word_name)
 
         return word_forms
 
@@ -27,10 +29,10 @@ class SearchByWordForms:
         match_item = definition.replace(word_form, SearchByWordForms._colored(word_form))
         return match_item
 
-    def find_matches_in_groups(self, word_forms: list, groups):
+    def find_matches_in_groups(self, groups):
         matches = []
 
-        for form in word_forms:
+        for form in self._word_forms:
             new_matches = [self._match(group.definition, form) for group in groups]
             new_matches = [x for x in new_matches if x is not None]
 
