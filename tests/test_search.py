@@ -57,7 +57,6 @@ class SearchTest(unittest.TestCase):
 
     def test_searchFiles_getsWords_searchesInEachWord(self):
         cmd_search = Search("<dummy_word>", filters=[])
-        word_forms = ["eat", "ate", "eaten"]
 
         word1 = Word("word1")
         word2 = Word("word2")
