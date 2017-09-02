@@ -1,0 +1,15 @@
+How will I use this application?
+
+1. Will I use it to learn what a word means?
+    NO.
+
+2. I DO need to: Search by usefulness, category, containing words, etc.
+
+3. When I try to add multiple times the same word, or similar version of the word (e.g. happily, then happy;
+condescending, then condescend) - I could use the word forms for this, to make sure I got it right.
+
+4. What about cases when I need both "condescending" (adj) and "condescend"? --- will update json?
+
+5. I should be saving the word by the 'root' name.
+
+6. What do I need IMMEDIATELY, in order to have smth working?
