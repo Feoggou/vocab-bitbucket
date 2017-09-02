@@ -19,4 +19,5 @@ class SearchMethod:
 
 
 class NoSearchMethod(SearchMethod):
-    pass
+    def find_matches_in_groups(self, groups):
+        return None
