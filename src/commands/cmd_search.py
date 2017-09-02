@@ -1,6 +1,5 @@
 from src.commands.command import Command
 from src.search_filter import *
-from src.search_method import SearchMethod, NoSearchMethod
 from src.search_method_strategy import SearchMethodStrategy
 
 from src.search import Search
@@ -8,7 +7,7 @@ from src.search import Search
 
 class SearchCommand(Command):
     # TODO: the "search_method" parameter must be removed from here.
-    def __init__(self, word: str, options: dict=None, search_method=NoSearchMethod):
+    def __init__(self, word: str, options: dict=None):
         Command.__init__(self, word, options)
         # TODO: word or expression
         self.word = word
