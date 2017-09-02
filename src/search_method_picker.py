@@ -5,7 +5,7 @@ from src.search_as_expression import SearchAsExpression
 from src.search_as_regex import SearchAsRegex
 
 
-class SearchMethodPicker:
+class SearchMethodStrategy:
     def _pick_regex_or(self, word_or_expr: str, DefaultMethod):
         if re.match(r'^[a-zA-Z0-9 \-]+$', word_or_expr):
             return DefaultMethod(word_or_expr)
