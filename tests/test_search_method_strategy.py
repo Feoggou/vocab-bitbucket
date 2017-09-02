@@ -6,7 +6,7 @@ from src.search_as_regex import SearchAsRegex
 from src.search_by_wordforms import SearchByWordForms
 
 
-class SearchMethodPickerTest(unittest.TestCase):
+class SearchMethodStrategyTest(unittest.TestCase):
     def test_whenHaveSingleWord_pickSearchByWordForms(self):
         picker = SearchMethodStrategy()
 
