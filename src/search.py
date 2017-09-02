@@ -22,7 +22,9 @@ class Search:
         return word
 
     def find_matches(self, in_word: Word):
-        matches = DefContentMatcher(in_word, self._search_method).find_matches()
+        matcher = DefContentMatcher(in_word, self._search_method)
+
+        matches = matcher.find_matches()
         if len(matches) == 0:
             return None
         return matches
