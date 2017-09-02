@@ -5,6 +5,10 @@ class SearchMethod:
     def __init__(self, what):
         self._what = what
 
+    @property
+    def what(self):
+        return self._what
+
     # TODO: move to utilities
     @staticmethod
     def _colored(text: str):
