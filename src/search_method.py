@@ -18,5 +18,5 @@ class SearchMethod:
         raise NotImplementedError()
 
 
-class NoSearchMethod:
+class NoSearchMethod(SearchMethod):
     pass
