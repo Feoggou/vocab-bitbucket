@@ -34,12 +34,8 @@ class SearchByWordForms(SearchMethod):
         return None
 
     def find_matches_in_groups(self, groups):
-        matches = []
-
-        new_matches = [self.match(group.definition) for group in groups]
-        new_matches = [x for x in new_matches if x is not None]
-
-        matches += new_matches
+        matches = [self.match(group.definition) for group in groups]
+        matches = [x for x in matches if x is not None]
 
         return matches
 
