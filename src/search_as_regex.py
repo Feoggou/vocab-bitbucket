@@ -6,14 +6,14 @@ from src.search_method import SearchMethod
 class SearchAsRegex(SearchMethod):
     def __init__(self, expression: str):
         SearchMethod.__init__(self, expression)
-        self._pattern = re.compile(self._what)
+        self._pattern = re.compile('(' + self._what + ')')
 
     def _match(self, definition: str):
         match = self._pattern.search(definition)
         if match is None:
             return None
 
-        match_item = re.sub(self._pattern, self._colored(self._what), definition)
+        match_item = re.sub(self._pattern, self._colored(r'\1'), definition)
         return match_item
 
     def find_matches_in_groups(self, groups):
