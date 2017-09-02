@@ -7,7 +7,7 @@ class SearchAsExpression(SearchMethod):
     def __init__(self, expression: str):
         SearchMethod.__init__(self, expression)
 
-    def _match(self, definition: str):
+    def match(self, definition: str):
         pattern = re.compile(r'\b' + self._what + r'\b')
         match = pattern.search(definition)
         if match is None:
@@ -18,7 +18,7 @@ class SearchAsExpression(SearchMethod):
 
     def find_matches_in_groups(self, groups):
         # TODO: how do you test this method?
-        matches = [self._match(group.definition) for group in groups]
+        matches = [self.match(group.definition) for group in groups]
         # matches = list(filter(lambda x: x is not None, matches))
         matches = [x for x in matches if x is not None]
 

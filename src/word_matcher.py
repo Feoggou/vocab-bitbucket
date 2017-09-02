@@ -13,7 +13,11 @@ class DefContentMatcher:
 
         matches += self._find_matches_in_groups(self.word.def_groups)
         matches += self._find_matches_in_groups(self.word.idiom_groups)
-        # TODO: find by idiom name also.
+
+        if self.word.idiom_groups is not None:
+            new_matches = [self.search_method.match(idiom_group.idiom) for idiom_group in self.word.idiom_groups]
+            new_matches = [x for x in new_matches if x is not None]
+            matches += new_matches
 
         return list(set(matches))
 

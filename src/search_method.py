@@ -5,6 +5,9 @@ class SearchMethod:
     def __init__(self, what):
         self._what = what
 
+    def match(self, definition: str):
+        raise NotImplementedError()
+
     @property
     def what(self):
         return self._what
@@ -20,4 +23,7 @@ class SearchMethod:
 
 class NoSearchMethod(SearchMethod):
     def find_matches_in_groups(self, groups):
+        return None
+
+    def match(self, definition: str):
         return None
