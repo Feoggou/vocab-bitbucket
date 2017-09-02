@@ -13,7 +13,7 @@ class AppliesReader(LineListReader):
 
         if not os.path.exists(applies_file_name):
             print("There is no 'applies to' file. You should probably cancel this operation and add it.")
-            return
+            return []
 
         with open(applies_file_name, "r") as f:
             text = f.read()

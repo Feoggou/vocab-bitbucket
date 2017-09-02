@@ -13,7 +13,7 @@ class CategReader(LineListReader):
 
         if not os.path.exists(categ_file_name):
             print("There is no category file. You should probably cancel this operation and add it.")
-            return
+            return []
 
         with open(categ_file_name, "r") as f:
             text = f.read()

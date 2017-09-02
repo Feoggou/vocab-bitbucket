@@ -13,7 +13,7 @@ class SimilarReader(LineListReader):
 
         if not os.path.exists(similar_file_name):
             print("There is no 'similar to' file. You should probably cancel this operation and add it.")
-            return
+            return []
 
         with open(similar_file_name, "r") as f:
             text = f.read()
