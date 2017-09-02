@@ -4,6 +4,7 @@ from src.search_by_wordforms import SearchByWordForms
 from src.search_as_expression import SearchAsExpression
 from src.search_as_regex import SearchAsRegex
 from src.search_in import SearchIn
+from src.search_without_word import SearchWithoutWord
 
 
 class SearchMethodStrategy:
@@ -19,6 +20,9 @@ class SearchMethodStrategy:
     def pick_method_for(self, word_or_expr: str):
         assert not word_or_expr.startswith(" ")
         assert not word_or_expr.endswith(" ")
+
+        if len(word_or_expr) == 0:
+            return SearchWithoutWord(self._search_in)
 
         if word_or_expr.startswith('"') and word_or_expr.endswith('"'):
             return self._pick_regex_or(word_or_expr[1:-1], SearchAsExpression)
