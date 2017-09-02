@@ -1,7 +1,7 @@
 from src.commands.command import Command
 from src.search_filter import *
-from src.search_by_wordforms import SearchByWordForms
-from src.search_method import NoSearchMethod
+from src.search_method import SearchMethod, NoSearchMethod
+from src.search_method_strategy import SearchMethodStrategy
 
 from src.search import Search
 
@@ -14,14 +14,10 @@ class SearchCommand(Command):
         self.word = word
 
         # TODO: search method must be computed based on 'word' -- if it's word or expression
-        search_method = self._create_search_method(word)
+        search_method = SearchMethodStrategy().pick_method_for(word)
 
         self._filters = self.create_filters(options)
         self._searcher = Search(word, self._filters, search_method)
-
-    @staticmethod
-    def _create_search_method(word: str):
-        return SearchByWordForms(word)
 
     def get_filters(self):
         return self._filters

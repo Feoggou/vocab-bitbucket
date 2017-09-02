@@ -3,11 +3,12 @@ from unittest.mock import patch
 
 from src.commands.cmd_search import SearchCommand
 from src.search_filter import *
+from src.search_method_strategy import SearchMethodStrategy
 
 
 class SearchCommandTest(unittest.TestCase):
     def test_noOptions_creates_noFilters(self):
-        with patch.object(SearchCommand, "_create_search_method"):
+        with patch.object(SearchMethodStrategy, "pick_method_for"):
             cmd_search = SearchCommand("<dummy>")
 
         filters = cmd_search.get_filters()
@@ -19,7 +20,7 @@ class SearchCommandTest(unittest.TestCase):
 
         with patch.object(SearchCommand, "create_filters") as mock_create_filters:
             mock_create_filters.return_value = expected_filters
-            with patch.object(SearchCommand, "_create_search_method"):
+            with patch.object(SearchMethodStrategy, "pick_method_for"):
                 cmd_search = SearchCommand("<dummyword> gram=vb categ=mycateg")
 
         mock_create_filters.assert_called_once()

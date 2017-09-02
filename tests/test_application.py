@@ -20,6 +20,8 @@ from src.commands.cmd_add_idioms import AddIdiomsCommand
 from src.commands.cmd_display import DisplayCommand
 from src.commands.cmd_help import HelpCommand
 
+from src.search_method_strategy import SearchMethodStrategy
+
 from src.application import Application
 
 
@@ -145,7 +147,7 @@ class ApplicationTest(unittest.TestCase):
     def test_interpretInput_searchWord_createsCommand_showWord(self):
         app = Application()
 
-        with patch.object(SearchCommand, "_create_search_method"):
+        with patch.object(SearchMethodStrategy, "pick_method_for"):
             command = app.interpret("search: myword")
 
         self.assertIsInstance(command, SearchCommand)
