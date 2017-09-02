@@ -11,6 +11,10 @@ class CategReader(LineListReader):
     def read(self):
         categ_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".categ")
 
+        if not os.path.exists(categ_file_name):
+            print("There is no category file. You should probably cancel this operation and add it.")
+            return
+
         with open(categ_file_name, "r") as f:
             text = f.read()
 

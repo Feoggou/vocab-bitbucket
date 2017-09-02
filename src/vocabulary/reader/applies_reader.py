@@ -11,6 +11,10 @@ class AppliesReader(LineListReader):
     def read(self):
         applies_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".applies")
 
+        if not os.path.exists(applies_file_name):
+            print("There is no 'applies to' file. You should probably cancel this operation and add it.")
+            return
+
         with open(applies_file_name, "r") as f:
             text = f.read()
 

@@ -11,6 +11,10 @@ class SimilarReader(LineListReader):
     def read(self):
         similar_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".similar")
 
+        if not os.path.exists(similar_file_name):
+            print("There is no 'similar to' file. You should probably cancel this operation and add it.")
+            return
+
         with open(similar_file_name, "r") as f:
             text = f.read()
 

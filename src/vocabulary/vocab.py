@@ -14,7 +14,8 @@ if __name__ != "__main__":
     print("name=", __name__)
     home_dir = Path.home()
     config.OUTPUT_JSON_DIR = os.path.join(home_dir, "vocab-files")
-    os.makedirs(config.OUTPUT_JSON_DIR)
+    if not os.path.exists(config.OUTPUT_JSON_DIR):
+        os.makedirs(config.OUTPUT_JSON_DIR)
 
 print("\nThe word definitions will be saved in the directory: \n", config.OUTPUT_JSON_DIR, "\n")
 
