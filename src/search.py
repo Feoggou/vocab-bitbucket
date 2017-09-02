@@ -3,13 +3,13 @@ from src.search_result import SearchResult, FoundInWord
 
 from src.word_matcher import DefContentMatcher
 from src.search_filter import *
-from src.search_method import NoSearchMethod
+from src.search_method import NoSearchMethod, SearchMethod
 
 from src import utilities
 
 
 class Search:
-    def __init__(self, word: str, filters: list, search_method=NoSearchMethod):
+    def __init__(self, word: str, filters: list, search_method: SearchMethod=NoSearchMethod):
         # TODO: word or expression
         self.word = word
         self._filters = filters
