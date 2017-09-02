@@ -1,8 +1,8 @@
 import unittest
 from unittest.mock import patch
 
-from src.word_updater import WordIdiomsUpdater
-from src.word import Word
+from vocabulary.word_updater import WordIdiomsUpdater
+from vocabulary.word import Word
 
 
 class WordIdiomsUpdaterTest(unittest.TestCase):

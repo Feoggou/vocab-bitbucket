@@ -1,9 +1,9 @@
 import unittest
 from unittest.mock import patch
 
-from src.word_creator import WordCreator
-from src.word import Word
-from src.reader.structure_reader import StructureReader
+from vocabulary.word_creator import WordCreator
+from vocabulary.word import Word
+from vocabulary.reader.structure_reader import StructureReader
 
 from tests.deep_copy_mock import DeepCopyMock
 

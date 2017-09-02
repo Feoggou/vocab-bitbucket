@@ -1,10 +1,10 @@
 import unittest
 
-from src.search_method_strategy import SearchMethodStrategy
-from src.search_as_expression import SearchAsExpression
-from src.search_as_regex import SearchAsRegex
-from src.search_by_wordforms import SearchByWordForms
-from src.search_in import SearchNowhere
+from vocabulary.search_method_strategy import SearchMethodStrategy
+from vocabulary.search_as_expression import SearchAsExpression
+from vocabulary.search_as_regex import SearchAsRegex
+from vocabulary.search_by_wordforms import SearchByWordForms
+from vocabulary.search_in import SearchNowhere
 
 
 class SearchMethodStrategyTest(unittest.TestCase):

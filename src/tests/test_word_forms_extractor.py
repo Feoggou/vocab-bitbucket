@@ -1,10 +1,10 @@
 import unittest
 from unittest.mock import patch, call
 
-from src.word import Word
-from src.word_loader import WordLoader
-from src.groups.word_forms import WordForms
-from src.word_forms_extractor import WordFormsExtractor
+from vocabulary.word import Word
+from vocabulary.word_loader import WordLoader
+from vocabulary.groups.word_forms import WordForms
+from vocabulary.word_forms_extractor import WordFormsExtractor
 
 
 class WordFormsExtractorTest(unittest.TestCase):
@@ -15,7 +15,7 @@ class WordFormsExtractorTest(unittest.TestCase):
         word2 = Word("word2", word_forms=WordForms(noun=["f3"], verb=["f4"]))
         word3 = Word("word3", word_forms=WordForms(noun=["f5"], verb=["f6"]))
 
-        with patch("src.utilities.get_vocab_words", autospec=True) as mock_enum:
+        with patch("vocabulary.utilities.get_vocab_words", autospec=True) as mock_enum:
             mock_enum.return_value = ["wordfile1", "wordfile2", "wordfile3"]
             with patch.object(WordLoader, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3]
@@ -31,7 +31,7 @@ class WordFormsExtractorTest(unittest.TestCase):
 
         word = Word("word1", word_forms=WordForms(noun=["f1"], adj=["f2"], verb=["f2"], adv=["f1"]))
 
-        with patch("src.utilities.get_vocab_words", autospec=True) as mock_enum:
+        with patch("vocabulary.utilities.get_vocab_words", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1"]
             with patch.object(WordLoader, "load") as mock_load:
                 mock_load.side_effect = [word]
@@ -49,7 +49,7 @@ class WordFormsExtractorTest(unittest.TestCase):
         word2 = Word("word2", word_forms=WordForms(noun=["f2"], verb=["f3"]))
         word3 = Word("word3", word_forms=WordForms(noun=["f4"], verb=["f2"]))
 
-        with patch("src.utilities.get_vocab_words", autospec=True) as mock_enum:
+        with patch("vocabulary.utilities.get_vocab_words", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1", "file2", "file3"]
             with patch.object(WordLoader, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3]

@@ -1,9 +1,9 @@
 import unittest
 from unittest.mock import patch
 
-from src.reader.structure_reader import StructureReader
-from src.reader.line_list_reader import LineListReader
-from src.groups.word_forms import WordForms
+from vocabulary.reader.structure_reader import StructureReader
+from vocabulary.reader.line_list_reader import LineListReader
+from vocabulary.groups.word_forms import WordForms
 
 
 class WordFormsReaderTest(unittest.TestCase):

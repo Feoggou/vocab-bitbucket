@@ -2,9 +2,9 @@ import unittest
 from unittest.mock import patch
 
 
-from src.commands.command_parser import *
-from src.errors import *
-from src.search_method_strategy import SearchMethodStrategy
+from vocabulary.commands.command_parser import *
+from vocabulary.errors import *
+from vocabulary.search_method_strategy import SearchMethodStrategy
 
 
 class CommandParserTest(unittest.TestCase):

@@ -1,29 +1,29 @@
 import unittest
 from unittest.mock import patch
 
-from src.commands.command import Command
-from src.commands.cmd_new_bare import NewBareCommand
-from src.commands.cmd_add_def import AddDefCommand
+from vocabulary.commands.command import Command
+from vocabulary.commands.cmd_new_bare import NewBareCommand
+from vocabulary.commands.cmd_add_def import AddDefCommand
 
-from src.commands.cmd_add_categ import AddCategCommand
-from src.commands.cmd_add_similar import AddSimilarCommand
-from src.commands.cmd_add_applies import AddAppliesCommand
+from vocabulary.commands.cmd_add_categ import AddCategCommand
+from vocabulary.commands.cmd_add_similar import AddSimilarCommand
+from vocabulary.commands.cmd_add_applies import AddAppliesCommand
 
-from src.commands.cmd_search_definition import SearchDefinitionCommand
-from src.commands.cmd_usage import UsageCommand
+from vocabulary.commands.cmd_search_definition import SearchDefinitionCommand
+from vocabulary.commands.cmd_usage import UsageCommand
 
-from src.commands.cmd_show_categ import ShowCategCommand
-from src.commands.cmd_show_similar import ShowSimilarCommand
-from src.commands.cmd_show_applies import ShowAppliesCommand
+from vocabulary.commands.cmd_show_categ import ShowCategCommand
+from vocabulary.commands.cmd_show_similar import ShowSimilarCommand
+from vocabulary.commands.cmd_show_applies import ShowAppliesCommand
 
-from src.commands.cmd_add_idioms import AddIdiomsCommand
+from vocabulary.commands.cmd_add_idioms import AddIdiomsCommand
 
-from src.commands.cmd_display import DisplayCommand
-from src.commands.cmd_help import HelpCommand
+from vocabulary.commands.cmd_display import DisplayCommand
+from vocabulary.commands.cmd_help import HelpCommand
 
-from src.search_method_strategy import SearchMethodStrategy
+from vocabulary.search_method_strategy import SearchMethodStrategy
 
-from src.application import Application
+from vocabulary.application import Application
 
 
 class ApplicationTest(unittest.TestCase):

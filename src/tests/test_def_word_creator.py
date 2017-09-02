@@ -1,13 +1,13 @@
 import unittest
 from unittest.mock import patch
 
-from src.word_creator import WordDefCreator
+from vocabulary.word_creator import WordDefCreator
 
-from src.reader.structure_reader import StructureReader
-from src.groups.word_info import WordInfo
-from src.groups.def_group import DefGroup
-from src.groups.word_forms import WordForms
-from src.word import Word
+from vocabulary.reader.structure_reader import StructureReader
+from vocabulary.groups.word_info import WordInfo
+from vocabulary.groups.def_group import DefGroup
+from vocabulary.groups.word_forms import WordForms
+from vocabulary.word import Word
 
 
 class WordDefCreatorTest(unittest.TestCase):

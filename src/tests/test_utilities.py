@@ -1,9 +1,8 @@
 import unittest
 from unittest.mock import patch
 
-from src import utilities
-
-from src import config
+from vocabulary import utilities
+from vocabulary import config
 
 
 class UtilitiesTest(unittest.TestCase):

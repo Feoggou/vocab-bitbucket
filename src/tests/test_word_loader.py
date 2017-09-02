@@ -1,10 +1,10 @@
 import unittest
 from unittest.mock import patch, ANY
 
-from src.groups.word_builder import WordBuilder
-from src.word_loader import WordLoader
-from src.groups.word_info import WordInfo
-from src.word import Word
+from vocabulary.groups.word_builder import WordBuilder
+from vocabulary.word_loader import WordLoader
+from vocabulary.groups.word_info import WordInfo
+from vocabulary.word import Word
 
 
 class WordLoaderTest(unittest.TestCase):

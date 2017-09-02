@@ -1,16 +1,16 @@
 import unittest
 from unittest.mock import patch, call
 
-from src.commands.cmd_search import Search
-from src.word_loader import WordLoader
-from src.word_matcher import DefContentMatcher
+from vocabulary.commands.cmd_search import Search
+from vocabulary.word_loader import WordLoader
+from vocabulary.word_matcher import DefContentMatcher
 
-from src.errors import WordNotFoundError
-from src.search_result import FoundInWord
-from src.search_filter import *
+from vocabulary.errors import WordNotFoundError
+from vocabulary.search_result import FoundInWord
+from vocabulary.search_filter import *
 
-from src.search_by_wordforms import SearchByWordForms
-from src.search_in import SearchNowhere
+from vocabulary.search_by_wordforms import SearchByWordForms
+from vocabulary.search_in import SearchNowhere
 
 
 class SearchTest(unittest.TestCase):
@@ -42,7 +42,7 @@ class SearchTest(unittest.TestCase):
         word3 = Word("word3")
         word4 = Word("word4")
 
-        with patch("src.utilities.get_vocab_words", autospec=True) as mock_enum:
+        with patch("vocabulary.utilities.get_vocab_words", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1", "file2", "file3", "file4"]
             with patch.object(WordLoader, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3, word4]
@@ -64,7 +64,7 @@ class SearchTest(unittest.TestCase):
         word3 = Word("word3")
         word4 = Word("word4")
 
-        with patch("src.utilities.get_vocab_words", autospec=True) as mock_enum:
+        with patch("vocabulary.utilities.get_vocab_words", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1", "file2", "file3", "file4"]
             with patch.object(WordLoader, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3, word4]

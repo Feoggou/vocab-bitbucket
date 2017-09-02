@@ -1,10 +1,10 @@
 import unittest
 from unittest.mock import patch
 
-from src.commands.cmd_search import SearchCommand
-from src.search_filter import *
-from src.search_method_strategy import SearchMethodStrategy
-from src.search_in import SearchNowhere
+from vocabulary.commands.cmd_search import SearchCommand
+from vocabulary.search_filter import *
+from vocabulary.search_method_strategy import SearchMethodStrategy
+from vocabulary.search_in import SearchNowhere
 
 
 class SearchCommandTest(unittest.TestCase):

@@ -1,12 +1,12 @@
 import unittest
 from unittest.mock import patch
 
-from src.word_creator import WordIdiomCreator
-from src.reader.structure_reader import StructureReader
-from src.groups.word_info import WordInfo
-from src.groups.word_forms import WordForms
-from src.groups.idiom_group import IdiomGroup
-from src.word import Word
+from vocabulary.word_creator import WordIdiomCreator
+from vocabulary.reader.structure_reader import StructureReader
+from vocabulary.groups.word_info import WordInfo
+from vocabulary.groups.word_forms import WordForms
+from vocabulary.groups.idiom_group import IdiomGroup
+from vocabulary.word import Word
 
 
 class WordIdiomCreatorTest(unittest.TestCase):

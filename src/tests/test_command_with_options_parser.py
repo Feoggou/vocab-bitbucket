@@ -1,8 +1,8 @@
 import unittest
 
 
-from src.commands.command_with_options_parser import *
-from src.errors import *
+from vocabulary.commands.command_with_options_parser import *
+from vocabulary.errors import *
 
 
 class CommandWithOptionsParserTest(unittest.TestCase):

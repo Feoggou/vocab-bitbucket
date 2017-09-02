@@ -1,9 +1,9 @@
 import unittest
 
-from src.search_filter import *
-from src.groups.def_group import DefGroup
-from src.groups.idiom_group import IdiomGroup
-from src.groups.word_info import WordInfo
+from vocabulary.search_filter import *
+from vocabulary.groups.def_group import DefGroup
+from vocabulary.groups.idiom_group import IdiomGroup
+from vocabulary.groups.word_info import WordInfo
 
 
 class SearchFilterTest(unittest.TestCase):
