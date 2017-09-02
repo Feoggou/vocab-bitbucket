@@ -23,9 +23,15 @@ class SearchMethod:
     def find_matches_in_groups(self, groups):
         raise NotImplementedError()
 
+    def find_matches_in_idiom_expression(self, groups):
+        raise NotImplementedError()
+
 
 class NoSearchMethod(SearchMethod):
     def find_matches_in_groups(self, groups):
+        return None
+
+    def find_matches_in_idiom_expression(self, groups):
         return None
 
     def match(self, definition: str):

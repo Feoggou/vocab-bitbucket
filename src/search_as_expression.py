@@ -23,3 +23,9 @@ class SearchAsExpression(SearchMethod):
         matches = [x for x in matches if x is not None]
 
         return matches
+
+    def find_matches_in_idiom_expression(self, groups):
+        matches = [self.match(group.idiom) for group in groups]
+        matches = [x for x in matches if x is not None]
+
+        return matches

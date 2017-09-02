@@ -27,6 +27,4 @@ class DefContentMatcher:
         if groups is None:
             return []
 
-        matches = [self.search_method.match(idiom_group.idiom) for idiom_group in self.word.idiom_groups]
-        matches = [x for x in matches if x is not None]
-        return matches
+        return self.search_method.find_matches_in_idiom_expression(groups)
