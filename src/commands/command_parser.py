@@ -42,6 +42,7 @@ class CommandParser:
             "display": DisplayCommand,
             "help": HelpCommand,
             "quit": QuitCommand,
+            "exit": QuitCommand,
         }
 
         line = LineParser(text_line)
