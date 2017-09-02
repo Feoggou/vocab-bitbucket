@@ -1,17 +1,26 @@
+import re
+
 from src.search_by_wordforms import SearchByWordForms
 from src.search_as_expression import SearchAsExpression
+from src.search_as_regex import SearchAsRegex
 
 
 class SearchMethodPicker:
+    def _pick_regex_or(self, word_or_expr: str, DefaultMethod):
+        if re.match(r'^[a-zA-Z0-9 \-]+$', word_or_expr):
+            return DefaultMethod(word_or_expr)
+
+        return SearchAsRegex(word_or_expr)
+
     def pick_method_for(self, word_or_expr: str):
         assert not word_or_expr.startswith(" ")
         assert not word_or_expr.endswith(" ")
 
         if word_or_expr.startswith('"') and word_or_expr.endswith('"'):
-            return SearchAsExpression(word_or_expr[1:-1])
+            return self._pick_regex_or(word_or_expr[1:-1], SearchAsExpression)
 
         if " " in word_or_expr:
-            return SearchAsExpression(word_or_expr)
+            return self._pick_regex_or(word_or_expr, SearchAsExpression)
 
         if " " not in word_or_expr:
-            return SearchByWordForms(word_or_expr)
+            return self._pick_regex_or(word_or_expr, SearchByWordForms)

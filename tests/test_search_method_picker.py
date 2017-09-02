@@ -2,6 +2,7 @@ import unittest
 
 from src.search_method_picker import SearchMethodPicker
 from src.search_as_expression import SearchAsExpression
+from src.search_as_regex import SearchAsRegex
 from src.search_by_wordforms import SearchByWordForms
 
 
@@ -35,6 +36,38 @@ class SearchMethodPickerTest(unittest.TestCase):
 
         self.assertIsInstance(result, SearchAsExpression)
         self.assertEqual(result.what, 'eat')
+
+    def test_whenHaveSpecialChars_pickSearchAsRegex_(self):
+        picker = SearchMethodPicker()
+
+        result = picker.pick_method_for(r"eat.+e?")
+
+        self.assertIsInstance(result, SearchAsRegex)
+        self.assertEqual(result.what, r"eat.+e?")
+
+    def test_whenHaveSpecialCharsAndSpace_pickSearchAsRegex_(self):
+        picker = SearchMethodPicker()
+
+        result = picker.pick_method_for(r"eat .+e?")
+
+        self.assertIsInstance(result, SearchAsRegex)
+        self.assertEqual(result.what, r"eat .+e?")
+
+    def test_whenHaveQuotedRegex_pickSearchAsRegex_(self):
+        picker = SearchMethodPicker()
+
+        result = picker.pick_method_for(r'"eat.+e?"')
+
+        self.assertIsInstance(result, SearchAsRegex)
+        self.assertEqual(result.what, r'eat.+e?')
+
+    def test_whenHaveQuotedRegexWithSpace_pickSearchAsRegex_(self):
+        picker = SearchMethodPicker()
+
+        result = picker.pick_method_for(r'"eat. +e?"')
+
+        self.assertIsInstance(result, SearchAsRegex)
+        self.assertEqual(result.what, r'eat. +e?')
 
 
 if __name__ == "__main__":
