@@ -18,20 +18,27 @@ class SearchByWordForms(SearchMethod):
         return word_forms
 
     @staticmethod
-    def _match(definition: str, word_form: str):
+    def _match_with(definition: str, word_form: str):
         if word_form not in definition:
             return None
 
         match_item = definition.replace(word_form, SearchByWordForms._colored(word_form))
         return match_item
 
+    def match(self, definition: str):
+        for form in self._word_forms:
+            match_item = self._match_with(definition, form)
+            if match_item is not None:
+                return match_item
+
+        return None
+
     def find_matches_in_groups(self, groups):
         matches = []
 
-        for form in self._word_forms:
-            new_matches = [self._match(group.definition, form) for group in groups]
-            new_matches = [x for x in new_matches if x is not None]
+        new_matches = [self.match(group.definition) for group in groups]
+        new_matches = [x for x in new_matches if x is not None]
 
-            matches += new_matches
+        matches += new_matches
 
         return matches
