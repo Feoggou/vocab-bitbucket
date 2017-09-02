@@ -1,6 +1,6 @@
 import unittest
 
-from src.search_method_picker import SearchMethodStrategy
+from src.search_method_strategy import SearchMethodStrategy
 from src.search_as_expression import SearchAsExpression
 from src.search_as_regex import SearchAsRegex
 from src.search_by_wordforms import SearchByWordForms
