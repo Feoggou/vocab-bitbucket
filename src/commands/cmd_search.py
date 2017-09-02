@@ -7,14 +7,13 @@ from src.search import Search
 
 
 class SearchCommand(Command):
-    def __init__(self, word: str, options: dict, search_in: SearchIn):
-        Command.__init__(self, word, options)
-        self.word = word
+    def __init__(self, obj: str, opts: dict, search_in: SearchIn):
+        Command.__init__(self, obj, opts)
 
-        search_method = SearchMethodStrategy(search_in).pick_method_for(word)
+        search_method = SearchMethodStrategy(search_in).pick_method_for(obj)
 
-        self._filters = self.create_filters(options)
-        self._searcher = Search(word, self._filters, search_method)
+        self._filters = self.create_filters(opts)
+        self._searcher = Search(obj, self._filters, search_method)
 
     def get_filters(self):
         return self._filters

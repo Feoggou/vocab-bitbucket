@@ -6,14 +6,14 @@ from src import utilities
 
 
 class AddIdiomsCommand(Command):
-    def __init__(self, root_word):
-        Command.__init__(self, root_word)
+    def __init__(self, obj: str, opts: dict=None):
+        Command.__init__(self, obj, opts)
 
         all_words = utilities.get_vocab_words()
         if self.object in all_words:
-            self.impl = WordIdiomsUpdater(root_word)
+            self.impl = WordIdiomsUpdater(obj)
         else:
-            self.impl = WordIdiomCreator(root_word)
+            self.impl = WordIdiomCreator(obj)
 
     def execute(self):
         self.impl.execute()

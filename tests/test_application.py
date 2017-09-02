@@ -152,7 +152,7 @@ class ApplicationTest(unittest.TestCase):
             command = app.interpret("search: myword")
 
         self.assertIsInstance(command, SearchDefinitionCommand)
-        self.assertEqual(command.word, "myword")
+        self.assertEqual(command.object, "myword")
 
     def test_interpretInput_usageWord_createsCommand_usage(self):
         app = Application()
@@ -161,7 +161,7 @@ class ApplicationTest(unittest.TestCase):
             command = app.interpret("usage: myword")
 
         self.assertIsInstance(command, UsageCommand)
-        self.assertEqual(command.word, "myword")
+        self.assertEqual(command.object, "myword")
 
 
 if __name__ == '__main__':

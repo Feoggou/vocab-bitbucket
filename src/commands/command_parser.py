@@ -58,12 +58,6 @@ class CommandParser:
             raise CommandNotFoundError(cmd_name)
 
         # TODO: what if we don't provide an object to a command that requires one, or inverse?
-        if len(obj):
-            if options is not None:
-                cmd = COMMAND_MAP[cmd_name](obj, options)
-            else:
-                cmd = COMMAND_MAP[cmd_name](obj)
-        else:
-            cmd = COMMAND_MAP[cmd_name]()
+        cmd = COMMAND_MAP[cmd_name](obj=obj, opts=options)
 
         return cmd

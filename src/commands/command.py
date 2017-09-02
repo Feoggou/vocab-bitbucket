@@ -1,8 +1,8 @@
 
 
 class Command:
-    def __init__(self, object: str="", opts: dict=None):
-        self._object = object
+    def __init__(self, obj: str="", opts: dict=None):
+        self._object = obj
         self._options = opts
 
     @property
