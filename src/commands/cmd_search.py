@@ -6,13 +6,10 @@ from src.search import Search
 
 
 class SearchCommand(Command):
-    # TODO: the "search_method" parameter must be removed from here.
     def __init__(self, word: str, options: dict=None):
         Command.__init__(self, word, options)
-        # TODO: word or expression
         self.word = word
 
-        # TODO: search method must be computed based on 'word' -- if it's word or expression
         search_method = SearchMethodStrategy().pick_method_for(word)
 
         self._filters = self.create_filters(options)
