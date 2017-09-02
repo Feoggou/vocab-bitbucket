@@ -1,8 +1,8 @@
 import os
 
-from src import config
+from .. import config
 
-from src.commands.command import Command
+from ..commands.command import Command
 
 
 class ShowCategCommand(Command):

@@ -1,9 +1,9 @@
 import os
 import json
 
-from src import config
-from src.groups.word_builder import WordBuilder
-from src.word import Word
+from . import config
+from .groups.word_builder import WordBuilder
+from .word import Word
 
 
 class WordLoader:

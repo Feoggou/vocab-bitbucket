@@ -1,5 +1,5 @@
 import os
-from src import config
+from . import config
 
 
 def get_vocab_words() -> list:

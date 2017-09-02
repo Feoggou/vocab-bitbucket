@@ -1,6 +1,6 @@
 
-from src.commands.cmd_search import SearchCommand
-from src.search_in import SearchInExamples
+from ..commands.cmd_search import SearchCommand
+from ..search_in import SearchInExamples
 
 
 class UsageCommand(SearchCommand):

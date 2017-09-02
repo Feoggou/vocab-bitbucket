@@ -1,6 +1,6 @@
-from src.reader.non_empty_reader import NonEmptyReader
+from ..reader.non_empty_reader import NonEmptyReader
 
-from src.groups.def_group import DefGroup
+from ..groups.def_group import DefGroup
 
 
 class IdiomGroup(DefGroup):

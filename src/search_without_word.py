@@ -1,4 +1,4 @@
-from src.search_method import SearchMethod, SearchIn
+from .search_method import SearchMethod, SearchIn
 
 
 class SearchWithoutWord(SearchMethod):

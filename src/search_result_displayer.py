@@ -1,6 +1,6 @@
-from src.search_result import SearchResult, FoundInWord
+from .search_result import SearchResult, FoundInWord
 
-from src import config
+from . import config
 
 
 class SearchResultDisplayer:

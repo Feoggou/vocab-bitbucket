@@ -1,4 +1,4 @@
-from src.reader.item_reader import ItemReader
+from ..reader.item_reader import ItemReader
 
 
 class GramValueReader(ItemReader):

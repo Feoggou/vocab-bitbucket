@@ -1,5 +1,5 @@
-from src.groups.readable import Readable
-from src.reader.reader import Reader
+from ..groups.readable import Readable
+from ..reader.reader import Reader
 
 
 class StructureReader(Reader):

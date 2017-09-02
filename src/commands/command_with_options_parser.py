@@ -1,6 +1,6 @@
 import re
 
-from src.errors import *
+from ..errors import *
 
 
 class CommandWithOptionsParser:

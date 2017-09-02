@@ -1,6 +1,6 @@
 import copy
 
-from src.word import Word
+from .word import Word
 
 
 class JsonExtractor:

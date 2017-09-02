@@ -1,5 +1,5 @@
-from src.word import Word
-from src.groups.def_group import DefGroup
+from .word import Word
+from .groups.def_group import DefGroup
 
 
 class SearchFilter:

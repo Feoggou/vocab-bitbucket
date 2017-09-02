@@ -1,7 +1,7 @@
-from src.search_method import SearchMethod
-from src.word_forms_extractor import WordFormsExtractor
-from src.errors import *
-from src.search_in import SearchIn
+from .search_method import SearchMethod
+from .word_forms_extractor import WordFormsExtractor
+from .errors import *
+from .search_in import SearchIn
 
 
 class SearchByWordForms(SearchMethod):

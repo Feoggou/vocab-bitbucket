@@ -1,10 +1,10 @@
-from src.word import Word
-from src.word_loader import WordLoader
-from src.word_saver import WordSaver
+from .word import Word
+from .word_loader import WordLoader
+from .word_saver import WordSaver
 
-from src.groups.def_group import DefGroup
-from src.groups.idiom_group import IdiomGroup
-from src.reader.structure_reader import StructureReader
+from .groups.def_group import DefGroup
+from .groups.idiom_group import IdiomGroup
+from .reader.structure_reader import StructureReader
 
 
 class WordUpdater:

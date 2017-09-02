@@ -1,6 +1,6 @@
-from src import config
+from . import config
 
-from src.search_in import SearchIn
+from .search_in import SearchIn
 
 
 class SearchMethod:

@@ -1,6 +1,6 @@
-from src.reader.item_reader import ItemReader
-from src.reader.frequency_reader import FrequencyReader
-from src.groups.readable import Readable
+from ..reader.item_reader import ItemReader
+from ..reader.frequency_reader import FrequencyReader
+from ..groups.readable import Readable
 
 
 class WordInfo(Readable):

@@ -1,13 +1,13 @@
-from src.reader.list_reader import ListReader
-from src.reader.item_reader import ItemReader
-from src.groups.readable import Readable
+from ..reader.list_reader import ListReader
+from ..reader.item_reader import ItemReader
+from ..groups.readable import Readable
 
-from src.reader.gram_value_reader import GramValueReader
-from src.reader.non_empty_reader import NonEmptyReader
-from src.reader.usefulness_reader import UsefulnessReader
-from src.reader.categories_reader import CategReader
-from src.reader.similar_reader import SimilarReader
-from src.reader.applies_reader import AppliesReader
+from ..reader.gram_value_reader import GramValueReader
+from ..reader.non_empty_reader import NonEmptyReader
+from ..reader.usefulness_reader import UsefulnessReader
+from ..reader.categories_reader import CategReader
+from ..reader.similar_reader import SimilarReader
+from ..reader.applies_reader import AppliesReader
 
 
 class DefGroup(Readable):

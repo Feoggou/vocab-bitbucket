@@ -1,4 +1,4 @@
-from src.reader.reader import Reader
+from ..reader.reader import Reader
 
 
 class ItemReader(Reader):

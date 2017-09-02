@@ -1,6 +1,6 @@
-from src.word import Word
+from .word import Word
 
-from src.search_method import SearchMethod
+from .search_method import SearchMethod
 
 
 class DefContentMatcher:

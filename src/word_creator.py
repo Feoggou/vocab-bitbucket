@@ -1,11 +1,11 @@
-from src.reader.structure_reader import StructureReader
-from src.groups.word_info import WordInfo
-from src.groups.word_forms import WordForms
-from src.word_saver import WordSaver
-from src.groups.def_group import DefGroup
-from src.groups.idiom_group import IdiomGroup
+from .reader.structure_reader import StructureReader
+from .groups.word_info import WordInfo
+from .groups.word_forms import WordForms
+from .word_saver import WordSaver
+from .groups.def_group import DefGroup
+from .groups.idiom_group import IdiomGroup
 
-from src.word import Word
+from .word import Word
 
 
 class WordCreator:

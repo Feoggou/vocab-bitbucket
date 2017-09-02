@@ -1,11 +1,11 @@
-from src.commands.command import Command
+from .commands.command import Command
 
-from src.word import Word
-from src.word_displayer import WordDisplayer
-from src.search_result import SearchResult
-from src.search_result_displayer import SearchResultDisplayer
+from .word import Word
+from .word_displayer import WordDisplayer
+from .search_result import SearchResult
+from .search_result_displayer import SearchResultDisplayer
 
-from src.commands.command_parser import CommandParser
+from .commands.command_parser import CommandParser
 
 
 class Application:

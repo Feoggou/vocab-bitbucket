@@ -1,6 +1,6 @@
-from src.word_loader import WordLoader
+from .word_loader import WordLoader
 
-from src import utilities
+from . import utilities
 
 
 class WordFormsExtractor:

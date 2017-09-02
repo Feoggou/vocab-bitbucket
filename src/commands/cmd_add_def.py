@@ -1,8 +1,8 @@
-from src.commands.command import Command
-from src.word_updater import WordDefUpdater
-from src.word_creator import WordDefCreator
+from ..commands.command import Command
+from ..word_updater import WordDefUpdater
+from ..word_creator import WordDefCreator
 
-from src import utilities
+from .. import utilities
 
 
 class AddDefCommand(Command):

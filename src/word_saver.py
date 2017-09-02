@@ -1,9 +1,9 @@
 import os
 import json
 
-from src import config
-from src.word import Word
-from src.json_extractor import JsonExtractor
+from . import config
+from .word import Word
+from .json_extractor import JsonExtractor
 
 
 class WordSaver:

@@ -1,5 +1,5 @@
-from src.commands.command import Command
-from src.word_creator import BareWordCreator
+from ..commands.command import Command
+from ..word_creator import BareWordCreator
 
 
 class NewBareCommand(Command):

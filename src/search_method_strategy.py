@@ -1,10 +1,10 @@
 import re
 
-from src.search_by_wordforms import SearchByWordForms
-from src.search_as_expression import SearchAsExpression
-from src.search_as_regex import SearchAsRegex
-from src.search_in import SearchIn
-from src.search_without_word import SearchWithoutWord
+from .search_by_wordforms import SearchByWordForms
+from .search_as_expression import SearchAsExpression
+from .search_as_regex import SearchAsRegex
+from .search_in import SearchIn
+from .search_without_word import SearchWithoutWord
 
 
 class SearchMethodStrategy:

@@ -1,8 +1,8 @@
-from src.commands.command import Command
-from src.word_updater import WordIdiomsUpdater
-from src.word_creator import WordIdiomCreator
+from ..commands.command import Command
+from ..word_updater import WordIdiomsUpdater
+from ..word_creator import WordIdiomCreator
 
-from src import utilities
+from .. import utilities
 
 
 class AddIdiomsCommand(Command):
