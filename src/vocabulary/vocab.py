@@ -3,9 +3,9 @@
 import sys
 import os
 
-from src import config
-from src.application import Application
-from src.errors import *
+from vocabulary import config
+from vocabulary.application import Application
+from vocabulary.errors import *
 
 sys.path.append(config.PROJECT_PATH)
 
