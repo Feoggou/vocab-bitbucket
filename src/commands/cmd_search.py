@@ -1,16 +1,17 @@
 from src.commands.command import Command
 from src.search_filter import *
 from src.search_method_strategy import SearchMethodStrategy
+from src.search_in import SearchIn
 
 from src.search import Search
 
 
 class SearchCommand(Command):
-    def __init__(self, word: str, options: dict=None):
+    def __init__(self, word: str, options: dict, search_in: SearchIn):
         Command.__init__(self, word, options)
         self.word = word
 
-        search_method = SearchMethodStrategy().pick_method_for(word)
+        search_method = SearchMethodStrategy(search_in).pick_method_for(word)
 
         self._filters = self.create_filters(options)
         self._searcher = Search(word, self._filters, search_method)

@@ -1,11 +1,11 @@
 import re
 
-from src.search_method import SearchMethod
+from src.search_method import SearchMethod, SearchIn
 
 
 class SearchAsExpression(SearchMethod):
-    def __init__(self, expression: str):
-        SearchMethod.__init__(self, expression)
+    def __init__(self, expression: str, search_in: SearchIn):
+        SearchMethod.__init__(self, expression, search_in)
 
     def match(self, definition: str):
         pattern = re.compile(r'\b' + self._what + r'\b')

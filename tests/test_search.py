@@ -10,6 +10,7 @@ from src.search_result import FoundInWord
 from src.search_filter import *
 
 from src.search_by_wordforms import SearchByWordForms
+from src.search_in import SearchNowhere
 
 
 class SearchTest(unittest.TestCase):
@@ -28,7 +29,7 @@ class SearchTest(unittest.TestCase):
     # TODO: move to different class
     def test_whenExtractWordsReturnsEmpty_searchWord_raisesException(self):
         with self.assertRaises(WordNotFoundError) as error:
-            SearchByWordForms("myword")
+            SearchByWordForms("myword", SearchNowhere())
 
         self.assertEqual(error.exception.word_name, "myword")
 

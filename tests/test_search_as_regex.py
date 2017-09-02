@@ -1,27 +1,28 @@
 import unittest
 
 from src.search_as_regex import SearchAsRegex
+from src.search_in import SearchNowhere
 
 
 class SearchAsRegexTest(unittest.TestCase):
     def test_simpleExpression_resultFound(self):
-        search = SearchAsRegex("do.+mth")
+        search = SearchAsRegex("do.+mth", SearchNowhere())
 
-        result = search._match("I want to undo smthing or perhaps.")
+        result = search.match("I want to undo smthing or perhaps.")
 
         self.assertEqual(result, "I want to un{}ing or perhaps.".format(search._colored("do smth")))
 
     def test_simpleExpression_resultNotFound(self):
-        search = SearchAsRegex("do.+")
+        search = SearchAsRegex("do.+", SearchNowhere())
 
-        result = search._match("I want to.")
+        result = search.match("I want to.")
 
         self.assertEqual(result, None)
 
     def test_expressionIsFoundTwice(self):
-        search = SearchAsRegex("do.{4,6}mth")
+        search = SearchAsRegex("do.{4,6}mth", SearchNowhere())
 
-        result = search._match("I want todo oaamth or perhaps be doing smth else.")
+        result = search.match("I want todo oaamth or perhaps be doing smth else.")
 
         colored_match1 = search._colored("do oaamth")
         colored_match2 = search._colored("doing smth")

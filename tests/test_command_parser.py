@@ -78,7 +78,7 @@ class CommandParserTest(unittest.TestCase):
         with patch.object(SearchMethodStrategy, "pick_method_for"):
             cmd = parser.parse("search gram=vb: object")
 
-        self.assertIsInstance(cmd, SearchCommand)
+        self.assertIsInstance(cmd, SearchDefinitionCommand)
         self.assertEqual(cmd.options, {"gram": "vb"})
         self.assertEqual(cmd.object, "object")
 

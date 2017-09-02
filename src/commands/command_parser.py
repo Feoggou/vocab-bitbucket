@@ -8,7 +8,8 @@ from src.commands.cmd_add_categ import AddCategCommand
 from src.commands.cmd_add_similar import AddSimilarCommand
 from src.commands.cmd_add_applies import AddAppliesCommand
 
-from src.commands.cmd_search import SearchCommand
+from src.commands.cmd_search_definition import SearchDefinitionCommand
+from src.commands.cmd_usage import UsageCommand
 
 from src.commands.cmd_show_categ import ShowCategCommand
 from src.commands.cmd_show_similar import ShowSimilarCommand
@@ -33,7 +34,8 @@ class CommandParser:
             "add categ": AddCategCommand,
             "add similar": AddSimilarCommand,
             "add applies": AddAppliesCommand,
-            "search": SearchCommand,
+            "search": SearchDefinitionCommand,
+            "usage": UsageCommand,
             "show categ": ShowCategCommand,
             "show similar": ShowSimilarCommand,
             "show applies": ShowAppliesCommand,

@@ -1,9 +1,12 @@
 from src import config
 
+from src.search_in import SearchIn
+
 
 class SearchMethod:
-    def __init__(self, what):
+    def __init__(self, what, search_in: SearchIn):
         self._what = what
+        self._search_in = search_in
 
     def match(self, definition: str):
         raise NotImplementedError()

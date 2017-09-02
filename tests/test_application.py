@@ -9,7 +9,8 @@ from src.commands.cmd_add_categ import AddCategCommand
 from src.commands.cmd_add_similar import AddSimilarCommand
 from src.commands.cmd_add_applies import AddAppliesCommand
 
-from src.commands.cmd_search import SearchCommand
+from src.commands.cmd_search_definition import SearchDefinitionCommand
+from src.commands.cmd_usage import UsageCommand
 
 from src.commands.cmd_show_categ import ShowCategCommand
 from src.commands.cmd_show_similar import ShowSimilarCommand
@@ -144,13 +145,22 @@ class ApplicationTest(unittest.TestCase):
 
         self.assertIsInstance(command, HelpCommand)
 
-    def test_interpretInput_searchWord_createsCommand_showWord(self):
+    def test_interpretInput_searchWord_createsCommand_searchWord(self):
         app = Application()
 
         with patch.object(SearchMethodStrategy, "pick_method_for"):
             command = app.interpret("search: myword")
 
-        self.assertIsInstance(command, SearchCommand)
+        self.assertIsInstance(command, SearchDefinitionCommand)
+        self.assertEqual(command.word, "myword")
+
+    def test_interpretInput_usageWord_createsCommand_usage(self):
+        app = Application()
+
+        with patch.object(SearchMethodStrategy, "pick_method_for"):
+            command = app.interpret("usage: myword")
+
+        self.assertIsInstance(command, UsageCommand)
         self.assertEqual(command.word, "myword")
 
 

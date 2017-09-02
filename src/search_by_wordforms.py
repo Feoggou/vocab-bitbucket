@@ -1,11 +1,12 @@
 from src.search_method import SearchMethod
 from src.word_forms_extractor import WordFormsExtractor
 from src.errors import *
+from src.search_in import SearchIn
 
 
 class SearchByWordForms(SearchMethod):
-    def __init__(self, word_name: str):
-        SearchMethod.__init__(self, word_name)
+    def __init__(self, word_name: str, search_in: SearchIn):
+        SearchMethod.__init__(self, word_name, search_in)
         self._word_forms = self._what_to_search_for(word_name)
 
     @staticmethod
