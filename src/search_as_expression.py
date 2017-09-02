@@ -17,15 +17,9 @@ class SearchAsExpression(SearchMethod):
         return match_item
 
     def find_matches_in_groups(self, groups):
-        # TODO: how do you test this method?
-        matches = [self.match(group.definition) for group in groups]
-        # matches = list(filter(lambda x: x is not None, matches))
-        matches = [x for x in matches if x is not None]
-
+        matches = self._search_in.search(self.match, groups)
         return matches
 
     def find_matches_in_idiom_expression(self, groups):
-        matches = [self.match(group.idiom) for group in groups]
-        matches = [x for x in matches if x is not None]
-
+        matches = self._search_in.search_in_idiom_expression(self.match, groups)
         return matches

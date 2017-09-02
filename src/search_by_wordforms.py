@@ -34,13 +34,9 @@ class SearchByWordForms(SearchMethod):
         return None
 
     def find_matches_in_groups(self, groups):
-        matches = [self.match(group.definition) for group in groups]
-        matches = [x for x in matches if x is not None]
-
+        matches = self._search_in.search(self.match, groups)
         return matches
 
     def find_matches_in_idiom_expression(self, groups):
-        matches = [self.match(group.idiom) for group in groups]
-        matches = [x for x in matches if x is not None]
-
+        matches = self._search_in.search_in_idiom_expression(self.match, groups)
         return matches
