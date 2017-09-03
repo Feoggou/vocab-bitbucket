@@ -34,8 +34,13 @@ class GramValueFilter(DefGroupFilter):
         DefGroupFilter.__init__(self, value, self._matches)
 
     def _matches(self, def_group: DefGroup):
+        # If searching by "vb" (i.e. vt + vi), then find both vt-s and vi-s
         if self.value == "vb":
-            return def_group.gram_value == "vt" or def_group.gram_value == "vi"
+            return def_group.gram_value == "vb" or def_group.gram_value == "vt" or def_group.gram_value == "vi"
+
+        # If searching by "vt" or by "vi", find also the generic "vb" (i.e. vt + vi)
+        if def_group.gram_value == "vb":
+            return def_group.gram_value == "vb" or self.value == "vt" or self.value == "vi"
 
         return def_group.gram_value == self.value
 

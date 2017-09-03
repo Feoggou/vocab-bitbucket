@@ -6,7 +6,7 @@ class GramValueReader(ItemReader):
         ItemReader.__init__(self, msg)
 
     def read(self):
-        valid_values = ["noun", "art", "adj", "pron", "num", "vt", "vi", "adv", "prep", "conj", "interj"]
+        valid_values = ["noun", "art", "adj", "pron", "num", "vt", "vi", "vb", "adv", "prep", "conj", "interj"]
 
         print("Either of - ", ", ".join(valid_values))
         value = None
