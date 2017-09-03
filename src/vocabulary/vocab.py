@@ -2,11 +2,28 @@
 
 import sys
 import os
+import readline
+import atexit
+
 from pathlib import Path
 
 from vocabulary import config
 from vocabulary.application import Application
 from vocabulary.errors import *
+
+
+readline.parse_and_bind("tab: complete")
+history_file = os.path.join(os.environ['HOME'], '.vocabhistory')
+
+try:
+    readline.read_history_file(history_file)
+except IOError:
+    pass
+
+atexit.register(readline.write_history_file, history_file)
+
+del history_file, readline
+
 
 sys.path.append(config.PROJECT_PATH)
 
@@ -25,7 +42,8 @@ try:
     while True:
         try:
             input_text = input("vocab> ")
-            app.process(input_text)
+            if len(input_text.strip()):
+                app.process(input_text)
         except WordNotFoundError as e:
             print("Sorry, word '{}' was not found. You should add it.".format(e.word_name))
         except CommandNotFoundError as e:
