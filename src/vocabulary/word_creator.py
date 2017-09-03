@@ -18,8 +18,9 @@ class WordCreator:
     def read_details(self):
         word = Word(self.root_word)
 
-        word.word_info = StructureReader(WordInfo).read()
         self._read_details(word)
+
+        word.word_info = StructureReader(WordInfo).read()
 
         print("Word Forms...")
         word.word_forms = StructureReader(WordForms).read()

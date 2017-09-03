@@ -27,6 +27,13 @@ class WordForms(Readable):
                set(self.adv) == set(other.adv) and \
                set(self.others) == set(other.others)
 
+    def next_attribute(self):
+        yield "noun"
+        yield "adj"
+        yield "verb"
+        yield "adv"
+        yield "others"
+
     def get(self):
         result = set()
         if len(self.noun):

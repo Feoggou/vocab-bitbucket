@@ -16,7 +16,7 @@ class StructureReader(Reader):
 
         self.print_msg()
 
-        for attr in structure.__dict__.keys():
+        for attr in structure.next_attribute():
             self.read_attribute(structure, attr)
 
         return structure

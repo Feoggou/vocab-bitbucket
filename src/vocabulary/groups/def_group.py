@@ -45,6 +45,18 @@ class DefGroup(Readable):
                self.notes == other.notes and \
                self.usefulness == other.usefulness
 
+    def next_attribute(self):
+        yield "categories"
+        yield "applies_to"
+        yield "similar"
+
+        yield "gram_value"
+        yield "definition"
+        yield "examples"
+
+        yield "notes"
+        yield "usefulness"
+
     def create_reader(self, attr: str):
         return {
             "gram_value": GramValueReader("Gram Value"),

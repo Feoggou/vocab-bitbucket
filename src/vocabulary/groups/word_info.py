@@ -19,6 +19,10 @@ class WordInfo(Readable):
               "frequency: " + str(self.frequency) + "\n" + \
               "}\n"
 
+    def next_attribute(self):
+        yield "origin"
+        yield "frequency"
+
     def create_reader(self, attr: str):
         return {
             "origin": ItemReader("Origin"),

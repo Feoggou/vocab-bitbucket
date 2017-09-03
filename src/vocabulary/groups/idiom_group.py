@@ -17,6 +17,12 @@ class IdiomGroup(DefGroup):
 
         return result
 
+    def next_attribute(self):
+        yield "idiom"
+
+        for x in super().next_attribute():
+            yield x
+
     def __eq__(self, other):
         return super().__eq__(other) and \
             self.idiom == other.idiom
