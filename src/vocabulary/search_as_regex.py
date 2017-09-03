@@ -9,6 +9,8 @@ class SearchAsRegex(SearchMethod):
         self._pattern = re.compile('(' + self._what + ')')
 
     def match(self, definition: str):
+        definition = definition.lower()
+
         match = self._pattern.search(definition)
         if match is None:
             return None

@@ -19,6 +19,8 @@ class SearchByWordForms(SearchMethod):
 
     @staticmethod
     def _match_with(definition: str, word_form: str):
+        definition = definition.lower()
+
         if word_form not in definition:
             return None
 
