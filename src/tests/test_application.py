@@ -20,6 +20,7 @@ from vocabulary.commands.cmd_add_idioms import AddIdiomsCommand
 
 from vocabulary.commands.cmd_display import DisplayCommand
 from vocabulary.commands.cmd_help import HelpCommand
+from vocabulary.commands.cmd_list import ListCommand
 
 from vocabulary.search_method_strategy import SearchMethodStrategy
 
@@ -161,6 +162,21 @@ class ApplicationTest(unittest.TestCase):
             command = app.interpret("usage: myword")
 
         self.assertIsInstance(command, UsageCommand)
+        self.assertEqual(command.object, "myword")
+
+    def test_interpretInput_list_createsCommand_list(self):
+        app = Application()
+
+        command = app.interpret("list:")
+
+        self.assertIsInstance(command, ListCommand)
+
+    def test_interpretInput_listWord_createsCommand_listWithWord(self):
+        app = Application()
+
+        command = app.interpret("list: myword")
+
+        self.assertIsInstance(command, ListCommand)
         self.assertEqual(command.object, "myword")
 
 

@@ -14,6 +14,7 @@ COMMAND_HELP = {
             "show similar": "Show what Similars we have available",
             "show applies": "Show what Applies To-s we have available",
             "display": "Displays contents of a definitions file, as colored text",
+            "list": "Lists all available words, or only words matching regex",
             "help": "Shows this help"
         }
 

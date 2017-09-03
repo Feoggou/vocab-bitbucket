@@ -1,0 +1,28 @@
+import os
+import re
+
+from .. import config
+
+from ..commands.command import Command
+
+
+class ListCommand(Command):
+    def __init__(self, obj: str="", opts: dict=None):
+        Command.__init__(self, obj, opts)
+
+    def execute(self):
+        all_words = [x.replace(".word", "") for x in os.listdir(config.OUTPUT_JSON_DIR)]
+
+        filtered_words = all_words
+
+        if len(self.object):
+            expression = self.object
+            assert expression == expression.strip()
+
+            pattern = re.compile(expression)
+            filtered_words = [word for word in all_words if re.match(pattern, word)]
+
+        text = "\n".join(filtered_words)
+        print(text)
+
+        return None

@@ -18,6 +18,7 @@ from ..commands.cmd_show_applies import ShowAppliesCommand
 from ..commands.cmd_display import DisplayCommand
 from ..commands.cmd_help import HelpCommand
 from ..commands.cmd_quit import QuitCommand
+from ..commands.cmd_list import ListCommand
 
 from ..errors import CommandNotFoundError, BadlyFormattedCommand
 
@@ -41,6 +42,7 @@ class CommandParser:
             "show applies": ShowAppliesCommand,
             "display": DisplayCommand,
             "help": HelpCommand,
+            "list": ListCommand,
             "quit": QuitCommand,
             "exit": QuitCommand,
         }
