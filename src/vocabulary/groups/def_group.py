@@ -46,9 +46,9 @@ class DefGroup(Readable):
                self.usefulness == other.usefulness
 
     def next_attribute(self):
-        yield "categories"
         yield "applies_to"
         yield "similar"
+        yield "categories"
 
         yield "gram_value"
         yield "definition"
