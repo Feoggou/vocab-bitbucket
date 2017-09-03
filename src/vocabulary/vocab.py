@@ -49,6 +49,9 @@ try:
         except CommandNotFoundError as e:
             print("Unknown command: '{}'.".format(e.cmd_name))
 
+except KeyboardInterrupt:
+    print("\n Application Canceled. It was a sad parting of ways :(")
+
 except QuitException:
     print("\nBye-bye!")
 
