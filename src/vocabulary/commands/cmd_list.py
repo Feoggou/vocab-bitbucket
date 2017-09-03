@@ -11,7 +11,7 @@ class ListCommand(Command):
         Command.__init__(self, obj, opts)
 
     def execute(self):
-        all_words = [x.replace(".word", "") for x in os.listdir(config.OUTPUT_JSON_DIR)]
+        all_words = [x.replace(".word", "") for x in os.listdir(config.OUTPUT_JSON_DIR) if x.endswith(".word")]
 
         filtered_words = all_words
 
