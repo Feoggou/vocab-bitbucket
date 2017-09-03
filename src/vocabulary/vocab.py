@@ -7,12 +7,13 @@ import atexit
 
 from pathlib import Path
 
-PROJECT_PATH = os.path.dirname(os.getcwd())
+PROJECT_PATH = os.path.abspath(os.path.dirname(os.getcwd()))
 sys.path.append(PROJECT_PATH)
 
 from vocabulary import config
 
 config.PROJECT_PATH = PROJECT_PATH
+config.OUTPUT_JSON_DIR = os.path.join(PROJECT_PATH, "..", "vocab_files")
 
 from vocabulary.application import Application
 from vocabulary.errors import *

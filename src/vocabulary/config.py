@@ -1,7 +1,7 @@
 import os
 
 PROJECT_PATH = ""
-OUTPUT_JSON_DIR = os.path.join(PROJECT_PATH, "..", "vocab_files")
+OUTPUT_JSON_DIR = ""
 
 COLOR_RESET = "\033[0m"
 COLOR_BLACK = "\033[30m"
