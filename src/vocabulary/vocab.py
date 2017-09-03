@@ -51,9 +51,8 @@ try:
             print("Sorry, word '{}' was not found. You should add it.".format(e.word_name))
         except CommandNotFoundError as e:
             print("Unknown command: '{}'.".format(e.cmd_name))
-
-except KeyboardInterrupt:
-    print("\n Application Canceled. It was a sad parting of ways :(")
+        except KeyboardInterrupt:
+            print("\n Operation Canceled.")
 
 except QuitException:
     print("\nBye-bye!")
