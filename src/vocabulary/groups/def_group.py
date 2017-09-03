@@ -62,9 +62,9 @@ class DefGroup(Readable):
             "gram_value": GramValueReader("Gram Value"),
             "definition": NonEmptyReader("Definition"),
             "examples": ListReader("Examples", ItemReader("Example")),
-            "categories": CategReader("Categories"),
+            "categories": CategReader("Context (answers: 'in the context of')"),
             "applies_to": AppliesReader("Applies to"),
-            "similar": SimilarReader("Similar words (e.g. synonyms)"),
+            "similar": SimilarReader("Parent / Root words (answers: 'is a')"),
             "notes": ItemReader("Add Notes"),
             "usefulness": UsefulnessReader("How useful you think this def will be")
         }[attr]
