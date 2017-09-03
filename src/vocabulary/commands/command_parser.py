@@ -20,6 +20,8 @@ from ..commands.cmd_help import HelpCommand
 from ..commands.cmd_quit import QuitCommand
 from ..commands.cmd_list import ListCommand
 
+from ..commands.cmd_vim import VimCommand
+
 from ..errors import CommandNotFoundError, BadlyFormattedCommand
 
 from ..commands.line_parser import LineParser
@@ -45,6 +47,7 @@ class CommandParser:
             "list": ListCommand,
             "quit": QuitCommand,
             "exit": QuitCommand,
+            "vim": VimCommand,
         }
 
         line = LineParser(text_line)

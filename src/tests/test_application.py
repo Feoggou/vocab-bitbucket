@@ -21,6 +21,7 @@ from vocabulary.commands.cmd_add_idioms import AddIdiomsCommand
 from vocabulary.commands.cmd_display import DisplayCommand
 from vocabulary.commands.cmd_help import HelpCommand
 from vocabulary.commands.cmd_list import ListCommand
+from vocabulary.commands.cmd_vim import VimCommand
 
 from vocabulary.search_method_strategy import SearchMethodStrategy
 
@@ -177,6 +178,14 @@ class ApplicationTest(unittest.TestCase):
         command = app.interpret("list: myword")
 
         self.assertIsInstance(command, ListCommand)
+        self.assertEqual(command.object, "myword")
+
+    def test_interpretInput_vimWord_createsCommand_Vim(self):
+        app = Application()
+
+        command = app.interpret("vim: myword")
+
+        self.assertIsInstance(command, VimCommand)
         self.assertEqual(command.object, "myword")
 
 
