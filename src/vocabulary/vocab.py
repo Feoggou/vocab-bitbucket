@@ -7,7 +7,13 @@ import atexit
 
 from pathlib import Path
 
+PROJECT_PATH = os.path.dirname(os.getcwd())
+sys.path.append(PROJECT_PATH)
+
 from vocabulary import config
+
+config.PROJECT_PATH = PROJECT_PATH
+
 from vocabulary.application import Application
 from vocabulary.errors import *
 
@@ -24,11 +30,7 @@ atexit.register(readline.write_history_file, history_file)
 
 del history_file, readline
 
-
-sys.path.append(config.PROJECT_PATH)
-
 if __name__ != "__main__":
-    print("name=", __name__)
     home_dir = Path.home()
     config.OUTPUT_JSON_DIR = os.path.join(home_dir, "vocab-files")
     if not os.path.exists(config.OUTPUT_JSON_DIR):
