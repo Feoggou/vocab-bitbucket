@@ -19,7 +19,6 @@ class AppliesReader(LineListReader):
             text = f.read()
 
         valid_values = text.split("\n")
-        print("; ".join(valid_values))
 
         print("\nValid values: ", ", ".join(valid_values))
 
