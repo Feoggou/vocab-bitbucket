@@ -22,6 +22,7 @@ class ListCommand(Command):
             pattern = re.compile(expression)
             filtered_words = [word for word in all_words if re.match(pattern, word)]
 
+        filtered_words = sorted(filtered_words)
         text = "\n".join(filtered_words)
         print(text)
 
