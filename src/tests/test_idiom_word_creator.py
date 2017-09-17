@@ -20,7 +20,7 @@ class WordIdiomCreatorTest(unittest.TestCase):
 
         with patch.object(StructureReader, "read", autospec=True) as mock_word_reader:
             mock_word_reader.side_effect = [
-                expected_word.word_info, expected_word.idiom_groups[0], expected_word.word_forms
+                expected_word.idiom_groups[0], expected_word.word_info, expected_word.word_forms
             ]
 
             word = cmd_new.read_details()
