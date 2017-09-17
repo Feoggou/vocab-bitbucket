@@ -13,7 +13,7 @@ class SearchAsExpression(SearchMethod):
         if match is None:
             return None
 
-        match_item = re.sub(pattern, self._colored(self._what), definition)
+        match_item = re.sub(pattern, SearchMethod._colored(self._what), definition)
         return match_item
 
     def find_matches_in_groups(self, groups):
