@@ -17,8 +17,11 @@ class AddIdiomsCommand(Command):
         else:
             self.impl = WordIdiomCreator(obj)
 
+    def _execute(self):
+        self.impl.execute()
+
     def execute(self):
         if self.impl is None:
             self._initialize(self.object)
 
-        self.impl.execute()
+        self._execute()
