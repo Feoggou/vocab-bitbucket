@@ -15,3 +15,5 @@ I think I should change / add the following features:
 3. Display keywords, context, etc. for all definitions.
 4. Rename keyword / context / applies-to name.
 
+Should drop features:
+1. Search by word forms. I mean, is this REALLY needed?
