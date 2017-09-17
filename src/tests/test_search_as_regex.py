@@ -12,6 +12,13 @@ class SearchAsRegexTest(unittest.TestCase):
 
         self.assertEqual(result, "I want to un{}ing or perhaps.".format(search._colored("do smth")))
 
+    def test_simpleExpression_differentCasing_resultFound(self):
+        search = SearchAsRegex("do.+mth", SearchNowhere())
+
+        result = search.match("I want to unDO smTHing or perhaps.")
+
+        self.assertEqual(result, "I want to un{}ing or perhaps.".format(search._colored("DO smTH")))
+
     def test_simpleExpression_resultNotFound(self):
         search = SearchAsRegex("do.+", SearchNowhere())
 

@@ -6,11 +6,9 @@ from .search_method import SearchMethod, SearchIn
 class SearchAsRegex(SearchMethod):
     def __init__(self, expression: str, search_in: SearchIn):
         SearchMethod.__init__(self, expression, search_in)
-        self._pattern = re.compile('(' + self._what + ')')
+        self._pattern = re.compile('(' + self._what + ')', flags=re.IGNORECASE)
 
     def match(self, definition: str):
-        definition = definition.lower()
-
         match = self._pattern.search(definition)
         if match is None:
             return None
