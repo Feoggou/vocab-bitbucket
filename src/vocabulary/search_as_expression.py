@@ -8,9 +8,7 @@ class SearchAsExpression(SearchMethod):
         SearchMethod.__init__(self, expression, search_in)
 
     def match(self, definition: str):
-        definition = definition.lower()
-
-        pattern = re.compile(r'\b' + self._what + r'\b')
+        pattern = re.compile(r'\b' + self._what + r'\b', flags=re.IGNORECASE)
         match = pattern.search(definition)
         if match is None:
             return None

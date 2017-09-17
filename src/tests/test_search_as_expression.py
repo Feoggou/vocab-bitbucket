@@ -14,6 +14,13 @@ class SearchAsExpressionTest(unittest.TestCase):
 
         self.assertEqual(result, "I want to {} or perhaps.".format(search._colored("do smth")))
 
+    def test_simpleExpression_differentCasing_resultFound(self):
+        search = SearchAsExpression("do smth", SearchNowhere())
+
+        result = search.match("I want to DO sMTh or perhaps.")
+
+        self.assertEqual(result, "I want to {} or perhaps.".format(search._colored("do smth")))
+
     def test_simpleExpression_resultNotFound(self):
         search = SearchAsExpression("do smth", SearchNowhere())
 
