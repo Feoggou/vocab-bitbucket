@@ -29,7 +29,8 @@ class SearchTest(unittest.TestCase):
     # TODO: move to different class
     def test_whenExtractWordsReturnsEmpty_searchWord_raisesException(self):
         with self.assertRaises(WordNotFoundError) as error:
-            SearchByWordForms("myword", SearchNowhere())
+            with patch("vocabulary.utilities.get_vocab_words", autospec=True):
+                SearchByWordForms("myword", SearchNowhere())
 
         self.assertEqual(error.exception.word_name, "myword")
 
