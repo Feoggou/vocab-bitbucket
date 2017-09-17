@@ -9,7 +9,6 @@ from vocabulary.errors import WordNotFoundError
 from vocabulary.search_result import FoundInWord
 from vocabulary.search_filter import *
 
-from vocabulary.search_by_wordforms import SearchByWordForms
 from vocabulary.search_in import SearchNowhere
 
 
@@ -25,14 +24,6 @@ class SearchTest(unittest.TestCase):
 
         mock_search_files.assert_called_once()
         self.assertEqual(results, expected_results)
-
-    # TODO: move to different class
-    def test_whenExtractWordsReturnsEmpty_searchWord_raisesException(self):
-        with self.assertRaises(WordNotFoundError) as error:
-            with patch("vocabulary.utilities.get_vocab_words", autospec=True):
-                SearchByWordForms("myword", SearchNowhere())
-
-        self.assertEqual(error.exception.word_name, "myword")
 
     # TODO: consider removal
     def test_searchFiles_getsWords_callsMatcher(self):

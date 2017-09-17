@@ -1,6 +1,5 @@
 import re
 
-from .search_by_wordforms import SearchByWordForms
 from .search_as_expression import SearchAsExpression
 from .search_as_regex import SearchAsRegex
 from .search_in import SearchIn
