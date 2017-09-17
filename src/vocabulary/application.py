@@ -1,5 +1,3 @@
-from .commands.command import Command
-
 from .word import Word
 from .word_displayer import WordDisplayer
 from .search_result import SearchResult
@@ -9,13 +7,8 @@ from .commands.command_parser import CommandParser
 
 
 class Application:
-    def interpret(self, input_text: str):
-        return CommandParser().parse(input_text)
-
-    def execute(self, cmd_object: Command):
-        return cmd_object.execute()
-
-    def display(self, result):
+    @staticmethod
+    def display(result):
         displayer = None
 
         if isinstance(result, Word):
@@ -26,8 +19,8 @@ class Application:
         displayer()
 
     def process(self, input_text: str):
-        cmd_object = self.interpret(input_text)
-        result = self.execute(cmd_object)
+        cmd_object = CommandParser().parse(input_text)
+        result = cmd_object.execute()
 
         if result is not None:
             self.display(result)

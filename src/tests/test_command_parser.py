@@ -82,6 +82,131 @@ class CommandParserTest(unittest.TestCase):
         self.assertEqual(cmd.options, {"gram": "vb"})
         self.assertEqual(cmd.object, "object")
 
+    def test_interpret_inputDisplay_createsCommand_display(self):
+        parser = CommandParser()
+
+        command = parser.parse("display: myword")
+
+        self.assertIsInstance(command, DisplayCommand)
+        self.assertEqual(command.object, "myword")
+
+    def test_interpretInput_addDef_createsCommand_addDef(self):
+        parser = CommandParser()
+
+        command = parser.parse("add def: myword")
+
+        self.assertIsInstance(command, AddDefCommand)
+        self.assertEqual(command.object, "myword")
+
+    def test_interpretInput_new_createsCommand_newBare(self):
+        parser = CommandParser()
+
+        command = parser.parse("add: myword")
+
+        self.assertIsInstance(command, NewBareCommand)
+        self.assertEqual(command.root_word, "myword")
+
+    def test_interpretInput_addIdiom_createsCommand_addIdiom(self):
+        parser = CommandParser()
+
+        command = parser.parse("add idiom: myword")
+
+        self.assertIsInstance(command, AddIdiomsCommand)
+        self.assertEqual(command.object, "myword")
+
+    def test_interpretInput_addCateg_createsCommand_addCateg(self):
+        parser = CommandParser()
+
+        command = parser.parse("add categ: new-categ-item")
+
+        self.assertIsInstance(command, AddCategCommand)
+        self.assertEqual(command.object, "new-categ-item")
+
+    def test_interpretInput_addSimilar_createsCommand_addSimilar(self):
+        parser = CommandParser()
+
+        command = parser.parse("add similar: add-similar")
+
+        self.assertIsInstance(command, AddSimilarCommand)
+        self.assertEqual(command.object, "add-similar")
+
+    def test_interpretInput_addApplies_createsCommand_addAppliesTo(self):
+        parser = CommandParser()
+
+        command = parser.parse("add applies: add-applies")
+
+        self.assertIsInstance(command, AddAppliesCommand)
+        self.assertEqual(command.object, "add-applies")
+
+    def test_interpretInput_showCateg_createsCommand_showCateg(self):
+        parser = CommandParser()
+
+        command = parser.parse("show categ:")
+
+        self.assertIsInstance(command, ShowCategCommand)
+
+    def test_interpretInput_showSimilar_createsCommand_showSimilar(self):
+        parser = CommandParser()
+
+        command = parser.parse("show similar:")
+
+        self.assertIsInstance(command, ShowSimilarCommand)
+
+    def test_interpretInput_showApplies_createsCommand_showAppliesTo(self):
+        parser = CommandParser()
+
+        command = parser.parse("show applies:")
+
+        self.assertIsInstance(command, ShowAppliesCommand)
+
+    def test_interpretInput_help_createsCommand_help(self):
+        parser = CommandParser()
+
+        command = parser.parse("help:")
+
+        self.assertIsInstance(command, HelpCommand)
+
+    def test_interpretInput_searchWord_createsCommand_searchWord(self):
+        parser = CommandParser()
+
+        with patch.object(SearchMethodStrategy, "pick_method_for"):
+            command = parser.parse("search: myword")
+
+        self.assertIsInstance(command, SearchDefinitionCommand)
+        self.assertEqual(command.object, "myword")
+
+    def test_interpretInput_usageWord_createsCommand_usage(self):
+        parser = CommandParser()
+
+        with patch.object(SearchMethodStrategy, "pick_method_for"):
+            command = parser.parse("usage: myword")
+
+        self.assertIsInstance(command, UsageCommand)
+        self.assertEqual(command.object, "myword")
+
+    def test_interpretInput_list_createsCommand_list(self):
+        parser = CommandParser()
+
+        command = parser.parse("list:")
+
+        self.assertIsInstance(command, ListCommand)
+
+    def test_interpretInput_listWord_createsCommand_listWithWord(self):
+        parser = CommandParser()
+
+        command = parser.parse("list: myword")
+
+        self.assertIsInstance(command, ListCommand)
+        self.assertEqual(command.object, "myword")
+
+    def test_interpretInput_vimWord_createsCommand_Vim(self):
+        parser = CommandParser()
+
+        command = parser.parse("vim: myword")
+
+        self.assertIsInstance(command, VimCommand)
+        self.assertEqual(command.object, "myword")
+
 
 if __name__ == "__main__":
     unittest.main()
