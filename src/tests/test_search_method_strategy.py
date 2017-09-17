@@ -3,17 +3,16 @@ import unittest
 from vocabulary.search_method_strategy import SearchMethodStrategy
 from vocabulary.search_as_expression import SearchAsExpression
 from vocabulary.search_as_regex import SearchAsRegex
-from vocabulary.search_by_wordforms import SearchByWordForms
 from vocabulary.search_in import SearchNowhere
 
 
 class SearchMethodStrategyTest(unittest.TestCase):
-    def test_whenHaveSingleWord_pickSearchByWordForms(self):
+    def test_whenHaveSingleWord_pickSearchAsExpression(self):
         picker = SearchMethodStrategy(SearchNowhere())
 
         result = picker.pick_method_for("eat")
 
-        self.assertIsInstance(result, SearchByWordForms)
+        self.assertIsInstance(result, SearchAsExpression)
 
     def test_whenHaveMultipleWords_pickSearchAsExpression(self):
         picker = SearchMethodStrategy(SearchNowhere())
