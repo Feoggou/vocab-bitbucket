@@ -4,10 +4,10 @@ from .groups.def_group import DefGroup
 
 class SearchFilter:
     def __init__(self, value: str):
-        self.value = value
+        self._value = value
 
     def __eq__(self, other):
-        return self.value == other.value and type(self) == type(other)
+        return self._value == other.value and type(self) == type(other)
 
     def do(self, word: Word):
         raise NotImplementedError()
@@ -35,29 +35,29 @@ class GramValueFilter(DefGroupFilter):
 
     def _matches(self, def_group: DefGroup):
         # If searching by "vb" (i.e. vt + vi), then find both vt-s and vi-s
-        if self.value == "vb":
+        if self._value == "vb":
             return def_group.gram_value == "vb" or def_group.gram_value == "vt" or def_group.gram_value == "vi"
 
         # If searching by "vt" or by "vi", find also the generic "vb" (i.e. vt + vi)
         if def_group.gram_value == "vb":
-            return def_group.gram_value == "vb" or self.value == "vt" or self.value == "vi"
+            return def_group.gram_value == "vb" or self._value == "vt" or self._value == "vi"
 
-        return def_group.gram_value == self.value
+        return def_group.gram_value == self._value
 
 
 class CategFilter(DefGroupFilter):
     def __init__(self, value: str):
-        DefGroupFilter.__init__(self, value, lambda def_group: self.value in def_group.categories)
+        DefGroupFilter.__init__(self, value, lambda def_group: self._value in def_group.categories)
 
 
 class AppliesToFilter(DefGroupFilter):
     def __init__(self, value: str):
-        DefGroupFilter.__init__(self, value, lambda def_group: self.value in def_group.applies_to)
+        DefGroupFilter.__init__(self, value, lambda def_group: self._value in def_group.applies_to)
 
 
 class SimilarFilter(DefGroupFilter):
     def __init__(self, value: str):
-        DefGroupFilter.__init__(self, value, lambda def_group: self.value in def_group.similar)
+        DefGroupFilter.__init__(self, value, lambda def_group: self._value in def_group.similar)
 
 
 class UsefulnessFilter(DefGroupFilter):
@@ -65,11 +65,11 @@ class UsefulnessFilter(DefGroupFilter):
         DefGroupFilter.__init__(self, value, self._matches)
 
     def _matches(self, def_group: DefGroup):
-        if self.value == "-1" or self.value == "0":
-            return def_group.usefulness == self.value
+        if self._value == "-1" or self._value == "0":
+            return def_group.usefulness == self._value
 
         # TODO: what if not convertible to int?
-        return int(def_group.usefulness) >= int(self.value)
+        return int(def_group.usefulness) >= int(self._value)
 
 
 class FrequencyFilter(SearchFilter):
@@ -80,10 +80,10 @@ class FrequencyFilter(SearchFilter):
         return self.__dict__ == other.__dict__
 
     def _match(self, frequency: str):
-        if self.value == "-1" or self.value == "0":
-            return frequency == self.value
+        if self._value == "-1" or self._value == "0":
+            return frequency == self._value
 
-        return int(frequency) >= int(self.value)
+        return int(frequency) >= int(self._value)
 
     def do(self, word: Word):
         # TODO: what if not convertible to int?
