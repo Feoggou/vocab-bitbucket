@@ -21,7 +21,7 @@ class AddCommandTest(unittest.TestCase):
 
         mock_get_words.assert_called_once()
         mock_exec.assert_called_once()
-        self.assertEqual(type(cmd_add.impl), WordDefCreator)
+        self.assertEqual(type(cmd_add._impl), WordDefCreator)
 
     def test_addDef_whenWordExists_useWordUpdater(self):
         word_name = "a"
@@ -35,7 +35,7 @@ class AddCommandTest(unittest.TestCase):
 
         mock_get_words.assert_called_once()
         mock_exec.assert_called_once()
-        self.assertEqual(type(cmd_add.impl), WordDefUpdater)
+        self.assertEqual(type(cmd_add._impl), WordDefUpdater)
 
     def test_addIdiom_whenWordDoesNotExist_useWordCreator(self):
         word_name = "a"
@@ -49,7 +49,7 @@ class AddCommandTest(unittest.TestCase):
 
         mock_get_words.assert_called_once()
         mock_exec.assert_called_once()
-        self.assertEqual(type(cmd_add.impl), WordIdiomCreator)
+        self.assertEqual(type(cmd_add._impl), WordIdiomCreator)
 
     def test_addIdiom_whenWordExists_useWordUpdater(self):
         word_name = "a"
@@ -63,7 +63,7 @@ class AddCommandTest(unittest.TestCase):
 
         mock_get_words.assert_called_once()
         mock_exec.assert_called_once()
-        self.assertEqual(type(cmd_add.impl), WordIdiomsUpdater)
+        self.assertEqual(type(cmd_add._impl), WordIdiomsUpdater)
 
 
 if __name__ == "__main__":

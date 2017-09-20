@@ -8,20 +8,20 @@ from .. import utilities
 class AddIdiomsCommand(Command):
     def __init__(self, obj: str, opts: dict=None):
         Command.__init__(self, obj, opts)
-        self.impl = None
+        self._impl = None
 
     def _initialize(self, obj):
         all_words = utilities.get_vocab_words()
         if self.object in all_words:
-            self.impl = WordIdiomsUpdater(obj)
+            self._impl = WordIdiomsUpdater(obj)
         else:
-            self.impl = WordIdiomCreator(obj)
+            self._impl = WordIdiomCreator(obj)
 
     def _execute(self):
-        self.impl.execute()
+        self._impl.execute()
 
     def execute(self):
-        if self.impl is None:
+        if self._impl is None:
             self._initialize(self.object)
 
         self._execute()
