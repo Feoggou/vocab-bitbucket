@@ -11,7 +11,7 @@ from . import utilities
 class Search:
     def __init__(self, word: str, filters: list, search_method: SearchMethod=NoSearchMethod):
         # TODO: word or expression
-        self.word = word
+        self._word = word
         self._filters = filters
         self._search_method = search_method
 
