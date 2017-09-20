@@ -7,7 +7,7 @@ from .json_extractor import JsonExtractor
 
 
 class WordSaver:
-    def extract_json(self, word: Word) -> dict:
+    def _extract_json(self, word: Word) -> dict:
         extractor = JsonExtractor(word)
 
         extractor.extract_info()
@@ -17,7 +17,7 @@ class WordSaver:
 
         return extractor.fetch_result()
 
-    def save_file(self, word_name, json_object: dict):
+    def _save_file(self, word_name, json_object: dict):
         file_name = word_name + ".word"
         full_name = os.path.join(config.OUTPUT_JSON_DIR, file_name)
 
@@ -25,5 +25,5 @@ class WordSaver:
             json.dump(json_object, f, indent=4, sort_keys=True, ensure_ascii=False)
 
     def save(self, word: Word):
-        json_object = self.extract_json(word)
-        self.save_file(word.word_name, json_object)
+        json_object = self._extract_json(word)
+        self._save_file(word.word_name, json_object)

@@ -14,9 +14,9 @@ class WordSaverTest(unittest.TestCase):
 
         json_object = "<dummy>"
 
-        with patch.object(WordSaver, "extract_json") as mock_extract:
+        with patch.object(WordSaver, "_extract_json") as mock_extract:
             mock_extract.return_value = json_object
-            with patch.object(WordSaver, "save_file") as mock_save_file:
+            with patch.object(WordSaver, "_save_file") as mock_save_file:
                 word_saver.save(word)
 
         mock_extract.assert_called_once_with(word)
@@ -43,7 +43,7 @@ class WordSaverTest(unittest.TestCase):
                         with patch.object(JsonExtractor, "fetch_result") as mock_result:
                             mock_result.return_value = expected_json_object
 
-                            json_object = word_saver.extract_json(word)
+                            json_object = word_saver._extract_json(word)
 
         mock_info.assert_called_once()
         mock_forms.assert_called_once()
