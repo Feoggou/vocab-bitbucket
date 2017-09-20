@@ -5,11 +5,11 @@ from .word import Word
 
 class WordDisplayer:
     def __init__(self, word: Word):
-        self.word_name = word.word_name
-        self.word_info = word.word_info
-        self.word_forms = word.word_forms
-        self.def_groups = word.def_groups
-        self.idiom_groups = word.idiom_groups
+        self._word_name = word.word_name
+        self._word_info = word.word_info
+        self._word_forms = word.word_forms
+        self._def_groups = word.def_groups
+        self._idiom_groups = word.idiom_groups
 
     @staticmethod
     def makestr(value):
@@ -59,20 +59,20 @@ class WordDisplayer:
 
     def __call__(self):
         print("\n")
-        self.output_colored(self.word_name, config.COLOR_BOLDBLACK)
+        self.output_colored(self._word_name, config.COLOR_BOLDBLACK)
 
-        self.output_if_not_none("[origin = ", self.word_info.origin, "]")
+        self.output_if_not_none("[origin = ", self._word_info.origin, "]")
 
-        print("[frequency = " + self.makestr(self.word_info.frequency) + "/5]\n")
+        print("[frequency = " + self.makestr(self._word_info.frequency) + "/5]\n")
 
         # DEF_GROUPS here
-        if self.def_groups is not None:
-            for group in self.def_groups:
+        if self._def_groups is not None:
+            for group in self._def_groups:
                 self.print_def_group(group)
 
         # IDIOM_GROUPS here
-        if self.idiom_groups is not None:
+        if self._idiom_groups is not None:
             self.output_colored("Idioms", config.COLOR_BOLDBLACK)
 
-            for group in self.idiom_groups:
+            for group in self._idiom_groups:
                 self.print_idiom_group(group)
