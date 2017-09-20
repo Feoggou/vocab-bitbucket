@@ -3,11 +3,11 @@ SLOWED DOWN
 I am being slowed down in introducing new items, because of this:
 1. I must cancel addition of definitions because I don't have category, similar, etc.
 2. I'm spending too much time on the "similar" part.
-3. I'm spending too much time on checking all possible word forms
+[3. I'm spending too much time on checking all possible word forms]
 
 I'm lacking the following needed features:
 1. Can't copy words (used for definition files of derived forms)
-2. I must check the derived forms in the words list.
+[2. I must check the derived forms in the words list.]
 
 I think I should change / add the following features:
 1. Split "category" in "context" and "keywords"
@@ -17,4 +17,4 @@ I think I should change / add the following features:
 5. Search by gram value should also take into account the derived forms.
 
 Should drop features:
-1. Search by word forms. I mean, is this REALLY needed?
+[1. Search by word forms. I mean, is this REALLY needed?]
