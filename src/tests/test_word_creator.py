@@ -17,10 +17,10 @@ class WordCreatorTest(unittest.TestCase):
         expected_word = Word(name=word_name, word_info="word_info", word_forms="word_forms",
                              def_groups=["def_group"], idiom_groups=["idiom_group"])
 
-        with patch.object(WordCreator, "read_details", autospec=True) as mock_read:
+        with patch.object(WordCreator, "_read_details", autospec=True) as mock_read:
             mock_read.return_value = expected_word
 
-            with patch.object(WordCreator, "save_json", new_callable=DeepCopyMock) as mock_save:
+            with patch.object(WordCreator, "_save_json", new_callable=DeepCopyMock) as mock_save:
                 result = newCmd.execute()
 
         mock_read.assert_called_once()
@@ -32,9 +32,9 @@ class WordCreatorTest(unittest.TestCase):
         expected_root_word = "<dummy>"
         newCmd = WordCreator(expected_root_word)
 
-        with patch.object(WordCreator, "_read_details"):
+        with patch.object(WordCreator, "_read_specific_details"):
             with patch.object(StructureReader, "read"):
-                word = newCmd.read_details()
+                word = newCmd._read_details()
 
         self.assertEqual(word.word_name, expected_root_word)
 

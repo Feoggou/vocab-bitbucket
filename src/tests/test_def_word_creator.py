@@ -23,7 +23,7 @@ class WordDefCreatorTest(unittest.TestCase):
                 expected_word.def_groups[0], expected_word.word_info, expected_word.word_forms
             ]
 
-            word = cmd_new.read_details()
+            word = cmd_new._read_details()
 
         self.assertEqual(word.word_info, expected_word.word_info)
         self.assertEqual(word.def_groups, expected_word.def_groups)
