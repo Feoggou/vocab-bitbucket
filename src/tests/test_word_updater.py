@@ -16,7 +16,7 @@ class WordUpdaterTest(unittest.TestCase):
         with patch.object(StructureReader, "read", autospec=True) as mock_read:
             mock_read.return_value = expected_read
 
-            result = updater.create_group()
+            result = updater._create_group()
 
         mock_read.assert_called_once()
         self.assertEqual(result, expected_read)
@@ -29,7 +29,7 @@ class WordUpdaterTest(unittest.TestCase):
         with patch.object(WordLoader, "load") as mock_load:
             mock_load.return_value = word
 
-            result = updater.load_word()
+            result = updater._load_word()
 
         mock_load.assert_called_once_with(word_name)
         self.assertEqual(result, word)
@@ -40,7 +40,7 @@ class WordUpdaterTest(unittest.TestCase):
         word = Word(word_name)
 
         with patch.object(WordSaver, "save", autospec=True) as mock_save:
-            updater.save_word(word)
+            updater._save_word(word)
 
         mock_save.assert_called_once_with(ANY, word)
 

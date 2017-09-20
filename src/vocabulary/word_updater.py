@@ -8,41 +8,41 @@ from .reader.structure_reader import StructureReader
 
 
 class WordUpdater:
-    def __init__(self, root_word):
-        self.root_word = root_word
+    def __init__(self, name):
+        self._word_name = name
 
-    def create_group(self):
+    def _create_group(self):
         raise NotImplementedError()
 
-    def load_word(self) -> Word:
-        return WordLoader().load(self.root_word)
+    def _load_word(self) -> Word:
+        return WordLoader().load(self._word_name)
 
-    def save_word(self, word: Word):
+    def _save_word(self, word: Word):
         WordSaver().save(word)
 
-    def update_word(self, word: Word, group):
+    def _update_word(self, word: Word, group):
         raise NotImplementedError()
 
     def execute(self):
-        word = self.load_word()
-        group = self.create_group()
+        word = self._load_word()
+        group = self._create_group()
 
-        self.update_word(word, group)
-        self.save_word(word)
+        self._update_word(word, group)
+        self._save_word(word)
 
         return word
 
 
 class WordDefUpdater(WordUpdater):
-    def __init__(self, root_word):
-        WordUpdater.__init__(self, root_word)
+    def __init__(self, name):
+        WordUpdater.__init__(self, name)
 
-    def create_group(self) -> DefGroup:
+    def _create_group(self) -> DefGroup:
         print("Adding Definition group...")
 
         return StructureReader(DefGroup).read()
 
-    def update_word(self, word: Word, group):
+    def _update_word(self, word: Word, group):
         if word.def_groups is None:
             word.def_groups = [group]
         else:
@@ -50,15 +50,15 @@ class WordDefUpdater(WordUpdater):
 
 
 class WordIdiomsUpdater(WordUpdater):
-    def __init__(self, root_word):
-        WordUpdater.__init__(self, root_word)
+    def __init__(self, name):
+        WordUpdater.__init__(self, name)
 
-    def create_group(self) -> IdiomGroup:
+    def _create_group(self) -> IdiomGroup:
         print("Adding Idiom group...")
 
         return StructureReader(IdiomGroup).read()
 
-    def update_word(self, word: Word, group):
+    def _update_word(self, word: Word, group):
         if word.idiom_groups is None:
             word.idiom_groups = [group]
         else:

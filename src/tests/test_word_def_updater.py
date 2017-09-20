@@ -10,11 +10,11 @@ class WordDefUpdaterTest(unittest.TestCase):
     def setUp(self):
         self.my_def_group = "<my_def_group>"
 
-        self.patcher_create_group = patch.object(WordDefUpdater, "create_group", autospec=True)
+        self.patcher_create_group = patch.object(WordDefUpdater, "_create_group", autospec=True)
         self.mock_create_group = self.patcher_create_group.start()
         self.mock_create_group.return_value = self.my_def_group
 
-        self.patcher_save_word = patch.object(WordDefUpdater, "save_word", autospec=True)
+        self.patcher_save_word = patch.object(WordDefUpdater, "_save_word", autospec=True)
         self.mock_save_word = self.patcher_save_word.start()
 
         self.word_name = "myword"
@@ -33,7 +33,7 @@ class WordDefUpdaterTest(unittest.TestCase):
         old_word = Word(self.word_name)
         new_word = Word(self.word_name, def_groups=[self.my_def_group])
 
-        with patch.object(WordDefUpdater, "load_word", autospec=True) as mock_load:
+        with patch.object(WordDefUpdater, "_load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
 
             self.add_cmd.execute()
@@ -46,7 +46,7 @@ class WordDefUpdaterTest(unittest.TestCase):
         old_word = Word(self.word_name, def_groups=["dummy_defgroup"])
         new_word = Word(self.word_name, def_groups=["dummy_defgroup", self.my_def_group])
 
-        with patch.object(WordDefUpdater, "load_word", autospec=True) as mock_load:
+        with patch.object(WordDefUpdater, "_load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
 
             self.add_cmd.execute()
@@ -57,7 +57,7 @@ class WordDefUpdaterTest(unittest.TestCase):
         old_word = Word(self.word_name)
         new_word = Word(self.word_name, def_groups=[self.my_def_group])
 
-        with patch.object(WordDefUpdater, "load_word", autospec=True) as mock_load:
+        with patch.object(WordDefUpdater, "_load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
 
             result = self.add_cmd.execute()

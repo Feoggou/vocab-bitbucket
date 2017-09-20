@@ -10,11 +10,11 @@ class WordIdiomsUpdaterTest(unittest.TestCase):
     def setUp(self):
         self.my_idiom_group = "<my_idioms_group>"
 
-        self.patcher_create_group = patch.object(WordIdiomsUpdater, "create_group", autospec=True)
+        self.patcher_create_group = patch.object(WordIdiomsUpdater, "_create_group", autospec=True)
         self.mock_create_group = self.patcher_create_group.start()
         self.mock_create_group.return_value = self.my_idiom_group
 
-        self.patcher_save_word = patch.object(WordIdiomsUpdater, "save_word", autospec=True)
+        self.patcher_save_word = patch.object(WordIdiomsUpdater, "_save_word", autospec=True)
         self.mock_save_word = self.patcher_save_word.start()
 
         self.word_name = "myword"
@@ -28,7 +28,7 @@ class WordIdiomsUpdaterTest(unittest.TestCase):
         old_word = Word(self.word_name)
         new_word = Word(self.word_name, idiom_groups=[self.my_idiom_group])
 
-        with patch.object(WordIdiomsUpdater, "load_word", autospec=True) as mock_load:
+        with patch.object(WordIdiomsUpdater, "_load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
 
             self.add_cmd.execute()
@@ -41,7 +41,7 @@ class WordIdiomsUpdaterTest(unittest.TestCase):
         old_word = Word(self.word_name, idiom_groups=["dummy_group"])
         new_word = Word(self.word_name, idiom_groups=["dummy_group", self.my_idiom_group])
 
-        with patch.object(WordIdiomsUpdater, "load_word", autospec=True) as mock_load:
+        with patch.object(WordIdiomsUpdater, "_load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
 
             self.add_cmd.execute()
@@ -52,7 +52,7 @@ class WordIdiomsUpdaterTest(unittest.TestCase):
         old_word = Word(self.word_name)
         new_word = Word(self.word_name, idiom_groups=[self.my_idiom_group])
 
-        with patch.object(WordIdiomsUpdater, "load_word", autospec=True) as mock_load:
+        with patch.object(WordIdiomsUpdater, "_load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
 
             result = self.add_cmd.execute()
