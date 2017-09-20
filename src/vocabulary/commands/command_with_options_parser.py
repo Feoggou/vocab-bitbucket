@@ -5,7 +5,7 @@ from ..errors import *
 
 class CommandWithOptionsParser:
     def __init__(self, line: str):
-        self.line = line
+        self._line = line
         self._options = None
         self._command = None
 
@@ -14,10 +14,10 @@ class CommandWithOptionsParser:
         return "=" in item
 
     def _parse_command(self):
-        if not self._have_option_in(self.line):
-            return self.line
+        if not self._have_option_in(self._line):
+            return self._line
 
-        items = self.line.split(" ")
+        items = self._line.split(" ")
         cmd = ""
 
         for item in items:
@@ -29,7 +29,7 @@ class CommandWithOptionsParser:
         return cmd
 
     @staticmethod
-    def index_of_next_option(text: str):
+    def _index_of_next_option(text: str):
         m = re.search(r'[ "]', text)
         assert m is not None
 
@@ -47,7 +47,7 @@ class CommandWithOptionsParser:
         return ending_quotes + 1
 
     @staticmethod
-    def next_option(options_text: str):
+    def _next_option(options_text: str):
         text = options_text
 
         while len(text):
@@ -55,7 +55,7 @@ class CommandWithOptionsParser:
                 yield text
                 return
             else:
-                idx = CommandWithOptionsParser.index_of_next_option(text)
+                idx = CommandWithOptionsParser._index_of_next_option(text)
                 yield text[:idx]
                 text = text[idx+1:]
 
@@ -67,7 +67,7 @@ class CommandWithOptionsParser:
 
         opts = {}
 
-        for option in self.next_option(options_text):
+        for option in self._next_option(options_text):
             pair = option.split("=")
             key = pair[0]
             value = pair[1]
@@ -94,7 +94,7 @@ class CommandWithOptionsParser:
         self._options = self._parse_options(options_text)
 
     def _line_without_command_name(self):
-        return self.line[len(self._command):]
+        return self._line[len(self._command):]
 
     @property
     def command(self) -> str:
