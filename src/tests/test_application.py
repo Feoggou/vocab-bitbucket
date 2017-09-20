@@ -19,13 +19,13 @@ class ApplicationTest(unittest.TestCase):
             mock_parse.return_value = cmd_object
             with patch.object(Command, "execute", autospec=True) as mock_execute:
                 mock_execute.return_value = output_text
-                with patch.object(app, "display", autospec=True):
+                with patch.object(app, "_display", autospec=True):
 
                     app.process(input_text)
 
                     mock_parse.assert_called_once_with(input_text)
                     mock_execute.assert_called_once_with(cmd_object)
-                    app.display.assert_called_once_with(output_text)
+                    app._display.assert_called_once_with(output_text)
 
 
 if __name__ == '__main__':

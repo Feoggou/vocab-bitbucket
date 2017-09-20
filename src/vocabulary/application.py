@@ -8,7 +8,7 @@ from .commands.command_parser import CommandParser
 
 class Application:
     @staticmethod
-    def display(result):
+    def _display(result):
         displayer = None
 
         if isinstance(result, Word):
@@ -23,4 +23,4 @@ class Application:
         result = cmd_object.execute()
 
         if result is not None:
-            self.display(result)
+            self._display(result)
