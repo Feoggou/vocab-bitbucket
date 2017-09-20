@@ -1,8 +1,8 @@
 
 
 class Command:
-    def __init__(self, obj: str="", opts: dict=None):
-        self._object = obj
+    def __init__(self, target: str="", opts: dict=None):
+        self._target = target
         self._options = opts
 
     @property
@@ -10,8 +10,8 @@ class Command:
         return self._options
 
     @property
-    def object(self):
-        return self._object
+    def target(self):
+        return self._target
 
     def execute(self):
         raise NotImplementedError()

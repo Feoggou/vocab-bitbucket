@@ -56,13 +56,13 @@ class CommandParser:
             raise BadlyFormattedCommand(msg="Too many colons")
 
         cmd_name = line.get_command_name()
-        obj = line.get_object_name()
+        target = line.get_object_name()
         options = line.get_options()
 
         if cmd_name not in COMMAND_MAP.keys():
             raise CommandNotFoundError(cmd_name)
 
-        # TODO: what if we don't provide an object to a command that requires one, or inverse?
-        cmd = COMMAND_MAP[cmd_name](obj=obj, opts=options)
+        # TODO: what if we don't provide a target to a command that requires one, or inverse?
+        cmd = COMMAND_MAP[cmd_name](target=target, opts=options)
 
         return cmd

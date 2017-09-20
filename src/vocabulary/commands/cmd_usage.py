@@ -4,5 +4,5 @@ from ..search_in import SearchInExamples
 
 
 class UsageCommand(SearchCommand):
-    def __init__(self, obj: str="", opts: dict=None):
-        SearchCommand.__init__(self, obj, opts, SearchInExamples())
+    def __init__(self, target: str="", opts: dict=None):
+        SearchCommand.__init__(self, target, opts, SearchInExamples())

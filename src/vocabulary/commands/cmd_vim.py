@@ -8,15 +8,15 @@ from ..commands.command import Command
 
 
 class VimCommand(Command):
-    def __init__(self, obj: str, opts: dict=None):
-        Command.__init__(self, obj, opts)
+    def __init__(self, target: str, opts: dict=None):
+        Command.__init__(self, target, opts)
 
     def execute(self):
-        file_name = self.object + ".word"
+        file_name = self.target + ".word"
         full_file_name = os.path.join(config.OUTPUT_JSON_DIR, file_name)
 
         if not os.path.exists(full_file_name):
-            raise WordNotFoundError(self.object)
+            raise WordNotFoundError(self.target)
 
         subprocess.run(["vim", full_file_name])
 

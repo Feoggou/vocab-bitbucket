@@ -7,16 +7,16 @@ from ..commands.command import Command
 
 
 class ListCommand(Command):
-    def __init__(self, obj: str="", opts: dict=None):
-        Command.__init__(self, obj, opts)
+    def __init__(self, target: str="", opts: dict=None):
+        Command.__init__(self, target, opts)
 
     def execute(self):
         all_words = [x.replace(".word", "") for x in os.listdir(config.OUTPUT_JSON_DIR) if x.endswith(".word")]
 
         filtered_words = all_words
 
-        if len(self.object):
-            expression = self.object
+        if len(self.target):
+            expression = self.target
             assert expression == expression.strip()
 
             pattern = re.compile(expression)
