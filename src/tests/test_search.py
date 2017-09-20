@@ -38,7 +38,7 @@ class SearchTest(unittest.TestCase):
             mock_enum.return_value = ["file1", "file2", "file3", "file4"]
             with patch.object(WordLoader, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3, word4]
-                with patch.object(Search, "search_in_word") as mock_search_in_word:
+                with patch.object(Search, "_search_in_word") as mock_search_in_word:
                     mock_search_in_word.side_effect = [None, "match_def1", "match_def2", "match_def3", None]
 
                     result = cmd_search.search_files()
@@ -60,7 +60,7 @@ class SearchTest(unittest.TestCase):
             mock_enum.return_value = ["file1", "file2", "file3", "file4"]
             with patch.object(WordLoader, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3, word4]
-                with patch.object(cmd_search, "search_in_word", autospec=True) as mock_search:
+                with patch.object(cmd_search, "_search_in_word", autospec=True) as mock_search:
                     cmd_search.search_files()
 
         mock_enum.assert_called_once()
@@ -77,7 +77,7 @@ class SearchTest(unittest.TestCase):
         with patch.object(DefContentMatcher, "find_matches") as mock_matches:
             mock_matches.return_value = matching_definitions
 
-            result = cmd_search.search_in_word(found_word)
+            result = cmd_search._search_in_word(found_word)
 
         self.assertEqual(result, expected)
 
@@ -86,12 +86,12 @@ class SearchTest(unittest.TestCase):
         found_word = Word("word1", def_groups=["group_matched", "group_unmatched"])
         filtered_word = Word("word1", def_groups=["group_matched"])
 
-        with patch.object(Search, "find_matches") as mock_matches:
+        with patch.object(Search, "_find_matches") as mock_matches:
             mock_matches.return_value = []
-            with patch.object(Search, "apply_filters") as mock_apply_filters:
+            with patch.object(Search, "_apply_filters") as mock_apply_filters:
                 mock_apply_filters.return_value = filtered_word
 
-                cmd_search.search_in_word(found_word)
+                cmd_search._search_in_word(found_word)
 
         mock_apply_filters.assert_called_once_with(found_word)
         mock_matches.assert_called_once_with(filtered_word)
