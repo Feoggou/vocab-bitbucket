@@ -26,4 +26,4 @@ class WordSaver:
 
     def save(self, word: Word):
         json_object = self.extract_json(word)
-        self.save_file(word.root_word, json_object)
+        self.save_file(word.word_name, json_object)

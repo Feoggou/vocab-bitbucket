@@ -14,7 +14,7 @@ class WordCreatorTest(unittest.TestCase):
         word_name = "<dummy_word>"
         newCmd = WordCreator(word_name)
 
-        expected_word = Word(root_word=word_name, word_info="word_info", word_forms="word_forms",
+        expected_word = Word(name=word_name, word_info="word_info", word_forms="word_forms",
                              def_groups=["def_group"], idiom_groups=["idiom_group"])
 
         with patch.object(WordCreator, "read_details", autospec=True) as mock_read:
@@ -36,7 +36,7 @@ class WordCreatorTest(unittest.TestCase):
             with patch.object(StructureReader, "read"):
                 word = newCmd.read_details()
 
-        self.assertEqual(word.root_word, expected_root_word)
+        self.assertEqual(word.word_name, expected_root_word)
 
 
 if __name__ == '__main__':

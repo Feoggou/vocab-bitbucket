@@ -3,9 +3,9 @@ from .groups.word_forms import WordForms
 
 
 class Word:
-    def __init__(self, root_word, word_info: WordInfo=None, word_forms: WordForms=None,
+    def __init__(self, name: str, word_info: WordInfo=None, word_forms: WordForms=None,
                  def_groups: list=None, idiom_groups: list=None):
-        self.root_word = root_word
+        self._word_name = name
         self.word_info = word_info
         self.word_forms = word_forms
         self.def_groups = def_groups
@@ -16,3 +16,7 @@ class Word:
 
     def __str__(self):
         return str(self.__dict__)
+
+    @property
+    def word_name(self):
+        return self._word_name

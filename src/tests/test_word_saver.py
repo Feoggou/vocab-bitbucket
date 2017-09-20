@@ -10,7 +10,7 @@ class WordSaverTest(unittest.TestCase):
     def test_save_extractsJsons_savesFile(self):
         word_saver = WordSaver()
         word_name = "myword"
-        word = Word(root_word=word_name)
+        word = Word(name=word_name)
 
         json_object = "<dummy>"
 
@@ -24,7 +24,7 @@ class WordSaverTest(unittest.TestCase):
 
     def test_extract_json(self):
         word_saver = WordSaver()
-        word = Word(root_word="myword")
+        word = Word(name="myword")
 
         expected_json_object = "<dummy_json_object>"
 

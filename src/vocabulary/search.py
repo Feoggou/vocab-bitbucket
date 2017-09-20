@@ -37,7 +37,7 @@ class Search:
         if matches is None:
             return None
 
-        new_item = FoundInWord(found_word.root_word, matches)
+        new_item = FoundInWord(found_word.word_name, matches)
         return new_item
 
     def search_files(self) -> SearchResult:

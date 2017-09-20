@@ -72,7 +72,7 @@ class SearchTest(unittest.TestCase):
         found_word = Word("word1")
 
         matching_definitions = ["dummy_def1", "dummy_def2"]
-        expected = FoundInWord(found_word.root_word, matching_definitions)
+        expected = FoundInWord(found_word.word_name, matching_definitions)
 
         with patch.object(DefContentMatcher, "find_matches") as mock_matches:
             mock_matches.return_value = matching_definitions

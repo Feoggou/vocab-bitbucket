@@ -5,7 +5,7 @@ from .word import Word
 
 class WordDisplayer:
     def __init__(self, word: Word):
-        self.word_name = word.root_word
+        self.word_name = word.word_name
         self.word_info = word.word_info
         self.word_forms = word.word_forms
         self.def_groups = word.def_groups

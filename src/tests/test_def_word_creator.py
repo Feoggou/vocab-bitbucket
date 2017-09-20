@@ -16,7 +16,7 @@ class WordDefCreatorTest(unittest.TestCase):
         root_word = "<dummy>"
         cmd_new = WordDefCreator(root_word)
 
-        expected_word = Word(root_word=root_word, word_info=WordInfo(), word_forms=WordForms(), def_groups=[DefGroup()])
+        expected_word = Word(name=root_word, word_info=WordInfo(), word_forms=WordForms(), def_groups=[DefGroup()])
 
         with patch.object(StructureReader, "read", autospec=True) as mock_word_reader:
             mock_word_reader.side_effect = [

@@ -15,7 +15,7 @@ class WordLoaderTest(unittest.TestCase):
         word_name = "myword"
         loaded_json = {"root_word": word_name, "def_groups": ["<def_group>"]}
 
-        expected_word = Word(root_word=word_name, def_groups=["<def_group>"])
+        expected_word = Word(name=word_name, def_groups=["<def_group>"])
         word_loader = WordLoader()
 
         with patch.object(word_loader, "read_file", autospec=True) as mock_read:
@@ -35,7 +35,7 @@ class WordLoaderTest(unittest.TestCase):
         json_object = {"dummy": "object"}
         word_name = "myword"
 
-        expected_word = Word(root_word=word_name, word_info=WordInfo(origin="<origin>", frequency=3),
+        expected_word = Word(name=word_name, word_info=WordInfo(origin="<origin>", frequency=3),
                              word_forms="<word_forms", def_groups=["<def_group>"], idiom_groups=["<idiom_group>"])
 
         with patch.object(WordBuilder, "build_info", autospec=True) as mock_build_info:

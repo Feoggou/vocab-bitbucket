@@ -5,7 +5,7 @@ from .word import Word
 
 class JsonExtractor:
     def __init__(self, word: Word):
-        self._json_object = {"root_word": word.root_word}
+        self._json_object = {"root_word": word.word_name}
         self._word = word
 
     def extract_info(self):
