@@ -14,7 +14,7 @@ I think I should change / add the following features:
 2. Merge the current "category" (in the future, "keywords") with "similar" - we need a tree structure for this.
 3. Display keywords, context, etc. for all definitions.
 4. Rename keyword / context / applies-to name.
-5. Search by gram value should also take into account the derived forms.
+[5. Search by gram value should also take into account the derived forms.]
 
 Should drop features:
 [1. Search by word forms. I mean, is this REALLY needed?]
