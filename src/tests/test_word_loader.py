@@ -18,9 +18,9 @@ class WordLoaderTest(unittest.TestCase):
         expected_word = Word(name=word_name, def_groups=["<def_group>"])
         word_loader = WordLoader()
 
-        with patch.object(word_loader, "read_file", autospec=True) as mock_read:
+        with patch.object(word_loader, "_read_file", autospec=True) as mock_read:
             mock_read.return_value = loaded_json
-            with patch.object(word_loader, "build", autospec=True) as mock_build:
+            with patch.object(word_loader, "_build", autospec=True) as mock_build:
                 mock_build.return_value = expected_word
 
                 word = word_loader.load(word_name)
@@ -50,7 +50,7 @@ class WordLoaderTest(unittest.TestCase):
                     with patch.object(WordBuilder, "build_idiom_groups", autospec=True) as mock_build_idioms:
                         mock_build_idioms.return_value = ["<idiom_group>"]
 
-                        word = word_loader.build(word_name, json_object)
+                        word = word_loader._build(word_name, json_object)
 
         mock_build_info.assert_called_once_with(ANY, json_object)
         mock_build_forms.assert_called_once_with(ANY, json_object)

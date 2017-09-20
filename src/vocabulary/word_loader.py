@@ -8,7 +8,7 @@ from .word import Word
 
 class WordLoader:
 
-    def read_file(self, word_name: str):
+    def _read_file(self, word_name: str):
         file_name = word_name + ".word"
         file_path = os.path.join(config.OUTPUT_JSON_DIR, file_name)
 
@@ -17,7 +17,7 @@ class WordLoader:
 
         return json_obj
 
-    def build(self, word_name: str, json_object: dict) -> Word:
+    def _build(self, word_name: str, json_object: dict) -> Word:
         word = Word(word_name)
         word_builder = WordBuilder()
 
@@ -29,7 +29,7 @@ class WordLoader:
         return word
 
     def load(self, word_name: str) -> Word:
-        json_object = self.read_file(word_name)
-        word = self.build(word_name, json_object)
+        json_object = self._read_file(word_name)
+        word = self._build(word_name, json_object)
 
         return word
