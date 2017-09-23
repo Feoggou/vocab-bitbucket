@@ -6,7 +6,7 @@ from vocabulary.word_creator import WordDefCreator
 from vocabulary.reader.structure_reader import StructureReader
 from vocabulary.groups.word_info import WordInfo
 from vocabulary.groups.def_group import DefGroup
-from vocabulary.groups.word_forms import WordForms
+from vocabulary.groups.derived_forms import DerivedForms
 from vocabulary.word import Word
 
 
@@ -16,7 +16,7 @@ class WordDefCreatorTest(unittest.TestCase):
         root_word = "<dummy>"
         cmd_new = WordDefCreator(root_word)
 
-        expected_word = Word(name=root_word, word_info=WordInfo(), word_forms=WordForms(), def_groups=[DefGroup()])
+        expected_word = Word(name=root_word, word_info=WordInfo(), word_forms=DerivedForms(), def_groups=[DefGroup()])
 
         with patch.object(StructureReader, "read", autospec=True) as mock_word_reader:
             mock_word_reader.side_effect = [

@@ -3,10 +3,10 @@ from unittest.mock import patch
 
 from vocabulary.reader.structure_reader import StructureReader
 from vocabulary.reader.line_list_reader import LineListReader
-from vocabulary.groups.word_forms import WordForms
+from vocabulary.groups.derived_forms import DerivedForms
 
 
-class WordFormsReaderTest(unittest.TestCase):
+class DerivedFormsReaderTest(unittest.TestCase):
 
     @patch.object(LineListReader, "read", autospec=True)
     def test_readAttribute_defGroup(self, mock_list):
@@ -15,9 +15,9 @@ class WordFormsReaderTest(unittest.TestCase):
             ["boo"]
         ]
 
-        reader = StructureReader(WordForms, "Word Forms")
-        expected_word_forms = WordForms(noun=["eater"], adj=["eatable"], verb=["eat", "eats", "eating", "ate", "eaten"],
-                                        adv=["<dummy>"], others=["boo"])
+        reader = StructureReader(DerivedForms, "Word Forms")
+        expected_word_forms = DerivedForms(noun=["eater"], adj=["eatable"], verb=["eat", "eats", "eating", "ate", "eaten"],
+                                           adv=["<dummy>"], others=["boo"])
 
         with patch.object(StructureReader, "print_msg"):
             group = reader.read()

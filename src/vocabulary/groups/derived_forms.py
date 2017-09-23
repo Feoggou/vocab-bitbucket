@@ -2,7 +2,7 @@ from ..reader.line_list_reader import LineListReader
 from ..groups.readable import Readable
 
 
-class WordForms(Readable):
+class DerivedForms(Readable):
     def __init__(self, **kwargs):
         Readable.__init__(self)
         self.noun = self.init_data_member(kwargs, "noun", [])

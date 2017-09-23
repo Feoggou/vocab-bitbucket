@@ -1,6 +1,6 @@
 from .reader.structure_reader import StructureReader
 from .groups.word_info import WordInfo
-from .groups.word_forms import WordForms
+from .groups.derived_forms import DerivedForms
 from .word_saver import WordSaver
 from .groups.def_group import DefGroup
 from .groups.idiom_group import IdiomGroup
@@ -23,7 +23,7 @@ class WordCreator:
         word.word_info = StructureReader(WordInfo).read()
 
         print("Word Forms...")
-        word.word_forms = StructureReader(WordForms).read()
+        word.word_forms = StructureReader(DerivedForms).read()
 
         return word
 

@@ -1,5 +1,5 @@
 from ..groups.word_info import WordInfo
-from ..groups.word_forms import WordForms
+from ..groups.derived_forms import DerivedForms
 from ..groups.def_group import DefGroup
 from ..groups.idiom_group import IdiomGroup
 
@@ -12,7 +12,7 @@ class WordBuilder:
 
     def build_forms(self, json_object: dict):
         json_forms = json_object["word_forms"]
-        word_forms = WordForms(**json_forms)
+        word_forms = DerivedForms(**json_forms)
         return word_forms
 
     def build_def_groups(self, json_object: dict):

@@ -1,9 +1,9 @@
 from .groups.word_info import WordInfo
-from .groups.word_forms import WordForms
+from .groups.derived_forms import DerivedForms
 
 
 class Word:
-    def __init__(self, name: str, word_info: WordInfo=None, word_forms: WordForms=None,
+    def __init__(self, name: str, word_info: WordInfo=None, word_forms: DerivedForms=None,
                  def_groups: list=None, idiom_groups: list=None):
         self._word_name = name
         self.word_info = word_info

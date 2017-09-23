@@ -4,7 +4,7 @@ from unittest.mock import patch
 from vocabulary.word_creator import WordIdiomCreator
 from vocabulary.reader.structure_reader import StructureReader
 from vocabulary.groups.word_info import WordInfo
-from vocabulary.groups.word_forms import WordForms
+from vocabulary.groups.derived_forms import DerivedForms
 from vocabulary.groups.idiom_group import IdiomGroup
 from vocabulary.word import Word
 
@@ -15,7 +15,7 @@ class WordIdiomCreatorTest(unittest.TestCase):
         root_word = "<dummy"
         cmd_new = WordIdiomCreator(root_word)
 
-        expected_word = Word(name=root_word, word_info=WordInfo(), word_forms=WordForms(),
+        expected_word = Word(name=root_word, word_info=WordInfo(), word_forms=DerivedForms(),
                              idiom_groups=[IdiomGroup()])
 
         with patch.object(StructureReader, "read", autospec=True) as mock_word_reader:
