@@ -22,7 +22,7 @@ class WordLoader:
         word_builder = WordBuilder()
 
         word.word_info = word_builder.build_info(json_object)
-        word.word_forms = word_builder.build_forms(json_object)
+        word.derived_forms = word_builder.build_forms(json_object)
         word.def_groups = word_builder.build_def_groups(json_object)
         word.idiom_groups = word_builder.build_idiom_groups(json_object)
 

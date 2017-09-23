@@ -13,7 +13,7 @@ class JsonExtractor:
 
     def extract_forms(self):
         # TODO: try "{}.update"
-        self._json_object["word_forms"] = copy.deepcopy(self._word.word_forms.__dict__)
+        self._json_object["derived_forms"] = copy.deepcopy(self._word.derived_forms.__dict__)
 
     def extract_def_groups(self):
         if self._word.def_groups is not None:

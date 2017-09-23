@@ -3,6 +3,9 @@ from unittest.mock import patch
 
 from vocabulary.word_creator import WordCreator
 from vocabulary.word import Word
+
+from vocabulary.groups.word_info import WordInfo
+from vocabulary.groups.derived_forms import DerivedForms
 from vocabulary.reader.structure_reader import StructureReader
 
 from tests.deep_copy_mock import DeepCopyMock
@@ -14,7 +17,7 @@ class WordCreatorTest(unittest.TestCase):
         word_name = "<dummy_word>"
         newCmd = WordCreator(word_name)
 
-        expected_word = Word(name=word_name, word_info="word_info", word_forms="word_forms",
+        expected_word = Word(name=word_name, word_info=WordInfo(), derived_forms=DerivedForms(),
                              def_groups=["def_group"], idiom_groups=["idiom_group"])
 
         with patch.object(WordCreator, "_read_details", autospec=True) as mock_read:

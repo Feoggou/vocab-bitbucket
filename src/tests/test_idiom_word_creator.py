@@ -15,18 +15,18 @@ class WordIdiomCreatorTest(unittest.TestCase):
         root_word = "<dummy"
         cmd_new = WordIdiomCreator(root_word)
 
-        expected_word = Word(name=root_word, word_info=WordInfo(), word_forms=DerivedForms(),
+        expected_word = Word(name=root_word, word_info=WordInfo(), derived_forms=DerivedForms(),
                              idiom_groups=[IdiomGroup()])
 
         with patch.object(StructureReader, "read", autospec=True) as mock_word_reader:
             mock_word_reader.side_effect = [
-                expected_word.idiom_groups[0], expected_word.word_info, expected_word.word_forms
+                expected_word.idiom_groups[0], expected_word.word_info, expected_word.derived_forms
             ]
 
             word = cmd_new._read_details()
 
         self.assertEqual(word.word_info, expected_word.word_info)
-        self.assertEqual(word.word_forms, expected_word.word_forms)
+        self.assertEqual(word.derived_forms, expected_word.derived_forms)
         self.assertEqual(word.idiom_groups, expected_word.idiom_groups)
 
 

@@ -4,6 +4,7 @@ from unittest.mock import patch, ANY
 from vocabulary.groups.word_builder import WordBuilder
 from vocabulary.word_loader import WordLoader
 from vocabulary.groups.word_info import WordInfo
+from vocabulary.groups.derived_forms import DerivedForms
 from vocabulary.word import Word
 
 
@@ -36,13 +37,13 @@ class WordLoaderTest(unittest.TestCase):
         word_name = "myword"
 
         expected_word = Word(name=word_name, word_info=WordInfo(origin="<origin>", frequency=3),
-                             word_forms="<word_forms", def_groups=["<def_group>"], idiom_groups=["<idiom_group>"])
+                             derived_forms=DerivedForms(), def_groups=["<def_group>"], idiom_groups=["<idiom_group>"])
 
         with patch.object(WordBuilder, "build_info", autospec=True) as mock_build_info:
             mock_build_info.return_value = WordInfo(origin="<origin>", frequency=3)
 
             with patch.object(WordBuilder, "build_forms", autospec=True) as mock_build_forms:
-                mock_build_forms.return_value = "<word_forms"
+                mock_build_forms.return_value = DerivedForms()
 
                 with patch.object(WordBuilder, "build_def_groups", autospec=True) as mock_build_defs:
                     mock_build_defs.return_value = ["<def_group>"]

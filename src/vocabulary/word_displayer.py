@@ -7,7 +7,7 @@ class WordDisplayer:
     def __init__(self, word: Word):
         self._word_name = word.word_name
         self._word_info = word.word_info
-        self._word_forms = word.word_forms
+        self._derived_forms = word.derived_forms
         self._def_groups = word.def_groups
         self._idiom_groups = word.idiom_groups
 
