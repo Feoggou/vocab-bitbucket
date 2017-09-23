@@ -56,6 +56,16 @@ class ReaderTest(unittest.TestCase):
 
         self.assertEqual(result, "no")
 
+    def test_derivedForms_answers_empty_understand_as_no(self):
+        reader = DerivedFormsReader("Have noun")
+
+        with patch.object(ItemReader, "read") as mock_read:
+            mock_read.return_value = None
+
+            result = reader.read()
+
+        self.assertEqual(result, "no")
+
     def test_derivedForms_whenAnswerIsInvalid_readAgain(self):
         reader = DerivedFormsReader("Have noun")
 

@@ -20,7 +20,7 @@ class DerivedFormsReader(ItemReader):
             if value == "yes" or value == "y":
                 return "yes"
 
-            if value == "no" or value == "n":
+            if value == "no" or value == "n" or value is None:
                 return "no"
 
         raise RuntimeError("Should not have reached here")
