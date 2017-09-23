@@ -16,65 +16,55 @@ class DerivedFormsReaderTest(unittest.TestCase):
     def tearDownClass(cls):
         cls.patcher_output.stop()
 
+    def setUp(self):
+        self.reader = DerivedFormsReader("Have noun")
+        self.patcher_read = patch.object(ItemReader, "read")
+        self.mock_read = self.patcher_read.start()
+
+    def tearDown(self):
+        self.patcher_read.stop()
+
     def test_answerIs_yes(self):
-        reader = DerivedFormsReader("Have noun")
+        self.mock_read.return_value = "yes"
 
-        with patch.object(ItemReader, "read") as mock_read:
-            mock_read.return_value = "yes"
-
-            result = reader.read()
+        result = self.reader.read()
 
         self.assertEqual(result, "yes")
 
     def test_whenAnswerIs_y_return_yes(self):
-        reader = DerivedFormsReader("Have noun")
+        self.mock_read.return_value = "y"
 
-        with patch.object(ItemReader, "read") as mock_read:
-            mock_read.return_value = "y"
-
-            result = reader.read()
+        result = self.reader.read()
 
         self.assertEqual(result, "yes")
 
     def test_answerIs_no(self):
-        reader = DerivedFormsReader("Have noun")
+        self.mock_read.return_value = "no"
 
-        with patch.object(ItemReader, "read") as mock_read:
-            mock_read.return_value = "no"
-
-            result = reader.read()
+        result = self.reader.read()
 
         self.assertEqual(result, "no")
 
     def test_whenAnswerIs_n_understand_no(self):
-        reader = DerivedFormsReader("Have noun")
+        self.mock_read.return_value = "n"
 
-        with patch.object(ItemReader, "read") as mock_read:
-            mock_read.return_value = "n"
-
-            result = reader.read()
+        result = self.reader.read()
 
         self.assertEqual(result, "no")
 
     def test_whenAnswerIsEmpty_understand_no(self):
-        reader = DerivedFormsReader("Have noun")
+        self.mock_read.return_value = None
 
-        with patch.object(ItemReader, "read") as mock_read:
-            mock_read.return_value = None
-
-            result = reader.read()
+        result = self.reader.read()
 
         self.assertEqual(result, "no")
 
     def test_whileAnswerIsInvalid_readAgain(self):
-        reader = DerivedFormsReader("Have noun")
+        self.mock_read.side_effect = ["invalid", "nope", "yup", "really?", "yes"]
 
-        with patch.object(ItemReader, "read") as mock_read:
-            mock_read.side_effect = ["invalid", "nope", "yup", "really?", "yes"]
+        result = self.reader.read()
 
-            result = reader.read()
-
-        mock_read.assert_has_calls([call(), call(), call(), call(), call()])
+        self.mock_read.assert_has_calls([call(), call(), call(), call(), call()])
         self.assertEqual(result, "yes")
 
 
