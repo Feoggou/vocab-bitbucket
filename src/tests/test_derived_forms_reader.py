@@ -2,22 +2,18 @@ import unittest
 from unittest.mock import patch
 
 from vocabulary.reader.structure_reader import StructureReader
-from vocabulary.reader.line_list_reader import LineListReader
+from vocabulary.reader.derived_forms_reader import DerivedFormsReader
 from vocabulary.groups.derived_forms import DerivedForms
 
 
 class DerivedFormsReaderTest(unittest.TestCase):
 
-    @patch.object(LineListReader, "read", autospec=True)
+    @patch.object(DerivedFormsReader, "read", autospec=True)
     def test_readAttribute_defGroup(self, mock_list):
-        mock_list.side_effect = [
-            ["eater"], ["eatable"], ["eat", "eats", "eating", "ate", "eaten"], ["<dummy>"],
-            ["boo"]
-        ]
+        mock_list.side_effect = ["yes", "no", "yes", "yes", "no"]
 
-        reader = StructureReader(DerivedForms, "Word Forms")
-        expected_word_forms = DerivedForms(noun=["eater"], adj=["eatable"], verb=["eat", "eats", "eating", "ate", "eaten"],
-                                           adv=["<dummy>"], others=["boo"])
+        reader = StructureReader(DerivedForms, "Derived Forms")
+        expected_word_forms = DerivedForms(noun="yes", adj="no", verb="yes", adv="yes", others="no")
 
         with patch.object(StructureReader, "print_msg"):
             group = reader.read()

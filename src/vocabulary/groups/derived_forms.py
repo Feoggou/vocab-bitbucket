@@ -1,4 +1,4 @@
-from ..reader.line_list_reader import LineListReader
+from ..reader.derived_forms_reader import DerivedFormsReader
 from ..groups.readable import Readable
 
 
@@ -55,9 +55,9 @@ class DerivedForms(Readable):
 
     def create_reader(self, attr: str):
         return {
-            "noun": LineListReader("Noun (e.g. house, houses)"),
-            "adj": LineListReader("Adjective (e.g. great, greater, greatest)"),
-            "verb": LineListReader("Verb (e.g. eat, eats, ate, eaten, eating"),
-            "adv":  LineListReader("Adverb (e.g. shyly, from adj shy)"),
-            "others": LineListReader("Others"),
+            "noun": DerivedFormsReader("Have noun"),
+            "adj": DerivedFormsReader("Have adj"),
+            "verb": DerivedFormsReader("Have verb"),
+            "adv":  DerivedFormsReader("Have adv"),
+            "others": DerivedFormsReader("Have other"),
         }[attr]

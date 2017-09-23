@@ -22,7 +22,7 @@ class WordCreator:
 
         word.word_info = StructureReader(WordInfo).read()
 
-        print("Word Forms...")
+        print("Derived Forms...")
         word.word_forms = StructureReader(DerivedForms).read()
 
         return word
