@@ -4,7 +4,7 @@ from unittest.mock import patch, call
 from vocabulary.reader.derived_forms_reader import DerivedFormsReader, ItemReader
 
 
-class ReaderTest(unittest.TestCase):
+class DerivedFormsReaderTest(unittest.TestCase):
     patcher_output = None
 
     @classmethod
@@ -16,7 +16,7 @@ class ReaderTest(unittest.TestCase):
     def tearDownClass(cls):
         cls.patcher_output.stop()
 
-    def test_derivedForms_answers_yes(self):
+    def test_answerIs_yes(self):
         reader = DerivedFormsReader("Have noun")
 
         with patch.object(ItemReader, "read") as mock_read:
@@ -26,7 +26,7 @@ class ReaderTest(unittest.TestCase):
 
         self.assertEqual(result, "yes")
 
-    def test_derivedForms_answers_y(self):
+    def test_whenAnswerIs_y_return_yes(self):
         reader = DerivedFormsReader("Have noun")
 
         with patch.object(ItemReader, "read") as mock_read:
@@ -36,7 +36,7 @@ class ReaderTest(unittest.TestCase):
 
         self.assertEqual(result, "yes")
 
-    def test_derivedForms_answers_no(self):
+    def test_answerIs_no(self):
         reader = DerivedFormsReader("Have noun")
 
         with patch.object(ItemReader, "read") as mock_read:
@@ -46,7 +46,7 @@ class ReaderTest(unittest.TestCase):
 
         self.assertEqual(result, "no")
 
-    def test_derivedForms_answers_n(self):
+    def test_whenAnswerIs_n_understand_no(self):
         reader = DerivedFormsReader("Have noun")
 
         with patch.object(ItemReader, "read") as mock_read:
@@ -56,7 +56,7 @@ class ReaderTest(unittest.TestCase):
 
         self.assertEqual(result, "no")
 
-    def test_derivedForms_answers_empty_understand_as_no(self):
+    def test_whenAnswerIsEmpty_understand_no(self):
         reader = DerivedFormsReader("Have noun")
 
         with patch.object(ItemReader, "read") as mock_read:
@@ -66,7 +66,7 @@ class ReaderTest(unittest.TestCase):
 
         self.assertEqual(result, "no")
 
-    def test_derivedForms_whenAnswerIsInvalid_readAgain(self):
+    def test_whileAnswerIsInvalid_readAgain(self):
         reader = DerivedFormsReader("Have noun")
 
         with patch.object(ItemReader, "read") as mock_read:
