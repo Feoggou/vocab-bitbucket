@@ -53,6 +53,17 @@ class DerivedForms(Readable):
 
         return result
 
+    def have(self, gram_value: str) -> bool:
+        switch = {
+            "noun": self.noun == "yes",
+            "adj": self.adj == "yes",
+            "verb": self.verb == "yes",
+            "adv": self.adv == "yes",
+            "others": self.others == "yes",
+        }
+
+        return switch.get(gram_value, False)
+
     def create_reader(self, attr: str):
         return {
             "noun": DerivedFormsReader("Have noun"),

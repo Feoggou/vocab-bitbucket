@@ -21,20 +21,6 @@ class SearchFilterTest(unittest.TestCase):
 
         self.assertEqual(filtered_word, expected_filtered)
 
-    def test_gramValueFilter_whenFindsNoMatch_defGroupBecomesEmpty(self):
-        groups = [
-            DefGroup(gram_value="noun", definition="def1"),
-            DefGroup(gram_value="adj", definition="def2"),
-            DefGroup(gram_value="vt", definition="def3"),
-        ]
-        word = Word("myword", def_groups=groups)
-        expected_filtered = Word("myword", def_groups=[])
-
-        filter = GramValueFilter("adv")
-        filtered_word = filter.do(word)
-
-        self.assertEqual(filtered_word, expected_filtered)
-
     def test_gramValue_vb_findsBothVtAndVi(self):
         groups = [
             DefGroup(gram_value="noun", definition="def1"),

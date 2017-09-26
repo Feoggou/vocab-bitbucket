@@ -1,5 +1,6 @@
 from .word import Word
 from .groups.def_group import DefGroup
+from .groups.derived_forms import DerivedForms
 
 
 class SearchFilter:
@@ -29,9 +30,9 @@ class DefGroupFilter(SearchFilter):
         return word
 
 
-class GramValueFilter(DefGroupFilter):
+class GramValueFilter(SearchFilter):
     def __init__(self, value: str):
-        DefGroupFilter.__init__(self, value, self._matches)
+        SearchFilter.__init__(self, value)
 
     def _matches(self, def_group: DefGroup):
         # If searching by "vb" (i.e. vt + vi), then find both vt-s and vi-s
@@ -40,9 +41,26 @@ class GramValueFilter(DefGroupFilter):
 
         # If searching by "vt" or by "vi", find also the generic "vb" (i.e. vt + vi)
         if def_group.gram_value == "vb":
-            return def_group.gram_value == "vb" or self._value == "vt" or self._value == "vi"
+            return self._value == "vb" or self._value == "vt" or self._value == "vi"
 
         return def_group.gram_value == self._value
+
+    def _update_groups(self, groups: list, forms: DerivedForms):
+        if groups is not None:
+            new_def_groups = [d for d in groups if self._matches(d)]
+
+            if len(new_def_groups):
+                return new_def_groups
+            else:
+                if forms is not None and forms.have(self._value):
+                    return groups
+                return []
+
+    def do(self, word: Word):
+        word.def_groups = self._update_groups(word.def_groups, word.derived_forms)
+        word.idiom_groups = self._update_groups(word.idiom_groups, word.derived_forms)
+
+        return word
 
 
 class CategFilter(DefGroupFilter):
