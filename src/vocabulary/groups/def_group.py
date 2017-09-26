@@ -11,19 +11,19 @@ from ..reader.applies_reader import AppliesReader
 
 
 class DefGroup(Readable):
-    def __init__(self, **kwargs):
+    def __init__(self, gram_value="", definition="", notes="", usefulness=-1,
+                 examples=[], categories=[], applies_to=[], similar=[]):
         Readable.__init__(self)
-        self.gram_value = self.init_data_member(kwargs, "gram_value", "")
-        self.definition = self.init_data_member(kwargs, "definition", "")
-        self.examples = self.init_data_member(kwargs, "examples", [])
-        self.categories = self.init_data_member(kwargs, "categories", [])
-        self.applies_to = self.init_data_member(kwargs, "applies_to", [])
-        self.similar = self.init_data_member(kwargs, "similar", [])
-        self.notes = self.init_data_member(kwargs, "notes", "")
-        self.usefulness = self.init_data_member(kwargs, "usefulness", -1)
+        self.gram_value = gram_value
+        self.definition = definition
+        self.examples = examples
+        self.categories = categories
+        self.applies_to = applies_to
+        self.similar = similar
+        self.notes = notes
+        self.usefulness = usefulness
 
     def __str__(self):
-        # str(self.__dict__)
         return "{\n" + \
                "gram_value = " + self.gram_value + "\n" + \
                "definition = " + self.definition + "\n" + \
