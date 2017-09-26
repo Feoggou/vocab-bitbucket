@@ -3,29 +3,29 @@ from ..groups.readable import Readable
 
 
 class DerivedForms(Readable):
-    def __init__(self, **kwargs):
+    def __init__(self, noun="no", adj="no", verb="no", adv="no", others="no"):
         Readable.__init__(self)
-        self.noun = self.init_data_member(kwargs, "noun", [])
-        self.adj = self.init_data_member(kwargs, "adj", [])
-        self.verb = self.init_data_member(kwargs, "verb", [])
-        self.adv = self.init_data_member(kwargs, "adv", [])
-        self.others = self.init_data_member(kwargs, "others", [])
+        self.noun = noun
+        self.adj = adj
+        self.verb = verb
+        self.adv = adv
+        self.others = others
 
     def __str__(self):
         return "{\n" + \
-               "noun= " + str(self.noun) + "\n" + \
-               "adj = " + str(self.adj) + "\n" + \
-               "verb = " + str(self.verb) + "\n" + \
-               "adv = " + str(self.adv) + "\n" + \
-               "others = " + str(self.others) + "\n" + \
+               "noun= " + self.noun + "\n" + \
+               "adj = " + self.adj + "\n" + \
+               "verb = " + self.verb + "\n" + \
+               "adv = " + self.adv + "\n" + \
+               "others = " + self.others + "\n" + \
                "}\n"
 
     def __eq__(self, other):
-        return set(self.noun) == set(other.noun) and \
-               set(self.adj) == set(other.adj) and \
-               set(self.verb) == set(other.verb) and \
-               set(self.adv) == set(other.adv) and \
-               set(self.others) == set(other.others)
+        return self.noun == other.noun and \
+               self.adj == other.adj and \
+               self.verb == other.verb and \
+               self.adv == other.adv and \
+               self.others == other.others
 
     def next_attribute(self):
         yield "noun"
