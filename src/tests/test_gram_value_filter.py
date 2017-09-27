@@ -58,68 +58,53 @@ class GramSearchFilterTest(unittest.TestCase):
 
 
 class DerivedFormsSearchFilterTest(unittest.TestCase):
-    def test_filter_noun_noMatchingGramValue(self):
-        def_groups = [
-            DefGroup(gram_value="adj", definition="def1"),
-            DefGroup(gram_value="adv", definition="def2")
-            ]
+    @staticmethod
+    def build_word(gram_values: list, derived_form: str=None):
+        def_groups = [DefGroup(gram_value=value) for value in gram_values]
+        derived_forms = None if derived_form is None else DerivedForms(**{derived_form: "yes"})
 
+        word = Word("wordname", def_groups=def_groups, derived_forms=derived_forms)
+        return word
+
+    def test_filter_noun_noMatchingGramValue(self):
         search_filter = GramValueFilter("noun")
 
-        input_word = Word("wordname", def_groups=def_groups, derived_forms=DerivedForms(noun="yes"))
-        expected_word = Word("wordname", def_groups=def_groups, derived_forms=DerivedForms(noun="yes"))
+        input_word = self.build_word(gram_values=["adj", "adv"], derived_form="noun")
+        expected_word = self.build_word(gram_values=["adj", "adv"], derived_form="noun")
 
         word = search_filter.do(input_word)
 
-        self.assertEqual(word, expected_word, msg="actual=\n'{}'\n\nexpected=\n'{}'\n".format(
-            str(word), str(expected_word)))
+        self.assertEqual(word, expected_word,
+                         msg="actual=\n'{}'\n\nexpected=\n'{}'\n".format(str(word), str(expected_word)))
 
     def test_filter_noun_withMatchingGramValue(self):
-        def_groups = [
-            DefGroup(gram_value="adj", definition="def1"),
-            DefGroup(gram_value="adv", definition="def2"),
-            DefGroup(gram_value="noun", definition="def3")
-            ]
-
         search_filter = GramValueFilter("noun")
 
-        input_word = Word("wordname", def_groups=def_groups, derived_forms=DerivedForms(noun="yes"))
-        expected_word = Word("wordname",
-                             def_groups=[DefGroup(gram_value="noun", definition="def3")],
-                             derived_forms=DerivedForms(noun="yes"))
+        input_word = self.build_word(gram_values=["adj", "adv", "noun"], derived_form="noun")
+        expected_word = self.build_word(gram_values=["noun"], derived_form="noun")
 
         word = search_filter.do(input_word)
 
-        self.assertEqual(word, expected_word, msg="actual=\n'{}'\n\nexpected=\n'{}'\n".format(
-            str(word), str(expected_word)))
+        self.assertEqual(word, expected_word,
+                         msg="actual=\n'{}'\n\nexpected=\n'{}'\n".format(str(word), str(expected_word)))
 
-    def test_whenFindsNoMatch_defGroupBecomesEmpty_whenDerivedFormsIsNone(self):
-        groups = [
-            DefGroup(gram_value="noun", definition="def1"),
-            DefGroup(gram_value="adj", definition="def2"),
-            DefGroup(gram_value="vt", definition="def3"),
-        ]
-        word = Word("myword", def_groups=groups)
-        expected_filtered = Word("myword", def_groups=[])
+    def test_whenFindsNoMatchAndDerivedFormsIsNone_defGroupBecomesEmpty(self):
+        input_word = self.build_word(gram_values=["noun", "adj", "vt"], derived_form=None)
+        expected_word = self.build_word([], derived_form=None)
 
         filter = GramValueFilter("adv")
-        filtered_word = filter.do(word)
+        filtered_word = filter.do(input_word)
 
-        self.assertEqual(filtered_word, expected_filtered)
+        self.assertEqual(filtered_word, expected_word)
 
     def test_whenFindsNoMatch_defGroupBecomesEmpty_whenDerivedFormsHasItems(self):
-        groups = [
-            DefGroup(gram_value="noun", definition="def1"),
-            DefGroup(gram_value="adj", definition="def2"),
-            DefGroup(gram_value="vt", definition="def3"),
-        ]
-        word = Word("myword", def_groups=groups, derived_forms=DerivedForms(noun="yes"))
-        expected_filtered = Word("myword", def_groups=[], derived_forms=DerivedForms(noun="yes"))
+        input_word = self.build_word(gram_values=["noun", "adj", "vt"], derived_form="noun")
+        expected_word = self.build_word(gram_values=[], derived_form="noun")
 
         filter = GramValueFilter("adv")
-        filtered_word = filter.do(word)
+        filtered_word = filter.do(input_word)
 
-        self.assertEqual(filtered_word, expected_filtered)
+        self.assertEqual(filtered_word, expected_word)
 
     # TODO: 1. Refactor; 2. Are Idioms tested also?
 
