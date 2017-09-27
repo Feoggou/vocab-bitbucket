@@ -31,8 +31,8 @@ class DefGroupFilter(SearchFilter):
 
 
 class DefGroupsMatcher:
-    def __init__(self, value: str, def_groups: list):
-        self._value = value
+    def __init__(self, gram_value: str, def_groups: list):
+        self._value = gram_value
         self._def_groups = def_groups
 
     def _matches(self, def_group: DefGroup) -> bool:
@@ -46,7 +46,7 @@ class DefGroupsMatcher:
 
         return def_group.gram_value == self._value
 
-    def find_matches(self, forms: DerivedForms):
+    def find_matches(self, forms: DerivedForms=None):
         if self._def_groups is None:
             return None
 
