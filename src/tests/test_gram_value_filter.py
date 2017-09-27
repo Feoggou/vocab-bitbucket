@@ -13,7 +13,7 @@ class DefGroupMatcherTest(unittest.TestCase):
         self.def_group_vt = DefGroup(gram_value="vt", definition="def5")
         self.def_group_vi = DefGroup(gram_value="vi", definition="def6")
 
-        self.def_groups = [
+        self.full_def_groups = [
             self.def_group_adj,
             self.def_group_adv,
             self.def_group_noun,
@@ -22,43 +22,40 @@ class DefGroupMatcherTest(unittest.TestCase):
             self.def_group_vi
         ]
 
-    def create_matcher(self, gram_value: str):
-        return DefGroupsMatcher(gram_value, self.def_groups)
-
     def test_filter_noun(self):
         expected_groups = [self.def_group_noun]
-        matcher = self.create_matcher("noun")
+        matcher = DefGroupsMatcher(self.full_def_groups)
 
-        result = matcher.find_matches()
+        result = matcher.find_matches("noun")
 
         self.assertListEqual(result, expected_groups)
 
     def test_filter_verb(self):
         expected_groups = [self.def_group_verb, self.def_group_vt, self.def_group_vi]
-        matcher = self.create_matcher("vb")
+        matcher = DefGroupsMatcher(self.full_def_groups)
 
-        result = matcher.find_matches()
+        result = matcher.find_matches("vb")
 
         self.assertListEqual(result, expected_groups)
 
     def test_filter_vt(self):
         expected_groups = [self.def_group_verb, self.def_group_vt]
-        matcher = self.create_matcher("vt")
+        matcher = DefGroupsMatcher(self.full_def_groups)
 
-        result = matcher.find_matches()
+        result = matcher.find_matches("vt")
 
         self.assertListEqual(result, expected_groups)
 
     def test_filter_vi(self):
         expected_groups = [self.def_group_verb, self.def_group_vi]
-        matcher = self.create_matcher("vi")
+        matcher = DefGroupsMatcher(self.full_def_groups)
 
-        result = matcher.find_matches()
+        result = matcher.find_matches("vi")
 
         self.assertListEqual(result, expected_groups)
 
 
-class DerivedFormsSearchFilterTest(unittest.TestCase):
+class DefGroupMatcherWithDerivedFormsTest(unittest.TestCase):
     @staticmethod
     def build_def_groups(gram_values: list):
         def_groups = [DefGroup(gram_value=value) for value in gram_values]
@@ -66,34 +63,34 @@ class DerivedFormsSearchFilterTest(unittest.TestCase):
         return def_groups
 
     def test_filter_noun_noMatchingGramValue(self):
-        matcher = DefGroupsMatcher("noun", self.build_def_groups(["adj", "adv"]))
         expected_groups = self.build_def_groups(["adj", "adv"])
+        matcher = DefGroupsMatcher(self.build_def_groups(["adj", "adv"]))
 
-        result = matcher.find_matches(DerivedForms(noun="yes"))
+        result = matcher.find_matches("noun", DerivedForms(noun="yes"))
 
         self.assertListEqual(result, expected_groups)
 
     def test_filter_noun_withMatchingGramValue(self):
-        matcher = DefGroupsMatcher("noun", self.build_def_groups(["adj", "adv", "noun"]))
         expected_groups = self.build_def_groups(["noun"])
+        matcher = DefGroupsMatcher(self.build_def_groups(["adj", "adv", "noun"]))
 
-        result = matcher.find_matches(DerivedForms(noun="yes"))
+        result = matcher.find_matches("noun", DerivedForms(noun="yes"))
 
         self.assertListEqual(result, expected_groups)
 
     def test_whenWeFindNoMatchAndDerivedFormsIsNone_defGroupBecomesEmpty(self):
-        matcher = DefGroupsMatcher("adv", self.build_def_groups(["noun", "adj", "vt"]))
         expected_groups = self.build_def_groups([])
+        matcher = DefGroupsMatcher(self.build_def_groups(["noun", "adj", "vt"]))
 
-        result = matcher.find_matches(forms=None)
+        result = matcher.find_matches("adv", forms=None)
 
         self.assertListEqual(result, expected_groups)
 
     def test_whenWeFindNoMatchAndDerivedFormsHasItems_defGroupBecomesEmpty(self):
-        matcher = DefGroupsMatcher("adv", self.build_def_groups(["noun", "adj", "vt"]))
         expected_groups = self.build_def_groups([])
+        matcher = DefGroupsMatcher(self.build_def_groups(["noun", "adj", "vt"]))
 
-        result = matcher.find_matches(DerivedForms(noun="yes"))
+        result = matcher.find_matches("adv", DerivedForms(noun="yes"))
 
         self.assertListEqual(result, expected_groups)
 

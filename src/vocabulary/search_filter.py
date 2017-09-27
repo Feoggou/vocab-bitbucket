@@ -31,31 +31,31 @@ class DefGroupFilter(SearchFilter):
 
 
 class DefGroupsMatcher:
-    def __init__(self, gram_value: str, def_groups: list):
-        self._value = gram_value
+    def __init__(self, def_groups: list):
         self._def_groups = def_groups
 
-    def _matches(self, def_group: DefGroup) -> bool:
+    @staticmethod
+    def _matches(gram_value: str, def_group: DefGroup) -> bool:
         # If searching by "vb" (i.e. vt + vi), then find both vt-s and vi-s
-        if self._value == "vb":
+        if gram_value == "vb":
             return def_group.gram_value == "vb" or def_group.gram_value == "vt" or def_group.gram_value == "vi"
 
         # If searching by "vt" or by "vi", find also the generic "vb" (i.e. vt + vi)
         if def_group.gram_value == "vb":
-            return self._value == "vb" or self._value == "vt" or self._value == "vi"
+            return gram_value == "vb" or gram_value == "vt" or gram_value == "vi"
 
-        return def_group.gram_value == self._value
+        return def_group.gram_value == gram_value
 
-    def find_matches(self, forms: DerivedForms=None):
+    def find_matches(self, gram_value: str, forms: DerivedForms=None):
         if self._def_groups is None:
             return None
 
-        new_def_groups = [d for d in self._def_groups if self._matches(d)]
+        new_def_groups = [def_group for def_group in self._def_groups if self._matches(gram_value, def_group)]
 
         if len(new_def_groups):
             return new_def_groups
         else:
-            if forms is not None and forms.have(self._value):
+            if forms is not None and forms.have(gram_value):
                 return self._def_groups
             return []
 
