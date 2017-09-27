@@ -65,12 +65,12 @@ class GramValueFilter(SearchFilter):
         SearchFilter.__init__(self, value)
 
     def do(self, word: Word):
-        word.def_groups = self.filter_groups(word.def_groups, word.derived_forms)
-        word.idiom_groups = self.filter_groups(word.idiom_groups, word.derived_forms)
+        word.def_groups = self._filter_groups(word.def_groups, word.derived_forms)
+        word.idiom_groups = self._filter_groups(word.idiom_groups, word.derived_forms)
 
         return word
 
-    def filter_groups(self, groups: list, derived_forms: DerivedForms):
+    def _filter_groups(self, groups: list, derived_forms: DerivedForms):
         return DefGroupsMatcher(groups).find_matches(self._value, derived_forms)
 
 

@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from vocabulary.search_filter import *
 from vocabulary.groups.def_group import DefGroup
@@ -8,38 +9,20 @@ from vocabulary.groups.word_info import WordInfo
 
 class SearchFilterTest(unittest.TestCase):
     def test_gramValueFilter(self):
-        groups = [
-            DefGroup(gram_value="noun", definition="def1"),
-            DefGroup(gram_value="adj", definition="def2"),
-            DefGroup(gram_value="vt", definition="def3"),
-        ]
-        word = Word("myword", def_groups=groups)
-        expected_filtered = Word("myword", def_groups=[DefGroup(gram_value="adj", definition="def2")])
+        input_word = Word("<name1>", def_groups=["def_groups_in"], idiom_groups=["idiom_groups_in"],
+                          derived_forms=DerivedForms(noun="yes"))
 
-        filter = GramValueFilter("adj")
-        filtered_word = filter.do(word)
+        expected_word = Word("<name1>", def_groups=["output_def_group1", "output_def_group2"],
+                             idiom_groups=["output_idiom_group1"], derived_forms=DerivedForms(noun="yes"))
 
-        self.assertEqual(filtered_word, expected_filtered)
+        gram_filter = GramValueFilter("<dummy>")
 
-    def test_gramValue_vb_findsBothVtAndVi(self):
-        groups = [
-            DefGroup(gram_value="noun", definition="def1"),
-            DefGroup(gram_value="vt", definition="def2"),
-            DefGroup(gram_value="vi", definition="def3"),
-        ]
+        with patch.object(DefGroupsMatcher, "find_matches") as mock_find_matches:
+            mock_find_matches.side_effect = [["output_def_group1", "output_def_group2"], ["output_idiom_group1"]]
 
-        filtered_groups = [
-            DefGroup(gram_value="vt", definition="def2"),
-            DefGroup(gram_value="vi", definition="def3"),
-        ]
+            result = gram_filter.do(input_word)
 
-        word = Word("myword", def_groups=groups)
-        expected_filtered = Word("myword", def_groups=filtered_groups)
-
-        filter = GramValueFilter("vb")
-        filtered_word = filter.do(word)
-
-        self.assertEqual(filtered_word, expected_filtered)
+        self.assertEqual(result, expected_word)
 
     def test_categoriesFilter(self):
         groups = [
