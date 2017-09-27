@@ -30,11 +30,12 @@ class DefGroupFilter(SearchFilter):
         return word
 
 
-class GramValueFilter(SearchFilter):
-    def __init__(self, value: str):
-        SearchFilter.__init__(self, value)
+class DefGroupsMatcher:
+    def __init__(self, value: str, def_groups: list):
+        self._value = value
+        self._def_groups = def_groups
 
-    def _matches(self, def_group: DefGroup):
+    def _matches(self, def_group: DefGroup) -> bool:
         # If searching by "vb" (i.e. vt + vi), then find both vt-s and vi-s
         if self._value == "vb":
             return def_group.gram_value == "vb" or def_group.gram_value == "vt" or def_group.gram_value == "vi"
@@ -45,20 +46,27 @@ class GramValueFilter(SearchFilter):
 
         return def_group.gram_value == self._value
 
-    def _update_groups(self, groups: list, forms: DerivedForms):
-        if groups is not None:
-            new_def_groups = [d for d in groups if self._matches(d)]
+    def find_matches(self, forms: DerivedForms):
+        if self._def_groups is None:
+            return None
 
-            if len(new_def_groups):
-                return new_def_groups
-            else:
-                if forms is not None and forms.have(self._value):
-                    return groups
-                return []
+        new_def_groups = [d for d in self._def_groups if self._matches(d)]
+
+        if len(new_def_groups):
+            return new_def_groups
+        else:
+            if forms is not None and forms.have(self._value):
+                return self._def_groups
+            return []
+
+
+class GramValueFilter(SearchFilter):
+    def __init__(self, value: str):
+        SearchFilter.__init__(self, value)
 
     def do(self, word: Word):
-        word.def_groups = self._update_groups(word.def_groups, word.derived_forms)
-        word.idiom_groups = self._update_groups(word.idiom_groups, word.derived_forms)
+        word.def_groups = DefGroupsMatcher(self._value, word.def_groups).find_matches(word.derived_forms)
+        word.idiom_groups = DefGroupsMatcher(self._value, word.idiom_groups).find_matches(word.derived_forms)
 
         return word
 
