@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.word.word_creator import WordIdiomCreator
+from vocabulary.word.creator import WordIdiomCreator
 from vocabulary.word.word import Word
 
 from vocabulary.reader.structure import StructureReader

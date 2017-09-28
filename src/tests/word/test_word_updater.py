@@ -1,10 +1,10 @@
 import unittest
 from unittest.mock import patch, ANY
 
-from vocabulary.word.word_updater import WordDefUpdater
 from vocabulary.word.word import Word
-from vocabulary.word.word_loader import WordLoader
-from vocabulary.word.word_saver import WordSaver
+from vocabulary.word.updater import WordDefUpdater
+from vocabulary.word.loader import WordLoader
+from vocabulary.word.saver import WordSaver
 
 from vocabulary.reader.structure import StructureReader
 

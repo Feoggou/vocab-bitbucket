@@ -1,5 +1,5 @@
 from .word.word import Word
-from .word.word_displayer import WordDisplayer
+from .word.displayer import WordDisplayer
 
 from .search.result import SearchResult
 from .search.result_displayer import SearchResultDisplayer

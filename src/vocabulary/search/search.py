@@ -2,8 +2,8 @@ from .result import SearchResult, FoundInWord
 from .filter import *
 from .method import NoSearchMethod, SearchMethod
 
-from ..word.word_loader import WordLoader
-from ..word.word_matcher import DefContentMatcher
+from ..word.loader import WordLoader
+from ..word.matcher import DefContentMatcher
 
 from .. import utilities
 

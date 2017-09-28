@@ -1,7 +1,7 @@
 from ..command import Command
 
-from ..word.word_updater import WordIdiomsUpdater
-from ..word.word_creator import WordIdiomCreator
+from ..word.updater import WordIdiomsUpdater
+from ..word.creator import WordIdiomCreator
 
 from .. import utilities
 

@@ -1,5 +1,5 @@
 from ..command import Command
-from ..word.word_loader import WordLoader
+from ..word.loader import WordLoader
 
 
 class DisplayCommand(Command):

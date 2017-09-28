@@ -1,6 +1,6 @@
 from ..command import Command
 
-from ..word.word_creator import BareWordCreator
+from ..word.creator import BareWordCreator
 
 
 class NewBareCommand(Command):

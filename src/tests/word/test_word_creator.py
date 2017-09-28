@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.word.word_creator import WordCreator
+from vocabulary.word.creator import WordCreator
 from vocabulary.word.word import Word
 
 from vocabulary.groups.word_info import WordInfo

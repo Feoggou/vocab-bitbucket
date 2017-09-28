@@ -5,7 +5,7 @@ from vocabulary.groups.word_builder import WordBuilder
 from vocabulary.groups.word_info import WordInfo
 from vocabulary.groups.derived_forms import DerivedForms
 
-from vocabulary.word.word_loader import WordLoader
+from vocabulary.word.loader import WordLoader
 from vocabulary.word.word import Word
 
 

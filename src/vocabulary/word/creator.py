@@ -5,7 +5,7 @@ from ..groups.derived_forms import DerivedForms
 from ..groups.def_group import DefGroup
 from ..groups.idiom_group import IdiomGroup
 
-from .word_saver import WordSaver
+from .saver import WordSaver
 from .word import Word
 
 
