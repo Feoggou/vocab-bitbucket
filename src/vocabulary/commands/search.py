@@ -1,8 +1,8 @@
 from ..command import Command
 
-from ..search.search_filter import *
-from ..search.search_method_strategy import SearchMethodStrategy
-from ..search.search_in import SearchIn
+from ..search.filter import *
+from ..search.method_strategy import SearchMethodStrategy
+from ..search.where import SearchIn
 from ..search.search import Search
 
 

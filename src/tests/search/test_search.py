@@ -5,8 +5,8 @@ from vocabulary.commands.search import Search
 from vocabulary.word.word_loader import WordLoader
 from vocabulary.word.word_matcher import DefContentMatcher
 
-from vocabulary.search.search_result import FoundInWord
-from vocabulary.search.search_filter import *
+from vocabulary.search.result import FoundInWord
+from vocabulary.search.filter import *
 
 
 class SearchTest(unittest.TestCase):

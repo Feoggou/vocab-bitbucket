@@ -1,7 +1,8 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.search.search_filter import *
+from vocabulary.search.filter import *
+
 from vocabulary.groups.def_group import DefGroup
 from vocabulary.groups.idiom_group import IdiomGroup
 from vocabulary.groups.word_info import WordInfo

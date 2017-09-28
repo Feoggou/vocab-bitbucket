@@ -1,6 +1,6 @@
 import re
 
-from .search_method import SearchMethod, SearchIn
+from .method import SearchMethod, SearchIn
 
 
 class SearchAsRegex(SearchMethod):

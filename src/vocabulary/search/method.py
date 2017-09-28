@@ -1,6 +1,6 @@
 from .. import config
 
-from .search_in import SearchIn
+from .where import SearchIn
 
 
 class SearchMethod:

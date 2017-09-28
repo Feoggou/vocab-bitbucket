@@ -1,7 +1,7 @@
 import unittest
 
-from vocabulary.search.search_as_regex import SearchAsRegex
-from vocabulary.search.search_in import SearchNowhere
+from vocabulary.search.as_regex import SearchAsRegex
+from vocabulary.search.where import SearchNowhere
 
 
 class SearchAsRegexTest(unittest.TestCase):

@@ -1,8 +1,8 @@
 from .word.word import Word
 from .word.word_displayer import WordDisplayer
 
-from .search.search_result import SearchResult
-from .search.search_result_displayer import SearchResultDisplayer
+from .search.result import SearchResult
+from .search.result_displayer import SearchResultDisplayer
 
 from .command_parser import CommandParser
 

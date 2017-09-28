@@ -1,6 +1,6 @@
 
 from ..commands.search import SearchCommand
-from ..search.search_in import SearchInExamples
+from ..search.where import SearchInExamples
 
 
 class UsageCommand(SearchCommand):

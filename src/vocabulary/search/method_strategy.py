@@ -1,9 +1,9 @@
 import re
 
-from .search_as_expression import SearchAsExpression
-from .search_as_regex import SearchAsRegex
-from .search_in import SearchIn
-from .search_without_word import SearchWithoutWord
+from .as_expression import SearchAsExpression
+from .as_regex import SearchAsRegex
+from .where import SearchIn
+from .without_word import SearchWithoutWord
 
 
 class SearchMethodStrategy:

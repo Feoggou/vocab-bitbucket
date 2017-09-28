@@ -1,6 +1,6 @@
-from .search_result import SearchResult, FoundInWord
-from .search_filter import *
-from .search_method import NoSearchMethod, SearchMethod
+from .result import SearchResult, FoundInWord
+from .filter import *
+from .method import NoSearchMethod, SearchMethod
 
 from ..word.word_loader import WordLoader
 from ..word.word_matcher import DefContentMatcher

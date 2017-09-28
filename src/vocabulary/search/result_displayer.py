@@ -1,4 +1,4 @@
-from .search_result import SearchResult, FoundInWord
+from .result import SearchResult, FoundInWord
 
 from .. import config
 
