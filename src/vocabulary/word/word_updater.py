@@ -5,7 +5,7 @@ from .word_saver import WordSaver
 from ..groups.def_group import DefGroup
 from ..groups.idiom_group import IdiomGroup
 
-from ..reader.structure_reader import StructureReader
+from ..reader.structure import StructureReader
 
 
 class WordUpdater:

@@ -6,7 +6,7 @@ from vocabulary.word.word import Word
 
 from vocabulary.groups.word_info import WordInfo
 from vocabulary.groups.derived_forms import DerivedForms
-from vocabulary.reader.structure_reader import StructureReader
+from vocabulary.reader.structure import StructureReader
 
 from tests.deep_copy_mock import DeepCopyMock
 

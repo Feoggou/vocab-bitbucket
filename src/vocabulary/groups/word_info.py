@@ -1,5 +1,5 @@
-from ..reader.item_reader import ItemReader
-from ..reader.frequency_reader import FrequencyReader
+from ..reader.item import ItemReader
+from ..reader.frequency import FrequencyReader
 from ..groups.readable import Readable
 
 

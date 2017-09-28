@@ -1,4 +1,4 @@
-from ..reader.structure_reader import StructureReader
+from ..reader.structure import StructureReader
 
 from ..groups.word_info import WordInfo
 from ..groups.derived_forms import DerivedForms

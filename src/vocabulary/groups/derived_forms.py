@@ -1,4 +1,4 @@
-from ..reader.derived_forms_reader import DerivedFormsReader
+from ..reader.derived_forms import DerivedFormsReader
 from ..groups.readable import Readable
 
 

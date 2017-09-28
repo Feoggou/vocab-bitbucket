@@ -1,4 +1,4 @@
-from ..reader.non_empty_reader import NonEmptyReader
+from ..reader.non_empty import NonEmptyReader
 
 from ..groups.def_group import DefGroup
 

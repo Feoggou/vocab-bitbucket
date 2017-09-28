@@ -6,7 +6,7 @@ from vocabulary.word.word import Word
 from vocabulary.word.word_loader import WordLoader
 from vocabulary.word.word_saver import WordSaver
 
-from vocabulary.reader.structure_reader import StructureReader
+from vocabulary.reader.structure import StructureReader
 
 
 class WordUpdaterTest(unittest.TestCase):

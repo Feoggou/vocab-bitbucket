@@ -1,7 +1,7 @@
 import os
 
 from .. import config
-from ..reader.line_list_reader import LineListReader
+from ..reader.line_list import LineListReader
 
 
 class CategReader(LineListReader):

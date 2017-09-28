@@ -1,21 +1,21 @@
 import os
 
 from .. import config
-from ..reader.line_list_reader import LineListReader
+from ..reader.line_list import LineListReader
 
 
-class SimilarReader(LineListReader):
+class AppliesReader(LineListReader):
     def __init__(self, msg):
         LineListReader.__init__(self, msg)
 
     def read(self):
-        similar_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".similar")
+        applies_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".applies")
 
-        if not os.path.exists(similar_file_name):
-            print("There is no 'similar to' file. You should probably cancel this operation and add it.")
+        if not os.path.exists(applies_file_name):
+            print("There is no 'applies to' file. You should probably cancel this operation and add it.")
             return []
 
-        with open(similar_file_name, "r") as f:
+        with open(applies_file_name, "r") as f:
             text = f.read()
 
         valid_values = text.split("\n")

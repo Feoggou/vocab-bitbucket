@@ -1,4 +1,4 @@
-from ..reader.item_reader import ItemReader
+from ..reader.item import ItemReader
 
 from .. import utilities
 

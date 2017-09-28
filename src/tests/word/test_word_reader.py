@@ -1,8 +1,9 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.reader.structure_reader import StructureReader
-from vocabulary.reader.item_reader import ItemReader
+from vocabulary.reader.structure import StructureReader
+from vocabulary.reader.item import ItemReader
+
 from vocabulary.groups.word_info import WordInfo
 
 
@@ -29,7 +30,7 @@ class WordReaderTest(unittest.TestCase):
     def test_whenInputIs_emptyLine_ItemReaderReturns_None(self):
         item_reader = ItemReader("")
 
-        with patch('vocabulary.reader.item_reader.input') as mock_input:
+        with patch('vocabulary.reader.item.input') as mock_input:
             mock_input.return_value = ""
 
             actual = item_reader.read()

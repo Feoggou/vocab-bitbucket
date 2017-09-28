@@ -4,7 +4,7 @@ from unittest.mock import patch
 from vocabulary.word.word_creator import WordDefCreator
 from vocabulary.word.word import Word
 
-from vocabulary.reader.structure_reader import StructureReader
+from vocabulary.reader.structure import StructureReader
 
 from vocabulary.groups.word_info import WordInfo
 from vocabulary.groups.def_group import DefGroup

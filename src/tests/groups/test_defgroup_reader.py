@@ -1,13 +1,13 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.reader.structure_reader import StructureReader
-from vocabulary.reader.list_reader import ListReader
-from vocabulary.reader.categories_reader import CategReader
-from vocabulary.reader.applies_reader import AppliesReader
-from vocabulary.reader.similar_reader import SimilarReader
+from vocabulary.reader.structure import StructureReader
+from vocabulary.reader.list import ListReader
+from vocabulary.reader.categories import CategReader
+from vocabulary.reader.applies import AppliesReader
+from vocabulary.reader.similar import SimilarReader
+from vocabulary.reader.item import ItemReader
 
-from vocabulary.reader.item_reader import ItemReader
 from vocabulary.groups.def_group import DefGroup
 
 
