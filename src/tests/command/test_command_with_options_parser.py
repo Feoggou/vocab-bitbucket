@@ -1,7 +1,7 @@
 import unittest
 
 
-from vocabulary.commands.command_with_options_parser import *
+from vocabulary.command_with_options_parser import *
 from vocabulary.errors import *
 
 

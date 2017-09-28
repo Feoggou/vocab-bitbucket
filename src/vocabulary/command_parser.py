@@ -1,30 +1,29 @@
-from ..commands.command import Command
+from .errors import CommandNotFoundError, BadlyFormattedCommand
 
-from ..commands.cmd_new_bare import NewBareCommand
-from ..commands.cmd_add_def import AddDefCommand
-from ..commands.cmd_add_idioms import AddIdiomsCommand
+from .command import Command
 
-from ..commands.cmd_add_categ import AddCategCommand
-from ..commands.cmd_add_similar import AddSimilarCommand
-from ..commands.cmd_add_applies import AddAppliesCommand
+from .commands.new_bare import NewBareCommand
+from .commands.add_def import AddDefCommand
+from .commands.add_idioms import AddIdiomsCommand
 
-from ..commands.cmd_search_definition import SearchDefinitionCommand
-from ..commands.cmd_usage import UsageCommand
+from .commands.add_categ import AddCategCommand
+from .commands.add_similar import AddSimilarCommand
+from .commands.add_applies import AddAppliesCommand
 
-from ..commands.cmd_show_categ import ShowCategCommand
-from ..commands.cmd_show_similar import ShowSimilarCommand
-from ..commands.cmd_show_applies import ShowAppliesCommand
+from .commands.search_definition import SearchDefinitionCommand
+from .commands.usage import UsageCommand
 
-from ..commands.cmd_display import DisplayCommand
-from ..commands.cmd_help import HelpCommand
-from ..commands.cmd_quit import QuitCommand
-from ..commands.cmd_list import ListCommand
+from .commands.show_categ import ShowCategCommand
+from .commands.show_similar import ShowSimilarCommand
+from .commands.show_applies import ShowAppliesCommand
 
-from ..commands.cmd_vim import VimCommand
+from .commands.display import DisplayCommand
+from .commands.help import HelpCommand
+from .commands.quit import QuitCommand
+from .commands.list import ListCommand
 
-from ..errors import CommandNotFoundError, BadlyFormattedCommand
-
-from ..commands.line_parser import LineParser
+from .commands.vim import VimCommand
+from .commands.line_parser import LineParser
 
 
 class CommandParser:

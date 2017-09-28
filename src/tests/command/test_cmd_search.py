@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.commands.cmd_search import SearchCommand
+from vocabulary.commands.search import SearchCommand
 
 from vocabulary.search.search_filter import *
 from vocabulary.search.search_method_strategy import SearchMethodStrategy

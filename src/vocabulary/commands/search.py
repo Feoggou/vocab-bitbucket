@@ -1,4 +1,4 @@
-from ..commands.command import Command
+from ..command import Command
 
 from ..search.search_filter import *
 from ..search.search_method_strategy import SearchMethodStrategy

@@ -1,8 +1,8 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.commands.command_parser import CommandParser
-from vocabulary.commands.command import Command
+from vocabulary.command_parser import CommandParser
+from vocabulary.command import Command
 from vocabulary.application import Application
 
 

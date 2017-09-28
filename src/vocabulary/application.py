@@ -4,7 +4,7 @@ from .word.word_displayer import WordDisplayer
 from .search.search_result import SearchResult
 from .search.search_result_displayer import SearchResultDisplayer
 
-from .commands.command_parser import CommandParser
+from .command_parser import CommandParser
 
 
 class Application:

@@ -1,4 +1,4 @@
-from ..commands.command import Command
+from ..command import Command
 
 from ..word.word_updater import WordDefUpdater
 from ..word.word_creator import WordDefCreator

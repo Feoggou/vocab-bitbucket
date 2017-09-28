@@ -4,7 +4,7 @@ import subprocess
 from .. import config
 from ..errors import *
 
-from ..commands.command import Command
+from ..command import Command
 
 
 class VimCommand(Command):

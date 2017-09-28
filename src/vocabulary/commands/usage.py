@@ -1,5 +1,5 @@
 
-from ..commands.cmd_search import SearchCommand
+from ..commands.search import SearchCommand
 from ..search.search_in import SearchInExamples
 
 

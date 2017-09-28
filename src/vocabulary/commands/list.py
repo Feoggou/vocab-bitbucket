@@ -3,7 +3,7 @@ import re
 
 from .. import config
 
-from ..commands.command import Command
+from ..command import Command
 
 
 class ListCommand(Command):

@@ -4,8 +4,8 @@ from unittest.mock import patch
 from vocabulary.word.word_creator import WordDefCreator, WordIdiomCreator
 from vocabulary.word.word_updater import WordDefUpdater, WordIdiomsUpdater
 
-from vocabulary.commands.cmd_add_def import AddDefCommand
-from vocabulary.commands.cmd_add_idioms import AddIdiomsCommand
+from vocabulary.commands.add_def import AddDefCommand
+from vocabulary.commands.add_idioms import AddIdiomsCommand
 
 
 class AddCommandTest(unittest.TestCase):
