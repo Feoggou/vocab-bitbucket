@@ -1,6 +1,11 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-export PYTHONPATH=$(dirname $pwd)
+export PYTHONPATH=$(dirname "$(pwd)")
 
-nose2
+for x in $(find . -type d); do
+    have=$(expr match "$x" '.*__pycache__.*')
+    if [ $? != 0 ]; then
+        nose2 -s $x
+    fi
+done
 
