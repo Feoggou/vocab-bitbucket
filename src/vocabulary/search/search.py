@@ -1,11 +1,11 @@
-from .word_loader import WordLoader
 from .search_result import SearchResult, FoundInWord
-
-from .word_matcher import DefContentMatcher
 from .search_filter import *
 from .search_method import NoSearchMethod, SearchMethod
 
-from . import utilities
+from ..word.word_loader import WordLoader
+from ..word.word_matcher import DefContentMatcher
+
+from .. import utilities
 
 
 class Search:

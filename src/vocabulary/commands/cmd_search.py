@@ -1,9 +1,9 @@
 from ..commands.command import Command
-from ..search_filter import *
-from ..search_method_strategy import SearchMethodStrategy
-from ..search_in import SearchIn
 
-from ..search import Search
+from ..search.search_filter import *
+from ..search.search_method_strategy import SearchMethodStrategy
+from ..search.search_in import SearchIn
+from ..search.search import Search
 
 
 class SearchCommand(Command):

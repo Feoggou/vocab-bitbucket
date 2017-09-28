@@ -1,13 +1,14 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.word_matcher import DefContentMatcher
-from vocabulary.word import Word
+from vocabulary.word.word_matcher import DefContentMatcher
+from vocabulary.word.word import Word
+
+from vocabulary.search.search_as_expression import SearchAsExpression, SearchMethod
+from vocabulary.search.search_in import SearchNowhere, SearchInDefinition
+
 from vocabulary.groups.def_group import DefGroup
 from vocabulary.groups.idiom_group import IdiomGroup
-
-from vocabulary.search_as_expression import SearchAsExpression, SearchMethod
-from vocabulary.search_in import SearchNowhere, SearchInDefinition
 
 
 def not_colored_text(text: str):

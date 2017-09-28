@@ -1,8 +1,8 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.word_creator import WordCreator
-from vocabulary.word import Word
+from vocabulary.word.word_creator import WordCreator
+from vocabulary.word.word import Word
 
 from vocabulary.groups.word_info import WordInfo
 from vocabulary.groups.derived_forms import DerivedForms

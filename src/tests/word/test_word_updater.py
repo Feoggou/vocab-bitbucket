@@ -1,11 +1,12 @@
 import unittest
 from unittest.mock import patch, ANY
 
-from vocabulary.word_updater import WordDefUpdater
+from vocabulary.word.word_updater import WordDefUpdater
+from vocabulary.word.word import Word
+from vocabulary.word.word_loader import WordLoader
+from vocabulary.word.word_saver import WordSaver
+
 from vocabulary.reader.structure_reader import StructureReader
-from vocabulary.word import Word
-from vocabulary.word_loader import WordLoader
-from vocabulary.word_saver import WordSaver
 
 
 class WordUpdaterTest(unittest.TestCase):

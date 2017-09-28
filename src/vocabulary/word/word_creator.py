@@ -1,10 +1,11 @@
-from .reader.structure_reader import StructureReader
-from .groups.word_info import WordInfo
-from .groups.derived_forms import DerivedForms
-from .word_saver import WordSaver
-from .groups.def_group import DefGroup
-from .groups.idiom_group import IdiomGroup
+from ..reader.structure_reader import StructureReader
 
+from ..groups.word_info import WordInfo
+from ..groups.derived_forms import DerivedForms
+from ..groups.def_group import DefGroup
+from ..groups.idiom_group import IdiomGroup
+
+from .word_saver import WordSaver
 from .word import Word
 
 

@@ -1,9 +1,9 @@
 import unittest
 
-from vocabulary.search_method_strategy import SearchMethodStrategy
-from vocabulary.search_as_expression import SearchAsExpression
-from vocabulary.search_as_regex import SearchAsRegex
-from vocabulary.search_in import SearchNowhere
+from vocabulary.search.search_method_strategy import SearchMethodStrategy
+from vocabulary.search.search_as_expression import SearchAsExpression
+from vocabulary.search.search_as_regex import SearchAsRegex
+from vocabulary.search.search_in import SearchNowhere
 
 
 class SearchMethodStrategyTest(unittest.TestCase):

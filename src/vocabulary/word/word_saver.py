@@ -1,9 +1,10 @@
 import os
 import json
 
-from . import config
+from .. import config
+from ..json_extractor import JsonExtractor
+
 from .word import Word
-from .json_extractor import JsonExtractor
 
 
 class WordSaver:

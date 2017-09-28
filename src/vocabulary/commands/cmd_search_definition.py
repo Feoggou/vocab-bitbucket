@@ -1,6 +1,6 @@
 
 from ..commands.cmd_search import SearchCommand
-from ..search_in import SearchInDefinition
+from ..search.search_in import SearchInDefinition
 
 
 class SearchDefinitionCommand(SearchCommand):

@@ -1,6 +1,7 @@
 from ..commands.command import Command
-from ..word_updater import WordDefUpdater
-from ..word_creator import WordDefCreator
+
+from ..word.word_updater import WordDefUpdater
+from ..word.word_creator import WordDefCreator
 
 from .. import utilities
 

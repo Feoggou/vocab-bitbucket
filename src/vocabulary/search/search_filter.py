@@ -1,6 +1,7 @@
-from .word import Word
-from .groups.def_group import DefGroup
-from .groups.derived_forms import DerivedForms
+from ..word.word import Word
+
+from ..groups.def_group import DefGroup
+from ..groups.derived_forms import DerivedForms
 
 
 class SearchFilter:

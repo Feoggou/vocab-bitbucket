@@ -2,11 +2,11 @@ import unittest
 from unittest.mock import patch, call
 
 from vocabulary.commands.cmd_search import Search
-from vocabulary.word_loader import WordLoader
-from vocabulary.word_matcher import DefContentMatcher
+from vocabulary.word.word_loader import WordLoader
+from vocabulary.word.word_matcher import DefContentMatcher
 
-from vocabulary.search_result import FoundInWord
-from vocabulary.search_filter import *
+from vocabulary.search.search_result import FoundInWord
+from vocabulary.search.search_filter import *
 
 
 class SearchTest(unittest.TestCase):

@@ -1,7 +1,8 @@
-from .word import Word
-from .word_displayer import WordDisplayer
-from .search_result import SearchResult
-from .search_result_displayer import SearchResultDisplayer
+from .word.word import Word
+from .word.word_displayer import WordDisplayer
+
+from .search.search_result import SearchResult
+from .search.search_result_displayer import SearchResultDisplayer
 
 from .commands.command_parser import CommandParser
 

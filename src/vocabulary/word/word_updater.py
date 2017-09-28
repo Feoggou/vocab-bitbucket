@@ -2,9 +2,10 @@ from .word import Word
 from .word_loader import WordLoader
 from .word_saver import WordSaver
 
-from .groups.def_group import DefGroup
-from .groups.idiom_group import IdiomGroup
-from .reader.structure_reader import StructureReader
+from ..groups.def_group import DefGroup
+from ..groups.idiom_group import IdiomGroup
+
+from ..reader.structure_reader import StructureReader
 
 
 class WordUpdater:

@@ -1,5 +1,5 @@
-from .groups.word_info import WordInfo
-from .groups.derived_forms import DerivedForms
+from ..groups.word_info import WordInfo
+from ..groups.derived_forms import DerivedForms
 
 
 class Word:

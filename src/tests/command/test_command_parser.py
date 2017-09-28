@@ -4,7 +4,8 @@ from unittest.mock import patch
 
 from vocabulary.commands.command_parser import *
 from vocabulary.errors import *
-from vocabulary.search_method_strategy import SearchMethodStrategy
+
+from vocabulary.search.search_method_strategy import SearchMethodStrategy
 
 
 class CommandParserTest(unittest.TestCase):

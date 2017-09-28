@@ -1,9 +1,10 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.word_saver import WordSaver
+from vocabulary.word.word_saver import WordSaver
+from vocabulary.word.word import Word
+
 from vocabulary.json_extractor import JsonExtractor
-from vocabulary.word import Word
 
 
 class WordSaverTest(unittest.TestCase):

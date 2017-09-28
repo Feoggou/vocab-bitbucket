@@ -1,6 +1,6 @@
 from .word import Word
 
-from .search_method import SearchMethod
+from ..search.search_method import SearchMethod
 
 
 class DefContentMatcher:
