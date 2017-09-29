@@ -47,6 +47,14 @@ class DefGroupsMatcher:
 
         return def_group.gram_value == gram_value
 
+    # TODO: no unit test
+    @staticmethod
+    def _have(gram_value: str, forms: DerivedForms):
+        if gram_value == "vt" or gram_value == "vi":
+            return forms.have("verb")
+
+        return forms.have(gram_value)
+
     def find_matches(self, gram_value: str, forms: DerivedForms=None):
         if self._def_groups is None:
             return None
@@ -56,7 +64,7 @@ class DefGroupsMatcher:
         if len(new_def_groups):
             return new_def_groups
         else:
-            if forms is not None and forms.have(gram_value):
+            if forms is not None and self._have(gram_value, forms):
                 return self._def_groups
             return []
 

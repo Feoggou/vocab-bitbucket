@@ -1,10 +1,10 @@
-from .word.word import Word
-from .word.displayer import WordDisplayer
+from vocabulary.word.word import Word
+from vocabulary.word.displayer import WordDisplayer
 
-from .search.result import SearchResult
-from .search.result_displayer import SearchResultDisplayer
+from vocabulary.search.result import SearchResult
+from vocabulary.search.result_displayer import SearchResultDisplayer
 
-from .command_parser import CommandParser
+from vocabulary.command_parser import CommandParser
 
 
 class Application:

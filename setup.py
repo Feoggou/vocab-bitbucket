@@ -2,7 +2,7 @@ from distutils.core import setup
 
 setup(name='vocabulary',
       version='0.1',
-      packages=['vocabulary', 'vocabulary.commands', 'vocabulary.groups', 'vocabulary.reader'],
+      packages=['vocabulary', 'vocabulary.commands', 'vocabulary.groups', 'vocabulary.reader', 'vocabulary.search', 'vocabulary.word'],
       package_dir={'': 'src'},
       description='Vocabulary for the CLI',
       author='Samuel Ghinet',

@@ -6,12 +6,12 @@ I am being slowed down in introducing new items, because of this:
 
 I'm lacking the following needed features:
 1. Can't copy words (used for definition files of derived forms)
-[2. I must check the derived forms in the words list.]
+TEST: [2. I must check the derived forms in the words list.]
 
 I think I should change / add the following features:
 1. Split "category" in "context" and "keywords"
 2. Merge the current "category" (in the future, "keywords") with "similar" - we need a tree structure for this.
 3. Display keywords, context, etc. for all definitions.
 4. Rename keyword / context / applies-to name.
-[5. Search by gram value should also take into account the derived forms.]
+TEST: [5. Search by gram value should also take into account the derived forms.]
 
