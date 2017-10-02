@@ -61,20 +61,20 @@ class SearchFilterTest(unittest.TestCase):
 
         self.assertEqual(filtered_word, expected_filtered)
 
-    def test_similarFilter(self):
+    def test_parentFilter(self):
         groups = [
-            DefGroup(similar=["a", "b"], definition="def1"),
-            DefGroup(similar=["b", "c"], definition="def2"),
-            DefGroup(similar=["c", "d"], definition="def3"),
+            DefGroup(parent=["a", "b"], definition="def1"),
+            DefGroup(parent=["b", "c"], definition="def2"),
+            DefGroup(parent=["c", "d"], definition="def3"),
         ]
         filtered_groups = [
-            DefGroup(similar=["b", "c"], definition="def2"),
-            DefGroup(similar=["c", "d"], definition="def3"),
+            DefGroup(parent=["b", "c"], definition="def2"),
+            DefGroup(parent=["c", "d"], definition="def3"),
         ]
         word = Word("myword", def_groups=groups)
         expected_filtered = Word("myword", def_groups=filtered_groups)
 
-        filter = SimilarFilter("c")
+        filter = ParentFilter("c")
         filtered_word = filter.do(word)
 
         self.assertEqual(filtered_word, expected_filtered)

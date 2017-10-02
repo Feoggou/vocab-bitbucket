@@ -93,9 +93,9 @@ class AppliesToFilter(DefGroupFilter):
         DefGroupFilter.__init__(self, value, lambda def_group: self._value in def_group.applies_to)
 
 
-class SimilarFilter(DefGroupFilter):
+class ParentFilter(DefGroupFilter):
     def __init__(self, value: str):
-        DefGroupFilter.__init__(self, value, lambda def_group: self._value in def_group.similar)
+        DefGroupFilter.__init__(self, value, lambda def_group: self._value in def_group.parent)
 
 
 class UsefulnessFilter(DefGroupFilter):

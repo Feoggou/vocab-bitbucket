@@ -7,14 +7,14 @@ from .commands.add_def import AddDefCommand
 from .commands.add_idioms import AddIdiomsCommand
 
 from .commands.add_categ import AddCategCommand
-from .commands.add_similar import AddSimilarCommand
+from .commands.add_parent import AddParentCommand
 from .commands.add_applies import AddAppliesCommand
 
 from .commands.search_definition import SearchDefinitionCommand
 from .commands.usage import UsageCommand
 
 from .commands.show_categ import ShowCategCommand
-from .commands.show_similar import ShowSimilarCommand
+from .commands.show_parent import ShowParentCommand
 from .commands.show_applies import ShowAppliesCommand
 
 from .commands.display import DisplayCommand
@@ -34,12 +34,12 @@ class CommandParser:
             "add def": AddDefCommand,
             "add idiom": AddIdiomsCommand,
             "add categ": AddCategCommand,
-            "add similar": AddSimilarCommand,
+            "add parent": AddParentCommand,
             "add applies": AddAppliesCommand,
             "search": SearchDefinitionCommand,
             "usage": UsageCommand,
             "show categ": ShowCategCommand,
-            "show similar": ShowSimilarCommand,
+            "show parent": ShowParentCommand,
             "show applies": ShowAppliesCommand,
             "display": DisplayCommand,
             "help": HelpCommand,

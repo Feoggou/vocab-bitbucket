@@ -32,11 +32,11 @@ class CommandWithOptionsParserTest(unittest.TestCase):
 
     # @unittest.skip("")
     def test_commandWith_threeOptions(self):
-        parser = CommandWithOptionsParser("search gram=vb categ=mycateg similar=mysim")
+        parser = CommandWithOptionsParser("search gram=vb categ=mycateg parent=myparent")
         parser.parse()
 
         self.assertEqual(parser.command, "search")
-        self.assertEqual(parser.options, {"gram": "vb", "categ": "mycateg", "similar": "mysim"})
+        self.assertEqual(parser.options, {"gram": "vb", "categ": "mycateg", "parent": "myparent"})
 
     # @unittest.skip("")
     def test_command_optionWithoutValue_raisesError(self):

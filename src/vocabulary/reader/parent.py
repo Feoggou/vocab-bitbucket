@@ -4,18 +4,18 @@ from .. import config
 from ..reader.line_list import LineListReader
 
 
-class SimilarReader(LineListReader):
+class ParentReader(LineListReader):
     def __init__(self, msg):
         LineListReader.__init__(self, msg)
 
     def read(self):
-        similar_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".similar")
+        parent_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".parent")
 
-        if not os.path.exists(similar_file_name):
-            print("There is no 'similar to' file. You should probably cancel this operation and add it.")
+        if not os.path.exists(parent_file_name):
+            print("There is no 'parent' file. You should probably cancel this operation and add it.")
             return []
 
-        with open(similar_file_name, "r") as f:
+        with open(parent_file_name, "r") as f:
             text = f.read()
 
         valid_values = text.split("\n")

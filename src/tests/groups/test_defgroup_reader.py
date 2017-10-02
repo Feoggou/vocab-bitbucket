@@ -5,7 +5,7 @@ from vocabulary.reader.structure import StructureReader
 from vocabulary.reader.list import ListReader
 from vocabulary.reader.categories import CategReader
 from vocabulary.reader.applies import AppliesReader
-from vocabulary.reader.similar import SimilarReader
+from vocabulary.reader.parent import ParentReader
 from vocabulary.reader.item import ItemReader
 
 from vocabulary.groups.def_group import DefGroup
@@ -13,22 +13,22 @@ from vocabulary.groups.def_group import DefGroup
 
 class DefGroupReaderTest(unittest.TestCase):
 
-    @patch.object(SimilarReader, "read", autospec=True)
+    @patch.object(ParentReader, "read", autospec=True)
     @patch.object(AppliesReader, "read", autospec=True)
     @patch.object(CategReader, "read", autospec=True)
     @patch.object(ListReader, "read", autospec=True)
     @patch.object(ItemReader, "read", autospec=True)
-    def test_readAttribute_defGroup(self, mock_item, mock_list, mock_categ, mock_applies, mock_similar):
+    def test_readAttribute_defGroup(self, mock_item, mock_list, mock_categ, mock_applies, mock_parent):
         mock_item.side_effect = ["noun", "def", "notes", "3"]
         mock_list.side_effect = [["ex1", "ex2"]]
         mock_categ.return_value = ["categ1", "categ2"]
         mock_applies.return_value = ["applies"]
-        mock_similar.return_value = ["similar"]
+        mock_parent.return_value = ["parent"]
 
         reader = StructureReader(DefGroup, "Group")
         expected_def_group = DefGroup(gram_value="noun", definition="def",
                                       examples=["ex1", "ex2"], categories=["categ1", "categ2"], applies_to=["applies"],
-                                      similar=["similar"], notes="notes", usefulness="3")
+                                      parent=["parent"], notes="notes", usefulness="3")
 
         with patch.object(StructureReader, "print_msg"):
             group = reader.read()

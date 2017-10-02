@@ -33,7 +33,7 @@ class SearchCommand(Command):
                 "categ": CategFilter(value),
                 "categort": CategFilter(value),
                 "applies": AppliesToFilter(value),
-                "similar": SimilarFilter(value),
+                "parent": ParentFilter(value),
                 "usefulness": UsefulnessFilter(value),
                 "freq": FrequencyFilter(value),
                 "frequency": FrequencyFilter(value),

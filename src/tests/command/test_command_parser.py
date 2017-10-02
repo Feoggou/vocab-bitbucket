@@ -123,13 +123,13 @@ class CommandParserTest(unittest.TestCase):
         self.assertIsInstance(command, AddCategCommand)
         self.assertEqual(command.target, "new-categ-item")
 
-    def test_interpretInput_addSimilar_createsCommand_addSimilar(self):
+    def test_interpretInput_addParent_createsCommand_addParent(self):
         parser = CommandParser()
 
-        command = parser.parse("add similar: add-similar")
+        command = parser.parse("add parent: add-parent")
 
-        self.assertIsInstance(command, AddSimilarCommand)
-        self.assertEqual(command.target, "add-similar")
+        self.assertIsInstance(command, AddParentCommand)
+        self.assertEqual(command.target, "add-parent")
 
     def test_interpretInput_addApplies_createsCommand_addAppliesTo(self):
         parser = CommandParser()
@@ -146,12 +146,12 @@ class CommandParserTest(unittest.TestCase):
 
         self.assertIsInstance(command, ShowCategCommand)
 
-    def test_interpretInput_showSimilar_createsCommand_showSimilar(self):
+    def test_interpretInput_showParent_createsCommand_showParent(self):
         parser = CommandParser()
 
-        command = parser.parse("show similar:")
+        command = parser.parse("show parent:")
 
-        self.assertIsInstance(command, ShowSimilarCommand)
+        self.assertIsInstance(command, ShowParentCommand)
 
     def test_interpretInput_showApplies_createsCommand_showAppliesTo(self):
         parser = CommandParser()
