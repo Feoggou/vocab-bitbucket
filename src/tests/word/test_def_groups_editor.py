@@ -1,0 +1,24 @@
+import unittest
+from unittest.mock import patch
+
+from vocabulary.word.def_groups_editor import DefGroupsEditor
+from vocabulary.word.def_group_editor import DefGroupEditor
+
+
+class DefGroupsEditorTest(unittest.TestCase):
+    def test_editor(self):
+        def_groups = ["in_group1", "in_group2", "in_group3"]
+        editor = DefGroupsEditor()
+
+        expected_def_groups = ["out_group1", "out_group2", "out_group3"]
+
+        with patch.object(DefGroupEditor, "rename_parent") as mock_rename:
+            mock_rename.side_effect = expected_def_groups
+
+            result = editor.rename_parent(def_groups, "old_name", "new_name")
+
+        self.assertEqual(result, expected_def_groups)
+
+
+if __name__ == "__main__":
+    unittest.main()
