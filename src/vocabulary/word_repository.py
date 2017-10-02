@@ -16,6 +16,7 @@ class WordRepository:
             editor = WordEditor(word)
 
             new_word = editor.rename_parent(old_name, new_name)
-            saver.save(new_word)
+            if new_word != word:
+                saver.save(new_word)
 
         return None

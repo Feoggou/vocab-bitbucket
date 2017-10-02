@@ -1,10 +1,13 @@
+import copy
+
 from vocabulary.word.word import Word
 from vocabulary.word.def_groups_editor import DefGroupsEditor
 
 
 class WordEditor:
     def __init__(self, word: Word):
-        self.word = word
+        # TODO: rename self.word -> self._word
+        self.word = copy.deepcopy(word)
 
     def rename_parent(self, old_name: str, new_name: str):
         editor = DefGroupsEditor()

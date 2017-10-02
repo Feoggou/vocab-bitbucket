@@ -27,6 +27,22 @@ class WordRepositoryTest(unittest.TestCase):
         mock_rename_parent.assert_called_with("old_name", "new_name")
         mock_save.assert_has_calls(expected_calls)
 
+    def test_rename_ifNothingChanged_doNotSave(self):
+        repository = WordRepository()
+
+        words_in = [Word("word")]
+        words_out = [Word("word")]
+
+        with patch.object(WordIterator, "__next__") as mock_next:
+            mock_next.return_value = words_in
+            with patch.object(WordEditor, "rename_parent") as mock_rename_parent:
+                mock_rename_parent.side_effect = words_out
+                with patch.object(WordSaver, "save") as mock_save:
+                    repository.rename_parent("old_name", "new_name")
+
+        mock_rename_parent.assert_called_with("old_name", "new_name")
+        mock_save.assert_not_called()
+
 
 if __name__ == '__main__':
     unittest.main()

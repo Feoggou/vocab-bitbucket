@@ -20,5 +20,12 @@ class WordEditorTest(unittest.TestCase):
             call("old_idiom_groups", "old_parent_name", "new_parent_name")
         ])
 
+    def test_editor_usesACopyOfWord(self):
+        word = Word("wordname")
+
+        editor = WordEditor(word)
+
+        self.assertIsNot(editor.word, word)
+
 if __name__ == "__main__":
     unittest.main()
