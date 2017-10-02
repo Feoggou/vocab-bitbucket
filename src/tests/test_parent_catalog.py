@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from vocabulary.parent_catalog import ParentCatalog
+from vocabulary.text_file import TextFile
 
 
 class ParentCatalogTest(unittest.TestCase):
@@ -19,6 +20,17 @@ class ParentCatalogTest(unittest.TestCase):
 
         mock_read.assert_called_once()
         mock_update.assert_called_once_with(expected_new_items)
+
+    def test_read_catalog(self):
+        catalog = ParentCatalog()
+
+        with patch.object(TextFile, "read") as mock_read:
+            mock_read.return_value = "a\nb\nc\n"
+
+            items = catalog._read_catalog()
+
+        self.assertEqual(items, ["a", "b", "c"])
+
 
 if __name__ == '__main__':
     unittest.main()

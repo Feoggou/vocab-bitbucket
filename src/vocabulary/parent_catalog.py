@@ -1,8 +1,13 @@
+from vocabulary.text_file import TextFile
 
 
 class ParentCatalog:
     def _read_catalog(self):
-        raise NotImplementedError()
+        file = TextFile()
+
+        text = file.read()
+
+        return [x for x in text.split("\n") if x is not ""]
 
     def _update_catalog(self, new_items: list):
         raise NotImplementedError()
