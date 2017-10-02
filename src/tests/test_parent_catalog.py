@@ -7,7 +7,7 @@ from vocabulary.text_file import TextFile
 
 class CatalogText(unittest.TestCase):
     def test_read_catalog(self):
-        catalog = ParentCatalog()
+        catalog = ParentCatalog("file_path")
 
         with patch.object(TextFile, "read") as mock_read:
             mock_read.return_value = "a\nb\nc\n"
@@ -17,7 +17,7 @@ class CatalogText(unittest.TestCase):
         self.assertEqual(items, ["a", "b", "c"])
 
     def test_update_catalog(self):
-        catalog = ParentCatalog()
+        catalog = ParentCatalog("file_path")
 
         with patch.object(TextFile, "write") as mock_write:
             catalog._update(["a", "b", "c"])
@@ -27,7 +27,7 @@ class CatalogText(unittest.TestCase):
 
 class ParentCatalogTest(unittest.TestCase):
     def test_rename_item(self):
-        catalog = ParentCatalog()
+        catalog = ParentCatalog("file_path")
 
         old_items = ["a", "b", "old", "c"]
         expected_new_items = ["a", "b", "new", "c"]

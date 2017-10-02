@@ -2,22 +2,24 @@ from vocabulary.text_file import TextFile
 
 
 class Catalog:
-    def _read(self):
-        file = TextFile()
+    def __init__(self, file_path: str):
+        self.file = TextFile(file_path)
 
-        text = file.read()
+    def _read(self):
+        text = self.file.read()
 
         return [x for x in text.split("\n") if x is not ""]
 
     def _update(self, new_items: list):
-        file = TextFile()
-
         text = "\n".join(new_items)
 
-        file.write(text)
+        self.file.write(text)
 
 
 class ParentCatalog(Catalog):
+    def __init__(self, file_path: str):
+        Catalog.__init__(self, file_path)
+
     def rename_item(self, old_name: str, new_name: str):
         items = self._read()
 
