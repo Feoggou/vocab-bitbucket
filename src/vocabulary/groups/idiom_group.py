@@ -7,7 +7,8 @@ class IdiomGroup(DefGroup):
     def __init__(self, **kwargs):
         self.idiom = self.init_data_member(kwargs, "idiom", "")
 
-        del kwargs["idiom"]
+        if "idiom" in kwargs:
+            del kwargs["idiom"]
 
         DefGroup.__init__(self, **kwargs)
 
