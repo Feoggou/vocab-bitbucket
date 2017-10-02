@@ -1,4 +1,7 @@
+import os
+
 from vocabulary.text_file import TextFile
+from vocabulary import config
 
 
 class Catalog:
@@ -17,7 +20,8 @@ class Catalog:
 
 
 class ParentCatalog(Catalog):
-    def __init__(self, file_path: str):
+    def __init__(self):
+        file_path = os.path.join(config.OUTPUT_JSON_DIR, ".categ")
         Catalog.__init__(self, file_path)
 
     def rename_item(self, old_name: str, new_name: str):
