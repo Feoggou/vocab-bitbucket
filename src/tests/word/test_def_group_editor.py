@@ -1,5 +1,4 @@
 import unittest
-from unittest.mock import patch
 
 from vocabulary.groups.def_group import DefGroup
 from vocabulary.word.def_group_editor import DefGroupEditor
