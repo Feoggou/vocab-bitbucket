@@ -1,6 +1,7 @@
 import unittest
 
 from vocabulary.commands.rename_parser import RenameCommandParser
+from vocabulary.errors import *
 
 
 class RenameCommandParserTest(unittest.TestCase):
@@ -27,6 +28,18 @@ class RenameCommandParserTest(unittest.TestCase):
 
         self.assertEqual(old, "old name")
         self.assertEqual(new, "new name")
+
+    def test_parse_badlyFormat_noArrow(self):
+        parser = RenameCommandParser()
+
+        with self.assertRaises(BadlyFormattedCommand):
+            parser.parse_expression("no arrow here")
+
+    def test_parse_badlyFormat_tooManyArrows(self):
+        parser = RenameCommandParser()
+
+        with self.assertRaises(BadlyFormattedCommand):
+            parser.parse_expression("a -> b -> c")
 
 
 if __name__ == '__main__':
