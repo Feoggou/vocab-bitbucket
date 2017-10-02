@@ -1,12 +1,24 @@
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, call
 
-from vocabulary.word.editor import WordEditor
+from vocabulary.word.editor import WordEditor, Word
+from vocabulary.word.def_groups_editor import DefGroupsEditor
 
 
 class WordEditorTest(unittest.TestCase):
-    def test_dummy(self):
-        pass
+    def test_editor(self):
+        word = Word("word1", def_groups="old_def_groups", idiom_groups="old_idiom_groups")
+        expected_groups = ["new_def_groups", "new_idiom_groups"]
+        editor = WordEditor(word)
+
+        with patch.object(DefGroupsEditor, "rename_parent") as mock_editor:
+            mock_editor.side_effect = expected_groups
+            editor.rename_parent("old_parent_name", "new_parent_name")
+
+        mock_editor.assert_has_calls([
+            call("old_def_groups", "old_parent_name", "new_parent_name"),
+            call("old_idiom_groups", "old_parent_name", "new_parent_name")
+        ])
 
 if __name__ == "__main__":
     unittest.main()
