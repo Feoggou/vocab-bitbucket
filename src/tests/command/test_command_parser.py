@@ -208,6 +208,14 @@ class CommandParserTest(unittest.TestCase):
         self.assertIsInstance(command, VimCommand)
         self.assertEqual(command.target, "myword")
 
+    def test_interpretInput_renameParent_createsCommand_renameParent(self):
+        parser = CommandParser()
+
+        command = parser.parse("rename parent: parent_old -> parent_new")
+
+        self.assertIsInstance(command, RenameParentCommand)
+        self.assertEqual(command.target, "parent_old -> parent_new")
+
 
 if __name__ == "__main__":
     unittest.main()

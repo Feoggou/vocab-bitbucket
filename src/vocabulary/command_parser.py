@@ -17,6 +17,8 @@ from .commands.show_categ import ShowCategCommand
 from .commands.show_parent import ShowParentCommand
 from .commands.show_applies import ShowAppliesCommand
 
+from .commands.rename_parent import RenameParentCommand
+
 from .commands.display import DisplayCommand
 from .commands.help import HelpCommand
 from .commands.quit import QuitCommand
@@ -41,6 +43,7 @@ class CommandParser:
             "show categ": ShowCategCommand,
             "show parent": ShowParentCommand,
             "show applies": ShowAppliesCommand,
+            "rename parent": RenameParentCommand,
             "display": DisplayCommand,
             "help": HelpCommand,
             "list": ListCommand,
