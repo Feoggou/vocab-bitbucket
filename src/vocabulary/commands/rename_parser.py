@@ -2,19 +2,27 @@ from vocabulary.errors import *
 
 
 class RenameCommandParser:
-    def parse_expression(self, expression: str):
+    @staticmethod
+    def _validate(expression: str):
         if "->" not in expression:
             raise BadlyFormattedCommand("No '->' found!")
 
-        items = expression.split("->")
-
-        if len(items) != 2:
+        if expression.count("->") != 1:
             raise BadlyFormattedCommand("Expected only one '->'")
 
-        old = items[0].strip()
-        new = items[1].strip()
+    @staticmethod
+    def _trim_argument(arg: str):
+        arg = arg.strip(' ')
+        arg = arg.strip('"')
+        return arg
 
-        old = old.strip('"')
-        new = new.strip('"')
+    @staticmethod
+    def parse_expression(expression: str):
+        RenameCommandParser._validate(expression)
+
+        items = expression.split("->")
+
+        old = RenameCommandParser._trim_argument(items[0])
+        new = RenameCommandParser._trim_argument(items[1])
 
         return old, new
