@@ -19,6 +19,14 @@ class DefGroupsEditorTest(unittest.TestCase):
 
         self.assertEqual(result, expected_def_groups)
 
+    def test_editor_whenGroupsIsNone(self):
+        def_groups = None
+        editor = DefGroupsEditor()
+
+        result = editor.rename_parent(def_groups, "old_name", "new_name")
+
+        self.assertEqual(result, None)
+
 
 if __name__ == "__main__":
     unittest.main()

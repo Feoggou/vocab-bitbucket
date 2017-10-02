@@ -21,7 +21,8 @@ class Catalog:
 
 class ParentCatalog(Catalog):
     def __init__(self):
-        file_path = os.path.join(config.OUTPUT_JSON_DIR, ".categ")
+        # TODO: unit test ---- make sure ParentCatalog opens '.parent' file
+        file_path = os.path.join(config.OUTPUT_JSON_DIR, ".parent")
         Catalog.__init__(self, file_path)
 
     def rename_item(self, old_name: str, new_name: str):
