@@ -10,7 +10,11 @@ class ParentCatalog:
         return [x for x in text.split("\n") if x is not ""]
 
     def _update_catalog(self, new_items: list):
-        raise NotImplementedError()
+        file = TextFile()
+
+        text = "\n".join(new_items)
+
+        file.write(text)
 
     def rename_item(self, old_name: str, new_name: str):
         items = self._read_catalog()

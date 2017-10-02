@@ -31,6 +31,14 @@ class ParentCatalogTest(unittest.TestCase):
 
         self.assertEqual(items, ["a", "b", "c"])
 
+    def test_update_catalog(self):
+        catalog = ParentCatalog()
+
+        with patch.object(TextFile, "write") as mock_write:
+            catalog._update_catalog(["a", "b", "c"])
+
+        mock_write.assert_called_once_with("a\nb\nc")
+
 
 if __name__ == '__main__':
     unittest.main()
