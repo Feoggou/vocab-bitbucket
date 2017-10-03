@@ -41,7 +41,7 @@ class CommandParser:
             "search": SearchDefinitionCommand,
             "usage": UsageCommand,
             "show categ": ShowCategCommand,
-            "show parent": ShowParentCommand,
+            "show parents": ShowParentCommand,
             "show applies": ShowAppliesCommand,
             "rename parent": RenameParentCommand,
             "display": DisplayCommand,

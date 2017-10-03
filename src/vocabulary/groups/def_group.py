@@ -12,14 +12,14 @@ from ..reader.applies import AppliesReader
 
 class DefGroup(Readable):
     def __init__(self, gram_value="", definition="", notes="", usefulness=-1,
-                 examples=[], categories=[], applies_to=[], parent=[]):
+                 examples=[], categories=[], applies_to=[], parents=[]):
         Readable.__init__(self)
         self.gram_value = gram_value
         self.definition = definition
         self.examples = examples
         self.categories = categories
         self.applies_to = applies_to
-        self.parent = parent
+        self.parents = parents
         self.notes = notes
         self.usefulness = usefulness
 
@@ -30,7 +30,7 @@ class DefGroup(Readable):
                "examples = " + str(self.examples) + "\n" + \
                "categories = " + str(self.categories) + "\n" + \
                "applies_to = " + str(self.applies_to) + "\n" + \
-               "parent = " + str(self.parent) + "\n" + \
+               "parents = " + str(self.parents) + "\n" + \
                "notes = " + str(self.notes) + "\n" + \
                "usefulness = " + str(self.usefulness) + "\n" + \
                "}\n"
@@ -41,13 +41,13 @@ class DefGroup(Readable):
                set(self.examples) == set(other.examples) and \
                set(self.categories) == set(other.categories) and \
                set(self.applies_to) == set(other.applies_to) and \
-               set(self.parent) == set(other.parent) and \
+               set(self.parents) == set(other.parents) and \
                self.notes == other.notes and \
                self.usefulness == other.usefulness
 
     def next_attribute(self):
         yield "applies_to"
-        yield "parent"
+        yield "parents"
         yield "categories"
 
         yield "gram_value"
@@ -64,7 +64,7 @@ class DefGroup(Readable):
             "examples": ListReader("Examples", ItemReader("Example")),
             "categories": CategReader("Context (answers: 'in the context of')"),
             "applies_to": AppliesReader("Applies to"),
-            "parent": ParentReader("Parent / Root words (answers: 'is a')"),
+            "parents": ParentReader("Parent / Root words (answers: 'is a')"),
             "notes": ItemReader("Add Notes"),
             "usefulness": UsefulnessReader("How useful you think this def will be")
         }[attr]

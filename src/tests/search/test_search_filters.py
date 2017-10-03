@@ -63,13 +63,13 @@ class SearchFilterTest(unittest.TestCase):
 
     def test_parentFilter(self):
         groups = [
-            DefGroup(parent=["a", "b"], definition="def1"),
-            DefGroup(parent=["b", "c"], definition="def2"),
-            DefGroup(parent=["c", "d"], definition="def3"),
+            DefGroup(parents=["a", "b"], definition="def1"),
+            DefGroup(parents=["b", "c"], definition="def2"),
+            DefGroup(parents=["c", "d"], definition="def3"),
         ]
         filtered_groups = [
-            DefGroup(parent=["b", "c"], definition="def2"),
-            DefGroup(parent=["c", "d"], definition="def3"),
+            DefGroup(parents=["b", "c"], definition="def2"),
+            DefGroup(parents=["c", "d"], definition="def3"),
         ]
         word = Word("myword", def_groups=groups)
         expected_filtered = Word("myword", def_groups=filtered_groups)

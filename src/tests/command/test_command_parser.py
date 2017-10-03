@@ -149,7 +149,7 @@ class CommandParserTest(unittest.TestCase):
     def test_interpretInput_showParent_createsCommand_showParent(self):
         parser = CommandParser()
 
-        command = parser.parse("show parent:")
+        command = parser.parse("show parents:")
 
         self.assertIsInstance(command, ShowParentCommand)
 

@@ -28,7 +28,7 @@ class DefGroupReaderTest(unittest.TestCase):
         reader = StructureReader(DefGroup, "Group")
         expected_def_group = DefGroup(gram_value="noun", definition="def",
                                       examples=["ex1", "ex2"], categories=["categ1", "categ2"], applies_to=["applies"],
-                                      parent=["parent"], notes="notes", usefulness="3")
+                                      parents=["parent"], notes="notes", usefulness="3")
 
         with patch.object(StructureReader, "print_msg"):
             group = reader.read()
