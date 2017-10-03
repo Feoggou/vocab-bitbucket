@@ -9,7 +9,7 @@ from vocabulary.word.editor import WordEditor
 
 
 class WordRepositoryTest(unittest.TestCase):
-    def test_rename(self):
+    def test_rename_parent(self):
         repository = WordRepository()
 
         words_in = [Word("word1_in"), Word("word2_in"), Word("word3_in")]
@@ -27,7 +27,7 @@ class WordRepositoryTest(unittest.TestCase):
         mock_rename_parent.assert_called_with("old_name", "new_name")
         mock_save.assert_has_calls(expected_calls)
 
-    def test_rename_ifNothingChanged_doNotSave(self):
+    def test_rename_parent_ifNothingChanged_doNotSave(self):
         repository = WordRepository()
 
         words_in = [Word("word")]
