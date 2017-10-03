@@ -5,11 +5,11 @@ from vocabulary.groups.def_group import DefGroup
 
 # TODO: DefGroupParentEditor?
 class DefGroupEditor:
-    def rename_parent(self, group: DefGroup, old: str, new: str):
+    def rename(self, what: str, group: DefGroup, old: str, new: str):
         new_group = copy.deepcopy(group)
 
-        new_parents = [x if x != old else new for x in group.parents]
+        new_items = [x if x != old else new for x in getattr(group, what)]
 
-        new_group.parents = new_parents
+        setattr(new_group, what, new_items)
 
         return new_group

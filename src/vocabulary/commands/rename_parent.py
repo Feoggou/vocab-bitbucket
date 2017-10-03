@@ -19,4 +19,4 @@ class RenameParentCommand(Command):
         catalog.rename_item(old, new)
 
         repository = WordRepository()
-        repository.rename_parent(old, new)
+        repository.rename("parents", old, new)

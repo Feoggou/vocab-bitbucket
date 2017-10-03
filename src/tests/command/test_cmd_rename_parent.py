@@ -10,18 +10,18 @@ from vocabulary.commands.rename_parser import RenameCommandParser
 
 
 class RenameParentCommandTest(unittest.TestCase):
-    def test_execute_renamesParentFile_and_renamesFolderItems(self):
+    def test_execute_renamesParentsFile_and_renamesFolderItems(self):
         cmd = RenameParentCommand("old_parent -> new_parent")
 
         with patch.object(RenameCommandParser, "parse_expression") as mock_parse:
             mock_parse.return_value = ["old_parent", "new_parent"]
             with patch.object(ParentCatalog, "rename_item") as mock_rename_parent:
-                with patch.object(WordRepository, "rename_parent") as mock_rename_word:
+                with patch.object(WordRepository, "rename") as mock_rename_word:
                     cmd.execute()
 
         mock_parse.assert_called_once_with("old_parent -> new_parent")
         mock_rename_parent.assert_called_once_with("old_parent", "new_parent")
-        mock_rename_word.assert_called_once_with("old_parent", "new_parent")
+        mock_rename_word.assert_called_once_with("parents", "old_parent", "new_parent")
 
 
 if __name__ == "__main__":

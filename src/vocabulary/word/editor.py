@@ -9,13 +9,10 @@ class WordEditor:
         # TODO: rename self.word -> self._word
         self.word = copy.deepcopy(word)
 
-    def rename_parent(self, old_name: str, new_name: str):
+    def rename(self, what: str, old_name: str, new_name: str):
         editor = DefGroupsEditor()
 
-        self.word.def_groups = editor.rename_parent(self.word.def_groups, old_name, new_name)
-        self.word.idiom_groups = editor.rename_parent(self.word.idiom_groups, old_name, new_name)
+        self.word.def_groups = editor.rename(what, self.word.def_groups, old_name, new_name)
+        self.word.idiom_groups = editor.rename(what, self.word.idiom_groups, old_name, new_name)
 
         return self.word
-
-    def rename_category(self):
-        raise NotImplementedError()
