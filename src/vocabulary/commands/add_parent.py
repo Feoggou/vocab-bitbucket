@@ -1,8 +1,8 @@
-import os
-
-from .. import config
-
 from ..command import Command
+
+from vocabulary.parent_catalog import ParentCatalog
+
+from vocabulary.errors import *
 
 
 class AddParentCommand(Command):
@@ -10,9 +10,21 @@ class AddParentCommand(Command):
         Command.__init__(self, target, opts)
 
     def execute(self):
-        parent_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".parent")
+        catalog = ParentCatalog()
+        items = catalog._read()
 
-        with open(parent_file_name, "a") as f:
-            f.write(self.target + "\n")
+        parent = self.target.split("/")[-1]
+        for hierarchy_item in items:
+            existing_parent = hierarchy_item.split("/")[-1]
+            if parent == existing_parent:
+                raise ItemAlreadyExistsError(self.target)
+
+        items.append(self.target)
+        items = sorted(items)
+
+        if len(items) > len(set(items)):
+            raise ItemAlreadyExistsError(self.target)
+
+        catalog._update(items)
 
         return None

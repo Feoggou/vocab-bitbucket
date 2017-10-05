@@ -19,4 +19,9 @@ class BadlyFormattedCommand(Exception):
         Exception(args, kwargs)
 
 
+class ItemAlreadyExistsError(Exception):
+    def __init__(self, *args, **kwargs):
+        Exception(args, kwargs)
+
+
 # TODO: WordNotFound (for display)
