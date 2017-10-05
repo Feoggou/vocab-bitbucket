@@ -28,13 +28,13 @@ class AddParentCommand(Command):
 
     def execute(self):
         catalog = ParentCatalog()
-        items = catalog._read()
+        items = catalog.read()
 
         self._ensure_parent_not_in(items)
 
         items.append(self.target)
         items = sorted(items)
 
-        catalog._update(items)
+        catalog.update(items)
 
         return None

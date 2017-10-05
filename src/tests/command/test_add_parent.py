@@ -9,10 +9,10 @@ from vocabulary.errors import *
 
 class AddParentCommandTest(unittest.TestCase):
     def setUp(self):
-        self.patcher_read = patch.object(ParentCatalog, "_read")
+        self.patcher_read = patch.object(ParentCatalog, "read")
         self.mock_read = self.patcher_read.start()
 
-        self.patcher_update = patch.object(ParentCatalog, "_update")
+        self.patcher_update = patch.object(ParentCatalog, "update")
         self.mock_update = self.patcher_update.start()
 
     def tearDown(self):
@@ -23,10 +23,9 @@ class AddParentCommandTest(unittest.TestCase):
         cmd = AddParentCommand("new_parent")
 
         self.mock_read.return_value = []
-        with patch.object(ParentCatalog, "_update") as mock_update:
-            cmd.execute()
+        cmd.execute()
 
-        mock_update.assert_called_once_with(["new_parent"])
+        self.mock_update.assert_called_once_with(["new_parent"])
 
     def test_whenCatalogHasItems_addNewParent_preservesAlphabeticOrder(self):
         cmd = AddParentCommand("bee")
