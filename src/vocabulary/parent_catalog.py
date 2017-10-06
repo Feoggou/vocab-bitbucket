@@ -7,9 +7,12 @@ from vocabulary import config
 
 class ParentCatalog(Catalog):
     def __init__(self):
-        # TODO: unit test ---- make sure ParentCatalog opens '.parent' file
-        file_path = os.path.join(config.OUTPUT_JSON_DIR, ".parent")
-        Catalog.__init__(self, file_path)
+        self._file_path = os.path.join(config.OUTPUT_JSON_DIR, ".parent")
+        Catalog.__init__(self, self._file_path)
+
+    @property
+    def file_path(self):
+        return self._file_path
 
     def rename_item(self, old_name: str, new_name: str):
         items = self.read()
