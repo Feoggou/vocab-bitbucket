@@ -1,10 +1,7 @@
-from vocabulary.tags_result import TagsResult
 from vocabulary.parent_catalog import ParentCatalog
+from vocabulary.show_tag import ShowTag
 
 
-class ShowParent:
-    def do(self):
-        catalog = ParentCatalog()
-        tag_list = catalog.read()
-
-        return TagsResult(tag_list)
+class ShowParent(ShowTag):
+    def _create_catalog(self):
+        return ParentCatalog()
