@@ -3,11 +3,11 @@ from vocabulary.text_file import TextFile
 
 class Catalog:
     def __init__(self, file_path: str):
-        self.file = TextFile(file_path)
+        self._file = TextFile(file_path)
 
     def _safe_read(self):
         try:
-            text = self.file.read()
+            text = self._file.read()
         except FileNotFoundError:
             return ""
 
@@ -21,4 +21,4 @@ class Catalog:
     def update(self, new_items: list):
         text = "\n".join(new_items)
 
-        self.file.write(text)
+        self._file.write(text)
