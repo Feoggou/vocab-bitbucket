@@ -2,8 +2,13 @@ from vocabulary.text_file import TextFile
 
 
 class Catalog:
-    def __init__(self, file_path: str):
-        self._file = TextFile(file_path)
+    def __init__(self, path: str):
+        self._file_path = path
+        self._file = TextFile(path)
+
+    @property
+    def file_path(self):
+        return self._file_path
 
     def _safe_read(self):
         try:
@@ -22,3 +27,16 @@ class Catalog:
         text = "\n".join(new_items)
 
         self._file.write(text)
+
+    @staticmethod
+    def _replace_item(items: list, old_name: str, new_name: str):
+        new_items = [x if x != old_name else new_name for x in items]
+
+        return new_items
+
+    def rename_item(self, old_name: str, new_name: str):
+        items = self.read()
+
+        new_items = self._replace_item(items, old_name, new_name)
+
+        self.update(new_items)

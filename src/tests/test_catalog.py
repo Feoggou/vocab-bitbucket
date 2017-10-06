@@ -31,6 +31,21 @@ class CatalogText(unittest.TestCase):
 
         mock_write.assert_called_once_with("a\nb\nc")
 
+    def test_rename_item(self):
+        catalog = Catalog("<dummy_file_name>")
+
+        old_items = ["a", "b", "old", "c"]
+        expected_new_items = ["a", "b", "new", "c"]
+
+        with patch.object(catalog, "read", autospec=True) as mock_read:
+            mock_read.return_value = old_items
+
+            with patch.object(catalog, "update", autospec=True) as mock_update:
+                catalog.rename_item("old", "new")
+
+        mock_read.assert_called_once()
+        mock_update.assert_called_once_with(expected_new_items)
+
 
 if __name__ == '__main__':
     unittest.main()
