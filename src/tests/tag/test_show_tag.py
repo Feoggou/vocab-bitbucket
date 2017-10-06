@@ -1,10 +1,10 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.show_tag import ShowTag
+from vocabulary.tag.show_tag import ShowTag
 
-from vocabulary.catalog import Catalog
-from vocabulary.tags_result import TagsResult
+from vocabulary.tag.catalog import Catalog
+from vocabulary.tag.tags_result import TagsResult
 
 
 class ShowTagTest(unittest.TestCase):

@@ -1,6 +1,6 @@
-from vocabulary.add_tag import AddTag
+from vocabulary.tag.add_tag import AddTag
 
-from vocabulary.categ_catalog import CategCatalog
+from vocabulary.tag.categ_catalog import CategCatalog
 from vocabulary.errors import *
 
 

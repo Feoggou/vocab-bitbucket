@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 from vocabulary.commands.add_categ import AddCategCommand
 
-from vocabulary.categ_catalog import CategCatalog
+from vocabulary.tag.categ_catalog import CategCatalog
 from vocabulary.errors import *
 
 

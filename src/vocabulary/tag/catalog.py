@@ -1,4 +1,4 @@
-from vocabulary.text_file import TextFile
+from vocabulary.tag.text_file import TextFile
 
 
 class Catalog:

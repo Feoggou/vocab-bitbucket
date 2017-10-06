@@ -3,8 +3,9 @@ from vocabulary.word.displayer import WordDisplayer
 
 from vocabulary.search.result import SearchResult
 from vocabulary.search.result_displayer import SearchResultDisplayer
-from vocabulary.tags_result import TagsResult
-from vocabulary.tags_result_displayer import TagsResultDisplayer
+
+from vocabulary.tag.tags_result import TagsResult
+from vocabulary.tag.tags_result_displayer import TagsResultDisplayer
 
 from vocabulary.command_parser import CommandParser
 

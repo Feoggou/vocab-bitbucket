@@ -1,8 +1,8 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.catalog import Catalog
-from vocabulary.text_file import TextFile
+from vocabulary.tag.catalog import Catalog
+from vocabulary.tag.text_file import TextFile
 
 
 class CatalogText(unittest.TestCase):

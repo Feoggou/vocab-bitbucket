@@ -1,4 +1,4 @@
-from vocabulary.tags_result import TagsResult
+from vocabulary.tag.tags_result import TagsResult
 
 
 class ShowTag:

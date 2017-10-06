@@ -2,14 +2,14 @@ import unittest
 import os
 
 from vocabulary import config
-from vocabulary.categ_catalog import CategCatalog
+from vocabulary.tag.parent_catalog import ParentCatalog
 
 
-class CategCatalogTest(unittest.TestCase):
+class ParentCatalogTest(unittest.TestCase):
     def test_parentCatalog_pointsTo_correctFileName(self):
-        catalog = CategCatalog()
+        catalog = ParentCatalog()
 
-        expected_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".categ")
+        expected_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".parent")
 
         self.assertEqual(catalog.file_path, expected_file_name)
 

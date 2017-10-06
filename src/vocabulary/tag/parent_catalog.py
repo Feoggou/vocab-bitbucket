@@ -1,6 +1,6 @@
 import os
 
-from vocabulary.catalog import Catalog
+from vocabulary.tag.catalog import Catalog
 
 from vocabulary import config
 
