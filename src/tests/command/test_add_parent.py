@@ -60,5 +60,6 @@ class AddParentCommandTest(unittest.TestCase):
 
         self.mock_update.assert_not_called()
 
+
 if __name__ == "__main__":
     unittest.main()

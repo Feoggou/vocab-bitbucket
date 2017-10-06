@@ -5,8 +5,16 @@ class Catalog:
     def __init__(self, file_path: str):
         self.file = TextFile(file_path)
 
+    def _safe_read(self):
+        try:
+            text = self.file.read()
+        except FileNotFoundError:
+            return ""
+
+        return text
+
     def read(self):
-        text = self.file.read()
+        text = self._safe_read()
 
         return [x for x in text.split("\n") if x is not ""]
 
