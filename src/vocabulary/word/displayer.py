@@ -44,7 +44,7 @@ class WordDisplayer:
 
         parents_text = "; ".join([ParentHierarchy(item).last_parent for item in parents])
 
-        print("[parents: {}]".format(parents_text))
+        WordDisplayer.output_colored("[parents: {}]".format(parents_text), color=config.COLOR_YELLOW)
 
     @staticmethod
     def output_applies_to(applies: list):
@@ -53,7 +53,7 @@ class WordDisplayer:
 
         applies_text = "; ".join(applies)
 
-        print("[applies to: {}]".format(applies_text))
+        WordDisplayer.output_colored("[applies to: {}]".format(applies_text), color=config.COLOR_YELLOW)
 
     @staticmethod
     def output_categories(categ: list):
@@ -62,7 +62,7 @@ class WordDisplayer:
 
         categ_text = "; ".join(categ)
 
-        print("[category: {}]".format(categ_text))
+        WordDisplayer.output_colored("[category: {}]".format(categ_text), color=config.COLOR_YELLOW)
 
     def print_def_group(self, def_group: DefGroup):
         self.output_colored(def_group.gram_value, config.COLOR_BOLDRED)
