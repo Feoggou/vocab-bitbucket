@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch, call
 
 from vocabulary.groups.def_group import DefGroup
 from vocabulary.groups.idiom_group import IdiomGroup
@@ -8,6 +9,35 @@ from vocabulary.search.filter.def_group import DefGroupFilter
 
 
 class DefGroupFilterTest(unittest.TestCase):
+    def test_callsFilterGroups_forDefsAndIdioms(self):
+        def_groups = [DefGroup(gram_value="vb")]
+        idiom_groups = [IdiomGroup(idiom="my idiom")]
+
+        word = Word("<dummy name>", def_groups=def_groups, idiom_groups=idiom_groups)
+        filter = DefGroupFilter("<dummy value>", lambda x: True)
+
+        with patch.object(DefGroupFilter, "_filter_groups") as mock_filter:
+            filter.do(word)
+
+        mock_filter.assert_has_calls([call(def_groups), call(idiom_groups)])
+
+    def test_filterGroups_filtersOnEachElement_ofGroups(self):
+        filter = DefGroupFilter("<dummy value>", lambda x: x % 2 == 0)
+
+        groups = [0, 1, 2, 3, 4, 5]
+        expected = [0, 2, 4]
+
+        result = filter._filter_groups(groups)
+
+        self.assertListEqual(result, expected)
+
+    def test_whenGroupsIsNone_filterGroupsReturnsNone(self):
+        filter = DefGroupFilter("<dummy value>", lambda x: True)
+
+        result = filter._filter_groups(groups=None)
+
+        self.assertIsNone(result)
+
     def test_defGroupFilter_whenDefGroupsIsNotNone_returnsWord(self):
         def_groups = [DefGroup(definition="def1")]
         word = Word("<dummy>", def_groups=def_groups)
