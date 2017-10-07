@@ -15,6 +15,7 @@ from vocabulary.commands.search_definition import SearchDefinitionCommand
 from vocabulary.commands.usage import UsageCommand
 
 from vocabulary.commands.show_categ import ShowCategCommand
+from vocabulary.commands.show_styles import ShowStylesCommand
 from vocabulary.commands.show_parent import ShowParentCommand
 from vocabulary.commands.show_applies import ShowAppliesCommand
 
@@ -43,6 +44,7 @@ class CommandParser:
             "search": SearchDefinitionCommand,
             "usage": UsageCommand,
             "show categ": ShowCategCommand,
+            "show styles": ShowStylesCommand,
             "show parents": ShowParentCommand,
             "show applies": ShowAppliesCommand,
             "rename parent": RenameParentCommand,
