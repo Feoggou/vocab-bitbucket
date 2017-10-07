@@ -1,9 +1,16 @@
-from ..command import Command
+from vocabulary.command import Command
 
-from ..search.filter import *
-from ..search.method_strategy import SearchMethodStrategy
-from ..search.where import SearchIn
-from ..search.search import Search
+from vocabulary.search.filter.gram_value import GramValueFilter
+from vocabulary.search.filter.categ import CategFilter
+from vocabulary.search.filter.applies_to import AppliesToFilter
+from vocabulary.search.filter.parent import ParentFilter
+from vocabulary.search.filter.usefulness import UsefulnessFilter
+from vocabulary.search.filter.frequency import FrequencyFilter
+
+# from ..search.filter import *
+from vocabulary.search.method_strategy import SearchMethodStrategy
+from vocabulary.search.where import SearchIn
+from vocabulary.search.search import Search
 
 
 class SearchCommand(Command):
@@ -31,7 +38,7 @@ class SearchCommand(Command):
             all_filters = {
                 "gram": GramValueFilter(value),
                 "categ": CategFilter(value),
-                "categort": CategFilter(value),
+                "category": CategFilter(value),
                 "applies": AppliesToFilter(value),
                 "parent": ParentFilter(value),
                 "usefulness": UsefulnessFilter(value),

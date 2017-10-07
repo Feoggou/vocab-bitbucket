@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 from vocabulary.commands.search import SearchCommand
 
-from vocabulary.search.filter import *
+from vocabulary.search.filter.gram_value import GramValueFilter
 from vocabulary.search.method_strategy import SearchMethodStrategy
 from vocabulary.search.where import SearchNowhere
 

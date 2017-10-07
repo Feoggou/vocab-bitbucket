@@ -1,0 +1,24 @@
+from vocabulary.search.filter.filter import SearchFilter
+
+from vocabulary.word.word import Word
+
+
+class FrequencyFilter(SearchFilter):
+    def __init__(self, value: str):
+        SearchFilter.__init__(self, value)
+
+    def __eq__(self, other):
+        return self.__dict__ == other.__dict__
+
+    def _match(self, frequency: str):
+        if self._value == "-1" or self._value == "0":
+            return frequency == self._value
+
+        return int(frequency) >= int(self._value)
+
+    def do(self, word: Word):
+        # TODO: what if not convertible to int?
+        if not self._match(word.word_info.frequency):
+            word.def_groups = []
+
+        return word

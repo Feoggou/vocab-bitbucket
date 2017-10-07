@@ -1,11 +1,11 @@
-from .result import SearchResult, FoundInWord
-from .filter import *
-from .method import NoSearchMethod, SearchMethod
+from vocabulary.search.result import SearchResult, FoundInWord
+from vocabulary.search.method import NoSearchMethod, SearchMethod
 
-from ..word.loader import WordLoader
-from ..word.matcher import DefContentMatcher
+from vocabulary.word.word import Word
+from vocabulary.word.loader import WordLoader
+from vocabulary.word.matcher import DefContentMatcher
 
-from .. import utilities
+from vocabulary import utilities
 
 
 class Search:

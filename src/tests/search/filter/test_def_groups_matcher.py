@@ -1,8 +1,9 @@
 import unittest
 
-from vocabulary.search.filter import DefGroupsMatcher, DefGroup
+from vocabulary.search.filter.def_groups_matcher import DefGroupsMatcher
 
 from vocabulary.groups.derived_forms import DerivedForms
+from vocabulary.groups.def_group import DefGroup
 
 
 class DefGroupMatcherTest(unittest.TestCase):
