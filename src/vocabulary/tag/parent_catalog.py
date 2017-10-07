@@ -5,7 +5,7 @@ from vocabulary.tag.catalog import Catalog
 from vocabulary import config
 
 
-class HierarchyItem:
+class ParentHierarchy:
     def __init__(self, item: str):
         self.parent_hierarchy = item
 
@@ -28,5 +28,5 @@ class ParentCatalog(Catalog):
 
     @staticmethod
     def _replace_item(items: list, old_name: str, new_name: str):
-        new_lines = [HierarchyItem(line).replace(old_name, new_name) for line in items]
+        new_lines = [ParentHierarchy(line).replace(old_name, new_name) for line in items]
         return new_lines
