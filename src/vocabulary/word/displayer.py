@@ -1,6 +1,8 @@
-from .. import config
+from vocabulary import config
 
-from .word import Word
+from vocabulary.word.word import Word
+from vocabulary.tag.parent_catalog import ParentHierarchy
+from vocabulary.groups.def_group import DefGroup
 
 
 class WordDisplayer:
@@ -35,11 +37,41 @@ class WordDisplayer:
         if len(formatted_examples):
             print("\n".join(formatted_examples))
 
-    def print_def_group(self, def_group):
+    @staticmethod
+    def output_parents(parents: list):
+        if len(parents) == 0:
+           return
+
+        parents_text = "; ".join([ParentHierarchy(item).last_parent for item in parents])
+
+        print("[parents: {}]".format(parents_text))
+
+    @staticmethod
+    def output_applies_to(applies: list):
+        if len(applies) == 0:
+            return
+
+        applies_text = "; ".join(applies)
+
+        print("[applies to: {}]".format(applies_text))
+
+    @staticmethod
+    def output_categories(categ: list):
+        if len(categ) == 0:
+            return
+
+        categ_text = "; ".join(categ)
+
+        print("[category: {}]".format(categ_text))
+
+    def print_def_group(self, def_group: DefGroup):
         self.output_colored(def_group.gram_value, config.COLOR_BOLDRED)
 
-        self.output_def(def_group.definition)
+        self.output_parents(def_group.parents)
+        self.output_applies_to(def_group.applies_to)
+        self.output_categories(def_group.categories)
 
+        self.output_def(def_group.definition)
         self.output_examples(def_group.examples)
 
         self.output_if_not_none("\nNOTE: ", def_group.notes)
