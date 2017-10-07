@@ -25,6 +25,7 @@ class Catalog:
 
     def update(self, new_items: list):
         text = "\n".join(new_items)
+        text += "\n"
 
         self._file.write(text)
 
