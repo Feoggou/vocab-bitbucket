@@ -1,5 +1,6 @@
 
 
+# TODO: consider a ctor with "self, tag: str, cat: Catalog" - the latter, for testing purposes, can use NullCatalog
 class AddTag:
     def __init__(self, tag: str):
         self._new_tag = tag
