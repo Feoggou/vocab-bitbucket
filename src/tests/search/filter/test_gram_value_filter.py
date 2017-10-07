@@ -1,0 +1,30 @@
+import unittest
+from unittest.mock import patch
+
+from vocabulary.search.filter.gram_value import GramValueFilter
+from vocabulary.search.filter.def_groups_matcher import DefGroupsMatcher
+
+from vocabulary.groups.derived_forms import DerivedForms
+from vocabulary.word.word import Word
+
+
+class GramValueFilterTest(unittest.TestCase):
+    def test_gramValueFilter(self):
+        input_word = Word("<name1>", def_groups=["def_groups_in"], idiom_groups=["idiom_groups_in"],
+                          derived_forms=DerivedForms(noun="yes"))
+
+        expected_word = Word("<name1>", def_groups=["output_def_group1", "output_def_group2"],
+                             idiom_groups=["output_idiom_group1"], derived_forms=DerivedForms(noun="yes"))
+
+        gram_filter = GramValueFilter("<dummy>")
+
+        with patch.object(DefGroupsMatcher, "find_matches") as mock_find_matches:
+            mock_find_matches.side_effect = [["output_def_group1", "output_def_group2"], ["output_idiom_group1"]]
+
+            result = gram_filter.do(input_word)
+
+        self.assertEqual(result, expected_word)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -4,9 +4,9 @@ from unittest.mock import patch, call
 from vocabulary.commands.search import Search
 from vocabulary.word.loader import WordLoader
 from vocabulary.word.matcher import DefContentMatcher
+from vocabulary.word.word import Word
 
 from vocabulary.search.result import FoundInWord
-from vocabulary.search.filter import *
 
 
 class SearchTest(unittest.TestCase):
