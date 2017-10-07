@@ -1,4 +1,5 @@
 import os
+import re
 
 from vocabulary.tag.catalog import Catalog
 
@@ -19,6 +20,11 @@ class ParentHierarchy:
 
         result = "/".join(new_hierarchy)
         return result
+
+    def have_sequence(self, sequence: str) -> bool:
+        matcher = re.compile(r'\b{}\b'.format(sequence))
+
+        return matcher.search(self.parent_hierarchy) is not None
 
 
 class ParentCatalog(Catalog):
