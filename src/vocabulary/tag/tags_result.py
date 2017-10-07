@@ -5,4 +5,4 @@ class TagsResult:
         self._tags = tags
 
     def all(self):
-        return self._tags
+        return sorted(self._tags)
