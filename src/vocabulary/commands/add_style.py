@@ -1,6 +1,6 @@
 from vocabulary.command import Command
 
-# from vocabulary.tag.add_categ_tag import AddCategTag
+from vocabulary.tag.add_style_tag import AddStyleTag
 
 
 class AddStyleCommand(Command):
@@ -8,8 +8,8 @@ class AddStyleCommand(Command):
         Command.__init__(self, target, opts)
 
     def execute(self):
-        # adder = AddCategTag(tag=self.target)
+        adder = AddStyleTag(tag=self.target)
 
-        # adder.do()
+        adder.do()
 
         return None
