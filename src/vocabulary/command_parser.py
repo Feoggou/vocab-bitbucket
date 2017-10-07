@@ -1,31 +1,32 @@
-from .errors import CommandNotFoundError, BadlyFormattedCommand
+from vocabulary.errors import CommandNotFoundError, BadlyFormattedCommand
 
-from .command import Command
+from vocabulary.command import Command
 
-from .commands.new_bare import NewBareCommand
-from .commands.add_def import AddDefCommand
-from .commands.add_idioms import AddIdiomsCommand
+from vocabulary.commands.new_bare import NewBareCommand
+from vocabulary.commands.add_def import AddDefCommand
+from vocabulary.commands.add_idioms import AddIdiomsCommand
 
-from .commands.add_categ import AddCategCommand
-from .commands.add_parent import AddParentCommand
-from .commands.add_applies import AddAppliesCommand
+from vocabulary.commands.add_categ import AddCategCommand
+from vocabulary.commands.add_style import AddStyleCommand
+from vocabulary.commands.add_parent import AddParentCommand
+from vocabulary.commands.add_applies import AddAppliesCommand
 
-from .commands.search_definition import SearchDefinitionCommand
-from .commands.usage import UsageCommand
+from vocabulary.commands.search_definition import SearchDefinitionCommand
+from vocabulary.commands.usage import UsageCommand
 
-from .commands.show_categ import ShowCategCommand
-from .commands.show_parent import ShowParentCommand
-from .commands.show_applies import ShowAppliesCommand
+from vocabulary.commands.show_categ import ShowCategCommand
+from vocabulary.commands.show_parent import ShowParentCommand
+from vocabulary.commands.show_applies import ShowAppliesCommand
 
-from .commands.rename_parent import RenameParentCommand
+from vocabulary.commands.rename_parent import RenameParentCommand
 
-from .commands.display import DisplayCommand
-from .commands.help import HelpCommand
-from .commands.quit import QuitCommand
-from .commands.list import ListCommand
+from vocabulary.commands.display import DisplayCommand
+from vocabulary.commands.help import HelpCommand
+from vocabulary.commands.quit import QuitCommand
+from vocabulary.commands.list import ListCommand
 
-from .commands.vim import VimCommand
-from .commands.line_parser import LineParser
+from vocabulary.commands.vim import VimCommand
+from vocabulary.commands.line_parser import LineParser
 
 
 class CommandParser:
@@ -36,6 +37,7 @@ class CommandParser:
             "add def": AddDefCommand,
             "add idiom": AddIdiomsCommand,
             "add categ": AddCategCommand,
+            "add style": AddStyleCommand,
             "add parent": AddParentCommand,
             "add applies": AddAppliesCommand,
             "search": SearchDefinitionCommand,
