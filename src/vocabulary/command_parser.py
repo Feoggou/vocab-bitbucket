@@ -45,6 +45,8 @@ class CommandParser:
             "show applies": ShowAppliesCommand,
             "rename parent": RenameParentCommand,
             "display": DisplayCommand,
+            "print": DisplayCommand,
+            "p": DisplayCommand,
             "help": HelpCommand,
             "list": ListCommand,
             "quit": QuitCommand,
