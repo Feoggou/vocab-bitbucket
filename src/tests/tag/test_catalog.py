@@ -29,7 +29,7 @@ class CatalogText(unittest.TestCase):
         with patch.object(TextFile, "write") as mock_write:
             self.catalog.update(["a", "b", "c"])
 
-        mock_write.assert_called_once_with("a\nb\nc")
+        mock_write.assert_called_once_with("a\nb\nc\n")
 
     def test_rename_item(self):
         catalog = Catalog("<dummy_file_name>")
