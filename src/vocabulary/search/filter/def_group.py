@@ -9,11 +9,14 @@ class DefGroupFilter(SearchFilter):
         self._condition = condition
 
     def do(self, word: Word):
-        if word.def_groups is not None:
-            new_def_groups = [d for d in word.def_groups if self._condition(d)]
-            word.def_groups = new_def_groups
-        if word.idiom_groups is not None:
-            new_idiom_groups = [d for d in word.idiom_groups if self._condition(d)]
-            word.idiom_groups = new_idiom_groups
+        word.def_groups = self._filter_groups(word.def_groups)
+        word.idiom_groups = self._filter_groups(word.idiom_groups)
 
         return word
+
+    def _filter_groups(self, groups: list):
+        if groups is None:
+            return None
+
+        new_groups = [d for d in groups if self._condition(d)]
+        return new_groups
