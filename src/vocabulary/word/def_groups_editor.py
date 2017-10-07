@@ -8,6 +8,6 @@ class DefGroupsEditor:
 
         editor = DefGroupEditor()
 
-        new_groups = [editor.rename(g, old_parent, new_parent) for g in groups]
+        new_groups = [editor.rename(what, g, old_parent, new_parent) for g in groups]
 
         return new_groups

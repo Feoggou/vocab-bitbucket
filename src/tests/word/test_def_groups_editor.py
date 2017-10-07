@@ -13,7 +13,7 @@ class DefGroupsEditorTest(unittest.TestCase):
 
         expected_def_groups = ["out_group1", "out_group2", "out_group3"]
 
-        with patch.object(DefGroupEditor, "rename") as mock_rename:
+        with patch.object(DefGroupEditor, "rename", autospec=True) as mock_rename:
             mock_rename.side_effect = expected_def_groups
 
             result = editor.rename(what, def_groups, "old_name", "new_name")
