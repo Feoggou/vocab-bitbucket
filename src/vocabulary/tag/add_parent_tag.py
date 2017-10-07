@@ -5,8 +5,8 @@ from vocabulary.errors import *
 
 
 class AddParentTag(AddTag):
-    def _create_catalog(self):
-        return ParentCatalog()
+    def __init__(self, tag: str):
+        AddTag.__init__(self, tag, ParentCatalog())
 
     def _ensure_tag_not_in(self, catalog_items: list):
         parent = ParentHierarchy(self._new_tag).last_parent

@@ -1,23 +1,26 @@
+from vocabulary.tag.catalog import Catalog
 
 
-# TODO: consider a ctor with "self, tag: str, cat: Catalog" - the latter, for testing purposes, can use NullCatalog
 class AddTag:
-    def __init__(self, tag: str):
+    def __init__(self, tag: str, catalog: Catalog=None):
         self._new_tag = tag
+        self._catalog = None
 
-    def _create_catalog(self):
-        raise NotImplementedError()
+        if catalog is not None:
+            self._catalog = catalog
+
+    def get_catalog(self):
+        return self._catalog
 
     def _ensure_tag_not_in(self, catalog_items: list):
         raise NotImplementedError()
 
     def do(self):
-        catalog = self._create_catalog()
-        items = catalog.read()
+        items = self._catalog.read()
 
         self._ensure_tag_not_in(items)
 
         items.append(self._new_tag)
         items = sorted(items)
 
-        catalog.update(items)
+        self._catalog.update(items)

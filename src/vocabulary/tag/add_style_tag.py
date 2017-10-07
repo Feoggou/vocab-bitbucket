@@ -1,12 +1,12 @@
-from vocabulary.tag.add_tag import AddTag
+from vocabulary.tag.add_basic_tag import AddBasicTag
 
 from vocabulary.tag.style_catalog import StyleCatalog
 from vocabulary.errors import *
 
 
-class AddStyleTag(AddTag):
-    def _create_catalog(self):
-        return StyleCatalog()
+class AddStyleTag(AddBasicTag):
+    def __init__(self, tag: str):
+        AddBasicTag.__init__(self, tag, StyleCatalog())
 
     def _ensure_tag_not_in(self, catalog_items: list):
         if self._new_tag in catalog_items:

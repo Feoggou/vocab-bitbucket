@@ -40,3 +40,17 @@ class Catalog:
         new_items = self._replace_item(items, old_name, new_name)
 
         self.update(new_items)
+
+
+class NullCatalog(Catalog):
+    def __init__(self):
+        Catalog.__init__(self, "")
+
+    def read(self):
+        return []
+
+    def update(self, new_items: list):
+        pass
+
+    def rename_item(self, old_name: str, new_name: str):
+        pass

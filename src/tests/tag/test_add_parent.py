@@ -19,25 +19,6 @@ class AddParentTagTest(unittest.TestCase):
         self.patcher_read.stop()
         self.patcher_update.stop()
 
-    def test_whenCatalogIsEmpty_addNewParent(self):
-        adder = AddParentTag("new_parent")
-
-        self.mock_read.return_value = []
-        adder.do()
-
-        self.mock_update.assert_called_once_with(["new_parent"])
-
-    def test_whenCatalogHasItems_addNewParent_preservesAlphabeticOrder(self):
-        adder = AddParentTag("bee")
-
-        old_items = ["a", "b", "c", "d"]
-        expected_new_items = ["a", "b", "bee", "c", "d"]
-        self.mock_read.return_value = old_items
-
-        adder.do()
-
-        self.mock_update.assert_called_once_with(expected_new_items)
-
     def test_whenCatalogHasItems_addExistingParent_raisesException(self):
         adder = AddParentTag("b")
 

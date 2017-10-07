@@ -1,53 +1,14 @@
 import unittest
-from unittest.mock import patch
 
 from vocabulary.tag.add_categ_tag import AddCategTag
-
 from vocabulary.tag.categ_catalog import CategCatalog
-from vocabulary.errors import *
 
 
 class AddCategTagTest(unittest.TestCase):
-    def setUp(self):
-        self.patcher_read = patch.object(CategCatalog, "read")
-        self.mock_read = self.patcher_read.start()
+    def test_createsCorrectCatalog(self):
+        adder = AddCategTag("dummy")
 
-        self.patcher_update = patch.object(CategCatalog, "update")
-        self.mock_update = self.patcher_update.start()
-
-    def tearDown(self):
-        self.patcher_read.stop()
-        self.patcher_update.stop()
-
-    def test_whenCatalogIsEmpty_addNewCateg(self):
-        adder = AddCategTag("new_categ")
-
-        self.mock_read.return_value = []
-        adder.do()
-
-        self.mock_update.assert_called_once_with(["new_categ"])
-
-    def test_whenCatalogHasItems_addNewCateg_preservesAlphabeticOrder(self):
-        adder = AddCategTag("bee")
-
-        old_items = ["a", "b", "c", "d"]
-        expected_new_items = ["a", "b", "bee", "c", "d"]
-        self.mock_read.return_value = old_items
-
-        adder.do()
-
-        self.mock_update.assert_called_once_with(expected_new_items)
-
-    def test_whenCatalogHasItems_addExistingCateg_raisesException(self):
-        adder = AddCategTag("b")
-
-        old_items = ["a", "b"]
-        self.mock_read.return_value = old_items
-
-        with self.assertRaises(ItemAlreadyExistsError):
-            adder.do()
-
-        self.mock_update.assert_not_called()
+        self.assertIsInstance(adder.get_catalog(), CategCatalog)
 
 
 if __name__ == "__main__":
