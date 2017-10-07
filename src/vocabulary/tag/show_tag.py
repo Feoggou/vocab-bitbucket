@@ -1,12 +1,16 @@
 from vocabulary.tag.tags_result import TagsResult
 
+from vocabulary.tag.catalog import Catalog
+
 
 class ShowTag:
-    def _create_catalog(self):
-        raise NotImplementedError()
+    def __init__(self, catalog: Catalog=None):
+        self._catalog = catalog
+
+    def get_catalog(self):
+        return self._catalog
 
     def do(self):
-        catalog = self._create_catalog()
-        tag_list = catalog.read()
+        tag_list = self._catalog.read()
 
         return TagsResult(tag_list)

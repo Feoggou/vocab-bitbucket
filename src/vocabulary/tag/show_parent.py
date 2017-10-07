@@ -3,5 +3,5 @@ from vocabulary.tag.show_tag import ShowTag
 
 
 class ShowParent(ShowTag):
-    def _create_catalog(self):
-        return ParentCatalog()
+    def __init__(self):
+        ShowTag.__init__(self, ParentCatalog())
