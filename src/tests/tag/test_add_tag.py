@@ -12,7 +12,7 @@ class AddTagTest(unittest.TestCase):
         self.mock_read = self.patcher_read.start()
 
         self.patcher_replace = patch.object(NullCatalog, "replace_all_with")
-        self.mock_replace = self.patcher_update.start()
+        self.mock_replace = self.patcher_replace.start()
 
     def tearDown(self):
         self.patcher_read.stop()
