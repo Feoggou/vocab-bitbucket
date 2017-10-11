@@ -11,12 +11,12 @@ class AddTagTest(unittest.TestCase):
         self.patcher_read = patch.object(NullCatalog, "read")
         self.mock_read = self.patcher_read.start()
 
-        self.patcher_update = patch.object(NullCatalog, "update")
-        self.mock_update = self.patcher_update.start()
+        self.patcher_replace = patch.object(NullCatalog, "replace_all_with")
+        self.mock_replace = self.patcher_update.start()
 
     def tearDown(self):
         self.patcher_read.stop()
-        self.patcher_update.stop()
+        self.patcher_replace.stop()
 
     def test_whenCatalogIsEmpty_addNewItem(self):
         adder = AddTag("new_item", NullCatalog())
@@ -26,7 +26,7 @@ class AddTagTest(unittest.TestCase):
         with patch.object(AddTag, "_ensure_tag_not_in") as mock_not_in:
             adder.do()
 
-        self.mock_update.assert_called_once_with(["new_item"])
+        self.mock_replace.assert_called_once_with(["new_item"])
         mock_not_in.assert_called_once()
 
     def test_whenCatalogHasItems_addNewItem_preservesAlphabeticOrder(self):
@@ -39,7 +39,7 @@ class AddTagTest(unittest.TestCase):
         with patch.object(AddTag, "_ensure_tag_not_in") as mock_not_in:
             adder.do()
 
-        self.mock_update.assert_called_once_with(expected_new_items)
+        self.mock_replace.assert_called_once_with(expected_new_items)
         mock_not_in.assert_called_once()
 
 

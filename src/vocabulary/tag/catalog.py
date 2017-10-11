@@ -23,7 +23,7 @@ class Catalog:
 
         return [x for x in text.split("\n") if x is not ""]
 
-    def update(self, new_items: list):
+    def replace_all_with(self, new_items: list):
         text = "\n".join(new_items)
         text += "\n"
 
@@ -40,7 +40,7 @@ class Catalog:
 
         new_items = self._replace_item(items, old_name, new_name)
 
-        self.update(new_items)
+        self.replace_all_with(new_items)
 
 
 class NullCatalog(Catalog):
@@ -50,7 +50,7 @@ class NullCatalog(Catalog):
     def read(self):
         return []
 
-    def update(self, new_items: list):
+    def replace_all_with(self, new_items: list):
         pass
 
     def rename_item(self, old_name: str, new_name: str):

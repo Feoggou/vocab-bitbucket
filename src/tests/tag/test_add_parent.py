@@ -12,12 +12,12 @@ class AddParentTagTest(unittest.TestCase):
         self.patcher_read = patch.object(ParentCatalog, "read")
         self.mock_read = self.patcher_read.start()
 
-        self.patcher_update = patch.object(ParentCatalog, "update")
-        self.mock_update = self.patcher_update.start()
+        self.patcher_replace = patch.object(ParentCatalog, "replace_all_with")
+        self.mock_replace = self.patcher_update.start()
 
     def tearDown(self):
         self.patcher_read.stop()
-        self.patcher_update.stop()
+        self.patcher_replace.stop()
 
     def test_whenCatalogHasItems_addExistingParent_raisesException(self):
         adder = AddParentTag("b")
@@ -28,7 +28,7 @@ class AddParentTagTest(unittest.TestCase):
         with self.assertRaises(ItemAlreadyExistsError):
             adder.do()
 
-        self.mock_update.assert_not_called()
+        self.mock_replace.assert_not_called()
 
     def test_whenCatalogHasItems_addHierarcyWithExistingParent_raisesException(self):
         adder = AddParentTag("hierarch/existing")
@@ -39,7 +39,7 @@ class AddParentTagTest(unittest.TestCase):
         with self.assertRaises(ItemAlreadyExistsError):
             adder.do()
 
-        self.mock_update.assert_not_called()
+        self.mock_replace.assert_not_called()
 
 
 if __name__ == "__main__":

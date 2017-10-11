@@ -20,4 +20,4 @@ class AddTag:
         items.append(self._new_tag)
         items = sorted(items)
 
-        self._catalog.update(items)
+        self._catalog.replace_all_with(items)

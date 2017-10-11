@@ -23,11 +23,11 @@ class ParentCatalogTest(unittest.TestCase):
         with patch.object(catalog, "read", autospec=True) as mock_read:
             mock_read.return_value = old_items
 
-            with patch.object(catalog, "update", autospec=True) as mock_update:
+            with patch.object(catalog, "replace_all_with", autospec=True) as mock_replace:
                 catalog.rename_item("old", "new")
 
         mock_read.assert_called_once()
-        mock_update.assert_called_once_with(expected_new_items)
+        mock_replace.assert_called_once_with(expected_new_items)
 
     def test_rename_whole_item(self):
         catalog = ParentCatalog()
@@ -38,11 +38,11 @@ class ParentCatalogTest(unittest.TestCase):
         with patch.object(catalog, "read", autospec=True) as mock_read:
             mock_read.return_value = old_items
 
-            with patch.object(catalog, "update", autospec=True) as mock_update:
+            with patch.object(catalog, "replace_all_with", autospec=True) as mock_replace:
                 catalog.rename_item("old", "new")
 
         mock_read.assert_called_once()
-        mock_update.assert_called_once_with(expected_new_items)
+        mock_replace.assert_called_once_with(expected_new_items)
 
 
 if __name__ == '__main__':
