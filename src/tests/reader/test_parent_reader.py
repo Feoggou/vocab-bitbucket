@@ -34,47 +34,45 @@ class ParentReaderTest(unittest.TestCase):
             with patch.object(ParentReader, "output_existing"):
                 with patch.object(LineListReader, "read") as mock_line_read:
                     mock_line_read.return_value = read_parents
-                    with patch.object(ParentCatalog, "add_items") as mock_catalog_add:
+                    with patch.object(ParentCatalog, "update_with") as mock_catalog_update:
                         result = reader.read()
 
         mock_line_read.assert_called_once()
-        mock_catalog_add.assert_called_once_with(read_parents)
+        mock_catalog_update.assert_called_once_with(read_parents)
         self.assertListEqual(result, read_parents)
 
     def test_readParents_someItemsAreNew(self):
         reader = ParentReader(msg="dummy")
         catalog_parents = ["p1", "p2", "p3", "p4"]
         read_parents = ["p2", "p5"]
-        new_items = ["p5"]
 
         with patch.object(ParentCatalog, "read") as mock_catalog_read:
             mock_catalog_read.return_value = catalog_parents
             with patch.object(ParentReader, "output_existing"):
                 with patch.object(LineListReader, "read") as mock_line_read:
                     mock_line_read.return_value = read_parents
-                    with patch.object(ParentCatalog, "add_items") as mock_catalog_add:
+                    with patch.object(ParentCatalog, "update_with") as mock_catalog_update:
                         result = reader.read()
 
         mock_line_read.assert_called_once()
-        mock_catalog_add.assert_called_once_with(new_items)
+        mock_catalog_update.assert_called_once_with(read_parents)
         self.assertListEqual(result, read_parents)
 
     def test_readParents_unordered(self):
         reader = ParentReader(msg="dummy")
         catalog_parents = ["p1", "p3", "p5"]
         read_parents = ["p2", "p0", "p6", "p1", "p4"]
-        new_items = ["p0", "p2", "p4", "p6"]
 
         with patch.object(ParentCatalog, "read") as mock_catalog_read:
             mock_catalog_read.return_value = catalog_parents
             with patch.object(ParentReader, "output_existing"):
                 with patch.object(LineListReader, "read") as mock_line_read:
                     mock_line_read.return_value = read_parents
-                    with patch.object(ParentCatalog, "add_items") as mock_catalog_add:
+                    with patch.object(ParentCatalog, "update_with") as mock_catalog_update:
                         result = reader.read()
 
         mock_line_read.assert_called_once()
-        mock_catalog_add.assert_called_once_with(new_items)
+        mock_catalog_update.assert_called_once_with(read_parents)
         self.assertListEqual(result, read_parents)
 
 

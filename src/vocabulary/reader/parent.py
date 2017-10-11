@@ -1,33 +1,30 @@
-import os
+from vocabulary.reader.line_list import LineListReader
 
-from .. import config
-from ..reader.line_list import LineListReader
+from vocabulary.tag.parent_catalog import ParentCatalog
 
+
+# TODO: 1. what if catalog does not exist?
+#       2. what if read nothing?
 
 class ParentReader(LineListReader):
     def __init__(self, msg):
         LineListReader.__init__(self, msg)
 
+    @staticmethod
+    def output_existing(valid_values: list):
+        print("\nExisting items: ", ", ".join(valid_values))
+
     def read(self):
-        parent_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".parent")
+        catalog = ParentCatalog()
+        existing_values = catalog.read()
 
-        if not os.path.exists(parent_file_name):
-            print("There is no 'parent' file. You should probably cancel this operation and add it.")
-            return []
+        self.output_existing(existing_values)
 
-        with open(parent_file_name, "r") as f:
-            text = f.read()
+        read_items = super().read()
 
-        valid_values = text.split("\n")
+        catalog.update_with(read_items)
 
-        print("\nValid values: ", ", ".join(valid_values))
+        return read_items
 
-        while True:
-            items = super().read()
 
-            if len(items) == 0:
-                return items
 
-            # accept items only if ALL of them are valid.
-            if len([x for x in items if x in valid_values]) == len(items):
-                return items

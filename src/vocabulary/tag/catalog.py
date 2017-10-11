@@ -29,6 +29,18 @@ class Catalog:
 
         self._file.write(text)
 
+    def update_with(self, new_and_existing: list):
+        existing_values = self.read()
+
+        updated_items = list(set(new_and_existing) | set(existing_values))
+        updated_items = sorted(updated_items)
+
+        if existing_values != updated_items:
+            self.replace_all_with(updated_items)
+
+    def add_items(self, items: list):
+        raise NotImplementedError()
+
     @staticmethod
     def _replace_item(items: list, old_name: str, new_name: str):
         new_items = [x if x != old_name else new_name for x in items]
