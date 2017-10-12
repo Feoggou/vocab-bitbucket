@@ -38,9 +38,6 @@ class Catalog:
         if existing_values != updated_items:
             self.replace_all_with(updated_items)
 
-    def add_items(self, items: list):
-        raise NotImplementedError()
-
     @staticmethod
     def _replace_item(items: list, old_name: str, new_name: str):
         new_items = [x if x != old_name else new_name for x in items]
