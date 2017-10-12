@@ -5,7 +5,7 @@ from vocabulary.tag.catalog import Catalog
 from vocabulary.tag.text_file import TextFile
 
 
-class CatalogText(unittest.TestCase):
+class CatalogTest(unittest.TestCase):
     def setUp(self):
         self.catalog = Catalog("<filename>")
 
@@ -30,6 +30,11 @@ class CatalogText(unittest.TestCase):
             self.catalog.replace_all_with(["a", "b", "c"])
 
         mock_write.assert_called_once_with("a\nb\nc\n")
+
+
+class CatalogUpdateTest(unittest.TestCase):
+    def setUp(self):
+        self.catalog = Catalog("<filename>")
 
     # TODO: refactor
     def test_rename_item(self):
