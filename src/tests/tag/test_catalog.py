@@ -31,6 +31,7 @@ class CatalogText(unittest.TestCase):
 
         mock_write.assert_called_once_with("a\nb\nc\n")
 
+    # TODO: refactor
     def test_rename_item(self):
         old_items = ["a", "b", "old", "c"]
         expected_new_items = ["a", "b", "new", "c"]
@@ -44,14 +45,42 @@ class CatalogText(unittest.TestCase):
         mock_read.assert_called_once()
         mock_replace.assert_called_once_with(expected_new_items)
 
-    def test_update_with(self):
+    # TODO: refactor
+    def test_update_with_existingAndNew(self):
+        catalog_items = ["a", "b", "c"]
+        input_items = ["a", "d", "c", "e"]
+
         with patch.object(self.catalog, "read") as mock_read:
-            mock_read.return_value = ["a", "b", "c"]
+            mock_read.return_value = catalog_items
             with patch.object(self.catalog, "replace_all_with") as mock_replace:
 
-                self.catalog.update_with(["a", "d", "c", "e"])
+                self.catalog.update_with(input_items)
 
         mock_replace.assert_called_once_with(["a", "b", "c", "d", "e"])
+
+    def test_update_whenAllItemsExist_doNotCallReplace(self):
+        catalog_items = ["a", "b", "c"]
+        input_items = ["a", "c"]
+
+        with patch.object(self.catalog, "read") as mock_read:
+            mock_read.return_value = catalog_items
+            with patch.object(self.catalog, "replace_all_with") as mock_replace:
+
+                self.catalog.update_with(input_items)
+
+        mock_replace.assert_not_called()
+
+    def test_update_whenItemsAreUnordered_replaceAsOrdered(self):
+        catalog_items = ["b", "d", "f"]
+        input_items = ["c", "a", "g", "b", "e"]
+
+        with patch.object(self.catalog, "read") as mock_read:
+            mock_read.return_value = catalog_items
+            with patch.object(self.catalog, "replace_all_with") as mock_replace:
+
+                self.catalog.update_with(input_items)
+
+        mock_replace.assert_called_once_with(["a", "b", "c", "d", "e", "f", "g"])
 
 
 if __name__ == '__main__':
