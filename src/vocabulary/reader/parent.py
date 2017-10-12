@@ -3,9 +3,6 @@ from vocabulary.reader.line_list import LineListReader
 from vocabulary.tag.parent_catalog import ParentCatalog
 
 
-# TODO: 1. what if catalog does not exist?
-#       2. what if read nothing?
-
 class ParentReader(LineListReader):
     def __init__(self, msg):
         LineListReader.__init__(self, msg)
