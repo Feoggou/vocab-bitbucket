@@ -6,33 +6,33 @@ from vocabulary.reader.item import ItemReader
 
 
 class LineListReaderTest(unittest.TestCase):
+    def setUp(self):
+        self.reader = LineListReader("dummy")
+        self.patcher_read = patch.object(ItemReader, "read")
+
+        self.mock_read = self.patcher_read.start()
+
+    def tearDown(self):
+        self.patcher_read.stop()
+
     def test_read_oneItem(self):
-        reader = LineListReader("dummy")
+        self.mock_read.return_value = "item"
 
-        with patch.object(ItemReader, "read") as mock_read:
-            mock_read.return_value = "item"
-
-            result = reader.read()
+        result = self.reader.read()
 
         self.assertListEqual(result, ["item"])
 
     def test_read_twoItems(self):
-        reader = LineListReader("dummy")
+        self.mock_read.return_value = "item1, item2"
 
-        with patch.object(ItemReader, "read") as mock_read:
-            mock_read.return_value = "item1, item2"
-
-            result = reader.read()
+        result = self.reader.read()
 
         self.assertListEqual(result, ["item1", "item2"])
 
     def test_read_noItem(self):
-        reader = LineListReader("dummy")
+        self.mock_read.return_value = None
 
-        with patch.object(ItemReader, "read") as mock_read:
-            mock_read.return_value = None
-
-            result = reader.read()
+        result = self.reader.read()
 
         self.assertListEqual(result, [])
 
