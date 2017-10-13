@@ -1,31 +1,13 @@
 import unittest
-from unittest.mock import patch
-
-from vocabulary.reader.line_list import LineListReader
 from vocabulary.reader.parent import ParentReader
 
 from vocabulary.tag.parent_catalog import ParentCatalog
 
 
 class ParentReaderTest(unittest.TestCase):
-    def test_readParents(self):
+    def test_createsCorrectCatalog(self):
         reader = ParentReader(msg="dummy")
-        catalog_parents = ["p1", "p2", "p3", "p4"]
-        read_parents = ["p1", "p3"]
-
-        with patch.object(ParentCatalog, "read") as mock_catalog_read:
-            mock_catalog_read.return_value = catalog_parents
-            with patch.object(ParentReader, "output_existing") as mock_output:
-                with patch.object(LineListReader, "read") as mock_line_read:
-                    mock_line_read.return_value = read_parents
-                    with patch.object(ParentCatalog, "update_with") as mock_catalog_update:
-
-                        result = reader.read()
-
-        mock_line_read.assert_called_once()
-        mock_output.assert_called_once_with(catalog_parents)
-        self.assertListEqual(result, read_parents)
-        mock_catalog_update.assert_called_once_with(read_parents)
+        self.assertIsInstance(reader.get_catalog(), ParentCatalog)
 
 
 if __name__ == '__main__':

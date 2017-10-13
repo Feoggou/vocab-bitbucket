@@ -8,6 +8,9 @@ class TagReader(LineListReader):
         LineListReader.__init__(self, msg)
         self._catalog = catalog
 
+    def get_catalog(self):
+        return self._catalog
+
     @staticmethod
     def output_existing(valid_values: list):
         print("\nExisting items: ", ", ".join(valid_values))
