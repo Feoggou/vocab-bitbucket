@@ -47,6 +47,15 @@ class WordDisplayer:
         WordDisplayer.output_colored("[parents: {}]".format(parents_text), color=config.COLOR_YELLOW)
 
     @staticmethod
+    def output_styles(styles: list):
+        if len(styles) == 0:
+            return
+
+        styles_text = "; ".join(styles)
+
+        WordDisplayer.output_colored("[styles: {}]".format(styles_text), color=config.COLOR_YELLOW)
+
+    @staticmethod
     def output_applies_to(applies: list):
         if len(applies) == 0:
             return
@@ -68,6 +77,7 @@ class WordDisplayer:
         self.output_colored(def_group.gram_value, config.COLOR_BOLDRED)
 
         self.output_parents(def_group.parents)
+        self.output_styles(def_group.styles)
         self.output_applies_to(def_group.applies_to)
         self.output_categories(def_group.categories)
 
