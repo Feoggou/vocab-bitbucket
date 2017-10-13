@@ -1,18 +1,19 @@
-from ..reader.list import ListReader
-from ..reader.item import ItemReader
-from ..groups.readable import Readable
+from vocabulary.reader.list import ListReader
+from vocabulary.reader.item import ItemReader
+from vocabulary.groups.readable import Readable
 
-from ..reader.gram_value import GramValueReader
-from ..reader.non_empty import NonEmptyReader
-from ..reader.usefulness import UsefulnessReader
-from ..reader.categories import CategReader
-from ..reader.parent import ParentReader
-from ..reader.applies import AppliesReader
+from vocabulary.reader.gram_value import GramValueReader
+from vocabulary.reader.non_empty import NonEmptyReader
+from vocabulary.reader.usefulness import UsefulnessReader
+from vocabulary.reader.categories import CategReader
+from vocabulary.reader.parent import ParentReader
+from vocabulary.reader.style import StyleReader
+from vocabulary.reader.applies import AppliesReader
 
 
 class DefGroup(Readable):
     def __init__(self, gram_value="", definition="", notes="", usefulness=-1,
-                 examples=[], categories=[], applies_to=[], parents=[]):
+                 examples=list(), categories=list(), applies_to=list(), parents=list(), styles=list()):
         Readable.__init__(self)
         self.gram_value = gram_value
         self.definition = definition
@@ -22,6 +23,7 @@ class DefGroup(Readable):
         self.parents = parents
         self.notes = notes
         self.usefulness = usefulness
+        self.styles = styles
 
     def __str__(self):
         return "{\n" + \
@@ -31,6 +33,7 @@ class DefGroup(Readable):
                "categories = " + str(self.categories) + "\n" + \
                "applies_to = " + str(self.applies_to) + "\n" + \
                "parents = " + str(self.parents) + "\n" + \
+               "styles = " + str(self.styles) + "\n" + \
                "notes = " + str(self.notes) + "\n" + \
                "usefulness = " + str(self.usefulness) + "\n" + \
                "}\n"
@@ -42,12 +45,14 @@ class DefGroup(Readable):
                set(self.categories) == set(other.categories) and \
                set(self.applies_to) == set(other.applies_to) and \
                set(self.parents) == set(other.parents) and \
+               set(self.styles) == set(other.styles) and \
                self.notes == other.notes and \
                self.usefulness == other.usefulness
 
     def next_attribute(self):
         yield "applies_to"
         yield "parents"
+        yield "styles"
         yield "categories"
 
         yield "gram_value"
@@ -65,6 +70,7 @@ class DefGroup(Readable):
             "categories": CategReader("Context (answers: 'in the context of')"),
             "applies_to": AppliesReader("Applies to"),
             "parents": ParentReader("Parent / Root words (answers: 'is a')"),
+            "styles": StyleReader("Style ('is how')"),
             "notes": ItemReader("Add Notes"),
             "usefulness": UsefulnessReader("How useful you think this def will be")
         }[attr]
