@@ -1,0 +1,27 @@
+from vocabulary.reader.line_list import LineListReader
+
+from vocabulary.tag.catalog import Catalog
+
+
+class TagReader(LineListReader):
+    def __init__(self, msg, catalog: Catalog):
+        LineListReader.__init__(self, msg)
+        self._catalog = catalog
+
+    @staticmethod
+    def output_existing(valid_values: list):
+        print("\nExisting items: ", ", ".join(valid_values))
+
+    def read(self):
+        existing_values = self._catalog.read()
+
+        self.output_existing(existing_values)
+
+        read_items = super().read()
+
+        self._catalog.update_with(read_items)
+
+        return read_items
+
+
+
