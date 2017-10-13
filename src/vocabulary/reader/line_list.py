@@ -1,4 +1,4 @@
-from ..reader.item import ItemReader
+from vocabulary.reader.item import ItemReader
 
 
 class LineListReader(ItemReader):

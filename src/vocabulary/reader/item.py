@@ -1,4 +1,4 @@
-from ..reader.reader import Reader
+from vocabulary.reader.reader import Reader
 
 
 class ItemReader(Reader):
