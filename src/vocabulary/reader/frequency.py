@@ -1,12 +1,11 @@
-from ..reader.item import ItemReader
+from vocabulary.reader.item import ItemReader
 
 
 class FrequencyReader(ItemReader):
     def __init__(self, msg):
         ItemReader.__init__(self, msg)
 
-    def read(self):
-        valid_values = {
+        self._valid_values = {
             "-1": "Have no idea (not mentioned?)",
             "0": "Unused (i.e. arhaic)",
             "1": "1/5 (Used rarely - in bottom 50% of used)",
@@ -16,12 +15,20 @@ class FrequencyReader(ItemReader):
             "5": "5/5 (Extremely common - in top 1K)"
         }
 
-        mylist = ["{} - {}".format(x, valid_values[x]) for x in valid_values]
+    def output_valid(self):
+        valid_values = ["{} - {}".format(x, self._valid_values[x]) for x in self._valid_values]
+
+        print("\nValid values: ")
+        print("\n".join(valid_values))
+
+    def is_valid(self, value: str):
+        return value in self._valid_values
+
+    def read(self):
         value = None
 
-        while value not in valid_values:
-            print("\nValid values: ")
-            print("\n".join(mylist))
+        while not self.is_valid(value):
+            self.output_valid()
 
             value = super().read()
 
