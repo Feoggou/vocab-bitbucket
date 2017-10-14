@@ -1,16 +1,16 @@
 import unittest
 from unittest.mock import patch, call
 
-from vocabulary.reader.usefulness import UsefulnessReader
+from vocabulary.reader.marker_reader import MarkerReader
 from vocabulary.reader.item import ItemReader
 
 
-class UsefulnessReaderTest(unittest.TestCase):
+class MarkerReaderTest(unittest.TestCase):
     def setUp(self):
-        self.reader = UsefulnessReader(msg="dummy")
+        self.reader = MarkerReader(msg="dummy", valid_values={"dummy": "dummy"})
 
-        self.patcher_output = patch.object(UsefulnessReader, "output_valid")
-        self.patcher_is_valid = patch.object(UsefulnessReader, "is_valid")
+        self.patcher_output = patch.object(MarkerReader, "output_valid")
+        self.patcher_is_valid = patch.object(MarkerReader, "is_valid")
         self.patcher_read = patch.object(ItemReader, "read")
 
         self.mock_output = self.patcher_output.start()
