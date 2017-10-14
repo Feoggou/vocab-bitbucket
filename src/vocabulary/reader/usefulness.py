@@ -4,9 +4,7 @@ from ..reader.item import ItemReader
 class UsefulnessReader(ItemReader):
     def __init__(self, msg):
         ItemReader.__init__(self, msg)
-
-    def read(self):
-        valid_values = {
+        self._valid_values = {
             "-1": "I'm clueless",
             "0": "Useless",
             "1": "It might fit somewhere",
@@ -16,12 +14,20 @@ class UsefulnessReader(ItemReader):
             "5": "I MUST use this"
         }
 
-        mylist = ["{} - {}".format(x, valid_values[x]) for x in valid_values]
+    def output_valid(self):
+        valid_values = ["{} - {}".format(x, self._valid_values[x]) for x in self._valid_values]
+
+        print("\nValid values: ")
+        print("\n".join(valid_values))
+
+    def is_valid(self, value: str):
+        return value in self._valid_values
+
+    def read(self):
         value = None
 
-        while value not in valid_values:
-            print("\nValid values: ")
-            print("\n".join(mylist))
+        while not self.is_valid(value):
+            self.output_valid()
 
             value = super().read()
 
