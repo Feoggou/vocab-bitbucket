@@ -1,19 +1,23 @@
-from ..reader.reader import Reader
+from vocabulary.reader.reader import Reader
 
 
 class ListReader(Reader):
-    def __init__(self, msg, reader):
-        self.msg = msg + "... "
-        self.reader = reader
+    def __init__(self, msg, reader: Reader):
+        self._msg = msg + "... "
+        self._reader = reader
+
+    @staticmethod
+    def is_valid(value: str):
+        return value is not None
 
     def read(self):
         items = []
 
-        value = self.reader.read()
+        while True:
+            value = self._reader.read()
+            if not self.is_valid(value):
+                break
 
-        while value is not None:
             items.append(value)
-
-            value = self.reader.read()
 
         return items
