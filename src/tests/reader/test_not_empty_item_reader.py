@@ -1,16 +1,16 @@
 import unittest
 from unittest.mock import patch, call
 
-from vocabulary.reader.non_empty import NonEmptyReader
+from vocabulary.reader.not_empty_item import NotEmptyItemReader
 from vocabulary.reader.item import ItemReader
 
 
 class NotEmptyItemReaderTest(unittest.TestCase):
     def setUp(self):
-        self.reader = NonEmptyReader("dummy")
+        self.reader = NotEmptyItemReader("dummy")
 
         self.patcher_read = patch.object(ItemReader, "read")
-        self.patcher_output_valid = patch.object(NonEmptyReader, "output_valid")
+        self.patcher_output_valid = patch.object(NotEmptyItemReader, "output_valid")
 
         self.mock_read = self.patcher_read.start()
         self.mock_output_valid = self.patcher_output_valid.start()

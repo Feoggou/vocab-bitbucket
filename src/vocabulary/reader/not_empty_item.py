@@ -1,7 +1,7 @@
 from vocabulary.reader.item import ItemReader
 
 
-class NonEmptyReader(ItemReader):
+class NotEmptyItemReader(ItemReader):
     def __init__(self, msg):
         ItemReader.__init__(self, msg)
 

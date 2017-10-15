@@ -1,4 +1,4 @@
-from ..reader.non_empty import NonEmptyReader
+from vocabulary.reader.not_empty_item import NotEmptyItemReader
 
 from ..groups.def_group import DefGroup
 
@@ -35,5 +35,5 @@ class IdiomGroup(DefGroup):
             return super().create_reader(attr)
         except KeyError:
             return {
-                "idiom": NonEmptyReader("Idiom")
+                "idiom": NotEmptyItemReader("Idiom")
             }[attr]

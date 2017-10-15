@@ -3,7 +3,7 @@ from vocabulary.reader.item import ItemReader
 from vocabulary.groups.readable import Readable
 
 from vocabulary.reader.gram_value import GramValueReader
-from vocabulary.reader.non_empty import NonEmptyReader
+from vocabulary.reader.not_empty_item import NotEmptyItemReader
 from vocabulary.reader.usefulness import UsefulnessReader
 from vocabulary.reader.categories import CategReader
 from vocabulary.reader.parent import ParentReader
@@ -65,7 +65,7 @@ class DefGroup(Readable):
     def create_reader(self, attr: str):
         return {
             "gram_value": GramValueReader("Gram Value"),
-            "definition": NonEmptyReader("Definition"),
+            "definition": NotEmptyItemReader("Definition"),
             "examples": ListReader("Examples", ItemReader("Example")),
             "categories": CategReader("Context (answers: 'in the context of')"),
             "applies_to": AppliesReader("Applies to"),
