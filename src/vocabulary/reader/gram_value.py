@@ -1,9 +1,9 @@
-from vocabulary.reader.validatable_item_reader import ValidatableItemReader
+from vocabulary.reader.validatable_item_reader import ItemReaderWithSetOfPossibleValues
 
 
-class GramValueReader(ValidatableItemReader):
+class GramValueReader(ItemReaderWithSetOfPossibleValues):
     def __init__(self, msg):
-        ValidatableItemReader.__init__(self, msg, [
+        ItemReaderWithSetOfPossibleValues.__init__(self, msg, [
             "noun", "art", "adj", "pron", "num", "vt", "vi", "vb", "adv", "prep", "conj", "interj"
         ])
 

@@ -1,7 +1,7 @@
 from vocabulary.reader.item import ItemReader
 
 
-class ValidatableItemReader(ItemReader):
+class ItemReaderWithSetOfPossibleValues(ItemReader):
     def __init__(self, msg, valid_values):
         ItemReader.__init__(self, msg)
         self._valid_values = valid_values

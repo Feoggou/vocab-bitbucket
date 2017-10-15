@@ -1,16 +1,16 @@
 import unittest
 from unittest.mock import patch, call
 
-from vocabulary.reader.validatable_item_reader import ValidatableItemReader
+from vocabulary.reader.validatable_item_reader import ItemReaderWithSetOfPossibleValues
 from vocabulary.reader.item import ItemReader
 
 
 class ValidatableItemReaderTest(unittest.TestCase):
     def setUp(self):
-        self.reader = ValidatableItemReader(msg="dummy", valid_values={"dummy": "dummy"})
+        self.reader = ItemReaderWithSetOfPossibleValues(msg="dummy", valid_values={"dummy": "dummy"})
 
-        self.patcher_output = patch.object(ValidatableItemReader, "output_valid")
-        self.patcher_is_valid = patch.object(ValidatableItemReader, "is_valid")
+        self.patcher_output = patch.object(ItemReaderWithSetOfPossibleValues, "output_valid")
+        self.patcher_is_valid = patch.object(ItemReaderWithSetOfPossibleValues, "is_valid")
         self.patcher_read = patch.object(ItemReader, "read")
 
         self.mock_output = self.patcher_output.start()
