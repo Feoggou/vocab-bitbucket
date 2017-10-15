@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch, call
 
-from vocabulary.reader.validatable_item_reader import ItemReaderWithSetOfPossibleValues
+from vocabulary.reader.item_reader_with_set_of_possible_values import ItemReaderWithSetOfPossibleValues
 from vocabulary.reader.item import ItemReader
 
 
