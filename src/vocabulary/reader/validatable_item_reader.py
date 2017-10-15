@@ -1,16 +1,15 @@
 from vocabulary.reader.item import ItemReader
 
 
-class ItemReaderWithSetOfPossibleValues(ItemReader):
-    def __init__(self, msg, valid_values):
+class ItemReaderWithConditionalValidity(ItemReader):
+    def __init__(self, msg):
         ItemReader.__init__(self, msg)
-        self._valid_values = valid_values
 
     def output_valid(self):
         raise NotImplementedError()
 
     def is_valid(self, value: str):
-        return value in self._valid_values
+        raise NotImplementedError()
 
     def read(self):
         value = None
@@ -21,3 +20,15 @@ class ItemReaderWithSetOfPossibleValues(ItemReader):
             value = super().read()
 
         return value
+
+
+class ItemReaderWithSetOfPossibleValues(ItemReaderWithConditionalValidity):
+    def __init__(self, msg, valid_values):
+        ItemReaderWithConditionalValidity.__init__(self, msg)
+        self._valid_values = valid_values
+
+    def output_valid(self):
+        raise NotImplementedError()
+
+    def is_valid(self, value: str):
+        return value in self._valid_values
