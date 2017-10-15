@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 from vocabulary.reader.structure import StructureReader
 from vocabulary.reader.list import ListReader
-from vocabulary.reader.categories import CategReader
+from vocabulary.reader.category import CategoryReader
 from vocabulary.reader.applies import AppliesReader
 from vocabulary.reader.parent import ParentReader
 from vocabulary.reader.style import StyleReader
@@ -16,7 +16,7 @@ class DefGroupReaderTest(unittest.TestCase):
     @patch.object(StyleReader, "read", autospec=True)
     @patch.object(ParentReader, "read", autospec=True)
     @patch.object(AppliesReader, "read", autospec=True)
-    @patch.object(CategReader, "read", autospec=True)
+    @patch.object(CategoryReader, "read", autospec=True)
     @patch.object(ListReader, "read", autospec=True)
     @patch.object(ItemReader, "read", autospec=True)
     def test_readAttribute_defGroup(self, mock_item, mock_list, mock_categ, mock_applies, mock_parent, mock_style):

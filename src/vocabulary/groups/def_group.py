@@ -5,7 +5,7 @@ from vocabulary.groups.readable import Readable
 from vocabulary.reader.gram_value import GramValueReader
 from vocabulary.reader.not_empty_item import NotEmptyItemReader
 from vocabulary.reader.usefulness import UsefulnessReader
-from vocabulary.reader.categories import CategReader
+from vocabulary.reader.category import CategoryReader
 from vocabulary.reader.parent import ParentReader
 from vocabulary.reader.style import StyleReader
 from vocabulary.reader.applies import AppliesReader
@@ -67,7 +67,7 @@ class DefGroup(Readable):
             "gram_value": GramValueReader("Gram Value"),
             "definition": NotEmptyItemReader("Definition"),
             "examples": ListReader("Examples", ItemReader("Example")),
-            "categories": CategReader("Context (answers: 'in the context of')"),
+            "categories": CategoryReader("Context (answers: 'in the context of')"),
             "applies_to": AppliesReader("Applies to"),
             "parents": ParentReader("Parent / Root words (answers: 'is a')"),
             "styles": StyleReader("Style ('is how')"),
