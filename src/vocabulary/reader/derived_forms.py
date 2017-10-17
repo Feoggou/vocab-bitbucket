@@ -1,30 +1,22 @@
-from ..reader.item import ItemReader
+from vocabulary.reader.item_reader_with_set_of_possible_values import ItemReaderWithSetOfPossibleValues
 
-from .. import utilities
+from vocabulary import utilities
 
 
-class DerivedFormsReader(ItemReader):
+class DerivedFormsReader(ItemReaderWithSetOfPossibleValues):
     def __init__(self, msg):
-        ItemReader.__init__(self, msg)
-        self.valid_values = ["yes", "y", "no", "n"]
+        ItemReaderWithSetOfPossibleValues.__init__(self, msg, ["yes", "y", "no", "n"])
 
-    def _read_new_value(self):
-        utilities.output("valid values are: ", ", ".join(self.valid_values))
-
-        value = super().read()
-
-        if value == "yes" or value == "y":
-            return "yes"
-
-        if value == "no" or value == "n" or value is None:
-            return "no"
-
-        return value
+    def output_valid(self):
+        utilities.output("valid values are: ", ", ".join(self._valid_values))
 
     def read(self):
-        value = None
+        value = super().read()
 
-        while value not in self.valid_values:
-            value = self._read_new_value()
+        if value == "y":
+            return "yes"
+
+        if value == "n":
+            return "no"
 
         return value
