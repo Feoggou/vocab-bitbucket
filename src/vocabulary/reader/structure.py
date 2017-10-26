@@ -1,5 +1,7 @@
-from ..groups.readable import Readable
-from ..reader.reader import Reader
+from vocabulary.groups.readable import Readable
+from vocabulary.reader.reader import Reader
+
+from vocabulary.utilities import Printer
 
 
 class StructureReader(Reader):
@@ -7,24 +9,10 @@ class StructureReader(Reader):
         self.msg = msg + "... " if len(msg) > 0 else ""
         self.Class = cls
 
-    def print_msg(self):
-        if len(self.msg) > 0:
-            print(self.msg)
+        assert issubclass(cls, Readable)
 
     def read(self):
-        structure = self.Class()
-
-        self.print_msg()
-
-        for attr in structure.next_attribute():
-            self.read_attribute(structure, attr)
+        Printer.output_message(self.msg)
+        structure = self.Class.read()
 
         return structure
-
-    @staticmethod
-    def read_attribute(structure: Readable, attr: str):
-        reader = structure.create_reader(attr)
-
-        value = reader.read()
-
-        setattr(structure, attr, value)

@@ -49,28 +49,18 @@ class DefGroup(Readable):
                self.notes == other.notes and \
                self.usefulness == other.usefulness
 
-    def next_attribute(self):
-        yield "applies_to"
-        yield "parents"
-        yield "styles"
-        yield "categories"
+    @staticmethod
+    def read():
+        return DefGroup(
+            applies_to=AppliesReader("Applies to").read(),
+            parents=ParentReader("Parent / Root words (answers: 'is a')").read(),
+            styles=StyleReader("Style ('is how')").read(),
+            categories=CategoryReader("Context (answers: 'in the context of')").read(),
 
-        yield "gram_value"
-        yield "definition"
-        yield "examples"
+            gram_value=GramValueReader("Gram Value").read(),
+            definition=NotEmptyItemReader("Definition").read(),
+            examples=ListReader("Examples", ItemReader("Example")).read(),
 
-        yield "notes"
-        yield "usefulness"
-
-    def create_reader(self, attr: str):
-        return {
-            "gram_value": GramValueReader("Gram Value"),
-            "definition": NotEmptyItemReader("Definition"),
-            "examples": ListReader("Examples", ItemReader("Example")),
-            "categories": CategoryReader("Context (answers: 'in the context of')"),
-            "applies_to": AppliesReader("Applies to"),
-            "parents": ParentReader("Parent / Root words (answers: 'is a')"),
-            "styles": StyleReader("Style ('is how')"),
-            "notes": ItemReader("Add Notes"),
-            "usefulness": UsefulnessReader("How useful you think this def will be")
-        }[attr]
+            notes=ItemReader("Add Notes").read(),
+            usefulness=UsefulnessReader("How useful you think this def will be").read()
+        )

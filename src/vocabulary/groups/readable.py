@@ -1,4 +1,4 @@
-from ..reader.reader import Reader
+from vocabulary.reader.reader import Reader
 
 
 class Readable:
@@ -32,6 +32,11 @@ class Readable:
         """Crete a reader that can use the builtin "input" function to fill the value for the named attribute of this
         data structure.
         """
+        raise NotImplementedError()
+
+    @staticmethod
+    def read():
+        """Creates the Readable object by reading it from CLI."""
         raise NotImplementedError()
 
     @staticmethod

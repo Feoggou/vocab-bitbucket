@@ -1,10 +1,17 @@
 import os
-from . import config
+from vocabulary import config
 
 
 def get_vocab_words() -> list:
     return sorted([x.replace(".word", "") for x in os.listdir(config.OUTPUT_JSON_DIR) if x.endswith(".word")])
 
 
-def output(arg, *args):
-    print(arg, *args)
+class Printer:
+    @staticmethod
+    def output(arg, *args):
+        print(arg, *args)
+
+    @staticmethod
+    def output_message(message: str):
+        if len(message):
+            print(message)
