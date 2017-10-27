@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch, call
 
-from vocabulary.reader.derived_forms import DerivedFormsItemReader, ItemReaderWithSetOfPossibleValues
+from vocabulary.reader.derived_forms_item_reader import DerivedFormsItemReader, ItemReaderWithSetOfPossibleValues
 
 
 class DerivedFormsReaderTest(unittest.TestCase):
@@ -54,14 +54,6 @@ class DerivedFormsReaderTest(unittest.TestCase):
         result = self.reader.read()
 
         self.assertEqual(result, "no")
-
-    def test_whileAnswerIsInvalid_readAgain(self):
-        self.mock_read.side_effect = ["invalid", "nope", "yup", "really?", "yes"]
-
-        result = self.reader.read()
-
-        self.mock_read.assert_has_calls([call(), call(), call(), call(), call()])
-        self.assertEqual(result, "yes")
 
 
 if __name__ == '__main__':

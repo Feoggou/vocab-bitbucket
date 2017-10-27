@@ -16,7 +16,7 @@ class DerivedFormsItemReader(ItemReaderWithSetOfPossibleValues):
         if value == "y":
             return "yes"
 
-        if value == "n":
+        if value == "n" or value is None:
             return "no"
 
         return value
