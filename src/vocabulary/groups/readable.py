@@ -24,16 +24,6 @@ class Readable:
         """
         raise NotImplementedError()
 
-    def next_attribute(self):
-        """Retrieves the name of the next attribute to read"""
-        raise NotImplementedError()
-
-    def create_reader(self, attr: str) -> Reader:
-        """Crete a reader that can use the builtin "input" function to fill the value for the named attribute of this
-        data structure.
-        """
-        raise NotImplementedError()
-
     @staticmethod
     def read():
         """Creates the Readable object by reading it from CLI."""
