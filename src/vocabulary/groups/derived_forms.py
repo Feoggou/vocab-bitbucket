@@ -1,5 +1,5 @@
-from ..reader.derived_forms import DerivedFormsItemReader
-from ..groups.readable import Readable
+from vocabulary.reader.derived_forms_item_reader import DerivedFormsItemReader
+from vocabulary.groups.readable import Readable
 
 
 class DerivedForms(Readable):
@@ -26,13 +26,6 @@ class DerivedForms(Readable):
                self.verb == other.verb and \
                self.adv == other.adv and \
                self.others == other.others
-
-    def next_attribute(self):
-        yield "noun"
-        yield "adj"
-        yield "verb"
-        yield "adv"
-        yield "others"
 
     def get(self):
         result = set()
@@ -64,11 +57,12 @@ class DerivedForms(Readable):
 
         return switch.get(gram_value, False)
 
-    def create_reader(self, attr: str):
-        return {
-            "noun": DerivedFormsItemReader("Have noun"),
-            "adj": DerivedFormsItemReader("Have adj"),
-            "verb": DerivedFormsItemReader("Have verb"),
-            "adv":  DerivedFormsItemReader("Have adv"),
-            "others": DerivedFormsItemReader("Have other"),
-        }[attr]
+    @staticmethod
+    def read():
+        return DerivedForms(
+            noun=DerivedFormsItemReader("Have noun").read(),
+            adj=DerivedFormsItemReader("Have adj").read(),
+            verb=DerivedFormsItemReader("Have verb").read(),
+            adv=DerivedFormsItemReader("Have adv").read(),
+            others=DerivedFormsItemReader("Have other").read()
+        )
