@@ -1,4 +1,4 @@
-from ..reader.derived_forms import DerivedFormsReader
+from ..reader.derived_forms import DerivedFormsItemReader
 from ..groups.readable import Readable
 
 
@@ -66,9 +66,9 @@ class DerivedForms(Readable):
 
     def create_reader(self, attr: str):
         return {
-            "noun": DerivedFormsReader("Have noun"),
-            "adj": DerivedFormsReader("Have adj"),
-            "verb": DerivedFormsReader("Have verb"),
-            "adv":  DerivedFormsReader("Have adv"),
-            "others": DerivedFormsReader("Have other"),
+            "noun": DerivedFormsItemReader("Have noun"),
+            "adj": DerivedFormsItemReader("Have adj"),
+            "verb": DerivedFormsItemReader("Have verb"),
+            "adv":  DerivedFormsItemReader("Have adv"),
+            "others": DerivedFormsItemReader("Have other"),
         }[attr]
