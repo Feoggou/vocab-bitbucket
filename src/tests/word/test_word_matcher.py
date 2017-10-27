@@ -39,12 +39,12 @@ class WordMatcherTest(unittest.TestCase):
 
     def test_whenHaveIdiomGroups_returnMatchingIdiomGroups(self):
         idiom_groups = [
-            IdiomGroup(definition="I will just eat my breakfast"),
-            IdiomGroup(definition="this will be ignored"),
-            IdiomGroup(definition="I will eat you!"),
-            IdiomGroup(definition="Ignore me!"),
-            IdiomGroup(definition="I have been eaten alive."),
-            IdiomGroup(definition="have you ignored me?"),
+            IdiomGroup(idiom="dummy", definition="I will just eat my breakfast"),
+            IdiomGroup(idiom="dummy", definition="this will be ignored"),
+            IdiomGroup(idiom="dummy", definition="I will eat you!"),
+            IdiomGroup(idiom="dummy", definition="Ignore me!"),
+            IdiomGroup(idiom="dummy", definition="I have been eaten alive."),
+            IdiomGroup(idiom="dummy", definition="have you ignored me?"),
         ]
 
         found_word = Word("<root>", idiom_groups=idiom_groups)
