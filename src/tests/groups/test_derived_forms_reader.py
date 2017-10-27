@@ -1,27 +1,23 @@
 import unittest
 from unittest.mock import patch, call
 
-from vocabulary.reader.derived_forms import DerivedFormsReader, ItemReader
+from vocabulary.reader.derived_forms import DerivedFormsReader, ItemReaderWithSetOfPossibleValues
 
 
 class DerivedFormsReaderTest(unittest.TestCase):
     patcher_output = None
 
-    @classmethod
-    def setUpClass(cls):
-        cls.patcher_output = patch("vocabulary.utilities.output", autospec=True)
-        cls.patcher_output.start()
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.patcher_output.stop()
-
     def setUp(self):
         self.reader = DerivedFormsReader("Have noun")
-        self.patcher_read = patch.object(ItemReader, "read")
+
+        self.patcher_output = patch.object(DerivedFormsReader, "output_valid")
+        self.patcher_read = patch.object(ItemReaderWithSetOfPossibleValues, "read")
+
+        self.mock_output = self.patcher_output.start()
         self.mock_read = self.patcher_read.start()
 
     def tearDown(self):
+        self.patcher_output.stop()
         self.patcher_read.stop()
 
     def test_answerIs_yes(self):
