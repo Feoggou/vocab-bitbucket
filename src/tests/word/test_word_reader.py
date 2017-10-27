@@ -20,7 +20,7 @@ class WordReaderTest(unittest.TestCase):
         expected_word_info = WordInfo(root_word="happy", origin="origin", frequency="4")
 
         with patch.object(ItemReader, "read", autospec=True) as mock_item:
-            mock_item.side_effect = ["origin","4", []]
+            mock_item.side_effect = ["origin", "4", []]
 
             result = reader.read()
 

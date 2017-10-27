@@ -18,7 +18,7 @@ class WordIdiomCreatorTest(unittest.TestCase):
         cmd_new = WordIdiomCreator(root_word)
 
         expected_word = Word(name=root_word, word_info=WordInfo(), derived_forms=DerivedForms(),
-                             idiom_groups=[IdiomGroup()])
+                             idiom_groups=[IdiomGroup(idiom="dummy")])
 
         with patch.object(StructureReader, "read", autospec=True) as mock_word_reader:
             mock_word_reader.side_effect = [
