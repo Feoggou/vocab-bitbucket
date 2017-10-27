@@ -1,10 +1,10 @@
 import unittest
-from unittest.mock import patch, call
+from unittest.mock import patch
 
 from vocabulary.reader.derived_forms_item_reader import DerivedFormsItemReader, ItemReaderWithSetOfPossibleValues
 
 
-class DerivedFormsReaderTest(unittest.TestCase):
+class DerivedFormsItemReaderTest(unittest.TestCase):
     patcher_output = None
 
     def setUp(self):
