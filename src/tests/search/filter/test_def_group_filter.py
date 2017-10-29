@@ -56,10 +56,10 @@ class DefGroupFilterTest(unittest.TestCase):
         self.assertEqual(filtered_word, word)
 
     def test_defGroupFilter_whenIdiomsGroupsIsNotNone(self):
-        idiom_groups = [IdiomGroup(definition="def1"), IdiomGroup(definition="def2")]
+        idiom_groups = [IdiomGroup(idiom="dummy", definition="def1"), IdiomGroup(idiom="dummy", definition="def2")]
         word = Word("<dummy>", idiom_groups=idiom_groups)
 
-        expected_word = Word("<dummy>", idiom_groups=[IdiomGroup(definition="def2")])
+        expected_word = Word("<dummy>", idiom_groups=[IdiomGroup(idiom="dummy", definition="def2")])
 
         filter = DefGroupFilter("4", lambda x: x.definition == "def2")
         filtered_word = filter.do(word)
@@ -68,11 +68,11 @@ class DefGroupFilterTest(unittest.TestCase):
 
     def test_defGroupFilter_whenDefGroupsAndIdiomGroups_areNotNone(self):
         def_groups = [DefGroup(gram_value="vt"), DefGroup(gram_value="noun")]
-        idiom_groups = [IdiomGroup(gram_value="noun"), IdiomGroup(gram_value="vi")]
+        idiom_groups = [IdiomGroup(idiom="dummy", gram_value="noun"), IdiomGroup(idiom="dummy", gram_value="vi")]
         word = Word("<dummy>", def_groups=def_groups, idiom_groups=idiom_groups)
 
         expected_word = Word("<dummy>", def_groups=[DefGroup(gram_value="noun")],
-                             idiom_groups=[IdiomGroup(gram_value="noun")])
+                             idiom_groups=[IdiomGroup(idiom="dummy", gram_value="noun")])
 
         filter = DefGroupFilter("4", lambda x: x.gram_value == "noun")
         filtered_word = filter.do(word)
