@@ -3,8 +3,10 @@ from unittest.mock import patch
 
 from vocabulary.reader.structure import StructureReader
 from vocabulary.reader.item import ItemReader
+from vocabulary.reader.frequency import FrequencyReader
 
 from vocabulary.groups.word_info import WordInfo
+from vocabulary.utilities import Printer
 
 
 class WordReaderTest(unittest.TestCase):
@@ -17,12 +19,15 @@ class WordReaderTest(unittest.TestCase):
         """
 
         reader = StructureReader(WordInfo)
-        expected_word_info = WordInfo(root_word="happy", origin="origin", frequency="4")
+        expected_word_info = WordInfo(origin="origin", frequency=4)
 
-        with patch.object(ItemReader, "read", autospec=True) as mock_item:
-            mock_item.side_effect = ["origin", "4", []]
+        with patch.object(Printer, "output_message"):
+            with patch.object(ItemReader, "read", autospec=True) as mock_item:
+                mock_item.return_value = "origin"
+                with patch.object(FrequencyReader, "read", autospec=True) as mock_frequency:
+                    mock_frequency.return_value = 4
 
-            result = reader.read()
+                    result = reader.read()
 
         self.assertEqual(result, expected_word_info,
                          "\n\nexpected={}\nactual={}\n\n".format(str(expected_word_info), str(result)))
