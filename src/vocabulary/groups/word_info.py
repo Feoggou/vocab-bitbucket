@@ -1,13 +1,13 @@
-from ..reader.item import ItemReader
-from ..reader.frequency import FrequencyReader
-from ..groups.readable import Readable
+from vocabulary.reader.item import ItemReader
+from vocabulary.reader.frequency import FrequencyReader
+from vocabulary.groups.readable import Readable
 
 
 class WordInfo(Readable):
-    def __init__(self, **kwargs):
+    def __init__(self, origin: str="", frequency: int=-1):
         Readable.__init__(self)
-        self.origin = self.init_data_member(kwargs, "origin", "")
-        self.frequency = self.init_data_member(kwargs, "frequency", -1)
+        self.origin = origin
+        self.frequency = frequency
 
     def __eq__(self, other):
         return self.origin == other.origin and \
@@ -19,12 +19,9 @@ class WordInfo(Readable):
               "frequency: " + str(self.frequency) + "\n" + \
               "}\n"
 
-    def next_attribute(self):
-        yield "origin"
-        yield "frequency"
-
-    def create_reader(self, attr: str):
-        return {
-            "origin": ItemReader("Origin"),
-            "frequency": FrequencyReader("Frequency"),
-        }[attr]
+    @staticmethod
+    def read():
+        return WordInfo(
+            origin=ItemReader("Origin").read(),
+            frequency=FrequencyReader("Frequency").read()
+        )
