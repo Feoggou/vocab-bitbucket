@@ -47,7 +47,9 @@ class SearchCommand(Command):
             }
 
             if key not in all_filters.keys():
-                print("Bad option. Available are:\n", str(all_filters.keys()))
+                # TODO: need specialized Exception class and proper test
+                message = "Bad option. Available are: " + ", ".join(all_filters.keys())
+                raise RuntimeError(message)
 
             # TODO: if wrong key?
             filters.append(all_filters[key])
