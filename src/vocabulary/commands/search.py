@@ -6,6 +6,7 @@ from vocabulary.search.filter.applies_to import AppliesToFilter
 from vocabulary.search.filter.parent import ParentFilter
 from vocabulary.search.filter.usefulness import UsefulnessFilter
 from vocabulary.search.filter.frequency import FrequencyFilter
+from vocabulary.search.filter.style import StyleFilter
 
 # from ..search.filter import *
 from vocabulary.search.method_strategy import SearchMethodStrategy
@@ -27,6 +28,8 @@ class SearchCommand(Command):
 
     @staticmethod
     def create_filters(options: dict):
+        # TODO: needs unit test.
+        # TODO: is THIS the best place to hold the "create_filters" function?
         filters = []
 
         if options is None or len(options) == 0:
@@ -44,6 +47,7 @@ class SearchCommand(Command):
                 "usefulness": UsefulnessFilter(value),
                 "freq": FrequencyFilter(value),
                 "frequency": FrequencyFilter(value),
+                "style": StyleFilter(value),
             }
 
             if key not in all_filters.keys():

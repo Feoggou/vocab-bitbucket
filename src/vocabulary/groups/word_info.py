@@ -4,8 +4,9 @@ from vocabulary.groups.readable import Readable
 
 
 class WordInfo(Readable):
-    def __init__(self, origin: str="", frequency: int=-1):
+    def __init__(self, origin: str="", frequency: int=-1, **kwargs):
         Readable.__init__(self)
+        # NOTE: need kwargs because of how the WordInfo is created when reading from word json
         self.origin = origin
         self.frequency = frequency
 
