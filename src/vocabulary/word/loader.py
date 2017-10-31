@@ -13,6 +13,7 @@ class WordLoader:
         file_name = word_name + ".word"
         file_path = os.path.join(config.OUTPUT_JSON_DIR, file_name)
 
+        # TODO: should throw WordNotFound on error
         with open(file_path, "r", encoding="utf-8") as f:
             json_obj = json.load(f)
 

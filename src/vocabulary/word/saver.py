@@ -19,6 +19,7 @@ class WordSaver:
         return extractor.fetch_result()
 
     def _save_file(self, word_name, json_object: dict):
+        # TODO: what about word_name-s that are multi-word, e.g. "slough of despond"?
         file_name = word_name + ".word"
         full_name = os.path.join(config.OUTPUT_JSON_DIR, file_name)
 
