@@ -1,4 +1,4 @@
-from vocabulary.tag.applies_catalog import AppliesCatalog
+from vocabulary.tag.subject_catalog import AppliesCatalog
 from vocabulary.reader.tag import TagReader
 
 

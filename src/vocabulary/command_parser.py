@@ -10,7 +10,7 @@ from vocabulary.commands.add_categ import AddCategCommand
 from vocabulary.commands.add_style import AddStyleCommand
 from vocabulary.commands.add_object import AddObjectCommand
 from vocabulary.commands.add_parent import AddParentCommand
-from vocabulary.commands.add_applies import AddAppliesCommand
+from vocabulary.commands.add_subject import AddAppliesCommand
 
 from vocabulary.commands.search_definition import SearchDefinitionCommand
 from vocabulary.commands.usage import UsageCommand
@@ -18,7 +18,7 @@ from vocabulary.commands.usage import UsageCommand
 from vocabulary.commands.show_categ import ShowCategCommand
 from vocabulary.commands.show_styles import ShowStylesCommand
 from vocabulary.commands.show_parent import ShowParentCommand
-from vocabulary.commands.show_applies import ShowAppliesCommand
+from vocabulary.commands.show_subjects import ShowAppliesCommand
 from vocabulary.commands.show_objects import ShowObjectsCommand
 
 from vocabulary.commands.rename_parent import RenameParentCommand

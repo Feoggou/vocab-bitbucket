@@ -2,7 +2,7 @@ import unittest
 import os
 
 from vocabulary import config
-from vocabulary.tag.applies_catalog import AppliesCatalog
+from vocabulary.tag.subject_catalog import AppliesCatalog
 
 
 class AppliesCatalogTest(unittest.TestCase):

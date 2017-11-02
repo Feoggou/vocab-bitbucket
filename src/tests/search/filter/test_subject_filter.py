@@ -3,7 +3,7 @@ import unittest
 from vocabulary.groups.def_group import DefGroup
 from vocabulary.word.word import Word
 
-from vocabulary.search.filter.applies_to import SubjectFilter
+from vocabulary.search.filter.subject import SubjectFilter
 
 
 class SubjectFilterTest(unittest.TestCase):

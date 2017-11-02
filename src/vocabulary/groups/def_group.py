@@ -8,7 +8,7 @@ from vocabulary.reader.usefulness import UsefulnessReader
 from vocabulary.reader.category import CategoryReader
 from vocabulary.reader.parent import ParentReader
 from vocabulary.reader.style import StyleReader
-from vocabulary.reader.applies import SubjectReader
+from vocabulary.reader.subject import SubjectReader
 from vocabulary.reader.object import ObjectReader
 
 
