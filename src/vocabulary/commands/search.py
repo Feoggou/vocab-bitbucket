@@ -41,8 +41,7 @@ class SearchCommand(Command):
 
             all_filters = {
                 "gram": GramValueFilter(value),
-                "categ": DomainFilter(value),
-                "category": DomainFilter(value),
+                "domain": DomainFilter(value),
                 "subject": SubjectFilter(value),
                 "object": ObjectFilter(value),
                 "parent": ParentFilter(value),

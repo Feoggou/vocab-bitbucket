@@ -118,10 +118,10 @@ class CommandParserTest(unittest.TestCase):
     def test_interpretInput_addDomain_createsCommand_addDomain(self):
         parser = CommandParser()
 
-        command = parser.parse("add categ: new-categ-item")
+        command = parser.parse("add domain: new-domain-item")
 
         self.assertIsInstance(command, AddDomainCommand)
-        self.assertEqual(command.target, "new-categ-item")
+        self.assertEqual(command.target, "new-domain-item")
 
     def test_interpretInput_addStyle_createsCommand_addStyle(self):
         parser = CommandParser()
@@ -158,9 +158,9 @@ class CommandParserTest(unittest.TestCase):
     def test_interpretInput_showDomain_createsCommand_showDomain(self):
         parser = CommandParser()
 
-        command = parser.parse("show categ:")
+        command = parser.parse("show domains:")
 
-        self.assertIsInstance(command, ShowDomainCommand)
+        self.assertIsInstance(command, ShowDomainsCommand)
 
     def test_interpretInput_showStyle_createsCommand_showStyle(self):
         parser = CommandParser()

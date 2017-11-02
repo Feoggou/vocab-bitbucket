@@ -7,12 +7,12 @@ COMMAND_HELP = {
                          "\t\t\tNOTE: It assumes the file does not already exist.",
             "add def": "Adds one definition to an existing file, named by the root word",
             "add idiom": "Adds one idiom to an existing file, named by the root word",
-            "add categ": "Appends a Category word in the category file. \n"
-                         "\t\t\tCategory = e.g. Parent (or, architecture, medicine, etc.)",
-            "add parent": "Appends a Parent word in the category file = e.g. Synonym",
-            "add subject": "Appends a Subject word in the category file",
-            "show categ": "Show what Categories we have available\n"
-                          "\t\t\tCategory = e.g. Parent (or, architecture, medicine, etc.)",
+            "add domain": "Appends a Domain word in the domain file. \n"
+                         "\t\t\tDomain = e.g. architecture, medicine, etc.",
+            "add parent": "Appends a Parent word in the parents file = e.g. Synonym",
+            "add subject": "Appends a Subject word in the subjects file",
+            "show domains": "Show what Domains we have available\n"
+                          "\t\t\tDomain = e.g. architecture, medicine, etc.",
             "show parents": "Show what Parents we have available = e.g. Synonym",
             "show subjects": "Show what Subjects we have available",
             "display": "Displays contents of a definitions file, as colored text",

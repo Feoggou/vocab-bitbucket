@@ -23,7 +23,7 @@ class SearchCommandTest(unittest.TestCase):
         with patch.object(SearchCommand, "create_filters") as mock_create_filters:
             mock_create_filters.return_value = expected_filters
             with patch.object(SearchMethodStrategy, "pick_method_for"):
-                cmd_search = SearchCommand("<dummyword> gram=vb categ=mycateg", opts={}, search_in=SearchNowhere())
+                cmd_search = SearchCommand("<dummyword> gram=vb domain=mydomain", opts={}, search_in=SearchNowhere())
 
         mock_create_filters.assert_called_once()
         self.assertEqual(cmd_search.get_filters(), expected_filters)

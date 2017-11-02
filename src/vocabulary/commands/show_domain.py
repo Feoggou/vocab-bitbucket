@@ -5,7 +5,7 @@ from .. import config
 from ..command import Command
 
 
-class ShowDomainCommand(Command):
+class ShowDomainsCommand(Command):
     def execute(self):
         domain_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".domain")
 
