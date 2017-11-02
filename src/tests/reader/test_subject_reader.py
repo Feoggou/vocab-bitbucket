@@ -4,7 +4,7 @@ from vocabulary.reader.subject import SubjectReader
 from vocabulary.tag.subject_catalog import SubjectCatalog
 
 
-class AppliesReaderTest(unittest.TestCase):
+class SubjectReaderTest(unittest.TestCase):
     def test_createsCorrectCatalog(self):
         reader = SubjectReader(msg="dummy")
         self.assertIsInstance(reader.get_catalog(), SubjectCatalog)
