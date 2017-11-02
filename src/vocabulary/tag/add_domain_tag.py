@@ -1,12 +1,12 @@
 from vocabulary.tag.add_basic_tag import AddBasicTag
 
-from vocabulary.tag.domain_catalog import CategCatalog
+from vocabulary.tag.domain_catalog import DomainCatalog
 from vocabulary.errors import *
 
 
 class AddDomainTag(AddBasicTag):
     def __init__(self, tag: str):
-        AddBasicTag.__init__(self, tag, CategCatalog())
+        AddBasicTag.__init__(self, tag, DomainCatalog())
 
     def _ensure_tag_not_in(self, catalog_items: list):
         if self._new_tag in catalog_items:
