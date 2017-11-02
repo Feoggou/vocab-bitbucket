@@ -24,19 +24,19 @@ class CommandWithOptionsParserTest(unittest.TestCase):
 
     # @unittest.skip("")
     def test_commandWith_twoOptions(self):
-        parser = CommandWithOptionsParser("search gram=vb categ=mycateg")
+        parser = CommandWithOptionsParser("search gram=vb domain=mydomain")
         parser.parse()
 
         self.assertEqual(parser.command, "search")
-        self.assertEqual(parser.options, {"gram": "vb", "categ": "mycateg"})
+        self.assertEqual(parser.options, {"gram": "vb", "domain": "mydomain"})
 
     # @unittest.skip("")
     def test_commandWith_threeOptions(self):
-        parser = CommandWithOptionsParser("search gram=vb categ=mycateg parent=myparent")
+        parser = CommandWithOptionsParser("search gram=vb domain=mydomain parent=myparent")
         parser.parse()
 
         self.assertEqual(parser.command, "search")
-        self.assertEqual(parser.options, {"gram": "vb", "categ": "mycateg", "parent": "myparent"})
+        self.assertEqual(parser.options, {"gram": "vb", "domain": "mydomain", "parent": "myparent"})
 
     # @unittest.skip("")
     def test_command_optionWithoutValue_raisesError(self):
@@ -81,18 +81,18 @@ class CommandWithOptionsParserTest(unittest.TestCase):
 
     # @unittest.skip("")
     def test_commandWith_oneMultiwordQuotedOption(self):
-        parser = CommandWithOptionsParser("search categ=\"my categ\"")
+        parser = CommandWithOptionsParser("search domain=\"my domain\"")
         parser.parse()
 
         self.assertEqual(parser.command, "search")
-        self.assertEqual(parser.options, {"categ": "my categ"})
+        self.assertEqual(parser.options, {"domain": "my domain"})
 
     def test_commandWith_multiwordQuotedOption_manyWhitespaces_inQuotes(self):
-        parser = CommandWithOptionsParser("search categ=\"my   categ\"")
+        parser = CommandWithOptionsParser("search domain=\"my   domain\"")
         parser.parse()
 
         self.assertEqual(parser.command, "search")
-        self.assertEqual(parser.options, {"categ": "my   categ"})
+        self.assertEqual(parser.options, {"domain": "my   domain"})
 
 
 if __name__ == "__main__":
