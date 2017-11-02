@@ -17,11 +17,11 @@ class DefGroupEditorTest(unittest.TestCase):
         self.assertEqual(result, expected_group)
 
     def test_rename_categories(self):
-        in_group = DefGroup(gram_value="verb", definition="mydef", categories=["c1", "c2", "old", "c3"])
+        in_group = DefGroup(gram_value="verb", definition="mydef", domains=["c1", "c2", "old", "c3"])
         editor = DefGroupEditor()
-        what = "categories"
+        what = "domains"
 
-        expected_group = DefGroup(gram_value="verb", definition="mydef", categories=["c1", "c2", "new", "c3"])
+        expected_group = DefGroup(gram_value="verb", definition="mydef", domains=["c1", "c2", "new", "c3"])
 
         result = editor.rename(what, in_group, "old", "new")
 

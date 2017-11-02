@@ -14,12 +14,12 @@ from vocabulary.reader.object import ObjectReader
 
 class DefGroup(Readable):
     def __init__(self, gram_value="", definition="", notes="", usefulness=-1,
-                 examples=list(), categories=list(), subjects=list(), objects=list(), parents=list(), styles=list()):
+                 examples=list(), domains=list(), subjects=list(), objects=list(), parents=list(), styles=list()):
         Readable.__init__(self)
         self.gram_value = gram_value
         self.definition = definition
         self.examples = examples
-        self.categories = categories
+        self.domains = domains
         self.subjects = subjects
         self.objects = objects
         self.parents = parents
@@ -32,7 +32,7 @@ class DefGroup(Readable):
                "gram_value = " + self.gram_value + "\n" + \
                "definition = " + self.definition + "\n" + \
                "examples = " + str(self.examples) + "\n" + \
-               "categories = " + str(self.categories) + "\n" + \
+               "domains = " + str(self.domains) + "\n" + \
                "subjects = " + str(self.subjects) + "\n" + \
                "objects = " + str(self.objects) + "\n" + \
                "parents = " + str(self.parents) + "\n" + \
@@ -45,7 +45,7 @@ class DefGroup(Readable):
         return self.gram_value == other.gram_value and \
                self.definition == other.definition and \
                set(self.examples) == set(other.examples) and \
-               set(self.categories) == set(other.categories) and \
+               set(self.domains) == set(other.domains) and \
                set(self.subjects) == set(other.subjects) and \
                set(self.objects) == set(other.objects) and \
                set(self.parents) == set(other.parents) and \
@@ -60,7 +60,7 @@ class DefGroup(Readable):
             parents=ParentReader("Parent / Root words (answers: 'is a')").read(),
             styles=StyleReader("Styles ('is how')").read(),
             objects=ObjectReader("Objects ('is what' - not the subject, but objects)").read(),
-            categories=DomainReader("Context (answers: 'in the context of')").read(),
+            domains=DomainReader("Domain (answers: 'in the context of')").read(),
 
             gram_value=GramValueReader("Gram Value").read(),
             definition=NotEmptyItemReader("Definition").read(),
