@@ -7,12 +7,12 @@ from ..command import Command
 
 class ShowSubjectsCommand(Command):
     def execute(self):
-        applies_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".subject")
+        subject_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".subject")
 
-        if not os.path.exists(applies_file_name):
+        if not os.path.exists(subject_file_name):
             return None
 
-        with open(applies_file_name, "r") as f:
+        with open(subject_file_name, "r") as f:
             text = f.read()
 
         print("; ".join(text.split("\n")))
