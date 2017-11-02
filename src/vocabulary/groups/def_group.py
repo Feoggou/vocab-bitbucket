@@ -8,19 +8,19 @@ from vocabulary.reader.usefulness import UsefulnessReader
 from vocabulary.reader.category import CategoryReader
 from vocabulary.reader.parent import ParentReader
 from vocabulary.reader.style import StyleReader
-from vocabulary.reader.applies import AppliesReader
+from vocabulary.reader.applies import SubjectReader
 from vocabulary.reader.object import ObjectReader
 
 
 class DefGroup(Readable):
     def __init__(self, gram_value="", definition="", notes="", usefulness=-1,
-                 examples=list(), categories=list(), applies_to=list(), objects=list(), parents=list(), styles=list()):
+                 examples=list(), categories=list(), subjects=list(), objects=list(), parents=list(), styles=list()):
         Readable.__init__(self)
         self.gram_value = gram_value
         self.definition = definition
         self.examples = examples
         self.categories = categories
-        self.applies_to = applies_to
+        self.subjects = subjects
         self.objects = objects
         self.parents = parents
         self.notes = notes
@@ -33,7 +33,7 @@ class DefGroup(Readable):
                "definition = " + self.definition + "\n" + \
                "examples = " + str(self.examples) + "\n" + \
                "categories = " + str(self.categories) + "\n" + \
-               "applies_to = " + str(self.applies_to) + "\n" + \
+               "subjects = " + str(self.subjects) + "\n" + \
                "objects = " + str(self.objects) + "\n" + \
                "parents = " + str(self.parents) + "\n" + \
                "styles = " + str(self.styles) + "\n" + \
@@ -46,7 +46,7 @@ class DefGroup(Readable):
                self.definition == other.definition and \
                set(self.examples) == set(other.examples) and \
                set(self.categories) == set(other.categories) and \
-               set(self.applies_to) == set(other.applies_to) and \
+               set(self.subjects) == set(other.subjects) and \
                set(self.objects) == set(other.objects) and \
                set(self.parents) == set(other.parents) and \
                set(self.styles) == set(other.styles) and \
@@ -56,7 +56,7 @@ class DefGroup(Readable):
     @staticmethod
     def read():
         return DefGroup(
-            applies_to=AppliesReader("Applies to").read(),
+            subjects=SubjectReader("Applies to").read(),
             parents=ParentReader("Parent / Root words (answers: 'is a')").read(),
             styles=StyleReader("Style ('is how')").read(),
             objects=ObjectReader("Object ('is what' - not the subject, but objects)").read(),

@@ -1,12 +1,12 @@
 import unittest
 
-from vocabulary.reader.applies import AppliesReader
+from vocabulary.reader.applies import SubjectReader
 from vocabulary.tag.applies_catalog import AppliesCatalog
 
 
 class AppliesReaderTest(unittest.TestCase):
     def test_createsCorrectCatalog(self):
-        reader = AppliesReader(msg="dummy")
+        reader = SubjectReader(msg="dummy")
         self.assertIsInstance(reader.get_catalog(), AppliesCatalog)
 
 
