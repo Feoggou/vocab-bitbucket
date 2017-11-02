@@ -147,7 +147,7 @@ class CommandParserTest(unittest.TestCase):
         self.assertIsInstance(command, AddParentCommand)
         self.assertEqual(command.target, "add-parent")
 
-    def test_interpretInput_addApplies_createsCommand_addAppliesTo(self):
+    def test_interpretInput_addSubject_createsCommand_addSubject(self):
         parser = CommandParser()
 
         command = parser.parse("add applies: add-applies")
@@ -183,7 +183,7 @@ class CommandParserTest(unittest.TestCase):
 
         self.assertIsInstance(command, ShowParentCommand)
 
-    def test_interpretInput_showApplies_createsCommand_showAppliesTo(self):
+    def test_interpretInput_showSubject_createsCommand_showSubject(self):
         parser = CommandParser()
 
         command = parser.parse("show applies:")
