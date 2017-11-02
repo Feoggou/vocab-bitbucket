@@ -4,7 +4,7 @@ from vocabulary.tag.domain_catalog import CategCatalog
 from vocabulary.errors import *
 
 
-class AddCategTag(AddBasicTag):
+class AddDomainTag(AddBasicTag):
     def __init__(self, tag: str):
         AddBasicTag.__init__(self, tag, CategCatalog())
 

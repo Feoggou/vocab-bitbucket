@@ -1,6 +1,6 @@
 from vocabulary.command import Command
 
-from vocabulary.tag.add_domain_tag import AddCategTag
+from vocabulary.tag.add_domain_tag import AddDomainTag
 
 
 class AddCategCommand(Command):
@@ -8,7 +8,7 @@ class AddCategCommand(Command):
         Command.__init__(self, target, opts)
 
     def execute(self):
-        adder = AddCategTag(tag=self.target)
+        adder = AddDomainTag(tag=self.target)
 
         adder.do()
 
