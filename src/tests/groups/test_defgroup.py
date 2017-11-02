@@ -8,6 +8,7 @@ class DefGroupTest(unittest.TestCase):
     @patch.object(UsefulnessReader, "read")
     @patch.object(ItemReader, "read")
     @patch.object(StyleReader, "read")
+    @patch.object(ObjectReader, "read")
     @patch.object(ParentReader, "read")
     @patch.object(AppliesReader, "read")
     @patch.object(CategoryReader, "read")
@@ -15,7 +16,7 @@ class DefGroupTest(unittest.TestCase):
     @patch.object(NotEmptyItemReader, "read")
     @patch.object(GramValueReader, "read")
     def test_defgroup(self, mock_gram, mock_definition, mock_examples, mock_categ,
-                      mock_applies, mock_parent, mock_style, mock_notes, mock_usefulness):
+                      mock_applies, mock_parent, mock_object, mock_style, mock_notes, mock_usefulness):
 
         expected_group = DefGroup(gram_value="verb", definition="my def", notes="my notes", usefulness=3,
                                   examples=["ex1", "ex2"], categories=["c1", "c2"], applies_to=["appl1", "appl2"],
@@ -28,6 +29,7 @@ class DefGroupTest(unittest.TestCase):
         mock_applies.return_value = expected_group.applies_to
         mock_parent.return_value = expected_group.parents
         mock_style.return_value = expected_group.styles
+        mock_object.return_value = expected_group.objects
         mock_notes.return_value = expected_group.notes
         mock_usefulness.return_value = expected_group.usefulness
 

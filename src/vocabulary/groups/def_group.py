@@ -9,17 +9,19 @@ from vocabulary.reader.category import CategoryReader
 from vocabulary.reader.parent import ParentReader
 from vocabulary.reader.style import StyleReader
 from vocabulary.reader.applies import AppliesReader
+from vocabulary.reader.object import ObjectReader
 
 
 class DefGroup(Readable):
     def __init__(self, gram_value="", definition="", notes="", usefulness=-1,
-                 examples=list(), categories=list(), applies_to=list(), parents=list(), styles=list()):
+                 examples=list(), categories=list(), applies_to=list(), objects=list(), parents=list(), styles=list()):
         Readable.__init__(self)
         self.gram_value = gram_value
         self.definition = definition
         self.examples = examples
         self.categories = categories
         self.applies_to = applies_to
+        self.objects = objects
         self.parents = parents
         self.notes = notes
         self.usefulness = usefulness
@@ -32,6 +34,7 @@ class DefGroup(Readable):
                "examples = " + str(self.examples) + "\n" + \
                "categories = " + str(self.categories) + "\n" + \
                "applies_to = " + str(self.applies_to) + "\n" + \
+               "objects = " + str(self.objects) + "\n" + \
                "parents = " + str(self.parents) + "\n" + \
                "styles = " + str(self.styles) + "\n" + \
                "notes = " + str(self.notes) + "\n" + \
@@ -44,6 +47,7 @@ class DefGroup(Readable):
                set(self.examples) == set(other.examples) and \
                set(self.categories) == set(other.categories) and \
                set(self.applies_to) == set(other.applies_to) and \
+               set(self.objects) == set(other.objects) and \
                set(self.parents) == set(other.parents) and \
                set(self.styles) == set(other.styles) and \
                self.notes == other.notes and \
@@ -55,6 +59,7 @@ class DefGroup(Readable):
             applies_to=AppliesReader("Applies to").read(),
             parents=ParentReader("Parent / Root words (answers: 'is a')").read(),
             styles=StyleReader("Style ('is how')").read(),
+            objects=ObjectReader("Object ('is what' - not the subject, but objects)").read(),
             categories=CategoryReader("Context (answers: 'in the context of')").read(),
 
             gram_value=GramValueReader("Gram Value").read(),
