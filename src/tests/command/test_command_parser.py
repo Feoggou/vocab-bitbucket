@@ -150,10 +150,10 @@ class CommandParserTest(unittest.TestCase):
     def test_interpretInput_addSubject_createsCommand_addSubject(self):
         parser = CommandParser()
 
-        command = parser.parse("add applies: add-applies")
+        command = parser.parse("add subject: subject-name")
 
         self.assertIsInstance(command, AddSubjectCommand)
-        self.assertEqual(command.target, "add-applies")
+        self.assertEqual(command.target, "subject-name")
 
     def test_interpretInput_showCateg_createsCommand_showCateg(self):
         parser = CommandParser()
@@ -186,7 +186,7 @@ class CommandParserTest(unittest.TestCase):
     def test_interpretInput_showSubject_createsCommand_showSubject(self):
         parser = CommandParser()
 
-        command = parser.parse("show applies:")
+        command = parser.parse("show subjects:")
 
         self.assertIsInstance(command, ShowSubjectsCommand)
 

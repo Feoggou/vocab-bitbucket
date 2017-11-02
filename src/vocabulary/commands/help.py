@@ -10,11 +10,11 @@ COMMAND_HELP = {
             "add categ": "Appends a Category word in the category file. \n"
                          "\t\t\tCategory = e.g. Parent (or, architecture, medicine, etc.)",
             "add parent": "Appends a Parent word in the category file = e.g. Synonym",
-            "add applies": "Appends an Applies To word in the category file",
+            "add subject": "Appends a Subject word in the category file",
             "show categ": "Show what Categories we have available\n"
                           "\t\t\tCategory = e.g. Parent (or, architecture, medicine, etc.)",
             "show parents": "Show what Parents we have available = e.g. Synonym",
-            "show applies": "Show what Applies To-s we have available",
+            "show subjects": "Show what Subjects we have available",
             "display": "Displays contents of a definitions file, as colored text",
             "list": "Lists all available words, or only words matching regex",
             "help": "Shows this help"
