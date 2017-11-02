@@ -15,7 +15,7 @@ from vocabulary.commands.add_subject import AddSubjectCommand
 from vocabulary.commands.search_definition import SearchDefinitionCommand
 from vocabulary.commands.usage import UsageCommand
 
-from vocabulary.commands.show_domain import ShowCategCommand
+from vocabulary.commands.show_domain import ShowDomainCommand
 from vocabulary.commands.show_styles import ShowStylesCommand
 from vocabulary.commands.show_parent import ShowParentCommand
 from vocabulary.commands.show_subjects import ShowSubjectsCommand
@@ -46,7 +46,7 @@ class CommandParser:
             "add subject": AddSubjectCommand,
             "search": SearchDefinitionCommand,
             "usage": UsageCommand,
-            "show categ": ShowCategCommand,
+            "show categ": ShowDomainCommand,
             "show styles": ShowStylesCommand,
             "show parents": ShowParentCommand,
             "show subjects": ShowSubjectsCommand,

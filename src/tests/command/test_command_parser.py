@@ -160,7 +160,7 @@ class CommandParserTest(unittest.TestCase):
 
         command = parser.parse("show categ:")
 
-        self.assertIsInstance(command, ShowCategCommand)
+        self.assertIsInstance(command, ShowDomainCommand)
 
     def test_interpretInput_showStyle_createsCommand_showStyle(self):
         parser = CommandParser()

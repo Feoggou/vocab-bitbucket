@@ -5,7 +5,7 @@ from .. import config
 from ..command import Command
 
 
-class ShowCategCommand(Command):
+class ShowDomainCommand(Command):
     def execute(self):
         categ_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".domain")
 
