@@ -3,7 +3,7 @@ import unittest
 from vocabulary.groups.def_group import DefGroup
 from vocabulary.word.word import Word
 
-from vocabulary.search.filter.domain import CategFilter
+from vocabulary.search.filter.domain import DomainFilter
 
 
 class DomainFilterTest(unittest.TestCase):
@@ -20,7 +20,7 @@ class DomainFilterTest(unittest.TestCase):
         word = Word("myword", def_groups=groups)
         expected_filtered = Word("myword", def_groups=filtered_groups)
 
-        filter = CategFilter("c")
+        filter = DomainFilter("c")
         filtered_word = filter.do(word)
 
         self.assertEqual(filtered_word, expected_filtered)
