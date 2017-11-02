@@ -169,6 +169,13 @@ class CommandParserTest(unittest.TestCase):
 
         self.assertIsInstance(command, ShowStylesCommand)
 
+    def test_interpretInput_showObjects_createsCommand_showObject(self):
+        parser = CommandParser()
+
+        command = parser.parse("show objects:")
+
+        self.assertIsInstance(command, ShowObjectsCommand)
+
     def test_interpretInput_showParent_createsCommand_showParent(self):
         parser = CommandParser()
 

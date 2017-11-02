@@ -19,6 +19,7 @@ from vocabulary.commands.show_categ import ShowCategCommand
 from vocabulary.commands.show_styles import ShowStylesCommand
 from vocabulary.commands.show_parent import ShowParentCommand
 from vocabulary.commands.show_applies import ShowAppliesCommand
+from vocabulary.commands.show_objects import ShowObjectsCommand
 
 from vocabulary.commands.rename_parent import RenameParentCommand
 
@@ -49,6 +50,7 @@ class CommandParser:
             "show styles": ShowStylesCommand,
             "show parents": ShowParentCommand,
             "show applies": ShowAppliesCommand,
+            "show objects": ShowObjectsCommand,
             "rename parent": RenameParentCommand,
             "display": DisplayCommand,
             "print": DisplayCommand,
