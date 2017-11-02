@@ -16,7 +16,7 @@ class DefGroupEditorTest(unittest.TestCase):
 
         self.assertEqual(result, expected_group)
 
-    def test_rename_categories(self):
+    def test_rename_domains(self):
         in_group = DefGroup(gram_value="verb", definition="mydef", domains=["c1", "c2", "old", "c3"])
         editor = DefGroupEditor()
         what = "domains"

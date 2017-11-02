@@ -115,7 +115,7 @@ class CommandParserTest(unittest.TestCase):
         self.assertIsInstance(command, AddIdiomsCommand)
         self.assertEqual(command.target, "myword")
 
-    def test_interpretInput_addCateg_createsCommand_addCateg(self):
+    def test_interpretInput_addDomain_createsCommand_addDomain(self):
         parser = CommandParser()
 
         command = parser.parse("add categ: new-categ-item")
@@ -155,7 +155,7 @@ class CommandParserTest(unittest.TestCase):
         self.assertIsInstance(command, AddSubjectCommand)
         self.assertEqual(command.target, "subject-name")
 
-    def test_interpretInput_showCateg_createsCommand_showCateg(self):
+    def test_interpretInput_showDomain_createsCommand_showDomain(self):
         parser = CommandParser()
 
         command = parser.parse("show categ:")
