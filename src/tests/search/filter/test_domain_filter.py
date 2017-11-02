@@ -6,8 +6,8 @@ from vocabulary.word.word import Word
 from vocabulary.search.filter.domain import CategFilter
 
 
-class CategFilterTest(unittest.TestCase):
-    def test_categoriesFilter(self):
+class DomainFilterTest(unittest.TestCase):
+    def test_domainFilter(self):
         groups = [
             DefGroup(categories=["a", "b"], definition="def1"),
             DefGroup(categories=["b", "c"], definition="def2"),

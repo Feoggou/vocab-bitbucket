@@ -4,7 +4,7 @@ from vocabulary.tag.add_domain_tag import AddDomainTag
 from vocabulary.tag.domain_catalog import DomainCatalog
 
 
-class AddCategTagTest(unittest.TestCase):
+class AddDomainTagTest(unittest.TestCase):
     def test_createsCorrectCatalog(self):
         adder = AddDomainTag("dummy")
 
