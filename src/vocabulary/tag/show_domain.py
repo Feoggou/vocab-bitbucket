@@ -1,7 +1,7 @@
-from vocabulary.categ_catalog import CategCatalog
-from vocabulary.show_tag import ShowTag
+from vocabulary.tag.domain_catalog import DomainCatalog
+from vocabulary.tag.show_tag import ShowTag
 
 
-class ShowCateg(ShowTag):
+class ShowDomain(ShowTag):
     def _create_catalog(self):
-        return CategCatalog()
+        return DomainCatalog()
