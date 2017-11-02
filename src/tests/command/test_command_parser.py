@@ -120,7 +120,7 @@ class CommandParserTest(unittest.TestCase):
 
         command = parser.parse("add categ: new-categ-item")
 
-        self.assertIsInstance(command, AddCategCommand)
+        self.assertIsInstance(command, AddDomainCommand)
         self.assertEqual(command.target, "new-categ-item")
 
     def test_interpretInput_addStyle_createsCommand_addStyle(self):

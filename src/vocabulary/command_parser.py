@@ -6,7 +6,7 @@ from vocabulary.commands.new_bare import NewBareCommand
 from vocabulary.commands.add_def import AddDefCommand
 from vocabulary.commands.add_idioms import AddIdiomsCommand
 
-from vocabulary.commands.add_domain import AddCategCommand
+from vocabulary.commands.add_domain import AddDomainCommand
 from vocabulary.commands.add_style import AddStyleCommand
 from vocabulary.commands.add_object import AddObjectCommand
 from vocabulary.commands.add_parent import AddParentCommand
@@ -39,7 +39,7 @@ class CommandParser:
             "add": NewBareCommand,
             "add def": AddDefCommand,
             "add idiom": AddIdiomsCommand,
-            "add categ": AddCategCommand,
+            "add categ": AddDomainCommand,
             "add style": AddStyleCommand,
             "add object": AddObjectCommand,
             "add parent": AddParentCommand,

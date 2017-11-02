@@ -3,7 +3,7 @@ from vocabulary.command import Command
 from vocabulary.tag.add_domain_tag import AddDomainTag
 
 
-class AddCategCommand(Command):
+class AddDomainCommand(Command):
     def __init__(self, target: str, opts: dict=None):
         Command.__init__(self, target, opts)
 
