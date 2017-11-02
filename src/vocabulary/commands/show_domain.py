@@ -7,7 +7,7 @@ from ..command import Command
 
 class ShowCategCommand(Command):
     def execute(self):
-        categ_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".categ")
+        categ_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".domain")
 
         if not os.path.exists(categ_file_name):
             return None

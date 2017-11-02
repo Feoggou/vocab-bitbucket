@@ -7,5 +7,5 @@ from vocabulary import config
 
 class DomainCatalog(Catalog):
     def __init__(self):
-        file_path = os.path.join(config.OUTPUT_JSON_DIR, ".categ")
+        file_path = os.path.join(config.OUTPUT_JSON_DIR, ".domain")
         Catalog.__init__(self, file_path)
