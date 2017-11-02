@@ -10,7 +10,7 @@ from vocabulary.commands.add_categ import AddCategCommand
 from vocabulary.commands.add_style import AddStyleCommand
 from vocabulary.commands.add_object import AddObjectCommand
 from vocabulary.commands.add_parent import AddParentCommand
-from vocabulary.commands.add_subject import AddAppliesCommand
+from vocabulary.commands.add_subject import AddSubjectCommand
 
 from vocabulary.commands.search_definition import SearchDefinitionCommand
 from vocabulary.commands.usage import UsageCommand
@@ -43,7 +43,7 @@ class CommandParser:
             "add style": AddStyleCommand,
             "add object": AddObjectCommand,
             "add parent": AddParentCommand,
-            "add applies": AddAppliesCommand,
+            "add applies": AddSubjectCommand,
             "search": SearchDefinitionCommand,
             "usage": UsageCommand,
             "show categ": ShowCategCommand,

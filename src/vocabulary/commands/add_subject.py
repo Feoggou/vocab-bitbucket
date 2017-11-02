@@ -5,7 +5,7 @@ from .. import config
 from ..command import Command
 
 
-class AddAppliesCommand(Command):
+class AddSubjectCommand(Command):
     def __init__(self, target: str, opts: dict=None):
         Command.__init__(self, target, opts)
 
