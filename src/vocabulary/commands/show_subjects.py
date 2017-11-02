@@ -5,7 +5,7 @@ from .. import config
 from ..command import Command
 
 
-class ShowAppliesCommand(Command):
+class ShowSubjectsCommand(Command):
     def execute(self):
         applies_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".subject")
 

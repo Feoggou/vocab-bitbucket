@@ -188,7 +188,7 @@ class CommandParserTest(unittest.TestCase):
 
         command = parser.parse("show applies:")
 
-        self.assertIsInstance(command, ShowAppliesCommand)
+        self.assertIsInstance(command, ShowSubjectsCommand)
 
     def test_interpretInput_help_createsCommand_help(self):
         parser = CommandParser()
