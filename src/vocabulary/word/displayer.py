@@ -74,13 +74,13 @@ class WordDisplayer:
         WordDisplayer.output_colored("[subjects: {}]".format(subjects_text), color=config.COLOR_YELLOW)
 
     @staticmethod
-    def output_categories(categ: list):
-        if len(categ) == 0:
+    def output_domains(domains: list):
+        if len(domains) == 0:
             return
 
-        categ_text = "; ".join(categ)
+        domains_text = "; ".join(domains)
 
-        WordDisplayer.output_colored("[category: {}]".format(categ_text), color=config.COLOR_YELLOW)
+        WordDisplayer.output_colored("[domains: {}]".format(domains_text), color=config.COLOR_YELLOW)
 
     def print_def_group(self, def_group: DefGroup):
         self.output_colored(def_group.gram_value, config.COLOR_BOLDRED)
@@ -89,7 +89,7 @@ class WordDisplayer:
         self.output_styles(def_group.styles)
         self.output_subjects(def_group.subjects)
         self.output_objects(def_group.objects)
-        self.output_categories(def_group.categories)
+        self.output_domains(def_group.domains)
 
         self.output_def(def_group.definition)
         self.output_examples(def_group.examples)
