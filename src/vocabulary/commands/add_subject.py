@@ -10,7 +10,7 @@ class AddAppliesCommand(Command):
         Command.__init__(self, target, opts)
 
     def execute(self):
-        applies_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".applies")
+        applies_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".subject")
 
         with open(applies_file_name, "a") as f:
             f.write(self.target + "\n")

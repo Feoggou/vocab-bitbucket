@@ -7,7 +7,7 @@ from ..command import Command
 
 class ShowAppliesCommand(Command):
     def execute(self):
-        applies_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".applies")
+        applies_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".subject")
 
         if not os.path.exists(applies_file_name):
             return None

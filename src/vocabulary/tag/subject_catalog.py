@@ -7,5 +7,5 @@ from vocabulary import config
 
 class SubjectCatalog(Catalog):
     def __init__(self):
-        file_path = os.path.join(config.OUTPUT_JSON_DIR, ".applies")
+        file_path = os.path.join(config.OUTPUT_JSON_DIR, ".subject")
         Catalog.__init__(self, file_path)
