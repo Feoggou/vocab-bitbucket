@@ -5,8 +5,8 @@ from vocabulary import config
 from vocabulary.tag.subject_catalog import SubjectCatalog
 
 
-class AppliesCatalogTest(unittest.TestCase):
-    def test_appliesCatalog_pointsTo_correctFileName(self):
+class SubjectCatalogTest(unittest.TestCase):
+    def test_subjectCatalog_pointsTo_correctFileName(self):
         catalog = SubjectCatalog()
 
         expected_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".subject")
