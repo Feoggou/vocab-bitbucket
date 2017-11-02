@@ -5,7 +5,7 @@ from vocabulary.groups.readable import Readable
 from vocabulary.reader.gram_value import GramValueReader
 from vocabulary.reader.not_empty_item import NotEmptyItemReader
 from vocabulary.reader.usefulness import UsefulnessReader
-from vocabulary.reader.category import CategoryReader
+from vocabulary.reader.domain import CategoryReader
 from vocabulary.reader.parent import ParentReader
 from vocabulary.reader.style import StyleReader
 from vocabulary.reader.subject import SubjectReader

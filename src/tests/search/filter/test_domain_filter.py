@@ -3,7 +3,7 @@ import unittest
 from vocabulary.groups.def_group import DefGroup
 from vocabulary.word.word import Word
 
-from vocabulary.search.filter.categ import CategFilter
+from vocabulary.search.filter.domain import CategFilter
 
 
 class CategFilterTest(unittest.TestCase):

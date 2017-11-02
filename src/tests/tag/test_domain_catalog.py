@@ -2,7 +2,7 @@ import unittest
 import os
 
 from vocabulary import config
-from vocabulary.tag.categ_catalog import CategCatalog
+from vocabulary.tag.domain_catalog import CategCatalog
 
 
 class CategCatalogTest(unittest.TestCase):

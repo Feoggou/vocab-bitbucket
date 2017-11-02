@@ -1,6 +1,6 @@
 from vocabulary.tag.add_basic_tag import AddBasicTag
 
-from vocabulary.tag.categ_catalog import CategCatalog
+from vocabulary.tag.domain_catalog import CategCatalog
 from vocabulary.errors import *
 
 

@@ -1,7 +1,7 @@
 import unittest
 
-from vocabulary.reader.category import CategoryReader
-from vocabulary.tag.categ_catalog import CategCatalog
+from vocabulary.reader.domain import CategoryReader
+from vocabulary.tag.domain_catalog import CategCatalog
 
 
 class CategoryReaderTest(unittest.TestCase):

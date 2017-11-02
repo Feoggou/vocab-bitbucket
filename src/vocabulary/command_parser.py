@@ -6,7 +6,7 @@ from vocabulary.commands.new_bare import NewBareCommand
 from vocabulary.commands.add_def import AddDefCommand
 from vocabulary.commands.add_idioms import AddIdiomsCommand
 
-from vocabulary.commands.add_categ import AddCategCommand
+from vocabulary.commands.add_domain import AddCategCommand
 from vocabulary.commands.add_style import AddStyleCommand
 from vocabulary.commands.add_object import AddObjectCommand
 from vocabulary.commands.add_parent import AddParentCommand
@@ -15,7 +15,7 @@ from vocabulary.commands.add_subject import AddSubjectCommand
 from vocabulary.commands.search_definition import SearchDefinitionCommand
 from vocabulary.commands.usage import UsageCommand
 
-from vocabulary.commands.show_categ import ShowCategCommand
+from vocabulary.commands.show_domain import ShowCategCommand
 from vocabulary.commands.show_styles import ShowStylesCommand
 from vocabulary.commands.show_parent import ShowParentCommand
 from vocabulary.commands.show_subjects import ShowSubjectsCommand

@@ -1,6 +1,6 @@
 from vocabulary.command import Command
 
-from vocabulary.tag.add_categ_tag import AddCategTag
+from vocabulary.tag.add_domain_tag import AddCategTag
 
 
 class AddCategCommand(Command):

@@ -1,7 +1,7 @@
 import unittest
 
-from vocabulary.tag.add_categ_tag import AddCategTag
-from vocabulary.tag.categ_catalog import CategCatalog
+from vocabulary.tag.add_domain_tag import AddCategTag
+from vocabulary.tag.domain_catalog import CategCatalog
 
 
 class AddCategTagTest(unittest.TestCase):

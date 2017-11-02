@@ -1,7 +1,7 @@
 from vocabulary.command import Command
 
 from vocabulary.search.filter.gram_value import GramValueFilter
-from vocabulary.search.filter.categ import CategFilter
+from vocabulary.search.filter.domain import CategFilter
 from vocabulary.search.filter.subject import SubjectFilter
 from vocabulary.search.filter.object import ObjectFilter
 from vocabulary.search.filter.parent import ParentFilter
