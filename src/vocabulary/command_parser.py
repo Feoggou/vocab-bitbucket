@@ -8,6 +8,7 @@ from vocabulary.commands.add_idioms import AddIdiomsCommand
 
 from vocabulary.commands.add_categ import AddCategCommand
 from vocabulary.commands.add_style import AddStyleCommand
+from vocabulary.commands.add_object import AddObjectCommand
 from vocabulary.commands.add_parent import AddParentCommand
 from vocabulary.commands.add_applies import AddAppliesCommand
 
@@ -39,6 +40,7 @@ class CommandParser:
             "add idiom": AddIdiomsCommand,
             "add categ": AddCategCommand,
             "add style": AddStyleCommand,
+            "add object": AddObjectCommand,
             "add parent": AddParentCommand,
             "add applies": AddAppliesCommand,
             "search": SearchDefinitionCommand,

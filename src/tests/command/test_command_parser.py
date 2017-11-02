@@ -131,6 +131,14 @@ class CommandParserTest(unittest.TestCase):
         self.assertIsInstance(command, AddStyleCommand)
         self.assertEqual(command.target, "new-style-item")
 
+    def test_interpretInput_addObject_createsCommand_addObject(self):
+        parser = CommandParser()
+
+        command = parser.parse("add object: new-object")
+
+        self.assertIsInstance(command, AddObjectCommand)
+        self.assertEqual(command.target, "new-object")
+
     def test_interpretInput_addParent_createsCommand_addParent(self):
         parser = CommandParser()
 
