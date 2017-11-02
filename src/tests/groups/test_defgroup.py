@@ -11,7 +11,7 @@ class DefGroupTest(unittest.TestCase):
     @patch.object(ObjectReader, "read")
     @patch.object(ParentReader, "read")
     @patch.object(SubjectReader, "read")
-    @patch.object(CategoryReader, "read")
+    @patch.object(DomainReader, "read")
     @patch.object(ListReader, "read")
     @patch.object(NotEmptyItemReader, "read")
     @patch.object(GramValueReader, "read")

@@ -5,7 +5,7 @@ from vocabulary.groups.readable import Readable
 from vocabulary.reader.gram_value import GramValueReader
 from vocabulary.reader.not_empty_item import NotEmptyItemReader
 from vocabulary.reader.usefulness import UsefulnessReader
-from vocabulary.reader.domain import CategoryReader
+from vocabulary.reader.domain import DomainReader
 from vocabulary.reader.parent import ParentReader
 from vocabulary.reader.style import StyleReader
 from vocabulary.reader.subject import SubjectReader
@@ -60,7 +60,7 @@ class DefGroup(Readable):
             parents=ParentReader("Parent / Root words (answers: 'is a')").read(),
             styles=StyleReader("Styles ('is how')").read(),
             objects=ObjectReader("Objects ('is what' - not the subject, but objects)").read(),
-            categories=CategoryReader("Context (answers: 'in the context of')").read(),
+            categories=DomainReader("Context (answers: 'in the context of')").read(),
 
             gram_value=GramValueReader("Gram Value").read(),
             definition=NotEmptyItemReader("Definition").read(),

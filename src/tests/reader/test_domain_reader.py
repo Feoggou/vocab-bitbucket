@@ -1,12 +1,12 @@
 import unittest
 
-from vocabulary.reader.domain import CategoryReader
+from vocabulary.reader.domain import DomainReader
 from vocabulary.tag.domain_catalog import CategCatalog
 
 
 class CategoryReaderTest(unittest.TestCase):
     def test_createsCorrectCatalog(self):
-        reader = CategoryReader(msg="dummy")
+        reader = DomainReader(msg="dummy")
         self.assertIsInstance(reader.get_catalog(), CategCatalog)
 
 
