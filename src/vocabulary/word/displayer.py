@@ -56,6 +56,15 @@ class WordDisplayer:
         WordDisplayer.output_colored("[styles: {}]".format(styles_text), color=config.COLOR_YELLOW)
 
     @staticmethod
+    def output_objects(objects: list):
+        if len(objects) == 0:
+            return
+
+        objects_text = "; ".join(objects)
+
+        WordDisplayer.output_colored("[objects: {}]".format(objects_text), color=config.COLOR_YELLOW)
+
+    @staticmethod
     def output_applies_to(applies: list):
         if len(applies) == 0:
             return
@@ -79,6 +88,7 @@ class WordDisplayer:
         self.output_parents(def_group.parents)
         self.output_styles(def_group.styles)
         self.output_applies_to(def_group.applies_to)
+        self.output_objects(def_group.objects)
         self.output_categories(def_group.categories)
 
         self.output_def(def_group.definition)
