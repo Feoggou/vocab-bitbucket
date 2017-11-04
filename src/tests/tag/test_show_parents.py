@@ -1,6 +1,6 @@
 import unittest
 
-from vocabulary.tag.show_parent import ShowParent
+from vocabulary.tag.show_parents import ShowParent
 from vocabulary.tag.parent_catalog import ParentCatalog
 
 

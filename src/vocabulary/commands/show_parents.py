@@ -1,6 +1,6 @@
 from vocabulary.command import Command
 
-from vocabulary.tag.show_parent import ShowParent
+from vocabulary.tag.show_parents import ShowParent
 
 
 class ShowParentCommand(Command):

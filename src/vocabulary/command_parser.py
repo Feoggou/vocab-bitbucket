@@ -17,7 +17,7 @@ from vocabulary.commands.usage import UsageCommand
 
 from vocabulary.commands.show_domains import ShowDomainsCommand
 from vocabulary.commands.show_styles import ShowStylesCommand
-from vocabulary.commands.show_parent import ShowParentCommand
+from vocabulary.commands.show_parents import ShowParentCommand
 from vocabulary.commands.show_subjects import ShowSubjectsCommand
 from vocabulary.commands.show_objects import ShowObjectsCommand
 
