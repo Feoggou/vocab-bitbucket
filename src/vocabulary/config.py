@@ -1,5 +1,3 @@
-import os
-
 PROJECT_PATH = ""
 OUTPUT_JSON_DIR = ""
 

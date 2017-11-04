@@ -4,6 +4,7 @@ from vocabulary.word.word import Word
 from vocabulary.word.def_groups_editor import DefGroupsEditor
 
 
+# TODO: REVIEW
 class WordEditor:
     def __init__(self, word: Word):
         # TODO: rename self.word -> self._word

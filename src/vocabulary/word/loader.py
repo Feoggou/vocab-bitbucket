@@ -7,6 +7,7 @@ from ..groups.word_builder import WordBuilder
 from .word import Word
 
 
+# TODO: REVIEW
 class WordLoader:
 
     def _read_file(self, word_name: str):

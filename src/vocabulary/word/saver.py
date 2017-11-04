@@ -7,6 +7,7 @@ from ..json_extractor import JsonExtractor
 from .word import Word
 
 
+# TODO: REVIEW
 class WordSaver:
     def _extract_json(self, word: Word) -> dict:
         extractor = JsonExtractor(word)

@@ -3,6 +3,7 @@ from .word import Word
 from ..search.method import SearchMethod
 
 
+# TODO: REVIEW
 class DefContentMatcher:
     def __init__(self, found_word: Word, search_method: SearchMethod):
         self._word = found_word

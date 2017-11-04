@@ -3,6 +3,7 @@ import copy
 from .word.word import Word
 
 
+# TODO: REVIEW
 class JsonExtractor:
     def __init__(self, word: Word):
         self._json_object = {"root_word": word.word_name}

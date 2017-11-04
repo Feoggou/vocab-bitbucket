@@ -15,7 +15,7 @@ from vocabulary.commands.add_subject import AddSubjectCommand
 from vocabulary.commands.search_definition import SearchDefinitionCommand
 from vocabulary.commands.usage import UsageCommand
 
-from vocabulary.commands.show_domain import ShowDomainsCommand
+from vocabulary.commands.show_domains import ShowDomainsCommand
 from vocabulary.commands.show_styles import ShowStylesCommand
 from vocabulary.commands.show_parent import ShowParentCommand
 from vocabulary.commands.show_subjects import ShowSubjectsCommand
