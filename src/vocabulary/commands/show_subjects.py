@@ -1,20 +1,9 @@
-import os
+from vocabulary.command import Command
 
-from .. import config
-
-from ..command import Command
+from vocabulary.tag.show_subjects import ShowSubjects
 
 
 class ShowSubjectsCommand(Command):
     def execute(self):
-        subject_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".subject")
-
-        if not os.path.exists(subject_file_name):
-            return None
-
-        with open(subject_file_name, "r") as f:
-            text = f.read()
-
-        print("; ".join(text.split("\n")))
-
-        return None
+        show = ShowSubjects()
+        return show.do()
