@@ -1,8 +1,6 @@
-import os
+from vocabulary.command import Command
 
-from .. import config
-
-from ..command import Command
+from vocabulary.tag.add_subject_tag import AddSubjectTag
 
 
 class AddSubjectCommand(Command):
@@ -10,9 +8,8 @@ class AddSubjectCommand(Command):
         Command.__init__(self, target, opts)
 
     def execute(self):
-        subject_file_name = os.path.join(config.OUTPUT_JSON_DIR, ".subject")
+        adder = AddSubjectTag(tag=self.target)
 
-        with open(subject_file_name, "a") as f:
-            f.write(self.target + "\n")
+        adder.do()
 
         return None
