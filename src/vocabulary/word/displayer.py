@@ -101,6 +101,12 @@ class WordDisplayer:
     def print_idiom_group(self, idiom_group):
         self.output_colored(idiom_group.gram_value, config.COLOR_BOLDRED)
 
+        self.output_parents(idiom_group.parents)
+        self.output_styles(idiom_group.styles)
+        self.output_subjects(idiom_group.subjects)
+        self.output_objects(idiom_group.objects)
+        self.output_domains(idiom_group.domains)
+
         print(idiom_group.idiom + " = " + self.makestr(idiom_group.definition))
 
         self.output_examples(idiom_group.examples)
