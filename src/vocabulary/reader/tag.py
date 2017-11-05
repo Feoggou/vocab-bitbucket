@@ -13,7 +13,7 @@ class TagReader(LineListReader):
 
     @staticmethod
     def output_existing(valid_values: list):
-        print("\nExisting items: ", ", ".join(valid_values))
+        print("\nExisting items: ", "\n".join(valid_values))
 
     def read(self):
         existing_values = self._catalog.read()
