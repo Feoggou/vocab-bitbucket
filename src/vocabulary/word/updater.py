@@ -5,7 +5,7 @@ from .saver import WordSaver
 from ..groups.def_group import DefGroup
 from ..groups.idiom_group import IdiomGroup
 
-from ..reader.structure import StructureReader
+from vocabulary.utilities import Printer
 
 
 class WordUpdater:
@@ -39,9 +39,8 @@ class WordDefUpdater(WordUpdater):
         WordUpdater.__init__(self, name)
 
     def _create_group(self) -> DefGroup:
-        print("Adding Definition group...")
-
-        return StructureReader(DefGroup).read()
+        Printer.output_message("Adding Definition group...")
+        return DefGroup.read()
 
     def _update_word(self, word: Word, group):
         if word.def_groups is None:

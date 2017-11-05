@@ -1,5 +1,3 @@
-from ..reader.structure import StructureReader
-
 from ..groups.word_info import WordInfo
 from ..groups.derived_forms import DerivedForms
 from ..groups.def_group import DefGroup
@@ -7,6 +5,8 @@ from ..groups.idiom_group import IdiomGroup
 
 from .saver import WordSaver
 from .word import Word
+
+from vocabulary.utilities import Printer
 
 
 class WordCreator:
@@ -21,10 +21,10 @@ class WordCreator:
 
         self._read_specific_details(word)
 
-        word.word_info = StructureReader(WordInfo).read()
+        word.word_info = WordInfo.read()
 
-        print("Derived Forms...")
-        word.derived_forms = StructureReader(DerivedForms).read()
+        Printer.output_message("Derived Forms...")
+        word.derived_forms = DerivedForms.read()
 
         return word
 
@@ -45,9 +45,8 @@ class WordDefCreator(WordCreator):
         WordCreator.__init__(self, root_word)
 
     def _read_specific_details(self, word: Word):
-        print("\nAdding Definition...\n")
-
-        word.def_groups = [StructureReader(DefGroup).read()]
+        Printer.output_message("\nAdding Definition...\n")
+        word.def_groups = [DefGroup.read()]
 
 
 class WordIdiomCreator(WordCreator):
@@ -55,9 +54,8 @@ class WordIdiomCreator(WordCreator):
         WordCreator.__init__(self, root_word)
 
     def _read_specific_details(self, word: Word):
-        print("\nAdding Idiom...")
-
-        word.idiom_groups = [StructureReader(IdiomGroup).read()]
+        Printer.output_message("\nAdding Idiom...")
+        word.idiom_groups = [IdiomGroup.read()]
 
 
 class BareWordCreator(WordCreator):

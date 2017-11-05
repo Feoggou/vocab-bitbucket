@@ -4,26 +4,31 @@ from unittest.mock import patch
 from vocabulary.word.creator import WordDefCreator
 from vocabulary.word.word import Word
 
-from vocabulary.reader.structure import StructureReader
-
 from vocabulary.groups.word_info import WordInfo
 from vocabulary.groups.def_group import DefGroup
 from vocabulary.groups.derived_forms import DerivedForms
 
+from vocabulary.utilities import Printer
+
 
 class WordDefCreatorTest(unittest.TestCase):
 
-    def test_readDetails_calls_wordReaderFor_allGroups_and_returnsTheObjects(self):
+    @patch.object(DefGroup, "read")
+    @patch.object(WordInfo, "read")
+    @patch.object(DerivedForms, "read")
+    def test_readDetails_calls_wordReaderFor_allGroups_and_returnsTheObjects(self,
+                                                                             mock_derived_forms,
+                                                                             mock_word_info,
+                                                                             mock_defgroup_reader):
         root_word = "<dummy>"
         cmd_new = WordDefCreator(root_word)
-
         expected_word = Word(name=root_word, word_info=WordInfo(), derived_forms=DerivedForms(), def_groups=[DefGroup()])
 
-        with patch.object(StructureReader, "read", autospec=True) as mock_word_reader:
-            mock_word_reader.side_effect = [
-                expected_word.def_groups[0], expected_word.word_info, expected_word.derived_forms
-            ]
+        mock_defgroup_reader.return_value = expected_word.def_groups[0]
+        mock_word_info.return_value = expected_word.word_info
+        mock_derived_forms.return_value = expected_word.derived_forms
 
+        with patch.object(Printer, "output_message"):
             word = cmd_new._read_details()
 
         self.assertEqual(word.word_info, expected_word.word_info)

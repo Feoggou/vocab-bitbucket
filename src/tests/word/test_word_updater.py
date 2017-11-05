@@ -6,7 +6,8 @@ from vocabulary.word.updater import WordDefUpdater
 from vocabulary.word.loader import WordLoader
 from vocabulary.word.saver import WordSaver
 
-from vocabulary.reader.structure import StructureReader
+from vocabulary.groups.def_group import DefGroup
+from vocabulary.utilities import Printer
 
 
 class WordUpdaterTest(unittest.TestCase):
@@ -14,10 +15,11 @@ class WordUpdaterTest(unittest.TestCase):
         updater = WordDefUpdater("root_word")
         expected_read = "<dummy>"
 
-        with patch.object(StructureReader, "read", autospec=True) as mock_read:
-            mock_read.return_value = expected_read
+        with patch.object(Printer, "output_message"):
+            with patch.object(DefGroup, "read") as mock_read:
+                mock_read.return_value = expected_read
 
-            result = updater._create_group()
+                result = updater._create_group()
 
         mock_read.assert_called_once()
         self.assertEqual(result, expected_read)

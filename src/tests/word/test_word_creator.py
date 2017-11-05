@@ -6,7 +6,6 @@ from vocabulary.word.word import Word
 
 from vocabulary.groups.word_info import WordInfo
 from vocabulary.groups.derived_forms import DerivedForms
-from vocabulary.reader.structure import StructureReader
 
 from tests.deep_copy_mock import DeepCopyMock
 
@@ -36,8 +35,9 @@ class WordCreatorTest(unittest.TestCase):
         newCmd = WordCreator(expected_root_word)
 
         with patch.object(WordCreator, "_read_specific_details"):
-            with patch.object(StructureReader, "read"):
-                word = newCmd._read_details()
+            with patch.object(WordInfo, "read"):
+                with patch.object(DerivedForms, "read"):
+                    word = newCmd._read_details()
 
         self.assertEqual(word.word_name, expected_root_word)
 

@@ -1,7 +1,6 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.reader.structure import StructureReader
 from vocabulary.reader.item import ItemReader
 from vocabulary.reader.frequency import FrequencyReader
 
@@ -18,7 +17,6 @@ class WordReaderTest(unittest.TestCase):
         Expected behavior: must call the 'read' method on each attribute of word_info
         """
 
-        reader = StructureReader(WordInfo)
         expected_word_info = WordInfo(origin="origin", frequency=4)
 
         with patch.object(Printer, "output_message"):
@@ -27,7 +25,7 @@ class WordReaderTest(unittest.TestCase):
                 with patch.object(FrequencyReader, "read", autospec=True) as mock_frequency:
                     mock_frequency.return_value = 4
 
-                    result = reader.read()
+                    result = WordInfo.read()
 
         self.assertEqual(result, expected_word_info,
                          "\n\nexpected={}\nactual={}\n\n".format(str(expected_word_info), str(result)))
