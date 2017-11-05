@@ -57,10 +57,10 @@ class DefGroup(Readable):
     def read():
         return DefGroup(
             subjects=SubjectReader("Subjects").read(),
-            parents=ParentReader("Parent / Root words (answers: 'is a')").read(),
-            styles=StyleReader("Styles ('is how')").read(),
             objects=ObjectReader("Objects ('is what' - not the subject, but objects)").read(),
+            parents=ParentReader("Parent / Root words (answers: 'is a')").read(),
             domains=DomainReader("Domain (answers: 'in the context of')").read(),
+            styles=StyleReader("Styles ('is how')").read(),
 
             gram_value=GramValueReader("Gram Value").read(),
             definition=NotEmptyItemReader("Definition").read(),
