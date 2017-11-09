@@ -1,7 +1,7 @@
 from distutils.core import setup
 
 setup(name='vocabulary',
-      version='0.2.0',
+      version='0.3.0',
       packages=[
             'vocabulary',
             'vocabulary.commands',
