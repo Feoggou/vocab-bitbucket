@@ -1,7 +1,7 @@
 from ..groups.word_info import WordInfo
 from ..groups.derived_forms import DerivedForms
 from vocabulary.groups.definition import Definition
-from ..groups.idiom_group import IdiomGroup
+from ..groups.idiom import IdiomGroup
 
 
 # TODO: Add unit tests?

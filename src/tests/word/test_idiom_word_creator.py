@@ -6,7 +6,7 @@ from vocabulary.word.word import Word
 
 from vocabulary.groups.word_info import WordInfo
 from vocabulary.groups.derived_forms import DerivedForms
-from vocabulary.groups.idiom_group import IdiomGroup
+from vocabulary.groups.idiom import IdiomGroup
 
 from vocabulary.utilities import Printer
 

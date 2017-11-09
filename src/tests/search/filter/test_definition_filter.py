@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch, call
 
 from vocabulary.groups.definition import Definition
-from vocabulary.groups.idiom_group import IdiomGroup
+from vocabulary.groups.idiom import IdiomGroup
 from vocabulary.word.word import Word
 
 from vocabulary.search.filter.definition import DefinitionFilter
