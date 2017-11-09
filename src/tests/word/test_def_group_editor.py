@@ -6,22 +6,22 @@ from vocabulary.word.def_group_editor import DefGroupEditor
 
 class DefGroupEditorTest(unittest.TestCase):
     def test_rename_parents(self):
-        in_group = DefGroup(gram_value="verb", definition="mydef", parents=["p1", "p2", "old", "p3"])
+        in_group = DefGroup(gram_value="verb", sense="mydef", parents=["p1", "p2", "old", "p3"])
         editor = DefGroupEditor()
         what = "parents"
 
-        expected_group = DefGroup(gram_value="verb", definition="mydef", parents=["p1", "p2", "new", "p3"])
+        expected_group = DefGroup(gram_value="verb", sense="mydef", parents=["p1", "p2", "new", "p3"])
 
         result = editor.rename(what, in_group, "old", "new")
 
         self.assertEqual(result, expected_group)
 
     def test_rename_domains(self):
-        in_group = DefGroup(gram_value="verb", definition="mydef", domains=["c1", "c2", "old", "c3"])
+        in_group = DefGroup(gram_value="verb", sense="mydef", domains=["c1", "c2", "old", "c3"])
         editor = DefGroupEditor()
         what = "domains"
 
-        expected_group = DefGroup(gram_value="verb", definition="mydef", domains=["c1", "c2", "new", "c3"])
+        expected_group = DefGroup(gram_value="verb", sense="mydef", domains=["c1", "c2", "new", "c3"])
 
         result = editor.rename(what, in_group, "old", "new")
 

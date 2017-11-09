@@ -27,8 +27,8 @@ class WordDisplayer:
             print(prefix + WordDisplayer.makestr(value) + suffix)
 
     @staticmethod
-    def output_def(definition):
-        text = "o) " + WordDisplayer.makestr(definition)
+    def output_sense(sense):
+        text = "o) " + WordDisplayer.makestr(sense)
         print(text)
 
     @staticmethod
@@ -91,7 +91,7 @@ class WordDisplayer:
         self.output_objects(def_group.objects)
         self.output_domains(def_group.domains)
 
-        self.output_def(def_group.definition)
+        self.output_sense(def_group.sense)
         self.output_examples(def_group.examples)
 
         self.output_if_not_none("\nNOTE: ", def_group.notes)
@@ -107,7 +107,7 @@ class WordDisplayer:
         self.output_objects(idiom_group.objects)
         self.output_domains(idiom_group.domains)
 
-        print(idiom_group.idiom + " = " + self.makestr(idiom_group.definition))
+        print(idiom_group.idiom + " = " + self.makestr(idiom_group.sense))
 
         self.output_examples(idiom_group.examples)
 

@@ -17,10 +17,10 @@ class SearchNowhere(SearchIn):
         pass
 
 
-class SearchInDefinition(SearchIn):
+class SearchInSense(SearchIn):
     def search(self, match_func, groups) -> list:
         # TODO: how do you test this method?
-        matches = [match_func(group.definition) for group in groups]
+        matches = [match_func(group.sense) for group in groups]
         matches = [x for x in matches if x is not None]
 
         return matches

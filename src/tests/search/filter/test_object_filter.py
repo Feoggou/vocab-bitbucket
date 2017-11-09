@@ -9,13 +9,13 @@ from vocabulary.search.filter.object import ObjectFilter
 class ObjectFilterTest(unittest.TestCase):
     def test_objectFilter(self):
         groups = [
-            DefGroup(objects=["a", "b"], definition="def1"),
-            DefGroup(objects=["b", "c"], definition="def2"),
-            DefGroup(objects=["c", "d"], definition="def3"),
+            DefGroup(objects=["a", "b"], sense="def1"),
+            DefGroup(objects=["b", "c"], sense="def2"),
+            DefGroup(objects=["c", "d"], sense="def3"),
         ]
         filtered_groups = [
-            DefGroup(objects=["b", "c"], definition="def2"),
-            DefGroup(objects=["c", "d"], definition="def3"),
+            DefGroup(objects=["b", "c"], sense="def2"),
+            DefGroup(objects=["c", "d"], sense="def3"),
         ]
         word = Word("myword", def_groups=groups)
         expected_filtered = Word("myword", def_groups=filtered_groups)

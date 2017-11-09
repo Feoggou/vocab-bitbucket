@@ -9,13 +9,13 @@ from vocabulary.search.filter.style import StyleFilter
 class StyleFilterTest(unittest.TestCase):
     def test_styleFilter(self):
         groups = [
-            DefGroup(styles=["a", "b"], definition="def1"),
-            DefGroup(styles=["b", "c"], definition="def2"),
-            DefGroup(styles=["c", "d"], definition="def3"),
+            DefGroup(styles=["a", "b"], sense="def1"),
+            DefGroup(styles=["b", "c"], sense="def2"),
+            DefGroup(styles=["c", "d"], sense="def3"),
         ]
         filtered_groups = [
-            DefGroup(styles=["b", "c"], definition="def2"),
-            DefGroup(styles=["c", "d"], definition="def3"),
+            DefGroup(styles=["b", "c"], sense="def2"),
+            DefGroup(styles=["c", "d"], sense="def3"),
         ]
         word = Word("myword", def_groups=groups)
         expected_filtered = Word("myword", def_groups=filtered_groups)

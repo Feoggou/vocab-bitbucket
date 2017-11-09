@@ -8,12 +8,12 @@ from vocabulary.groups.def_group import DefGroup
 
 class DefGroupMatcherTest(unittest.TestCase):
     def setUp(self):
-        self.def_group_adj = DefGroup(gram_value="adj", definition="def1")
-        self.def_group_adv = DefGroup(gram_value="adv", definition="def2")
-        self.def_group_noun = DefGroup(gram_value="noun", definition="def3")
-        self.def_group_verb = DefGroup(gram_value="vb", definition="def4")
-        self.def_group_vt = DefGroup(gram_value="vt", definition="def5")
-        self.def_group_vi = DefGroup(gram_value="vi", definition="def6")
+        self.def_group_adj = DefGroup(gram_value="adj", sense="def1")
+        self.def_group_adv = DefGroup(gram_value="adv", sense="def2")
+        self.def_group_noun = DefGroup(gram_value="noun", sense="def3")
+        self.def_group_verb = DefGroup(gram_value="vb", sense="def4")
+        self.def_group_vt = DefGroup(gram_value="vt", sense="def5")
+        self.def_group_vi = DefGroup(gram_value="vi", sense="def6")
 
         self.full_def_groups = [
             self.def_group_adj,

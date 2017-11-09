@@ -39,7 +39,7 @@ class DefGroupFilterTest(unittest.TestCase):
         self.assertIsNone(result)
 
     def test_defGroupFilter_whenDefGroupsIsNotNone_returnsWord(self):
-        def_groups = [DefGroup(definition="def1")]
+        def_groups = [DefGroup(sense="def1")]
         word = Word("<dummy>", def_groups=def_groups)
 
         filter = DefGroupFilter("4", lambda x: True)
@@ -56,12 +56,12 @@ class DefGroupFilterTest(unittest.TestCase):
         self.assertEqual(filtered_word, word)
 
     def test_defGroupFilter_whenIdiomsGroupsIsNotNone(self):
-        idiom_groups = [IdiomGroup(idiom="dummy", definition="def1"), IdiomGroup(idiom="dummy", definition="def2")]
+        idiom_groups = [IdiomGroup(idiom="dummy", sense="sense1"), IdiomGroup(idiom="dummy", sense="sense2")]
         word = Word("<dummy>", idiom_groups=idiom_groups)
 
-        expected_word = Word("<dummy>", idiom_groups=[IdiomGroup(idiom="dummy", definition="def2")])
+        expected_word = Word("<dummy>", idiom_groups=[IdiomGroup(idiom="dummy", sense="sense2")])
 
-        filter = DefGroupFilter("4", lambda x: x.definition == "def2")
+        filter = DefGroupFilter("4", lambda x: x.sense == "sense2")
         filtered_word = filter.do(word)
 
         self.assertEqual(filtered_word, expected_word)

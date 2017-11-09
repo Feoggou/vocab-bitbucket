@@ -13,11 +13,11 @@ from vocabulary.reader.object import ObjectReader
 
 
 class DefGroup(Readable):
-    def __init__(self, gram_value="", definition="", notes="", usefulness=-1,
+    def __init__(self, gram_value="", sense="", notes="", usefulness=-1,
                  examples=list(), domains=list(), subjects=list(), objects=list(), parents=list(), styles=list()):
         Readable.__init__(self)
         self.gram_value = gram_value
-        self.definition = definition
+        self.sense = sense
         self.examples = examples
         self.domains = domains
         self.subjects = subjects
@@ -30,7 +30,7 @@ class DefGroup(Readable):
     def __str__(self):
         return "{\n" + \
                "gram_value = " + self.gram_value + "\n" + \
-               "definition = " + self.definition + "\n" + \
+               "sense = " + self.sense + "\n" + \
                "examples = " + str(self.examples) + "\n" + \
                "domains = " + str(self.domains) + "\n" + \
                "subjects = " + str(self.subjects) + "\n" + \
@@ -43,7 +43,7 @@ class DefGroup(Readable):
 
     def __eq__(self, other):
         return self.gram_value == other.gram_value and \
-               self.definition == other.definition and \
+               self.sense == other.sense and \
                set(self.examples) == set(other.examples) and \
                set(self.domains) == set(other.domains) and \
                set(self.subjects) == set(other.subjects) and \
@@ -63,7 +63,7 @@ class DefGroup(Readable):
             styles=StyleReader("Styles ('is how')").read(),
 
             gram_value=GramValueReader("Gram Value").read(),
-            definition=NotEmptyItemReader("Definition").read(),
+            sense=NotEmptyItemReader("Definition").read(),
             examples=ListReader("Examples", ItemReader("Example")).read(),
 
             notes=ItemReader("Add Notes").read(),

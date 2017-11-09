@@ -8,12 +8,12 @@ class SearchAsRegex(SearchMethod):
         SearchMethod.__init__(self, expression, search_in)
         self._pattern = re.compile('(' + self._what + ')', flags=re.IGNORECASE)
 
-    def match(self, definition: str):
-        match = self._pattern.search(definition)
+    def match(self, sense: str):
+        match = self._pattern.search(sense)
         if match is None:
             return None
 
-        match_item = re.sub(self._pattern, self._colored(r'\1'), definition)
+        match_item = re.sub(self._pattern, self._colored(r'\1'), sense)
         return match_item
 
     def find_matches_in_groups(self, groups):

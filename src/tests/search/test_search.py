@@ -68,11 +68,11 @@ class SearchTest(unittest.TestCase):
         cmd_search = Search("<dummy>", filters=[])
         found_word = Word("word1")
 
-        matching_definitions = ["dummy_def1", "dummy_def2"]
-        expected = FoundInWord(found_word.word_name, matching_definitions)
+        matching_senses = ["dummy_sense1", "dummy_sense2"]
+        expected = FoundInWord(found_word.word_name, matching_senses)
 
         with patch.object(DefContentMatcher, "find_matches") as mock_matches:
-            mock_matches.return_value = matching_definitions
+            mock_matches.return_value = matching_senses
 
             result = cmd_search._search_in_word(found_word)
 

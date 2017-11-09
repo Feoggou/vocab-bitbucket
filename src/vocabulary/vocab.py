@@ -37,7 +37,7 @@ if __name__ != "__main__":
     if not os.path.exists(config.OUTPUT_JSON_DIR):
         os.makedirs(config.OUTPUT_JSON_DIR)
 
-print("\nThe word definitions will be saved in the directory: \n", config.OUTPUT_JSON_DIR, "\n")
+print("\nThe word data will be saved in the directory: \n", config.OUTPUT_JSON_DIR, "\n")
 
 app = Application()
 
