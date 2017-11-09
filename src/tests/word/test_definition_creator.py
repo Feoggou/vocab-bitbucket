@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.word.creator import WordDefCreator
+from vocabulary.word.creator import DefinitionCreator
 from vocabulary.word.word import Word
 
 from vocabulary.groups.word_info import WordInfo
@@ -21,7 +21,7 @@ class DefinitionCreatorTest(unittest.TestCase):
                                                                              mock_word_info,
                                                                              mock_defgroup_reader):
         root_word = "<dummy>"
-        cmd_new = WordDefCreator(root_word)
+        cmd_new = DefinitionCreator(root_word)
         expected_word = Word(name=root_word, word_info=WordInfo(), derived_forms=DerivedForms(), definitions=[Definition()])
 
         mock_defgroup_reader.return_value = expected_word.definitions[0]

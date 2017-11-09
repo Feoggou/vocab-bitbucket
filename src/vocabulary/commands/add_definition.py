@@ -1,7 +1,7 @@
 from ..command import Command
 
 from ..word.updater import DefinitionUpdater
-from ..word.creator import WordDefCreator
+from ..word.creator import DefinitionCreator
 
 from .. import utilities
 
@@ -16,7 +16,7 @@ class AddDefinitionCommand(Command):
         if self.target in all_words:
             self._impl = DefinitionUpdater(target)
         else:
-            self._impl = WordDefCreator(target)
+            self._impl = DefinitionCreator(target)
 
     def _execute(self):
         self._impl.execute()

@@ -40,7 +40,7 @@ class WordCreator:
         return word
 
 
-class WordDefCreator(WordCreator):
+class DefinitionCreator(WordCreator):
     def __init__(self, root_word: str):
         WordCreator.__init__(self, root_word)
 
