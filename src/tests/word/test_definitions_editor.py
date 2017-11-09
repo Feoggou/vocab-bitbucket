@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from vocabulary.word.definitions_editor import DefGroupsEditor
-from vocabulary.word.definition_editor import DefGroupEditor
+from vocabulary.word.definition_editor import DefinitionEditor
 
 
 class DefinitionsEditorTest(unittest.TestCase):
@@ -13,7 +13,7 @@ class DefinitionsEditorTest(unittest.TestCase):
 
         expected_definitions = ["out_group1", "out_group2", "out_group3"]
 
-        with patch.object(DefGroupEditor, "rename", autospec=True) as mock_rename:
+        with patch.object(DefinitionEditor, "rename", autospec=True) as mock_rename:
             mock_rename.side_effect = expected_definitions
 
             result = editor.rename(what, definitions, "old_name", "new_name")

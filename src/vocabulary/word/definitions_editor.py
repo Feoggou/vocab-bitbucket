@@ -1,4 +1,4 @@
-from vocabulary.word.definition_editor import DefGroupEditor
+from vocabulary.word.definition_editor import DefinitionEditor
 
 
 class DefGroupsEditor:
@@ -6,7 +6,7 @@ class DefGroupsEditor:
         if groups is None:
             return None
 
-        editor = DefGroupEditor()
+        editor = DefinitionEditor()
 
         new_groups = [editor.rename(what, g, old_parent, new_parent) for g in groups]
 
