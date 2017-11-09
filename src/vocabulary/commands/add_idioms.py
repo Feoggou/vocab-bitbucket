@@ -6,7 +6,7 @@ from ..word.creator import IdiomCreator
 from .. import utilities
 
 
-class AddIdiomsCommand(Command):
+class AddIdiomCommand(Command):
     def __init__(self, target: str, opts: dict=None):
         Command.__init__(self, target, opts)
         self._impl = None

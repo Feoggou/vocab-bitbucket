@@ -4,7 +4,7 @@ from vocabulary.command import Command
 
 from vocabulary.commands.new_bare import NewBareCommand
 from vocabulary.commands.add_definition import AddDefinitionCommand
-from vocabulary.commands.add_idioms import AddIdiomsCommand
+from vocabulary.commands.add_idioms import AddIdiomCommand
 
 from vocabulary.commands.add_domain import AddDomainCommand
 from vocabulary.commands.add_style import AddStyleCommand
@@ -38,7 +38,7 @@ class CommandParser:
         COMMAND_MAP = {
             "add": NewBareCommand,
             "add def": AddDefinitionCommand,
-            "add idiom": AddIdiomsCommand,
+            "add idiom": AddIdiomCommand,
             "add domain": AddDomainCommand,
             "add style": AddStyleCommand,
             "add object": AddObjectCommand,

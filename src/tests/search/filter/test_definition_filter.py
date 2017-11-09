@@ -55,7 +55,7 @@ class DefinitionFilterTest(unittest.TestCase):
 
         self.assertEqual(filtered_word, word)
 
-    def test_definitionFilter_whenIdiomsGroupsIsNotNone(self):
+    def test_definitionFilter_whenIdioms_isNotNone(self):
         idiom_groups = [IdiomGroup(expression="dummy", sense="sense1"), IdiomGroup(expression="dummy", sense="sense2")]
         word = Word("<dummy>", idiom_groups=idiom_groups)
 

@@ -5,7 +5,7 @@ from vocabulary.word.creator import DefinitionCreator, IdiomCreator
 from vocabulary.word.updater import DefinitionUpdater, IdiomUpdater
 
 from vocabulary.commands.add_definition import AddDefinitionCommand
-from vocabulary.commands.add_idioms import AddIdiomsCommand
+from vocabulary.commands.add_idioms import AddIdiomCommand
 
 
 class AddCommandTest(unittest.TestCase):
@@ -39,7 +39,7 @@ class AddCommandTest(unittest.TestCase):
 
     def test_addIdiom_whenWordDoesNotExist_useWordCreator(self):
         word_name = "a"
-        cmd_add = AddIdiomsCommand(word_name)
+        cmd_add = AddIdiomCommand(word_name)
 
         with patch("vocabulary.utilities.get_vocab_words", autospec=True) as mock_get_words:
             mock_get_words.return_value = ["b", "c", "d"]
@@ -53,7 +53,7 @@ class AddCommandTest(unittest.TestCase):
 
     def test_addIdiom_whenWordExists_useWordUpdater(self):
         word_name = "a"
-        cmd_add = AddIdiomsCommand(word_name)
+        cmd_add = AddIdiomCommand(word_name)
 
         with patch("vocabulary.utilities.get_vocab_words", autospec=True) as mock_get_words:
             mock_get_words.return_value = ["b", "a", "d"]

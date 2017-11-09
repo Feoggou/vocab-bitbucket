@@ -112,7 +112,7 @@ class CommandParserTest(unittest.TestCase):
 
         command = parser.parse("add idiom: myword")
 
-        self.assertIsInstance(command, AddIdiomsCommand)
+        self.assertIsInstance(command, AddIdiomCommand)
         self.assertEqual(command.target, "myword")
 
     def test_interpretInput_addDomain_createsCommand_addDomain(self):
