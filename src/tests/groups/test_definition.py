@@ -15,10 +15,10 @@ class DefinitionTest(unittest.TestCase):
     @patch.object(ListReader, "read")
     @patch.object(NotEmptyItemReader, "read")
     @patch.object(GramValueReader, "read")
-    def test_defgroup(self, mock_gram, mock_sense, mock_examples, mock_domain,
-                      mock_subject, mock_parent, mock_object, mock_style, mock_notes, mock_usefulness):
+    def test_definition(self, mock_gram, mock_sense, mock_examples, mock_domain,
+                        mock_subject, mock_parent, mock_object, mock_style, mock_notes, mock_usefulness):
 
-        expected_group = Definition(gram_value="verb", sense="my def", notes="my notes", usefulness=3,
+        expected_group = Definition(gram_value="verb", sense="my sense", notes="my notes", usefulness=3,
                                     examples=["ex1", "ex2"], domains=["c1", "c2"], subjects=["subj1", "subj2"],
                                     objects=["obj1", "obj2"], parents=["p1"], styles=["s1", "s2", "s3"])
 
