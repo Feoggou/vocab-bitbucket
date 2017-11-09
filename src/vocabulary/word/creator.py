@@ -49,7 +49,7 @@ class DefinitionCreator(WordCreator):
         word.definitions = [Definition.read()]
 
 
-class WordIdiomCreator(WordCreator):
+class IdiomCreator(WordCreator):
     def __init__(self, root_word: str):
         WordCreator.__init__(self, root_word)
 

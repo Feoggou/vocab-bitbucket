@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.word.creator import DefinitionCreator, WordIdiomCreator
+from vocabulary.word.creator import DefinitionCreator, IdiomCreator
 from vocabulary.word.updater import DefinitionUpdater, WordIdiomsUpdater
 
 from vocabulary.commands.add_definition import AddDefinitionCommand
@@ -49,7 +49,7 @@ class AddCommandTest(unittest.TestCase):
 
         mock_get_words.assert_called_once()
         mock_exec.assert_called_once()
-        self.assertEqual(type(cmd_add._impl), WordIdiomCreator)
+        self.assertEqual(type(cmd_add._impl), IdiomCreator)
 
     def test_addIdiom_whenWordExists_useWordUpdater(self):
         word_name = "a"

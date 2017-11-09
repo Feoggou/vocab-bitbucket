@@ -1,7 +1,7 @@
 from ..command import Command
 
 from ..word.updater import WordIdiomsUpdater
-from ..word.creator import WordIdiomCreator
+from ..word.creator import IdiomCreator
 
 from .. import utilities
 
@@ -16,7 +16,7 @@ class AddIdiomsCommand(Command):
         if self.target in all_words:
             self._impl = WordIdiomsUpdater(target)
         else:
-            self._impl = WordIdiomCreator(target)
+            self._impl = IdiomCreator(target)
 
     def _execute(self):
         self._impl.execute()

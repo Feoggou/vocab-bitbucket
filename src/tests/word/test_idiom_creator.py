@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.word.creator import WordIdiomCreator
+from vocabulary.word.creator import IdiomCreator
 from vocabulary.word.word import Word
 
 from vocabulary.groups.word_info import WordInfo
@@ -20,7 +20,7 @@ class IdiomCreatorTest(unittest.TestCase):
                                                                              mock_word_info,
                                                                              mock_idiomgroup_reader):
         root_word = "<dummy"
-        cmd_new = WordIdiomCreator(root_word)
+        cmd_new = IdiomCreator(root_word)
 
         expected_word = Word(name=root_word, word_info=WordInfo(), derived_forms=DerivedForms(),
                              idiom_groups=[IdiomGroup(expression="dummy")])
