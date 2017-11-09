@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from vocabulary.search.filter.gram_value import GramValueFilter
-from vocabulary.search.filter.def_groups_matcher import DefGroupsMatcher
+from vocabulary.search.filter.definitions_matcher import DefGroupsMatcher
 
 from vocabulary.groups.derived_forms import DerivedForms
 from vocabulary.word.word import Word

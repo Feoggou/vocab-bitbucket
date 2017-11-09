@@ -1,4 +1,4 @@
-from vocabulary.search.filter.def_groups_matcher import DefGroupsMatcher
+from vocabulary.search.filter.definitions_matcher import DefGroupsMatcher
 from vocabulary.search.filter.filter import SearchFilter
 
 from vocabulary.word.word import Word

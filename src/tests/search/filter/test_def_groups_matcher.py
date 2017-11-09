@@ -1,6 +1,6 @@
 import unittest
 
-from vocabulary.search.filter.def_groups_matcher import DefGroupsMatcher
+from vocabulary.search.filter.definitions_matcher import DefGroupsMatcher
 
 from vocabulary.groups.derived_forms import DerivedForms
 from vocabulary.groups.definition import Definition
