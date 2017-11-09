@@ -1,11 +1,11 @@
-from vocabulary.search.filter.definition import DefGroupFilter
+from vocabulary.search.filter.definition import DefinitionFilter
 
 from vocabulary.groups.definition import Definition
 
 
-class UsefulnessFilter(DefGroupFilter):
+class UsefulnessFilter(DefinitionFilter):
     def __init__(self, value: str):
-        DefGroupFilter.__init__(self, value, self._matches)
+        DefinitionFilter.__init__(self, value, self._matches)
 
     def _matches(self, definition: Definition):
         if self._value == "-1" or self._value == "0":

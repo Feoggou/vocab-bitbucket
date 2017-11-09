@@ -1,6 +1,6 @@
-from vocabulary.search.filter.definition import DefGroupFilter
+from vocabulary.search.filter.definition import DefinitionFilter
 
 
-class StyleFilter(DefGroupFilter):
+class StyleFilter(DefinitionFilter):
     def __init__(self, value: str):
-        DefGroupFilter.__init__(self, value, lambda definition: self._value in definition.styles)
+        DefinitionFilter.__init__(self, value, lambda definition: self._value in definition.styles)

@@ -3,7 +3,7 @@ from vocabulary.word.word import Word
 from vocabulary.search.filter.filter import SearchFilter
 
 
-class DefGroupFilter(SearchFilter):
+class DefinitionFilter(SearchFilter):
     def __init__(self, value: str, condition):
         SearchFilter.__init__(self, value)
         self._condition = condition

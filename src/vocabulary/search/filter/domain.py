@@ -1,6 +1,6 @@
-from vocabulary.search.filter.definition import DefGroupFilter
+from vocabulary.search.filter.definition import DefinitionFilter
 
 
-class DomainFilter(DefGroupFilter):
+class DomainFilter(DefinitionFilter):
     def __init__(self, value: str):
-        DefGroupFilter.__init__(self, value, lambda definition: self._value in definition.domains)
+        DefinitionFilter.__init__(self, value, lambda definition: self._value in definition.domains)

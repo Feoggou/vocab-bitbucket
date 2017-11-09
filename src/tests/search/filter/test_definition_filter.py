@@ -5,7 +5,7 @@ from vocabulary.groups.definition import Definition
 from vocabulary.groups.idiom_group import IdiomGroup
 from vocabulary.word.word import Word
 
-from vocabulary.search.filter.definition import DefGroupFilter
+from vocabulary.search.filter.definition import DefinitionFilter
 
 
 class DefinitionFilterTest(unittest.TestCase):
@@ -14,15 +14,15 @@ class DefinitionFilterTest(unittest.TestCase):
         idiom_groups = [IdiomGroup(expression="my expression")]
 
         word = Word("<dummy name>", definitions=definitions, idiom_groups=idiom_groups)
-        filter = DefGroupFilter("<dummy value>", lambda x: True)
+        filter = DefinitionFilter("<dummy value>", lambda x: True)
 
-        with patch.object(DefGroupFilter, "_filter_groups") as mock_filter:
+        with patch.object(DefinitionFilter, "_filter_groups") as mock_filter:
             filter.do(word)
 
         mock_filter.assert_has_calls([call(definitions), call(idiom_groups)])
 
     def test_filterGroups_filtersOnEachElement_ofGroups(self):
-        filter = DefGroupFilter("<dummy value>", lambda x: x % 2 == 0)
+        filter = DefinitionFilter("<dummy value>", lambda x: x % 2 == 0)
 
         groups = [0, 1, 2, 3, 4, 5]
         expected = [0, 2, 4]
@@ -32,7 +32,7 @@ class DefinitionFilterTest(unittest.TestCase):
         self.assertListEqual(result, expected)
 
     def test_whenGroupsIsNone_filterGroupsReturnsNone(self):
-        filter = DefGroupFilter("<dummy value>", lambda x: True)
+        filter = DefinitionFilter("<dummy value>", lambda x: True)
 
         result = filter._filter_groups(groups=None)
 
@@ -42,7 +42,7 @@ class DefinitionFilterTest(unittest.TestCase):
         definitions = [Definition(sense="def1")]
         word = Word("<dummy>", definitions=definitions)
 
-        filter = DefGroupFilter("4", lambda x: True)
+        filter = DefinitionFilter("4", lambda x: True)
         filtered_word = filter.do(word)
 
         self.assertEqual(filtered_word, word)
@@ -50,7 +50,7 @@ class DefinitionFilterTest(unittest.TestCase):
     def test_defGroupFilter_whenDefGroupsAndIdiomGroups_areNone_returnsWord(self):
         word = Word("<dummy>", definitions=None)
 
-        filter = DefGroupFilter("4", lambda x: True)
+        filter = DefinitionFilter("4", lambda x: True)
         filtered_word = filter.do(word)
 
         self.assertEqual(filtered_word, word)
@@ -61,7 +61,7 @@ class DefinitionFilterTest(unittest.TestCase):
 
         expected_word = Word("<dummy>", idiom_groups=[IdiomGroup(expression="dummy", sense="sense2")])
 
-        filter = DefGroupFilter("4", lambda x: x.sense == "sense2")
+        filter = DefinitionFilter("4", lambda x: x.sense == "sense2")
         filtered_word = filter.do(word)
 
         self.assertEqual(filtered_word, expected_word)
@@ -74,7 +74,7 @@ class DefinitionFilterTest(unittest.TestCase):
         expected_word = Word("<dummy>", definitions=[Definition(gram_value="noun")],
                              idiom_groups=[IdiomGroup(expression="dummy", gram_value="noun")])
 
-        filter = DefGroupFilter("4", lambda x: x.gram_value == "noun")
+        filter = DefinitionFilter("4", lambda x: x.gram_value == "noun")
         filtered_word = filter.do(word)
 
         self.assertEqual(filtered_word, expected_word)

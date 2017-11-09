@@ -1,13 +1,13 @@
-from vocabulary.search.filter.definition import DefGroupFilter
+from vocabulary.search.filter.definition import DefinitionFilter
 
 from vocabulary.tag.parent_catalog import ParentHierarchy
 
 from vocabulary.groups.definition import Definition
 
 
-class ParentFilter(DefGroupFilter):
+class ParentFilter(DefinitionFilter):
     def __init__(self, value: str):
-        DefGroupFilter.__init__(self, value, self.condition)
+        DefinitionFilter.__init__(self, value, self.condition)
 
     def condition(self, definition: Definition) -> bool:
         for parent in definition.parents:
