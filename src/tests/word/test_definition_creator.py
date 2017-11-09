@@ -11,7 +11,7 @@ from vocabulary.groups.derived_forms import DerivedForms
 from vocabulary.utilities import Printer
 
 
-class WordDefCreatorTest(unittest.TestCase):
+class DefinitionCreatorTest(unittest.TestCase):
 
     @patch.object(Definition, "read")
     @patch.object(WordInfo, "read")

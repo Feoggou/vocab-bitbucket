@@ -4,7 +4,7 @@ from vocabulary.groups.definition import Definition
 from vocabulary.word.definition_editor import DefGroupEditor
 
 
-class DefGroupEditorTest(unittest.TestCase):
+class DefinitionEditorTest(unittest.TestCase):
     def test_rename_parents(self):
         in_group = Definition(gram_value="verb", sense="mydef", parents=["p1", "p2", "old", "p3"])
         editor = DefGroupEditor()

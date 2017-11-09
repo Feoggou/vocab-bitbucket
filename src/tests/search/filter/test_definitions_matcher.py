@@ -6,7 +6,7 @@ from vocabulary.groups.derived_forms import DerivedForms
 from vocabulary.groups.definition import Definition
 
 
-class DefGroupMatcherTest(unittest.TestCase):
+class DefinitionsMatcherTest(unittest.TestCase):
     def setUp(self):
         self.definition_adj = Definition(gram_value="adj", sense="def1")
         self.definition_adv = Definition(gram_value="adv", sense="def2")

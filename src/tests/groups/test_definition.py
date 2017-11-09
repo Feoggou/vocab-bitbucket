@@ -4,7 +4,7 @@ from unittest.mock import patch
 from vocabulary.groups.definition import *
 
 
-class DefGroupTest(unittest.TestCase):
+class DefinitionTest(unittest.TestCase):
     @patch.object(UsefulnessReader, "read")
     @patch.object(ItemReader, "read")
     @patch.object(StyleReader, "read")

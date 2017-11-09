@@ -5,7 +5,7 @@ from vocabulary.word.updater import WordDefUpdater
 from vocabulary.word.word import Word
 
 
-class WordDefUpdaterTest(unittest.TestCase):
+class DefinitionUpdaterTest(unittest.TestCase):
 
     def setUp(self):
         self.my_definition = "<my_definition>"

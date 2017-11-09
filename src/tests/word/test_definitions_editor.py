@@ -5,7 +5,7 @@ from vocabulary.word.definitions_editor import DefGroupsEditor
 from vocabulary.word.definition_editor import DefGroupEditor
 
 
-class DefGroupsEditorTest(unittest.TestCase):
+class DefinitionsEditorTest(unittest.TestCase):
     def test_editor(self):
         definitions = ["in_group1", "in_group2", "in_group3"]
         editor = DefGroupsEditor()

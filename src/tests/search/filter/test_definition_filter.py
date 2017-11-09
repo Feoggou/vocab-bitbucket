@@ -8,7 +8,7 @@ from vocabulary.word.word import Word
 from vocabulary.search.filter.definition import DefGroupFilter
 
 
-class DefGroupFilterTest(unittest.TestCase):
+class DefinitionFilterTest(unittest.TestCase):
     def test_callsFilterGroups_forDefsAndIdioms(self):
         definitions = [Definition(gram_value="vb")]
         idiom_groups = [IdiomGroup(expression="my expression")]
