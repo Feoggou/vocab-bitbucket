@@ -9,11 +9,11 @@ class WordEditorTest(unittest.TestCase):
     def test_editor(self):
         word = Word("word1", definitions="old_definitions", idioms="old_idioms")
         what = "parents"
-        expected_groups = ["new_definitions", "new_idioms"]
+        expected_entries = ["new_definitions", "new_idioms"]
         editor = WordEditor(word)
 
         with patch.object(DefinitionsEditor, "rename") as mock_editor:
-            mock_editor.side_effect = expected_groups
+            mock_editor.side_effect = expected_entries
             editor.rename(what, "old_parent_name", "new_parent_name")
 
         mock_editor.assert_has_calls([

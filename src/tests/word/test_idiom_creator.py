@@ -15,7 +15,7 @@ class IdiomCreatorTest(unittest.TestCase):
     @patch.object(Idiom, "read")
     @patch.object(WordInfo, "read")
     @patch.object(DerivedForms, "read")
-    def test_readDetails_calls_wordReaderFor_allGroups_and_returnsTheObjects(self,
+    def test_readDetails_calls_wordReaderFor_allEntries_and_returnsTheObjects(self,
                                                                              mock_derived_forms,
                                                                              mock_word_info,
                                                                              mock_idiom_reader):

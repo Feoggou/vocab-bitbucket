@@ -8,17 +8,17 @@ from vocabulary.search.filter.subject import SubjectFilter
 
 class SubjectFilterTest(unittest.TestCase):
     def test_subjectFilter(self):
-        groups = [
+        definitions = [
             Definition(subjects=["a", "b"], sense="sense1"),
             Definition(subjects=["b", "c"], sense="sense2"),
             Definition(subjects=["c", "d"], sense="sense3"),
         ]
-        filtered_groups = [
+        filtered_definitions = [
             Definition(subjects=["b", "c"], sense="sense2"),
             Definition(subjects=["c", "d"], sense="sense3"),
         ]
-        word = Word("myword", definitions=groups)
-        expected_filtered = Word("myword", definitions=filtered_groups)
+        word = Word("myword", definitions=definitions)
+        expected_filtered = Word("myword", definitions=filtered_definitions)
 
         filter = SubjectFilter("c")
         filtered_word = filter.do(word)
