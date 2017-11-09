@@ -125,12 +125,12 @@ class WordDisplayer:
 
         # DEFINITIONS here
         if self._definitions is not None:
-            for group in self._definitions:
-                self.print_definition(group)
+            for definition in self._definitions:
+                self.print_definition(definition)
 
         # IDIOMS here
         if self._idioms is not None:
             self.output_colored("Idioms", config.COLOR_BOLDBLACK)
 
-            for group in self._idioms:
-                self.print_idiom(group)
+            for definition in self._idioms:
+                self.print_idiom(definition)

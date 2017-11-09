@@ -10,9 +10,9 @@ class DefinitionUpdaterTest(unittest.TestCase):
     def setUp(self):
         self.my_definition = "<my_definition>"
 
-        self.patcher_create_group = patch.object(DefinitionUpdater, "_create_entry", autospec=True)
-        self.mock_create_group = self.patcher_create_group.start()
-        self.mock_create_group.return_value = self.my_definition
+        self.patcher_create_definition = patch.object(DefinitionUpdater, "_create_entry", autospec=True)
+        self.mock_create_definition = self.patcher_create_definition.start()
+        self.mock_create_definition.return_value = self.my_definition
 
         self.patcher_save_word = patch.object(DefinitionUpdater, "_save_word", autospec=True)
         self.mock_save_word = self.patcher_save_word.start()
@@ -21,7 +21,7 @@ class DefinitionUpdaterTest(unittest.TestCase):
         self.add_cmd = DefinitionUpdater(self.word_name)
 
     def tearDown(self):
-        self.patcher_create_group.stop()
+        self.patcher_create_definition.stop()
         self.patcher_save_word.stop()
 
     # TODO: - add when none exited
@@ -38,7 +38,7 @@ class DefinitionUpdaterTest(unittest.TestCase):
 
             self.add_cmd.execute()
 
-        self.mock_create_group.assert_called_once()
+        self.mock_create_definition.assert_called_once()
         mock_load.assert_called_once()
         self.mock_save_word.assert_called_once_with(self.add_cmd, new_word)
 
