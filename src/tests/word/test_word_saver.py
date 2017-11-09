@@ -36,7 +36,7 @@ class WordSaverTest(unittest.TestCase):
                 mock_forms.return_value = "<dummy_forms>"
 
                 with patch.object(JsonExtractor, "extract_definitions") as mock_definitions:
-                    mock_definitions.return_value = "<dummy_defs>"
+                    mock_definitions.return_value = "<dummy_definitions>"
 
                     with patch.object(JsonExtractor, "extract_idiom_groups") as mock_idiom_groups:
                         mock_idiom_groups.return_value = "<dummy_idioms>"
