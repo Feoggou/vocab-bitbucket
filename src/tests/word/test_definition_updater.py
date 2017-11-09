@@ -43,8 +43,8 @@ class DefinitionUpdaterTest(unittest.TestCase):
         self.mock_save_word.assert_called_once_with(self.add_cmd, new_word)
 
     def test_addDefinition_whenOneItemExisted(self):
-        old_word = Word(self.word_name, definitions=["dummy_defgroup"])
-        new_word = Word(self.word_name, definitions=["dummy_defgroup", self.my_definition])
+        old_word = Word(self.word_name, definitions=["dummy_definition"])
+        new_word = Word(self.word_name, definitions=["dummy_definition", self.my_definition])
 
         with patch.object(DefinitionUpdater, "_load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
