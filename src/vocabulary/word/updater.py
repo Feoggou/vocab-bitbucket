@@ -12,7 +12,7 @@ class WordUpdater:
     def __init__(self, name):
         self._word_name = name
 
-    def _create_group(self):
+    def _create_entry(self):
         raise NotImplementedError()
 
     def _load_word(self) -> Word:
@@ -21,14 +21,14 @@ class WordUpdater:
     def _save_word(self, word: Word):
         WordSaver().save(word)
 
-    def _update_word(self, word: Word, group):
+    def _update_word(self, word: Word, entry):
         raise NotImplementedError()
 
     def execute(self):
         word = self._load_word()
-        group = self._create_group()
+        entry = self._create_entry()
 
-        self._update_word(word, group)
+        self._update_word(word, entry)
         self._save_word(word)
 
         return word
@@ -38,28 +38,28 @@ class DefinitionUpdater(WordUpdater):
     def __init__(self, name):
         WordUpdater.__init__(self, name)
 
-    def _create_group(self) -> Definition:
+    def _create_entry(self) -> Definition:
         Printer.output_message("Adding Definition...")
         return Definition.read()
 
-    def _update_word(self, word: Word, group):
+    def _update_word(self, word: Word, entry):
         if word.definitions is None:
-            word.definitions = [group]
+            word.definitions = [entry]
         else:
-            word.definitions.append(group)
+            word.definitions.append(entry)
 
 
 class IdiomUpdater(WordUpdater):
     def __init__(self, name):
         WordUpdater.__init__(self, name)
 
-    def _create_group(self) -> Idiom:
+    def _create_entry(self) -> Idiom:
         Printer.output_message("Adding Idiom...")
 
         return Idiom.read()
 
-    def _update_word(self, word: Word, group):
+    def _update_word(self, word: Word, entry):
         if word.idioms is None:
-            word.idioms = [group]
+            word.idioms = [entry]
         else:
-            word.idioms.append(group)
+            word.idioms.append(entry)

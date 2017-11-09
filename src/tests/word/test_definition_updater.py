@@ -10,7 +10,7 @@ class DefinitionUpdaterTest(unittest.TestCase):
     def setUp(self):
         self.my_definition = "<my_definition>"
 
-        self.patcher_create_group = patch.object(DefinitionUpdater, "_create_group", autospec=True)
+        self.patcher_create_group = patch.object(DefinitionUpdater, "_create_entry", autospec=True)
         self.mock_create_group = self.patcher_create_group.start()
         self.mock_create_group.return_value = self.my_definition
 

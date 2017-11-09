@@ -19,7 +19,7 @@ class WordUpdaterTest(unittest.TestCase):
             with patch.object(Definition, "read") as mock_read:
                 mock_read.return_value = expected_read
 
-                result = updater._create_group()
+                result = updater._create_entry()
 
         mock_read.assert_called_once()
         self.assertEqual(result, expected_read)
