@@ -37,7 +37,7 @@ class WordMatcherTest(unittest.TestCase):
             "I will eat you!"
         })
 
-    def test_whenHaveIdiomGroups_returnMatchingIdiomGroups(self):
+    def test_whenHaveIdioms_returnMatchingIdioms(self):
         idiom_groups = [
             Idiom(expression="dummy", sense="I will just eat my breakfast"),
             Idiom(expression="dummy", sense="this will be ignored"),

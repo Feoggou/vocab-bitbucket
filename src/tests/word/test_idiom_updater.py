@@ -24,7 +24,7 @@ class IdiomUpdaterTest(unittest.TestCase):
         self.patcher_create_group.stop()
         self.patcher_save_word.stop()
 
-    def test_addDefinition_createsIdiomGroup_loadsJsonFile_updatesJson_andSavesFile(self):
+    def test_addDefinition_createsIdiom_loadsJsonFile_updatesJson_andSavesFile(self):
         old_word = Word(self.word_name)
         new_word = Word(self.word_name, idiom_groups=[self.my_idiom])
 

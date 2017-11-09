@@ -47,7 +47,7 @@ class DefinitionFilterTest(unittest.TestCase):
 
         self.assertEqual(filtered_word, word)
 
-    def test_definitionFilter_whenDefinitionsAndIdiomGroups_areNone_returnsWord(self):
+    def test_definitionFilter_whenDefinitionsAndIdioms_areNone_returnsWord(self):
         word = Word("<dummy>", definitions=None)
 
         filter = DefinitionFilter("4", lambda x: True)
@@ -66,7 +66,7 @@ class DefinitionFilterTest(unittest.TestCase):
 
         self.assertEqual(filtered_word, expected_word)
 
-    def test_definitionFilter_whenDefinitionsAndIdiomGroups_areNotNone(self):
+    def test_definitionFilter_whenDefinitionsAndIdioms_areNotNone(self):
         definitions = [Definition(gram_value="vt"), Definition(gram_value="noun")]
         idiom_groups = [Idiom(expression="dummy", gram_value="noun"), Idiom(expression="dummy", gram_value="vi")]
         word = Word("<dummy>", definitions=definitions, idiom_groups=idiom_groups)
