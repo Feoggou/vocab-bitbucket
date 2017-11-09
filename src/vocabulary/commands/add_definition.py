@@ -6,7 +6,7 @@ from ..word.creator import WordDefCreator
 from .. import utilities
 
 
-class AddDefCommand(Command):
+class AddDefinitionCommand(Command):
     def __init__(self, target: str, opts: dict=None):
         Command.__init__(self, target, opts)
         self._impl = None

@@ -4,14 +4,14 @@ from unittest.mock import patch
 from vocabulary.word.creator import WordDefCreator, WordIdiomCreator
 from vocabulary.word.updater import DefinitionUpdater, WordIdiomsUpdater
 
-from vocabulary.commands.add_definition import AddDefCommand
+from vocabulary.commands.add_definition import AddDefinitionCommand
 from vocabulary.commands.add_idioms import AddIdiomsCommand
 
 
 class AddCommandTest(unittest.TestCase):
     def test_addDef_whenWordDoesNotExist_useWordCreator(self):
         word_name = "a"
-        cmd_add = AddDefCommand(word_name)
+        cmd_add = AddDefinitionCommand(word_name)
 
         with patch("vocabulary.utilities.get_vocab_words", autospec=True) as mock_get_words:
             mock_get_words.return_value = ["b", "c", "d"]
@@ -25,7 +25,7 @@ class AddCommandTest(unittest.TestCase):
 
     def test_addDef_whenWordExists_useWordUpdater(self):
         word_name = "a"
-        cmd_add = AddDefCommand(word_name)
+        cmd_add = AddDefinitionCommand(word_name)
 
         with patch("vocabulary.utilities.get_vocab_words", autospec=True) as mock_get_words:
             mock_get_words.return_value = ["b", "a", "d"]
