@@ -9,8 +9,8 @@ class ParentFilter(DefGroupFilter):
     def __init__(self, value: str):
         DefGroupFilter.__init__(self, value, self.condition)
 
-    def condition(self, def_group: Definition) -> bool:
-        for parent in def_group.parents:
+    def condition(self, definition: Definition) -> bool:
+        for parent in definition.parents:
             if ParentHierarchy(parent).have_sequence(self._value):
                 return True
 

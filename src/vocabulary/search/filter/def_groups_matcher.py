@@ -7,16 +7,16 @@ class DefGroupsMatcher:
         self._def_groups = def_groups
 
     @staticmethod
-    def _matches(gram_value: str, def_group: Definition) -> bool:
+    def _matches(gram_value: str, definition: Definition) -> bool:
         # If searching by "vb" (i.e. vt + vi), then find both vt-s and vi-s
         if gram_value == "vb":
-            return def_group.gram_value == "vb" or def_group.gram_value == "vt" or def_group.gram_value == "vi"
+            return definition.gram_value == "vb" or definition.gram_value == "vt" or definition.gram_value == "vi"
 
         # If searching by "vt" or by "vi", find also the generic "vb" (i.e. vt + vi)
-        if def_group.gram_value == "vb":
+        if definition.gram_value == "vb":
             return gram_value == "vb" or gram_value == "vt" or gram_value == "vi"
 
-        return def_group.gram_value == gram_value
+        return definition.gram_value == gram_value
 
     # TODO: no unit test
     @staticmethod
@@ -30,7 +30,7 @@ class DefGroupsMatcher:
         if self._def_groups is None:
             return None
 
-        new_def_groups = [def_group for def_group in self._def_groups if self._matches(gram_value, def_group)]
+        new_def_groups = [definition for definition in self._def_groups if self._matches(gram_value, definition)]
 
         if len(new_def_groups):
             return new_def_groups

@@ -15,9 +15,9 @@ class WordLoaderTest(unittest.TestCase):
     #   TODO: Should rename "Word" -> "Word" and WordInfo -> WordMetadata
     def test_load_readsFile_buildsWord_returnsWord(self):
         word_name = "myword"
-        loaded_json = {"root_word": word_name, "def_groups": ["<def_group>"]}
+        loaded_json = {"root_word": word_name, "def_groups": ["<definition>"]}
 
-        expected_word = Word(name=word_name, def_groups=["<def_group>"])
+        expected_word = Word(name=word_name, def_groups=["<definition>"])
         word_loader = WordLoader()
 
         with patch.object(word_loader, "_read_file", autospec=True) as mock_read:
@@ -38,7 +38,7 @@ class WordLoaderTest(unittest.TestCase):
         word_name = "myword"
 
         expected_word = Word(name=word_name, word_info=WordInfo(origin="<origin>", frequency=3),
-                             derived_forms=DerivedForms(), def_groups=["<def_group>"], idiom_groups=["<idiom_group>"])
+                             derived_forms=DerivedForms(), def_groups=["<definition>"], idiom_groups=["<idiom_group>"])
 
         with patch.object(WordBuilder, "build_info", autospec=True) as mock_build_info:
             mock_build_info.return_value = WordInfo(origin="<origin>", frequency=3)
@@ -47,7 +47,7 @@ class WordLoaderTest(unittest.TestCase):
                 mock_build_forms.return_value = DerivedForms()
 
                 with patch.object(WordBuilder, "build_def_groups", autospec=True) as mock_build_defs:
-                    mock_build_defs.return_value = ["<def_group>"]
+                    mock_build_defs.return_value = ["<definition>"]
 
                     with patch.object(WordBuilder, "build_idiom_groups", autospec=True) as mock_build_idioms:
                         mock_build_idioms.return_value = ["<idiom_group>"]

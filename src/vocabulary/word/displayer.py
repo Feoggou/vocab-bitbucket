@@ -82,19 +82,19 @@ class WordDisplayer:
 
         WordDisplayer.output_colored("[domains: {}]".format(domains_text), color=config.COLOR_YELLOW)
 
-    def print_def_group(self, def_group: Definition):
-        self.output_colored(def_group.gram_value, config.COLOR_BOLDRED)
+    def print_definition(self, definition: Definition):
+        self.output_colored(definition.gram_value, config.COLOR_BOLDRED)
 
-        self.output_parents(def_group.parents)
-        self.output_styles(def_group.styles)
-        self.output_subjects(def_group.subjects)
-        self.output_objects(def_group.objects)
-        self.output_domains(def_group.domains)
+        self.output_parents(definition.parents)
+        self.output_styles(definition.styles)
+        self.output_subjects(definition.subjects)
+        self.output_objects(definition.objects)
+        self.output_domains(definition.domains)
 
-        self.output_sense(def_group.sense)
-        self.output_examples(def_group.examples)
+        self.output_sense(definition.sense)
+        self.output_examples(definition.examples)
 
-        self.output_if_not_none("\nNOTE: ", def_group.notes)
+        self.output_if_not_none("\nNOTE: ", definition.notes)
 
         print("\n")
 
@@ -126,7 +126,7 @@ class WordDisplayer:
         # DEF_GROUPS here
         if self._def_groups is not None:
             for group in self._def_groups:
-                self.print_def_group(group)
+                self.print_definition(group)
 
         # IDIOM_GROUPS here
         if self._idiom_groups is not None:
