@@ -11,7 +11,7 @@ from vocabulary.groups.idiom import IdiomGroup
 from vocabulary.utilities import Printer
 
 
-class WordIdiomCreatorTest(unittest.TestCase):
+class IdiomCreatorTest(unittest.TestCase):
     @patch.object(IdiomGroup, "read")
     @patch.object(WordInfo, "read")
     @patch.object(DerivedForms, "read")

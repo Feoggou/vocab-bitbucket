@@ -5,7 +5,7 @@ from vocabulary.word.updater import WordIdiomsUpdater
 from vocabulary.word.word import Word
 
 
-class WordIdiomsUpdaterTest(unittest.TestCase):
+class IdiomUpdaterTest(unittest.TestCase):
 
     def setUp(self):
         self.my_idiom_group = "<my_idioms_group>"

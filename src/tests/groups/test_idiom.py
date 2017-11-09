@@ -4,7 +4,7 @@ from unittest.mock import patch
 from vocabulary.groups.idiom import *
 
 
-class IdiomGroupTest(unittest.TestCase):
+class IdiomTest(unittest.TestCase):
     @patch.object(NotEmptyItemReader, "read")
     @patch.object(Definition, "read")
     def test_definition(self, mock_definition, mock_idiom):
