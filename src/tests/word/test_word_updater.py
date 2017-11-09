@@ -11,7 +11,7 @@ from vocabulary.utilities import Printer
 
 
 class WordUpdaterTest(unittest.TestCase):
-    def test_createGroup_calls_structureReader(self):
+    def test_createEntry_calls_structureReader(self):
         updater = DefinitionUpdater("root_word")
         expected_read = "<dummy>"
 
