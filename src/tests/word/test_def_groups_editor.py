@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.word.def_groups_editor import DefGroupsEditor
+from vocabulary.word.definitions_editor import DefGroupsEditor
 from vocabulary.word.definition_editor import DefGroupEditor
 
 

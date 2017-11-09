@@ -1,7 +1,7 @@
 import copy
 
 from vocabulary.word.word import Word
-from vocabulary.word.def_groups_editor import DefGroupsEditor
+from vocabulary.word.definitions_editor import DefGroupsEditor
 
 
 # TODO: REVIEW
