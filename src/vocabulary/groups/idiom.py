@@ -25,6 +25,6 @@ class IdiomGroup(Definition):
     def read():
         # TODO: IdiomGroup should take a Definition as argument
         return IdiomGroup(
-            expression=NotEmptyItemReader("Idiom").read(),
+            expression=NotEmptyItemReader("Expression").read(),
             **Definition.read().__dict__
         )
