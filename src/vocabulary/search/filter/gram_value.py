@@ -15,5 +15,5 @@ class GramValueFilter(SearchFilter):
 
         return word
 
-    def _filter_entries(self, groups: list, derived_forms: DerivedForms):
-        return DefinitionsMatcher(groups).find_matches(self._value, derived_forms)
+    def _filter_entries(self, entries: list, derived_forms: DerivedForms):
+        return DefinitionsMatcher(entries).find_matches(self._value, derived_forms)

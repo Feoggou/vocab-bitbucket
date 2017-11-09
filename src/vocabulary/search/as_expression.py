@@ -16,10 +16,10 @@ class SearchAsExpression(SearchMethod):
         match_item = re.sub(pattern, SearchMethod._colored(self._what), sense)
         return match_item
 
-    def find_matches_in_groups(self, groups):
-        matches = self._search_in.search(self.match, groups)
+    def find_matches_in_entries(self, entries):
+        matches = self._search_in.search(self.match, entries)
         return matches
 
-    def find_matches_in_idiom_expression(self, groups):
-        matches = self._search_in.search_in_idiom_expression(self.match, groups)
+    def find_matches_in_idiom_expression(self, entries):
+        matches = self._search_in.search_in_idiom_expression(self.match, entries)
         return matches

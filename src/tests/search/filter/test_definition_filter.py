@@ -27,14 +27,14 @@ class DefinitionFilterTest(unittest.TestCase):
         groups = [0, 1, 2, 3, 4, 5]
         expected = [0, 2, 4]
 
-        result = filter._filter_groups(groups)
+        result = filter._filter_entries(groups)
 
         self.assertListEqual(result, expected)
 
     def test_whenGroupsIsNone_filterGroupsReturnsNone(self):
         filter = DefinitionFilter("<dummy value>", lambda x: True)
 
-        result = filter._filter_groups(groups=None)
+        result = filter._filter_entries(entries=None)
 
         self.assertIsNone(result)
 

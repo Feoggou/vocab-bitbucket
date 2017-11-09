@@ -20,18 +20,18 @@ class SearchMethod:
     def _colored(text: str):
         return config.COLOR_BOLDRED + text + config.COLOR_RESET
 
-    def find_matches_in_groups(self, groups):
+    def find_matches_in_entries(self, entries):
         raise NotImplementedError()
 
-    def find_matches_in_idiom_expression(self, groups):
+    def find_matches_in_idiom_expression(self, entries):
         raise NotImplementedError()
 
 
 class NoSearchMethod(SearchMethod):
-    def find_matches_in_groups(self, groups):
+    def find_matches_in_entries(self, entries):
         return None
 
-    def find_matches_in_idiom_expression(self, groups):
+    def find_matches_in_idiom_expression(self, entries):
         return None
 
     def match(self, sense: str):

@@ -22,7 +22,7 @@ class DefinitionContentMatcher:
         if groups is None:
             return []
 
-        return self._search_method.find_matches_in_groups(groups)
+        return self._search_method.find_matches_in_entries(groups)
 
     def _find_matches_in_idiom_expression(self, groups):
         if groups is None:
