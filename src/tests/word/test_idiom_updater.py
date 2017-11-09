@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.word.updater import WordIdiomsUpdater
+from vocabulary.word.updater import IdiomUpdater
 from vocabulary.word.word import Word
 
 
@@ -10,15 +10,15 @@ class IdiomUpdaterTest(unittest.TestCase):
     def setUp(self):
         self.my_idiom_group = "<my_idioms_group>"
 
-        self.patcher_create_group = patch.object(WordIdiomsUpdater, "_create_group", autospec=True)
+        self.patcher_create_group = patch.object(IdiomUpdater, "_create_group", autospec=True)
         self.mock_create_group = self.patcher_create_group.start()
         self.mock_create_group.return_value = self.my_idiom_group
 
-        self.patcher_save_word = patch.object(WordIdiomsUpdater, "_save_word", autospec=True)
+        self.patcher_save_word = patch.object(IdiomUpdater, "_save_word", autospec=True)
         self.mock_save_word = self.patcher_save_word.start()
 
         self.word_name = "myword"
-        self.add_cmd = WordIdiomsUpdater(self.word_name)
+        self.add_cmd = IdiomUpdater(self.word_name)
 
     def tearDown(self):
         self.patcher_create_group.stop()
@@ -28,7 +28,7 @@ class IdiomUpdaterTest(unittest.TestCase):
         old_word = Word(self.word_name)
         new_word = Word(self.word_name, idiom_groups=[self.my_idiom_group])
 
-        with patch.object(WordIdiomsUpdater, "_load_word", autospec=True) as mock_load:
+        with patch.object(IdiomUpdater, "_load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
 
             self.add_cmd.execute()
@@ -41,7 +41,7 @@ class IdiomUpdaterTest(unittest.TestCase):
         old_word = Word(self.word_name, idiom_groups=["dummy_group"])
         new_word = Word(self.word_name, idiom_groups=["dummy_group", self.my_idiom_group])
 
-        with patch.object(WordIdiomsUpdater, "_load_word", autospec=True) as mock_load:
+        with patch.object(IdiomUpdater, "_load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
 
             self.add_cmd.execute()
@@ -52,7 +52,7 @@ class IdiomUpdaterTest(unittest.TestCase):
         old_word = Word(self.word_name)
         new_word = Word(self.word_name, idiom_groups=[self.my_idiom_group])
 
-        with patch.object(WordIdiomsUpdater, "_load_word", autospec=True) as mock_load:
+        with patch.object(IdiomUpdater, "_load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
 
             result = self.add_cmd.execute()

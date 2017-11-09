@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from vocabulary.word.creator import DefinitionCreator, IdiomCreator
-from vocabulary.word.updater import DefinitionUpdater, WordIdiomsUpdater
+from vocabulary.word.updater import DefinitionUpdater, IdiomUpdater
 
 from vocabulary.commands.add_definition import AddDefinitionCommand
 from vocabulary.commands.add_idioms import AddIdiomsCommand
@@ -63,7 +63,7 @@ class AddCommandTest(unittest.TestCase):
 
         mock_get_words.assert_called_once()
         mock_exec.assert_called_once()
-        self.assertEqual(type(cmd_add._impl), WordIdiomsUpdater)
+        self.assertEqual(type(cmd_add._impl), IdiomUpdater)
 
 
 if __name__ == "__main__":

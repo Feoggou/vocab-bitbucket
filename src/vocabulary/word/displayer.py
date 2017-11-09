@@ -128,7 +128,7 @@ class WordDisplayer:
             for group in self._definitions:
                 self.print_definition(group)
 
-        # IDIOM_GROUPS here
+        # IDIOMS here
         if self._idiom_groups is not None:
             self.output_colored("Idioms", config.COLOR_BOLDBLACK)
 

@@ -39,7 +39,7 @@ class DefinitionUpdater(WordUpdater):
         WordUpdater.__init__(self, name)
 
     def _create_group(self) -> Definition:
-        Printer.output_message("Adding Definition group...")
+        Printer.output_message("Adding Definition...")
         return Definition.read()
 
     def _update_word(self, word: Word, group):
@@ -49,14 +49,14 @@ class DefinitionUpdater(WordUpdater):
             word.definitions.append(group)
 
 
-class WordIdiomsUpdater(WordUpdater):
+class IdiomUpdater(WordUpdater):
     def __init__(self, name):
         WordUpdater.__init__(self, name)
 
     def _create_group(self) -> IdiomGroup:
-        print("Adding Idiom group...")
+        Printer.output_message("Adding Idiom...")
 
-        return StructureReader(IdiomGroup).read()
+        return IdiomGroup.read()
 
     def _update_word(self, word: Word, group):
         if word.idiom_groups is None:
