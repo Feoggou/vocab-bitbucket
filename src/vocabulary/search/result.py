@@ -7,7 +7,7 @@ class FoundInWord:
 
     def __eq__(self, other):
         return self._word_name == other._word_name and \
-               set(self._matching_definitions) == set(other._matching_defs)
+               set(self._matching_definitions) == set(other._matching_definitions)
 
 
 class SearchResult:

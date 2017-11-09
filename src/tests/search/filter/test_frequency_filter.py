@@ -10,7 +10,7 @@ from vocabulary.search.filter.frequency import FrequencyFilter
 
 class FrequencyFilterTest(unittest.TestCase):
     def test_frequencyFilter_seekUknown_haveUnknown(self):
-        definitions = [Definition(sense="def1"), Definition(sense="def2")]
+        definitions = [Definition(sense="sense1"), Definition(sense="sense2")]
 
         word = Word("<dummy>", definitions=definitions, word_info=WordInfo(frequency="-1"))
 
@@ -20,7 +20,7 @@ class FrequencyFilterTest(unittest.TestCase):
         self.assertEqual(filtered_word, word)
 
     def test_frequencyFilter_seekUknown_haveUseless(self):
-        definitions = [Definition(sense="def1"), Definition(sense="def2")]
+        definitions = [Definition(sense="sense1"), Definition(sense="sense2")]
 
         word = Word("<dummy>", definitions=definitions, word_info=WordInfo(frequency="0"))
         expected_word = Word("<dummy>", definitions=[], word_info=WordInfo(frequency="0"))
@@ -31,7 +31,7 @@ class FrequencyFilterTest(unittest.TestCase):
         self.assertEqual(filtered_word, expected_word)
 
     def test_frequencyFilter_seekUknown_haveGreaterThanZero(self):
-        definitions = [Definition(sense="def1"), Definition(sense="def2")]
+        definitions = [Definition(sense="sense1"), Definition(sense="sense2")]
 
         word = Word("<dummy>", definitions=definitions, word_info=WordInfo(frequency="3"))
         expected_word = Word("<dummy>", definitions=[], word_info=WordInfo(frequency="3"))
@@ -42,7 +42,7 @@ class FrequencyFilterTest(unittest.TestCase):
         self.assertEqual(filtered_word, expected_word)
 
     def test_frequencyFilter_seekUseless_haveUnknown(self):
-        definitions = [Definition(sense="def1"), Definition(sense="def2")]
+        definitions = [Definition(sense="sense1"), Definition(sense="sense2")]
 
         word = Word("<dummy>", definitions=definitions, word_info=WordInfo(frequency="-1"))
         expected_filtered_word = Word("<dummy>", definitions=[], word_info=WordInfo(frequency="-1"))
@@ -53,7 +53,7 @@ class FrequencyFilterTest(unittest.TestCase):
         self.assertEqual(filtered_word, expected_filtered_word)
 
     def test_frequencyFilter_seekUseless_haveUseless(self):
-        definitions = [Definition(sense="def1"), Definition(sense="def2")]
+        definitions = [Definition(sense="sense1"), Definition(sense="sense2")]
 
         word = Word("<dummy>", definitions=definitions, word_info=WordInfo(frequency="0"))
 
@@ -63,7 +63,7 @@ class FrequencyFilterTest(unittest.TestCase):
         self.assertEqual(filtered_word, word)
 
     def test_frequencyFilter_seekUseless_haveGreaterThanZero(self):
-        definitions = [Definition(sense="def1"), Definition(sense="def2")]
+        definitions = [Definition(sense="sense1"), Definition(sense="sense2")]
 
         word = Word("<dummy>", definitions=definitions, word_info=WordInfo(frequency="3"))
         expected_word = Word("<dummy>", definitions=[], word_info=WordInfo(frequency="3"))
@@ -74,7 +74,7 @@ class FrequencyFilterTest(unittest.TestCase):
         self.assertEqual(filtered_word, expected_word)
 
     def test_frequencyFilter_seekUseful_haveUnknown(self):
-        definitions = [Definition(sense="def1"), Definition(sense="def2")]
+        definitions = [Definition(sense="sense1"), Definition(sense="sense2")]
 
         word = Word("<dummy>", definitions=definitions, word_info=WordInfo(frequency="-1"))
         expected_filtered_word = Word("<dummy>", definitions=[], word_info=WordInfo(frequency="-1"))
@@ -85,7 +85,7 @@ class FrequencyFilterTest(unittest.TestCase):
         self.assertEqual(filtered_word, expected_filtered_word)
 
     def test_frequencyFilter_seekUsefull_haveSmaller(self):
-        definitions = [Definition(sense="def1"), Definition(sense="def2")]
+        definitions = [Definition(sense="sense1"), Definition(sense="sense2")]
 
         word = Word("<dummy>", definitions=definitions, word_info=WordInfo(frequency="1"))
         expected_filtered_word = Word("<dummy>", definitions=[], word_info=WordInfo(frequency="1"))
@@ -96,7 +96,7 @@ class FrequencyFilterTest(unittest.TestCase):
         self.assertEqual(filtered_word, expected_filtered_word)
 
     def test_frequencyFilter_seekUsefull_haveEqual(self):
-        definitions = [Definition(sense="def1"), Definition(sense="def2")]
+        definitions = [Definition(sense="sense1"), Definition(sense="sense2")]
 
         word = Word("<dummy>", definitions=definitions, word_info=WordInfo(frequency="2"))
 
@@ -106,7 +106,7 @@ class FrequencyFilterTest(unittest.TestCase):
         self.assertEqual(filtered_word, word)
 
     def test_frequencyFilter_seekUsefull_haveGreater(self):
-        definitions = [Definition(sense="def1"), Definition(sense="def2")]
+        definitions = [Definition(sense="sense1"), Definition(sense="sense2")]
 
         word = Word("<dummy>", definitions=definitions, word_info=WordInfo(frequency="4"))
 

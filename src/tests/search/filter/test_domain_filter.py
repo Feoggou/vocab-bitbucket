@@ -9,13 +9,13 @@ from vocabulary.search.filter.domain import DomainFilter
 class DomainFilterTest(unittest.TestCase):
     def test_domainFilter(self):
         groups = [
-            Definition(domains=["a", "b"], sense="def1"),
-            Definition(domains=["b", "c"], sense="def2"),
-            Definition(domains=["c", "d"], sense="def3"),
+            Definition(domains=["a", "b"], sense="sense1"),
+            Definition(domains=["b", "c"], sense="sense2"),
+            Definition(domains=["c", "d"], sense="sense3"),
         ]
         filtered_groups = [
-            Definition(domains=["b", "c"], sense="def2"),
-            Definition(domains=["c", "d"], sense="def3"),
+            Definition(domains=["b", "c"], sense="sense2"),
+            Definition(domains=["c", "d"], sense="sense3"),
         ]
         word = Word("myword", definitions=groups)
         expected_filtered = Word("myword", definitions=filtered_groups)
