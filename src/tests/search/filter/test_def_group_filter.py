@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch, call
 
-from vocabulary.groups.def_group import DefGroup
+from vocabulary.groups.def_group import Definition
 from vocabulary.groups.idiom_group import IdiomGroup
 from vocabulary.word.word import Word
 
@@ -10,7 +10,7 @@ from vocabulary.search.filter.def_group import DefGroupFilter
 
 class DefGroupFilterTest(unittest.TestCase):
     def test_callsFilterGroups_forDefsAndIdioms(self):
-        def_groups = [DefGroup(gram_value="vb")]
+        def_groups = [Definition(gram_value="vb")]
         idiom_groups = [IdiomGroup(expression="my expression")]
 
         word = Word("<dummy name>", def_groups=def_groups, idiom_groups=idiom_groups)
@@ -39,7 +39,7 @@ class DefGroupFilterTest(unittest.TestCase):
         self.assertIsNone(result)
 
     def test_defGroupFilter_whenDefGroupsIsNotNone_returnsWord(self):
-        def_groups = [DefGroup(sense="def1")]
+        def_groups = [Definition(sense="def1")]
         word = Word("<dummy>", def_groups=def_groups)
 
         filter = DefGroupFilter("4", lambda x: True)
@@ -67,11 +67,11 @@ class DefGroupFilterTest(unittest.TestCase):
         self.assertEqual(filtered_word, expected_word)
 
     def test_defGroupFilter_whenDefGroupsAndIdiomGroups_areNotNone(self):
-        def_groups = [DefGroup(gram_value="vt"), DefGroup(gram_value="noun")]
+        def_groups = [Definition(gram_value="vt"), Definition(gram_value="noun")]
         idiom_groups = [IdiomGroup(expression="dummy", gram_value="noun"), IdiomGroup(expression="dummy", gram_value="vi")]
         word = Word("<dummy>", def_groups=def_groups, idiom_groups=idiom_groups)
 
-        expected_word = Word("<dummy>", def_groups=[DefGroup(gram_value="noun")],
+        expected_word = Word("<dummy>", def_groups=[Definition(gram_value="noun")],
                              idiom_groups=[IdiomGroup(expression="dummy", gram_value="noun")])
 
         filter = DefGroupFilter("4", lambda x: x.gram_value == "noun")

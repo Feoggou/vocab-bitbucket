@@ -5,7 +5,7 @@ from vocabulary.word.creator import WordDefCreator
 from vocabulary.word.word import Word
 
 from vocabulary.groups.word_info import WordInfo
-from vocabulary.groups.def_group import DefGroup
+from vocabulary.groups.def_group import Definition
 from vocabulary.groups.derived_forms import DerivedForms
 
 from vocabulary.utilities import Printer
@@ -13,7 +13,7 @@ from vocabulary.utilities import Printer
 
 class WordDefCreatorTest(unittest.TestCase):
 
-    @patch.object(DefGroup, "read")
+    @patch.object(Definition, "read")
     @patch.object(WordInfo, "read")
     @patch.object(DerivedForms, "read")
     def test_readDetails_calls_wordReaderFor_allGroups_and_returnsTheObjects(self,
@@ -22,7 +22,7 @@ class WordDefCreatorTest(unittest.TestCase):
                                                                              mock_defgroup_reader):
         root_word = "<dummy>"
         cmd_new = WordDefCreator(root_word)
-        expected_word = Word(name=root_word, word_info=WordInfo(), derived_forms=DerivedForms(), def_groups=[DefGroup()])
+        expected_word = Word(name=root_word, word_info=WordInfo(), derived_forms=DerivedForms(), def_groups=[Definition()])
 
         mock_defgroup_reader.return_value = expected_word.def_groups[0]
         mock_word_info.return_value = expected_word.word_info

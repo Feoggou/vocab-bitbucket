@@ -3,17 +3,17 @@ import unittest
 from vocabulary.search.filter.def_groups_matcher import DefGroupsMatcher
 
 from vocabulary.groups.derived_forms import DerivedForms
-from vocabulary.groups.def_group import DefGroup
+from vocabulary.groups.def_group import Definition
 
 
 class DefGroupMatcherTest(unittest.TestCase):
     def setUp(self):
-        self.def_group_adj = DefGroup(gram_value="adj", sense="def1")
-        self.def_group_adv = DefGroup(gram_value="adv", sense="def2")
-        self.def_group_noun = DefGroup(gram_value="noun", sense="def3")
-        self.def_group_verb = DefGroup(gram_value="vb", sense="def4")
-        self.def_group_vt = DefGroup(gram_value="vt", sense="def5")
-        self.def_group_vi = DefGroup(gram_value="vi", sense="def6")
+        self.def_group_adj = Definition(gram_value="adj", sense="def1")
+        self.def_group_adv = Definition(gram_value="adv", sense="def2")
+        self.def_group_noun = Definition(gram_value="noun", sense="def3")
+        self.def_group_verb = Definition(gram_value="vb", sense="def4")
+        self.def_group_vt = Definition(gram_value="vt", sense="def5")
+        self.def_group_vi = Definition(gram_value="vi", sense="def6")
 
         self.full_def_groups = [
             self.def_group_adj,
@@ -60,7 +60,7 @@ class DefGroupMatcherTest(unittest.TestCase):
 class DefGroupMatcherWithDerivedFormsTest(unittest.TestCase):
     @staticmethod
     def build_def_groups(gram_values: list):
-        def_groups = [DefGroup(gram_value=value) for value in gram_values]
+        def_groups = [Definition(gram_value=value) for value in gram_values]
 
         return def_groups
 

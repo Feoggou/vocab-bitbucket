@@ -12,7 +12,7 @@ from vocabulary.reader.subject import SubjectReader
 from vocabulary.reader.object import ObjectReader
 
 
-class DefGroup(Readable):
+class Definition(Readable):
     def __init__(self, gram_value="", sense="", notes="", usefulness=-1,
                  examples=list(), domains=list(), subjects=list(), objects=list(), parents=list(), styles=list()):
         Readable.__init__(self)
@@ -55,7 +55,7 @@ class DefGroup(Readable):
 
     @staticmethod
     def read():
-        return DefGroup(
+        return Definition(
             subjects=SubjectReader("Subjects").read(),
             objects=ObjectReader("Objects ('is what' - not the subject, but objects)").read(),
             parents=ParentReader("Parent / Root words (answers: 'is a')").read(),

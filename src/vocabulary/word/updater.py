@@ -2,7 +2,7 @@ from .word import Word
 from .loader import WordLoader
 from .saver import WordSaver
 
-from ..groups.def_group import DefGroup
+from ..groups.def_group import Definition
 from ..groups.idiom_group import IdiomGroup
 
 from vocabulary.utilities import Printer
@@ -38,9 +38,9 @@ class WordDefUpdater(WordUpdater):
     def __init__(self, name):
         WordUpdater.__init__(self, name)
 
-    def _create_group(self) -> DefGroup:
+    def _create_group(self) -> Definition:
         Printer.output_message("Adding Definition group...")
-        return DefGroup.read()
+        return Definition.read()
 
     def _update_word(self, word: Word, group):
         if word.def_groups is None:

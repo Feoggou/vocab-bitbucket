@@ -6,7 +6,7 @@ from vocabulary.word.updater import WordDefUpdater
 from vocabulary.word.loader import WordLoader
 from vocabulary.word.saver import WordSaver
 
-from vocabulary.groups.def_group import DefGroup
+from vocabulary.groups.def_group import Definition
 from vocabulary.utilities import Printer
 
 
@@ -16,7 +16,7 @@ class WordUpdaterTest(unittest.TestCase):
         expected_read = "<dummy>"
 
         with patch.object(Printer, "output_message"):
-            with patch.object(DefGroup, "read") as mock_read:
+            with patch.object(Definition, "read") as mock_read:
                 mock_read.return_value = expected_read
 
                 result = updater._create_group()

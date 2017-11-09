@@ -1,13 +1,13 @@
 from vocabulary.reader.not_empty_item import NotEmptyItemReader
 
-from ..groups.def_group import DefGroup
+from ..groups.def_group import Definition
 
 
-class IdiomGroup(DefGroup):
+class IdiomGroup(Definition):
     def __init__(self, expression, **kwargs):
         self.expression = expression
 
-        DefGroup.__init__(self, **kwargs)
+        Definition.__init__(self, **kwargs)
 
     def __str__(self):
         text = super().__str__()
@@ -23,8 +23,8 @@ class IdiomGroup(DefGroup):
 
     @staticmethod
     def read():
-        # TODO: IdiomGroup should take a DefGroup as argument
+        # TODO: IdiomGroup should take a Definition as argument
         return IdiomGroup(
             expression=NotEmptyItemReader("Idiom").read(),
-            **DefGroup.read().__dict__
+            **Definition.read().__dict__
         )

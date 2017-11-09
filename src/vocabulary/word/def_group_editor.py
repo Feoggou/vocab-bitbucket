@@ -1,11 +1,11 @@
 import copy
 
-from vocabulary.groups.def_group import DefGroup
+from vocabulary.groups.def_group import Definition
 
 
 # TODO: DefGroupParentEditor?
 class DefGroupEditor:
-    def rename(self, what: str, group: DefGroup, old: str, new: str):
+    def rename(self, what: str, group: Definition, old: str, new: str):
         new_group = copy.deepcopy(group)
 
         new_items = [x if x != old else new for x in getattr(group, what)]

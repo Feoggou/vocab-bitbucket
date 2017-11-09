@@ -1,6 +1,6 @@
 import unittest
 
-from vocabulary.groups.def_group import DefGroup
+from vocabulary.groups.def_group import Definition
 from vocabulary.word.word import Word
 
 from vocabulary.search.filter.subject import SubjectFilter
@@ -9,13 +9,13 @@ from vocabulary.search.filter.subject import SubjectFilter
 class SubjectFilterTest(unittest.TestCase):
     def test_subjectFilter(self):
         groups = [
-            DefGroup(subjects=["a", "b"], sense="def1"),
-            DefGroup(subjects=["b", "c"], sense="def2"),
-            DefGroup(subjects=["c", "d"], sense="def3"),
+            Definition(subjects=["a", "b"], sense="def1"),
+            Definition(subjects=["b", "c"], sense="def2"),
+            Definition(subjects=["c", "d"], sense="def3"),
         ]
         filtered_groups = [
-            DefGroup(subjects=["b", "c"], sense="def2"),
-            DefGroup(subjects=["c", "d"], sense="def3"),
+            Definition(subjects=["b", "c"], sense="def2"),
+            Definition(subjects=["c", "d"], sense="def3"),
         ]
         word = Word("myword", def_groups=groups)
         expected_filtered = Word("myword", def_groups=filtered_groups)

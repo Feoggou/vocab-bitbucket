@@ -1,6 +1,6 @@
 import unittest
 
-from vocabulary.groups.def_group import DefGroup
+from vocabulary.groups.def_group import Definition
 from vocabulary.word.word import Word
 
 from vocabulary.search.filter.style import StyleFilter
@@ -9,13 +9,13 @@ from vocabulary.search.filter.style import StyleFilter
 class StyleFilterTest(unittest.TestCase):
     def test_styleFilter(self):
         groups = [
-            DefGroup(styles=["a", "b"], sense="def1"),
-            DefGroup(styles=["b", "c"], sense="def2"),
-            DefGroup(styles=["c", "d"], sense="def3"),
+            Definition(styles=["a", "b"], sense="def1"),
+            Definition(styles=["b", "c"], sense="def2"),
+            Definition(styles=["c", "d"], sense="def3"),
         ]
         filtered_groups = [
-            DefGroup(styles=["b", "c"], sense="def2"),
-            DefGroup(styles=["c", "d"], sense="def3"),
+            Definition(styles=["b", "c"], sense="def2"),
+            Definition(styles=["c", "d"], sense="def3"),
         ]
         word = Word("myword", def_groups=groups)
         expected_filtered = Word("myword", def_groups=filtered_groups)

@@ -1,6 +1,6 @@
 import unittest
 
-from vocabulary.groups.def_group import DefGroup
+from vocabulary.groups.def_group import Definition
 from vocabulary.word.word import Word
 
 from vocabulary.search.filter.usefulness import UsefulnessFilter
@@ -9,12 +9,12 @@ from vocabulary.search.filter.usefulness import UsefulnessFilter
 class UsefulnessFilterTest(unittest.TestCase):
     def test_usefulnessFilter_seekUknown(self):
         groups = [
-            DefGroup(usefulness="-1", sense="def1"),
-            DefGroup(usefulness="0", sense="def2"),
-            DefGroup(usefulness="1", sense="def3"),
+            Definition(usefulness="-1", sense="def1"),
+            Definition(usefulness="0", sense="def2"),
+            Definition(usefulness="1", sense="def3"),
         ]
         filtered_groups = [
-            DefGroup(usefulness="-1", sense="def1"),
+            Definition(usefulness="-1", sense="def1"),
         ]
         word = Word("myword", def_groups=groups)
         expected_filtered = Word("myword", def_groups=filtered_groups)
@@ -26,12 +26,12 @@ class UsefulnessFilterTest(unittest.TestCase):
 
     def test_usefulnessFilter_seekUseless(self):
         groups = [
-            DefGroup(usefulness="-1", sense="def1"),
-            DefGroup(usefulness="0", sense="def2"),
-            DefGroup(usefulness="1", sense="def3"),
+            Definition(usefulness="-1", sense="def1"),
+            Definition(usefulness="0", sense="def2"),
+            Definition(usefulness="1", sense="def3"),
         ]
         filtered_groups = [
-            DefGroup(usefulness="0", sense="def2"),
+            Definition(usefulness="0", sense="def2"),
         ]
         word = Word("myword", def_groups=groups)
         expected_filtered = Word("myword", def_groups=filtered_groups)
@@ -43,13 +43,13 @@ class UsefulnessFilterTest(unittest.TestCase):
 
     def test_usefulnessFilter_seekUseful(self):
         groups = [
-            DefGroup(usefulness="-1", sense="def1"),
-            DefGroup(usefulness="2", sense="def2"),
-            DefGroup(usefulness="1", sense="def3"),
+            Definition(usefulness="-1", sense="def1"),
+            Definition(usefulness="2", sense="def2"),
+            Definition(usefulness="1", sense="def3"),
         ]
         filtered_groups = [
-            DefGroup(usefulness="2", sense="def2"),
-            DefGroup(usefulness="1", sense="def3"),
+            Definition(usefulness="2", sense="def2"),
+            Definition(usefulness="1", sense="def3"),
         ]
         word = Word("myword", def_groups=groups)
         expected_filtered = Word("myword", def_groups=filtered_groups)

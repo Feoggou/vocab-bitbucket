@@ -2,7 +2,7 @@ from vocabulary import config
 
 from vocabulary.word.word import Word
 from vocabulary.tag.parent_catalog import ParentHierarchy
-from vocabulary.groups.def_group import DefGroup
+from vocabulary.groups.def_group import Definition
 
 
 class WordDisplayer:
@@ -82,7 +82,7 @@ class WordDisplayer:
 
         WordDisplayer.output_colored("[domains: {}]".format(domains_text), color=config.COLOR_YELLOW)
 
-    def print_def_group(self, def_group: DefGroup):
+    def print_def_group(self, def_group: Definition):
         self.output_colored(def_group.gram_value, config.COLOR_BOLDRED)
 
         self.output_parents(def_group.parents)

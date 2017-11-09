@@ -18,9 +18,9 @@ class DefGroupTest(unittest.TestCase):
     def test_defgroup(self, mock_gram, mock_sense, mock_examples, mock_domain,
                       mock_subject, mock_parent, mock_object, mock_style, mock_notes, mock_usefulness):
 
-        expected_group = DefGroup(gram_value="verb", sense="my def", notes="my notes", usefulness=3,
-                                  examples=["ex1", "ex2"], domains=["c1", "c2"], subjects=["subj1", "subj2"],
-                                  objects=["obj1", "obj2"], parents=["p1"], styles=["s1", "s2", "s3"])
+        expected_group = Definition(gram_value="verb", sense="my def", notes="my notes", usefulness=3,
+                                    examples=["ex1", "ex2"], domains=["c1", "c2"], subjects=["subj1", "subj2"],
+                                    objects=["obj1", "obj2"], parents=["p1"], styles=["s1", "s2", "s3"])
 
         mock_gram.return_value = expected_group.gram_value
         mock_sense.return_value = expected_group.sense
@@ -33,7 +33,7 @@ class DefGroupTest(unittest.TestCase):
         mock_notes.return_value = expected_group.notes
         mock_usefulness.return_value = expected_group.usefulness
 
-        group = DefGroup.read()
+        group = Definition.read()
 
         self.assertEqual(group, expected_group)
 

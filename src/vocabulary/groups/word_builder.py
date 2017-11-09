@@ -1,6 +1,6 @@
 from ..groups.word_info import WordInfo
 from ..groups.derived_forms import DerivedForms
-from ..groups.def_group import DefGroup
+from ..groups.def_group import Definition
 from ..groups.idiom_group import IdiomGroup
 
 
@@ -20,7 +20,7 @@ class WordBuilder:
             return None
 
         def_groups_json = json_object["def_groups"]
-        def_groups = [DefGroup(**item) for item in def_groups_json]
+        def_groups = [Definition(**item) for item in def_groups_json]
         return def_groups
 
     def build_idiom_groups(self, json_object: dict):

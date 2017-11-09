@@ -1,6 +1,6 @@
 from ..groups.word_info import WordInfo
 from ..groups.derived_forms import DerivedForms
-from ..groups.def_group import DefGroup
+from ..groups.def_group import Definition
 from ..groups.idiom_group import IdiomGroup
 
 from .saver import WordSaver
@@ -46,7 +46,7 @@ class WordDefCreator(WordCreator):
 
     def _read_specific_details(self, word: Word):
         Printer.output_message("\nAdding Definition...\n")
-        word.def_groups = [DefGroup.read()]
+        word.def_groups = [Definition.read()]
 
 
 class WordIdiomCreator(WordCreator):

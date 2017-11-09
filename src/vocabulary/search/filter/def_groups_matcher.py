@@ -1,4 +1,4 @@
-from vocabulary.groups.def_group import DefGroup
+from vocabulary.groups.def_group import Definition
 from vocabulary.groups.derived_forms import DerivedForms
 
 
@@ -7,7 +7,7 @@ class DefGroupsMatcher:
         self._def_groups = def_groups
 
     @staticmethod
-    def _matches(gram_value: str, def_group: DefGroup) -> bool:
+    def _matches(gram_value: str, def_group: Definition) -> bool:
         # If searching by "vb" (i.e. vt + vi), then find both vt-s and vi-s
         if gram_value == "vb":
             return def_group.gram_value == "vb" or def_group.gram_value == "vt" or def_group.gram_value == "vi"

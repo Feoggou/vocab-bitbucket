@@ -1,13 +1,13 @@
 from vocabulary.search.filter.def_group import DefGroupFilter
 
-from vocabulary.groups.def_group import DefGroup
+from vocabulary.groups.def_group import Definition
 
 
 class UsefulnessFilter(DefGroupFilter):
     def __init__(self, value: str):
         DefGroupFilter.__init__(self, value, self._matches)
 
-    def _matches(self, def_group: DefGroup):
+    def _matches(self, def_group: Definition):
         if self._value == "-1" or self._value == "0":
             return def_group.usefulness == self._value
 

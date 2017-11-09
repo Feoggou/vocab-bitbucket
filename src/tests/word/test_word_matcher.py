@@ -7,7 +7,7 @@ from vocabulary.word.word import Word
 from vocabulary.search.as_expression import SearchAsExpression, SearchMethod
 from vocabulary.search.where import SearchNowhere, SearchInSense
 
-from vocabulary.groups.def_group import DefGroup
+from vocabulary.groups.def_group import Definition
 from vocabulary.groups.idiom_group import IdiomGroup
 
 
@@ -18,12 +18,12 @@ def not_colored_text(text: str):
 class WordMatcherTest(unittest.TestCase):
     def test_whenHaveDefGroups_returnMatchingDefGroups(self):
         def_groups = [
-                DefGroup(sense="I will just eat my breakfast"),
-                DefGroup(sense="this will be ignored"),
-                DefGroup(sense="I will eat you!"),
-                DefGroup(sense="Ignore me!"),
-                DefGroup(sense="I have been eaten alive."),
-                DefGroup(sense="have you ignored me?"),
+                Definition(sense="I will just eat my breakfast"),
+                Definition(sense="this will be ignored"),
+                Definition(sense="I will eat you!"),
+                Definition(sense="Ignore me!"),
+                Definition(sense="I have been eaten alive."),
+                Definition(sense="have you ignored me?"),
         ]
 
         found_word = Word("<root>", def_groups=def_groups)
