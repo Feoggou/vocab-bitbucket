@@ -21,8 +21,8 @@ class JsonExtractor:
             self._json_object["definitions"] = [copy.deepcopy(x.__dict__) for x in self._word.definitions]
 
     def extract_idiom_groups(self):
-        if self._word.idiom_groups is not None:
-            self._json_object["idiom_groups"] = [copy.deepcopy(x.__dict__) for x in self._word.idiom_groups]
+        if self._word.idioms is not None:
+            self._json_object["idiom_groups"] = [copy.deepcopy(x.__dict__) for x in self._word.idioms]
 
     def fetch_result(self):
         return self._json_object

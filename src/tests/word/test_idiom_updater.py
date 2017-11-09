@@ -26,7 +26,7 @@ class IdiomUpdaterTest(unittest.TestCase):
 
     def test_addDefinition_createsIdiom_loadsJsonFile_updatesJson_andSavesFile(self):
         old_word = Word(self.word_name)
-        new_word = Word(self.word_name, idiom_groups=[self.my_idiom])
+        new_word = Word(self.word_name, idioms=[self.my_idiom])
 
         with patch.object(IdiomUpdater, "_load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
@@ -38,8 +38,8 @@ class IdiomUpdaterTest(unittest.TestCase):
         self.mock_save_word.assert_called_once_with(self.add_cmd, new_word)
 
     def test_addIdiom_whenOneItemExisted(self):
-        old_word = Word(self.word_name, idiom_groups=["dummy_group"])
-        new_word = Word(self.word_name, idiom_groups=["dummy_group", self.my_idiom])
+        old_word = Word(self.word_name, idioms=["dummy_group"])
+        new_word = Word(self.word_name, idioms=["dummy_group", self.my_idiom])
 
         with patch.object(IdiomUpdater, "_load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
@@ -50,7 +50,7 @@ class IdiomUpdaterTest(unittest.TestCase):
 
     def test_addIdiom_hadNoDefinition_returns_wordDataObject(self):
         old_word = Word(self.word_name)
-        new_word = Word(self.word_name, idiom_groups=[self.my_idiom])
+        new_word = Word(self.word_name, idioms=[self.my_idiom])
 
         with patch.object(IdiomUpdater, "_load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word

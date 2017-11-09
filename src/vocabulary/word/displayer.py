@@ -11,7 +11,7 @@ class WordDisplayer:
         self._word_info = word.word_info
         self._derived_forms = word.derived_forms
         self._definitions = word.definitions
-        self._idiom_groups = word.idiom_groups
+        self._idiom_groups = word.idioms
 
     @staticmethod
     def makestr(value):

@@ -7,7 +7,7 @@ from vocabulary.word.definitions_editor import DefinitionsEditor
 
 class WordEditorTest(unittest.TestCase):
     def test_editor(self):
-        word = Word("word1", definitions="old_definitions", idiom_groups="old_idiom_groups")
+        word = Word("word1", definitions="old_definitions", idioms="old_idiom_groups")
         what = "parents"
         expected_groups = ["new_definitions", "new_idiom_groups"]
         editor = WordEditor(word)

@@ -47,7 +47,7 @@ class WordMatcherTest(unittest.TestCase):
             Idiom(expression="dummy", sense="have you ignored me?"),
         ]
 
-        found_word = Word("<root>", idiom_groups=idiom_groups)
+        found_word = Word("<root>", idioms=idiom_groups)
 
         with patch.object(DefinitionContentMatcher, "_find_matches_in_idiom_expression") as mock_idiom_expr:
             mock_idiom_expr.return_value = []

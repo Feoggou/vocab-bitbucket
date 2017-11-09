@@ -59,7 +59,7 @@ class IdiomUpdater(WordUpdater):
         return Idiom.read()
 
     def _update_word(self, word: Word, group):
-        if word.idiom_groups is None:
-            word.idiom_groups = [group]
+        if word.idioms is None:
+            word.idioms = [group]
         else:
-            word.idiom_groups.append(group)
+            word.idioms.append(group)

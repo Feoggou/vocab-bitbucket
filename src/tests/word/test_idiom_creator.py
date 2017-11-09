@@ -23,9 +23,9 @@ class IdiomCreatorTest(unittest.TestCase):
         cmd_new = IdiomCreator(root_word)
 
         expected_word = Word(name=root_word, word_info=WordInfo(), derived_forms=DerivedForms(),
-                             idiom_groups=[Idiom(expression="dummy")])
+                             idioms=[Idiom(expression="dummy")])
 
-        mock_idiom_reader.return_value = expected_word.idiom_groups[0]
+        mock_idiom_reader.return_value = expected_word.idioms[0]
         mock_word_info.return_value = expected_word.word_info
         mock_derived_forms.return_value = expected_word.derived_forms
 
@@ -34,7 +34,7 @@ class IdiomCreatorTest(unittest.TestCase):
 
         self.assertEqual(word.word_info, expected_word.word_info)
         self.assertEqual(word.derived_forms, expected_word.derived_forms)
-        self.assertEqual(word.idiom_groups, expected_word.idiom_groups)
+        self.assertEqual(word.idiom_groups, expected_word.idioms)
 
 
 if __name__ == '__main__':

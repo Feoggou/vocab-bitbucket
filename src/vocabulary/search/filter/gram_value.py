@@ -11,7 +11,7 @@ class GramValueFilter(SearchFilter):
 
     def do(self, word: Word):
         word.definitions = self._filter_groups(word.definitions, word.derived_forms)
-        word.idiom_groups = self._filter_groups(word.idiom_groups, word.derived_forms)
+        word.idioms = self._filter_groups(word.idioms, word.derived_forms)
 
         return word
 

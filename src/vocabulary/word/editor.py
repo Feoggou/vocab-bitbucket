@@ -14,6 +14,6 @@ class WordEditor:
         editor = DefinitionsEditor()
 
         self.word.definitions = editor.rename(what, self.word.definitions, old_name, new_name)
-        self.word.idiom_groups = editor.rename(what, self.word.idiom_groups, old_name, new_name)
+        self.word.idioms = editor.rename(what, self.word.idioms, old_name, new_name)
 
         return self.word

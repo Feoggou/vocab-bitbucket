@@ -55,7 +55,7 @@ class IdiomCreator(WordCreator):
 
     def _read_specific_details(self, word: Word):
         Printer.output_message("\nAdding Idiom...")
-        word.idiom_groups = [Idiom.read()]
+        word.idioms = [Idiom.read()]
 
 
 class BareWordCreator(WordCreator):

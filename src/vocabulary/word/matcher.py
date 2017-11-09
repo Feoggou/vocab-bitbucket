@@ -13,8 +13,8 @@ class DefinitionContentMatcher:
         matches = []
 
         matches += self._find_matches_in_groups(self._word.definitions)
-        matches += self._find_matches_in_groups(self._word.idiom_groups)
-        matches += self._find_matches_in_idiom_expression(self._word.idiom_groups)
+        matches += self._find_matches_in_groups(self._word.idioms)
+        matches += self._find_matches_in_idiom_expression(self._word.idioms)
 
         return list(set(matches))
 

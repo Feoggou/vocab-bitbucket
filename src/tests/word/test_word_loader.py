@@ -38,7 +38,7 @@ class WordLoaderTest(unittest.TestCase):
         word_name = "myword"
 
         expected_word = Word(name=word_name, word_info=WordInfo(origin="<origin>", frequency=3),
-                             derived_forms=DerivedForms(), definitions=["<definition>"], idiom_groups=["<idiom_group>"])
+                             derived_forms=DerivedForms(), definitions=["<definition>"], idioms=["<idiom_group>"])
 
         with patch.object(WordBuilder, "build_info", autospec=True) as mock_build_info:
             mock_build_info.return_value = WordInfo(origin="<origin>", frequency=3)

@@ -10,7 +10,7 @@ class DefinitionFilter(SearchFilter):
 
     def do(self, word: Word):
         word.definitions = self._filter_groups(word.definitions)
-        word.idiom_groups = self._filter_groups(word.idiom_groups)
+        word.idioms = self._filter_groups(word.idioms)
 
         return word
 
