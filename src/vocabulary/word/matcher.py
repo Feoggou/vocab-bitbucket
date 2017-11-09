@@ -12,20 +12,20 @@ class DefinitionContentMatcher:
     def find_matches(self):
         matches = []
 
-        matches += self._find_matches_in_groups(self._word.definitions)
-        matches += self._find_matches_in_groups(self._word.idioms)
+        matches += self._find_matches_in_entries(self._word.definitions)
+        matches += self._find_matches_in_entries(self._word.idioms)
         matches += self._find_matches_in_idiom_expression(self._word.idioms)
 
         return list(set(matches))
 
-    def _find_matches_in_groups(self, groups):
-        if groups is None:
+    def _find_matches_in_entries(self, entries):
+        if entries is None:
             return []
 
-        return self._search_method.find_matches_in_entries(groups)
+        return self._search_method.find_matches_in_entries(entries)
 
-    def _find_matches_in_idiom_expression(self, groups):
-        if groups is None:
+    def _find_matches_in_idiom_expression(self, entries):
+        if entries is None:
             return []
 
-        return self._search_method.find_matches_in_idiom_expression(groups)
+        return self._search_method.find_matches_in_idiom_expression(entries)

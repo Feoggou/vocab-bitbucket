@@ -5,11 +5,11 @@ from vocabulary.entries.definition import Definition
 
 # TODO: DefinitionParentEditor?
 class DefinitionEditor:
-    def rename(self, what: str, group: Definition, old: str, new: str):
-        new_group = copy.deepcopy(group)
+    def rename(self, what: str, definition: Definition, old: str, new: str):
+        new_definition = copy.deepcopy(definition)
 
-        new_items = [x if x != old else new for x in getattr(group, what)]
+        new_items = [x if x != old else new for x in getattr(definition, what)]
 
-        setattr(new_group, what, new_items)
+        setattr(new_definition, what, new_items)
 
-        return new_group
+        return new_definition
