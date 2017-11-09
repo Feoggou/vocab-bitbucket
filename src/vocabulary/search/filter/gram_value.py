@@ -1,4 +1,4 @@
-from vocabulary.search.filter.definitions_matcher import DefGroupsMatcher
+from vocabulary.search.filter.definitions_matcher import DefinitionsMatcher
 from vocabulary.search.filter.filter import SearchFilter
 
 from vocabulary.word.word import Word
@@ -16,4 +16,4 @@ class GramValueFilter(SearchFilter):
         return word
 
     def _filter_groups(self, groups: list, derived_forms: DerivedForms):
-        return DefGroupsMatcher(groups).find_matches(self._value, derived_forms)
+        return DefinitionsMatcher(groups).find_matches(self._value, derived_forms)

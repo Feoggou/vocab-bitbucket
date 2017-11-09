@@ -2,7 +2,7 @@ from vocabulary.groups.definition import Definition
 from vocabulary.groups.derived_forms import DerivedForms
 
 
-class DefGroupsMatcher:
+class DefinitionsMatcher:
     def __init__(self, definitions: list):
         self._definitions = definitions
 

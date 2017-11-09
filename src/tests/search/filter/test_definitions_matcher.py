@@ -1,6 +1,6 @@
 import unittest
 
-from vocabulary.search.filter.definitions_matcher import DefGroupsMatcher
+from vocabulary.search.filter.definitions_matcher import DefinitionsMatcher
 
 from vocabulary.groups.derived_forms import DerivedForms
 from vocabulary.groups.definition import Definition
@@ -26,7 +26,7 @@ class DefinitionsMatcherTest(unittest.TestCase):
 
     def test_filter_noun(self):
         expected_groups = [self.definition_noun]
-        matcher = DefGroupsMatcher(self.full_definitions)
+        matcher = DefinitionsMatcher(self.full_definitions)
 
         result = matcher.find_matches("noun")
 
@@ -34,7 +34,7 @@ class DefinitionsMatcherTest(unittest.TestCase):
 
     def test_filter_verb(self):
         expected_groups = [self.definition_verb, self.definition_vt, self.definition_vi]
-        matcher = DefGroupsMatcher(self.full_definitions)
+        matcher = DefinitionsMatcher(self.full_definitions)
 
         result = matcher.find_matches("vb")
 
@@ -42,7 +42,7 @@ class DefinitionsMatcherTest(unittest.TestCase):
 
     def test_filter_vt(self):
         expected_groups = [self.definition_verb, self.definition_vt]
-        matcher = DefGroupsMatcher(self.full_definitions)
+        matcher = DefinitionsMatcher(self.full_definitions)
 
         result = matcher.find_matches("vt")
 
@@ -50,7 +50,7 @@ class DefinitionsMatcherTest(unittest.TestCase):
 
     def test_filter_vi(self):
         expected_groups = [self.definition_verb, self.definition_vi]
-        matcher = DefGroupsMatcher(self.full_definitions)
+        matcher = DefinitionsMatcher(self.full_definitions)
 
         result = matcher.find_matches("vi")
 
@@ -66,7 +66,7 @@ class DefGroupMatcherWithDerivedFormsTest(unittest.TestCase):
 
     def test_filter_noun_noMatchingGramValue(self):
         expected_groups = self.build_definitions(["adj", "adv"])
-        matcher = DefGroupsMatcher(self.build_definitions(["adj", "adv"]))
+        matcher = DefinitionsMatcher(self.build_definitions(["adj", "adv"]))
 
         result = matcher.find_matches("noun", DerivedForms(noun="yes"))
 
@@ -74,7 +74,7 @@ class DefGroupMatcherWithDerivedFormsTest(unittest.TestCase):
 
     def test_filter_noun_withMatchingGramValue(self):
         expected_groups = self.build_definitions(["noun"])
-        matcher = DefGroupsMatcher(self.build_definitions(["adj", "adv", "noun"]))
+        matcher = DefinitionsMatcher(self.build_definitions(["adj", "adv", "noun"]))
 
         result = matcher.find_matches("noun", DerivedForms(noun="yes"))
 
@@ -82,7 +82,7 @@ class DefGroupMatcherWithDerivedFormsTest(unittest.TestCase):
 
     def test_whenWeFindNoMatchAndDerivedFormsIsNone_defGroupBecomesEmpty(self):
         expected_groups = self.build_definitions([])
-        matcher = DefGroupsMatcher(self.build_definitions(["noun", "adj", "vt"]))
+        matcher = DefinitionsMatcher(self.build_definitions(["noun", "adj", "vt"]))
 
         result = matcher.find_matches("adv", forms=None)
 
@@ -90,7 +90,7 @@ class DefGroupMatcherWithDerivedFormsTest(unittest.TestCase):
 
     def test_whenWeFindNoMatchAndDerivedFormsHasItems_defGroupBecomesEmpty(self):
         expected_groups = self.build_definitions([])
-        matcher = DefGroupsMatcher(self.build_definitions(["noun", "adj", "vt"]))
+        matcher = DefinitionsMatcher(self.build_definitions(["noun", "adj", "vt"]))
 
         result = matcher.find_matches("adv", DerivedForms(noun="yes"))
 

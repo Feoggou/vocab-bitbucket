@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from vocabulary.search.filter.gram_value import GramValueFilter
-from vocabulary.search.filter.definitions_matcher import DefGroupsMatcher
+from vocabulary.search.filter.definitions_matcher import DefinitionsMatcher
 
 from vocabulary.groups.derived_forms import DerivedForms
 from vocabulary.word.word import Word
@@ -18,7 +18,7 @@ class GramValueFilterTest(unittest.TestCase):
 
         gram_filter = GramValueFilter("<dummy>")
 
-        with patch.object(DefGroupsMatcher, "find_matches") as mock_find_matches:
+        with patch.object(DefinitionsMatcher, "find_matches") as mock_find_matches:
             mock_find_matches.side_effect = [["output_definitions1", "output_definitions2"], ["output_idiom_group1"]]
 
             result = gram_filter.do(input_word)
