@@ -5,7 +5,7 @@ from vocabulary.groups.definition import Definition
 from vocabulary.groups.idiom_group import IdiomGroup
 from vocabulary.word.word import Word
 
-from vocabulary.search.filter.def_group import DefGroupFilter
+from vocabulary.search.filter.definition import DefGroupFilter
 
 
 class DefGroupFilterTest(unittest.TestCase):

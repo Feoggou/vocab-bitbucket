@@ -1,4 +1,4 @@
-from vocabulary.search.filter.def_group import DefGroupFilter
+from vocabulary.search.filter.definition import DefGroupFilter
 
 
 class SubjectFilter(DefGroupFilter):

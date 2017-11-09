@@ -1,4 +1,4 @@
-from vocabulary.search.filter.def_group import DefGroupFilter
+from vocabulary.search.filter.definition import DefGroupFilter
 
 from vocabulary.tag.parent_catalog import ParentHierarchy
 
