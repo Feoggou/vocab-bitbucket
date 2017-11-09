@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.word.matcher import DefContentMatcher
+from vocabulary.word.matcher import DefinitionContentMatcher
 from vocabulary.word.word import Word
 
 from vocabulary.search.as_expression import SearchAsExpression, SearchMethod
@@ -29,7 +29,7 @@ class WordMatcherTest(unittest.TestCase):
         found_word = Word("<root>", definitions=definitions)
 
         with patch.object(SearchMethod, "_colored", new=not_colored_text):
-            matcher = DefContentMatcher(found_word, SearchAsExpression("eat", SearchInSense()))
+            matcher = DefinitionContentMatcher(found_word, SearchAsExpression("eat", SearchInSense()))
             matches = matcher.find_matches()
 
         self.assertEqual(set(matches), {
@@ -49,10 +49,10 @@ class WordMatcherTest(unittest.TestCase):
 
         found_word = Word("<root>", idiom_groups=idiom_groups)
 
-        with patch.object(DefContentMatcher, "_find_matches_in_idiom_expression") as mock_idiom_expr:
+        with patch.object(DefinitionContentMatcher, "_find_matches_in_idiom_expression") as mock_idiom_expr:
             mock_idiom_expr.return_value = []
             with patch.object(SearchMethod, "_colored", new=not_colored_text):
-                matcher = DefContentMatcher(found_word, SearchAsExpression("eat", SearchInSense()))
+                matcher = DefinitionContentMatcher(found_word, SearchAsExpression("eat", SearchInSense()))
                 matches = matcher.find_matches()
 
         self.assertEqual(set(matches), {
@@ -63,7 +63,7 @@ class WordMatcherTest(unittest.TestCase):
     def test_whenWordIsBare_returnsEmptyList(self):
         found_word = Word("<root_word>")
 
-        matcher = DefContentMatcher(found_word, SearchAsExpression("eat", SearchNowhere()))
+        matcher = DefinitionContentMatcher(found_word, SearchAsExpression("eat", SearchNowhere()))
         matches = matcher.find_matches()
 
         self.assertEqual(matches, [])

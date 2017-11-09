@@ -3,7 +3,7 @@ from unittest.mock import patch, call
 
 from vocabulary.commands.search import Search
 from vocabulary.word.loader import WordLoader
-from vocabulary.word.matcher import DefContentMatcher
+from vocabulary.word.matcher import DefinitionContentMatcher
 from vocabulary.word.word import Word
 
 from vocabulary.search.result import FoundInWord
@@ -71,7 +71,7 @@ class SearchTest(unittest.TestCase):
         matching_senses = ["dummy_sense1", "dummy_sense2"]
         expected = FoundInWord(found_word.word_name, matching_senses)
 
-        with patch.object(DefContentMatcher, "find_matches") as mock_matches:
+        with patch.object(DefinitionContentMatcher, "find_matches") as mock_matches:
             mock_matches.return_value = matching_senses
 
             result = cmd_search._search_in_word(found_word)

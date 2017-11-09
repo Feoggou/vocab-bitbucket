@@ -3,7 +3,7 @@ from vocabulary.search.method import NoSearchMethod, SearchMethod
 
 from vocabulary.word.word import Word
 from vocabulary.word.loader import WordLoader
-from vocabulary.word.matcher import DefContentMatcher
+from vocabulary.word.matcher import DefinitionContentMatcher
 
 from vocabulary import utilities
 
@@ -22,7 +22,7 @@ class Search:
         return word
 
     def _find_matches(self, in_word: Word):
-        matcher = DefContentMatcher(in_word, self._search_method)
+        matcher = DefinitionContentMatcher(in_word, self._search_method)
 
         matches = matcher.find_matches()
         if len(matches) == 0:

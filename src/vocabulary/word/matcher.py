@@ -4,7 +4,7 @@ from ..search.method import SearchMethod
 
 
 # TODO: REVIEW
-class DefContentMatcher:
+class DefinitionContentMatcher:
     def __init__(self, found_word: Word, search_method: SearchMethod):
         self._word = found_word
         self._search_method = search_method
