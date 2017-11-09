@@ -1,7 +1,7 @@
 from vocabulary.word.definition_editor import DefinitionEditor
 
 
-class DefGroupsEditor:
+class DefinitionsEditor:
     def rename(self, what: str, groups: list, old_parent: str, new_parent: str):
         if groups is None:
             return None

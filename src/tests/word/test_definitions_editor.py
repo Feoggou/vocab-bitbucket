@@ -1,14 +1,14 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.word.definitions_editor import DefGroupsEditor
+from vocabulary.word.definitions_editor import DefinitionsEditor
 from vocabulary.word.definition_editor import DefinitionEditor
 
 
 class DefinitionsEditorTest(unittest.TestCase):
     def test_editor(self):
         definitions = ["in_group1", "in_group2", "in_group3"]
-        editor = DefGroupsEditor()
+        editor = DefinitionsEditor()
         what = "parents"
 
         expected_definitions = ["out_group1", "out_group2", "out_group3"]
@@ -22,7 +22,7 @@ class DefinitionsEditorTest(unittest.TestCase):
 
     def test_editor_whenGroupsIsNone(self):
         definitions = None
-        editor = DefGroupsEditor()
+        editor = DefinitionsEditor()
         what = "parents"
 
         result = editor.rename(what, definitions, "old_name", "new_name")
