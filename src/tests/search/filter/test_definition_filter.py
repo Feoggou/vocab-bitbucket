@@ -56,8 +56,8 @@ class DefinitionFilterTest(unittest.TestCase):
         self.assertEqual(filtered_word, word)
 
     def test_definitionFilter_whenIdioms_isNotNone(self):
-        idiom_groups = [Idiom(expression="dummy", sense="sense1"), Idiom(expression="dummy", sense="sense2")]
-        word = Word("<dummy>", idioms=idiom_groups)
+        idioms = [Idiom(expression="dummy", sense="sense1"), Idiom(expression="dummy", sense="sense2")]
+        word = Word("<dummy>", idioms=idioms)
 
         expected_word = Word("<dummy>", idioms=[Idiom(expression="dummy", sense="sense2")])
 
@@ -68,8 +68,8 @@ class DefinitionFilterTest(unittest.TestCase):
 
     def test_definitionFilter_whenDefinitionsAndIdioms_areNotNone(self):
         definitions = [Definition(gram_value="vt"), Definition(gram_value="noun")]
-        idiom_groups = [Idiom(expression="dummy", gram_value="noun"), Idiom(expression="dummy", gram_value="vi")]
-        word = Word("<dummy>", definitions=definitions, idioms=idiom_groups)
+        idioms = [Idiom(expression="dummy", gram_value="noun"), Idiom(expression="dummy", gram_value="vi")]
+        word = Word("<dummy>", definitions=definitions, idioms=idioms)
 
         expected_word = Word("<dummy>", definitions=[Definition(gram_value="noun")],
                              idioms=[Idiom(expression="dummy", gram_value="noun")])

@@ -7,9 +7,9 @@ from vocabulary.word.definitions_editor import DefinitionsEditor
 
 class WordEditorTest(unittest.TestCase):
     def test_editor(self):
-        word = Word("word1", definitions="old_definitions", idioms="old_idiom_groups")
+        word = Word("word1", definitions="old_definitions", idioms="old_idioms")
         what = "parents"
-        expected_groups = ["new_definitions", "new_idiom_groups"]
+        expected_groups = ["new_definitions", "new_idioms"]
         editor = WordEditor(word)
 
         with patch.object(DefinitionsEditor, "rename") as mock_editor:
@@ -18,7 +18,7 @@ class WordEditorTest(unittest.TestCase):
 
         mock_editor.assert_has_calls([
             call(what, "old_definitions", "old_parent_name", "new_parent_name"),
-            call(what, "old_idiom_groups", "old_parent_name", "new_parent_name")
+            call(what, "old_idioms", "old_parent_name", "new_parent_name")
         ])
 
     def test_editor_usesACopyOfWord(self):

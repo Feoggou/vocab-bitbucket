@@ -11,14 +11,14 @@ class IdiomTest(unittest.TestCase):
         definition = Definition(gram_value="vt")
         expression = "my expression"
 
-        expected_idiom_group = Idiom(expression=expression, **definition.__dict__)
+        expected_idiom = Idiom(expression=expression, **definition.__dict__)
 
         mock_definition.return_value = definition
         mock_idiom.return_value = expression
 
         group = Idiom.read()
 
-        self.assertEqual(group, expected_idiom_group)
+        self.assertEqual(group, expected_idiom)
 
 
 if __name__ == '__main__':

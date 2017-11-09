@@ -23,10 +23,10 @@ class WordBuilder:
         definitions = [Definition(**item) for item in definitions_json]
         return definitions
 
-    def build_idiom_groups(self, json_object: dict):
-        if "idiom_groups" not in json_object.keys():
+    def build_idioms(self, json_object: dict):
+        if "idioms" not in json_object.keys():
             return None
 
-        idiom_groups_json = json_object["idiom_groups"]
-        idiom_groups = [Idiom(**item) for item in idiom_groups_json]
-        return idiom_groups
+        idioms_json = json_object["idioms"]
+        idioms = [Idiom(**item) for item in idioms_json]
+        return idioms

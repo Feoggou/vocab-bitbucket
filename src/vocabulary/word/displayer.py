@@ -11,7 +11,7 @@ class WordDisplayer:
         self._word_info = word.word_info
         self._derived_forms = word.derived_forms
         self._definitions = word.definitions
-        self._idiom_groups = word.idioms
+        self._idioms = word.idioms
 
     @staticmethod
     def makestr(value):
@@ -98,20 +98,20 @@ class WordDisplayer:
 
         print("\n")
 
-    def print_idiom_group(self, idiom_group):
-        self.output_colored(idiom_group.gram_value, config.COLOR_BOLDRED)
+    def print_idiom(self, idiom):
+        self.output_colored(idiom.gram_value, config.COLOR_BOLDRED)
 
-        self.output_parents(idiom_group.parents)
-        self.output_styles(idiom_group.styles)
-        self.output_subjects(idiom_group.subjects)
-        self.output_objects(idiom_group.objects)
-        self.output_domains(idiom_group.domains)
+        self.output_parents(idiom.parents)
+        self.output_styles(idiom.styles)
+        self.output_subjects(idiom.subjects)
+        self.output_objects(idiom.objects)
+        self.output_domains(idiom.domains)
 
-        print(idiom_group.expression + " = " + self.makestr(idiom_group.sense))
+        print(idiom.expression + " = " + self.makestr(idiom.sense))
 
-        self.output_examples(idiom_group.examples)
+        self.output_examples(idiom.examples)
 
-        self.output_if_not_none("\nNOTE: ", idiom_group.notes)
+        self.output_if_not_none("\nNOTE: ", idiom.notes)
 
         print("\n")
 
@@ -129,8 +129,8 @@ class WordDisplayer:
                 self.print_definition(group)
 
         # IDIOMS here
-        if self._idiom_groups is not None:
+        if self._idioms is not None:
             self.output_colored("Idioms", config.COLOR_BOLDBLACK)
 
-            for group in self._idiom_groups:
-                self.print_idiom_group(group)
+            for group in self._idioms:
+                self.print_idiom(group)

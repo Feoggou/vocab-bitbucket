@@ -11,7 +11,7 @@ from vocabulary.word.word import Word
 
 class WordLoaderTest(unittest.TestCase):
     # must: find file, read json, create Word, load word_info (metadata?), load definitions, load forms,
-    #       load idiom_groups, return word
+    #       load idioms, return word
     #   TODO: Should rename "Word" -> "Word" and WordInfo -> WordMetadata
     def test_load_readsFile_buildsWord_returnsWord(self):
         word_name = "myword"
@@ -38,7 +38,7 @@ class WordLoaderTest(unittest.TestCase):
         word_name = "myword"
 
         expected_word = Word(name=word_name, word_info=WordInfo(origin="<origin>", frequency=3),
-                             derived_forms=DerivedForms(), definitions=["<definition>"], idioms=["<idiom_group>"])
+                             derived_forms=DerivedForms(), definitions=["<definition>"], idioms=["<idiom>"])
 
         with patch.object(WordBuilder, "build_info", autospec=True) as mock_build_info:
             mock_build_info.return_value = WordInfo(origin="<origin>", frequency=3)
@@ -49,8 +49,8 @@ class WordLoaderTest(unittest.TestCase):
                 with patch.object(WordBuilder, "build_definitions", autospec=True) as mock_build_definitions:
                     mock_build_definitions.return_value = ["<definition>"]
 
-                    with patch.object(WordBuilder, "build_idiom_groups", autospec=True) as mock_build_idioms:
-                        mock_build_idioms.return_value = ["<idiom_group>"]
+                    with patch.object(WordBuilder, "build_idioms", autospec=True) as mock_build_idioms:
+                        mock_build_idioms.return_value = ["<idiom>"]
 
                         word = word_loader._build(word_name, json_object)
 

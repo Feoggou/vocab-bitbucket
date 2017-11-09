@@ -38,7 +38,7 @@ class WordMatcherTest(unittest.TestCase):
         })
 
     def test_whenHaveIdioms_returnMatchingIdioms(self):
-        idiom_groups = [
+        idioms = [
             Idiom(expression="dummy", sense="I will just eat my breakfast"),
             Idiom(expression="dummy", sense="this will be ignored"),
             Idiom(expression="dummy", sense="I will eat you!"),
@@ -47,7 +47,7 @@ class WordMatcherTest(unittest.TestCase):
             Idiom(expression="dummy", sense="have you ignored me?"),
         ]
 
-        found_word = Word("<root>", idioms=idiom_groups)
+        found_word = Word("<root>", idioms=idioms)
 
         with patch.object(DefinitionContentMatcher, "_find_matches_in_idiom_expression") as mock_idiom_expr:
             mock_idiom_expr.return_value = []

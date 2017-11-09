@@ -34,7 +34,7 @@ class IdiomCreatorTest(unittest.TestCase):
 
         self.assertEqual(word.word_info, expected_word.word_info)
         self.assertEqual(word.derived_forms, expected_word.derived_forms)
-        self.assertEqual(word.idiom_groups, expected_word.idioms)
+        self.assertEqual(word.idioms, expected_word.idioms)
 
 
 if __name__ == '__main__':
