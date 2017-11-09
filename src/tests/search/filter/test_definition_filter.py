@@ -16,7 +16,7 @@ class DefinitionFilterTest(unittest.TestCase):
         word = Word("<dummy name>", definitions=definitions, idioms=idioms)
         filter = DefinitionFilter("<dummy value>", lambda x: True)
 
-        with patch.object(DefinitionFilter, "_filter_groups") as mock_filter:
+        with patch.object(DefinitionFilter, "_filter_entries") as mock_filter:
             filter.do(word)
 
         mock_filter.assert_has_calls([call(definitions), call(idioms)])
