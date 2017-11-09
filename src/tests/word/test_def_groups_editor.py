@@ -7,7 +7,7 @@ from vocabulary.word.def_group_editor import DefGroupEditor
 
 class DefGroupsEditorTest(unittest.TestCase):
     def test_editor(self):
-        def_groups = ["in_group1", "in_group2", "in_group3"]
+        definitions = ["in_group1", "in_group2", "in_group3"]
         editor = DefGroupsEditor()
         what = "parents"
 
@@ -16,16 +16,16 @@ class DefGroupsEditorTest(unittest.TestCase):
         with patch.object(DefGroupEditor, "rename", autospec=True) as mock_rename:
             mock_rename.side_effect = expected_def_groups
 
-            result = editor.rename(what, def_groups, "old_name", "new_name")
+            result = editor.rename(what, definitions, "old_name", "new_name")
 
         self.assertEqual(result, expected_def_groups)
 
     def test_editor_whenGroupsIsNone(self):
-        def_groups = None
+        definitions = None
         editor = DefGroupsEditor()
         what = "parents"
 
-        result = editor.rename(what, def_groups, "old_name", "new_name")
+        result = editor.rename(what, definitions, "old_name", "new_name")
 
         self.assertEqual(result, None)
 

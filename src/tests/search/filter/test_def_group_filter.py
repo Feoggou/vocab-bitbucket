@@ -10,16 +10,16 @@ from vocabulary.search.filter.definition import DefGroupFilter
 
 class DefGroupFilterTest(unittest.TestCase):
     def test_callsFilterGroups_forDefsAndIdioms(self):
-        def_groups = [Definition(gram_value="vb")]
+        definitions = [Definition(gram_value="vb")]
         idiom_groups = [IdiomGroup(expression="my expression")]
 
-        word = Word("<dummy name>", def_groups=def_groups, idiom_groups=idiom_groups)
+        word = Word("<dummy name>", definitions=definitions, idiom_groups=idiom_groups)
         filter = DefGroupFilter("<dummy value>", lambda x: True)
 
         with patch.object(DefGroupFilter, "_filter_groups") as mock_filter:
             filter.do(word)
 
-        mock_filter.assert_has_calls([call(def_groups), call(idiom_groups)])
+        mock_filter.assert_has_calls([call(definitions), call(idiom_groups)])
 
     def test_filterGroups_filtersOnEachElement_ofGroups(self):
         filter = DefGroupFilter("<dummy value>", lambda x: x % 2 == 0)
@@ -39,8 +39,8 @@ class DefGroupFilterTest(unittest.TestCase):
         self.assertIsNone(result)
 
     def test_defGroupFilter_whenDefGroupsIsNotNone_returnsWord(self):
-        def_groups = [Definition(sense="def1")]
-        word = Word("<dummy>", def_groups=def_groups)
+        definitions = [Definition(sense="def1")]
+        word = Word("<dummy>", definitions=definitions)
 
         filter = DefGroupFilter("4", lambda x: True)
         filtered_word = filter.do(word)
@@ -48,7 +48,7 @@ class DefGroupFilterTest(unittest.TestCase):
         self.assertEqual(filtered_word, word)
 
     def test_defGroupFilter_whenDefGroupsAndIdiomGroups_areNone_returnsWord(self):
-        word = Word("<dummy>", def_groups=None)
+        word = Word("<dummy>", definitions=None)
 
         filter = DefGroupFilter("4", lambda x: True)
         filtered_word = filter.do(word)
@@ -67,11 +67,11 @@ class DefGroupFilterTest(unittest.TestCase):
         self.assertEqual(filtered_word, expected_word)
 
     def test_defGroupFilter_whenDefGroupsAndIdiomGroups_areNotNone(self):
-        def_groups = [Definition(gram_value="vt"), Definition(gram_value="noun")]
+        definitions = [Definition(gram_value="vt"), Definition(gram_value="noun")]
         idiom_groups = [IdiomGroup(expression="dummy", gram_value="noun"), IdiomGroup(expression="dummy", gram_value="vi")]
-        word = Word("<dummy>", def_groups=def_groups, idiom_groups=idiom_groups)
+        word = Word("<dummy>", definitions=definitions, idiom_groups=idiom_groups)
 
-        expected_word = Word("<dummy>", def_groups=[Definition(gram_value="noun")],
+        expected_word = Word("<dummy>", definitions=[Definition(gram_value="noun")],
                              idiom_groups=[IdiomGroup(expression="dummy", gram_value="noun")])
 
         filter = DefGroupFilter("4", lambda x: x.gram_value == "noun")

@@ -22,9 +22,9 @@ class WordDefCreatorTest(unittest.TestCase):
                                                                              mock_defgroup_reader):
         root_word = "<dummy>"
         cmd_new = WordDefCreator(root_word)
-        expected_word = Word(name=root_word, word_info=WordInfo(), derived_forms=DerivedForms(), def_groups=[Definition()])
+        expected_word = Word(name=root_word, word_info=WordInfo(), derived_forms=DerivedForms(), definitions=[Definition()])
 
-        mock_defgroup_reader.return_value = expected_word.def_groups[0]
+        mock_defgroup_reader.return_value = expected_word.definitions[0]
         mock_word_info.return_value = expected_word.word_info
         mock_derived_forms.return_value = expected_word.derived_forms
 
@@ -32,7 +32,7 @@ class WordDefCreatorTest(unittest.TestCase):
             word = cmd_new._read_details()
 
         self.assertEqual(word.word_info, expected_word.word_info)
-        self.assertEqual(word.def_groups, expected_word.def_groups)
+        self.assertEqual(word.definitions, expected_word.definitions)
         self.assertEqual(word.derived_forms, expected_word.derived_forms)
 
 

@@ -17,7 +17,7 @@ class WordCreatorTest(unittest.TestCase):
         newCmd = WordCreator(word_name)
 
         expected_word = Word(name=word_name, word_info=WordInfo(), derived_forms=DerivedForms(),
-                             def_groups=["definition"], idiom_groups=["idiom_group"])
+                             definitions=["definition"], idiom_groups=["idiom_group"])
 
         with patch.object(WordCreator, "_read_details", autospec=True) as mock_read:
             mock_read.return_value = expected_word

@@ -3,8 +3,8 @@ from vocabulary.groups.derived_forms import DerivedForms
 
 
 class DefGroupsMatcher:
-    def __init__(self, def_groups: list):
-        self._def_groups = def_groups
+    def __init__(self, definitions: list):
+        self._definitions = definitions
 
     @staticmethod
     def _matches(gram_value: str, definition: Definition) -> bool:
@@ -27,14 +27,14 @@ class DefGroupsMatcher:
         return forms.have(gram_value)
 
     def find_matches(self, gram_value: str, forms: DerivedForms=None):
-        if self._def_groups is None:
+        if self._definitions is None:
             return None
 
-        new_def_groups = [definition for definition in self._def_groups if self._matches(gram_value, definition)]
+        new_def_groups = [definition for definition in self._definitions if self._matches(gram_value, definition)]
 
         if len(new_def_groups):
             return new_def_groups
         else:
             if forms is not None and self._have(gram_value, forms):
-                return self._def_groups
+                return self._definitions
             return []

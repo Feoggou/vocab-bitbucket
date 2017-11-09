@@ -60,9 +60,9 @@ class DefGroupMatcherTest(unittest.TestCase):
 class DefGroupMatcherWithDerivedFormsTest(unittest.TestCase):
     @staticmethod
     def build_def_groups(gram_values: list):
-        def_groups = [Definition(gram_value=value) for value in gram_values]
+        definitions = [Definition(gram_value=value) for value in gram_values]
 
-        return def_groups
+        return definitions
 
     def test_filter_noun_noMatchingGramValue(self):
         expected_groups = self.build_def_groups(["adj", "adv"])

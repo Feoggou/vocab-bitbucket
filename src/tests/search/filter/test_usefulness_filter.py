@@ -16,8 +16,8 @@ class UsefulnessFilterTest(unittest.TestCase):
         filtered_groups = [
             Definition(usefulness="-1", sense="def1"),
         ]
-        word = Word("myword", def_groups=groups)
-        expected_filtered = Word("myword", def_groups=filtered_groups)
+        word = Word("myword", definitions=groups)
+        expected_filtered = Word("myword", definitions=filtered_groups)
 
         filter = UsefulnessFilter("-1")
         filtered_word = filter.do(word)
@@ -33,8 +33,8 @@ class UsefulnessFilterTest(unittest.TestCase):
         filtered_groups = [
             Definition(usefulness="0", sense="def2"),
         ]
-        word = Word("myword", def_groups=groups)
-        expected_filtered = Word("myword", def_groups=filtered_groups)
+        word = Word("myword", definitions=groups)
+        expected_filtered = Word("myword", definitions=filtered_groups)
 
         filter = UsefulnessFilter("0")
         filtered_word = filter.do(word)
@@ -51,8 +51,8 @@ class UsefulnessFilterTest(unittest.TestCase):
             Definition(usefulness="2", sense="def2"),
             Definition(usefulness="1", sense="def3"),
         ]
-        word = Word("myword", def_groups=groups)
-        expected_filtered = Word("myword", def_groups=filtered_groups)
+        word = Word("myword", definitions=groups)
+        expected_filtered = Word("myword", definitions=filtered_groups)
 
         filter = UsefulnessFilter("1")
         filtered_word = filter.do(word)

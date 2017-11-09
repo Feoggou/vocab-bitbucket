@@ -17,7 +17,7 @@ def not_colored_text(text: str):
 
 class WordMatcherTest(unittest.TestCase):
     def test_whenHaveDefGroups_returnMatchingDefGroups(self):
-        def_groups = [
+        definitions = [
                 Definition(sense="I will just eat my breakfast"),
                 Definition(sense="this will be ignored"),
                 Definition(sense="I will eat you!"),
@@ -26,7 +26,7 @@ class WordMatcherTest(unittest.TestCase):
                 Definition(sense="have you ignored me?"),
         ]
 
-        found_word = Word("<root>", def_groups=def_groups)
+        found_word = Word("<root>", definitions=definitions)
 
         with patch.object(SearchMethod, "_colored", new=not_colored_text):
             matcher = DefContentMatcher(found_word, SearchAsExpression("eat", SearchInSense()))

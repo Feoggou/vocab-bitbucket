@@ -17,8 +17,8 @@ class SubjectFilterTest(unittest.TestCase):
             Definition(subjects=["b", "c"], sense="def2"),
             Definition(subjects=["c", "d"], sense="def3"),
         ]
-        word = Word("myword", def_groups=groups)
-        expected_filtered = Word("myword", def_groups=filtered_groups)
+        word = Word("myword", definitions=groups)
+        expected_filtered = Word("myword", definitions=filtered_groups)
 
         filter = SubjectFilter("c")
         filtered_word = filter.do(word)

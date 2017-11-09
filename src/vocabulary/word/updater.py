@@ -43,10 +43,10 @@ class WordDefUpdater(WordUpdater):
         return Definition.read()
 
     def _update_word(self, word: Word, group):
-        if word.def_groups is None:
-            word.def_groups = [group]
+        if word.definitions is None:
+            word.definitions = [group]
         else:
-            word.def_groups.append(group)
+            word.definitions.append(group)
 
 
 class WordIdiomsUpdater(WordUpdater):

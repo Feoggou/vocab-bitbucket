@@ -46,7 +46,7 @@ class WordDefCreator(WordCreator):
 
     def _read_specific_details(self, word: Word):
         Printer.output_message("\nAdding Definition...\n")
-        word.def_groups = [Definition.read()]
+        word.definitions = [Definition.read()]
 
 
 class WordIdiomCreator(WordCreator):

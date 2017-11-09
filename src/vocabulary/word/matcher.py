@@ -12,7 +12,7 @@ class DefContentMatcher:
     def find_matches(self):
         matches = []
 
-        matches += self._find_matches_in_groups(self._word.def_groups)
+        matches += self._find_matches_in_groups(self._word.definitions)
         matches += self._find_matches_in_groups(self._word.idiom_groups)
         matches += self._find_matches_in_idiom_expression(self._word.idiom_groups)
 

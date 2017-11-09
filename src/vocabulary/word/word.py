@@ -4,11 +4,11 @@ from ..groups.derived_forms import DerivedForms
 
 class Word:
     def __init__(self, name: str, word_info: WordInfo=None, derived_forms: DerivedForms=None,
-                 def_groups: list=None, idiom_groups: list=None):
+                 definitions: list=None, idiom_groups: list=None):
         self._word_name = name
         self.word_info = word_info
         self.derived_forms = derived_forms
-        self.def_groups = def_groups
+        self.definitions = definitions
         self.idiom_groups = idiom_groups
 
     def __eq__(self, other):

@@ -13,7 +13,7 @@ class WordEditor:
     def rename(self, what: str, old_name: str, new_name: str):
         editor = DefGroupsEditor()
 
-        self.word.def_groups = editor.rename(what, self.word.def_groups, old_name, new_name)
+        self.word.definitions = editor.rename(what, self.word.definitions, old_name, new_name)
         self.word.idiom_groups = editor.rename(what, self.word.idiom_groups, old_name, new_name)
 
         return self.word

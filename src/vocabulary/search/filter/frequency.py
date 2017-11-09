@@ -19,6 +19,6 @@ class FrequencyFilter(SearchFilter):
     def do(self, word: Word):
         # TODO: what if not convertible to int?
         if not self._match(word.word_info.frequency):
-            word.def_groups = []
+            word.definitions = []
 
         return word

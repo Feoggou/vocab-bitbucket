@@ -16,12 +16,12 @@ class WordBuilder:
         return derived_forms
 
     def build_def_groups(self, json_object: dict):
-        if "def_groups" not in json_object.keys():
+        if "definitions" not in json_object.keys():
             return None
 
-        def_groups_json = json_object["def_groups"]
-        def_groups = [Definition(**item) for item in def_groups_json]
-        return def_groups
+        definitions_json = json_object["definitions"]
+        definitions = [Definition(**item) for item in definitions_json]
+        return definitions
 
     def build_idiom_groups(self, json_object: dict):
         if "idiom_groups" not in json_object.keys():

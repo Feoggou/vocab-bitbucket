@@ -9,7 +9,7 @@ class DefGroupFilter(SearchFilter):
         self._condition = condition
 
     def do(self, word: Word):
-        word.def_groups = self._filter_groups(word.def_groups)
+        word.definitions = self._filter_groups(word.definitions)
         word.idiom_groups = self._filter_groups(word.idiom_groups)
 
         return word

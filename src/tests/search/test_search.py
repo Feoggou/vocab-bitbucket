@@ -80,8 +80,8 @@ class SearchTest(unittest.TestCase):
 
     def test_searchInWord_useFilter_matches(self):
         cmd_search = Search("<dummy>", filters=[])
-        found_word = Word("word1", def_groups=["group_matched", "group_unmatched"])
-        filtered_word = Word("word1", def_groups=["group_matched"])
+        found_word = Word("word1", definitions=["group_matched", "group_unmatched"])
+        filtered_word = Word("word1", definitions=["group_matched"])
 
         with patch.object(Search, "_find_matches") as mock_matches:
             mock_matches.return_value = []

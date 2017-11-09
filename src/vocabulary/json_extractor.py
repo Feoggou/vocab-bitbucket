@@ -17,8 +17,8 @@ class JsonExtractor:
         self._json_object["derived_forms"] = copy.deepcopy(self._word.derived_forms.__dict__)
 
     def extract_def_groups(self):
-        if self._word.def_groups is not None:
-            self._json_object["def_groups"] = [copy.deepcopy(x.__dict__) for x in self._word.def_groups]
+        if self._word.definitions is not None:
+            self._json_object["definitions"] = [copy.deepcopy(x.__dict__) for x in self._word.definitions]
 
     def extract_idiom_groups(self):
         if self._word.idiom_groups is not None:

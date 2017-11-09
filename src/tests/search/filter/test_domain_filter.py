@@ -17,8 +17,8 @@ class DomainFilterTest(unittest.TestCase):
             Definition(domains=["b", "c"], sense="def2"),
             Definition(domains=["c", "d"], sense="def3"),
         ]
-        word = Word("myword", def_groups=groups)
-        expected_filtered = Word("myword", def_groups=filtered_groups)
+        word = Word("myword", definitions=groups)
+        expected_filtered = Word("myword", definitions=filtered_groups)
 
         filter = DomainFilter("c")
         filtered_word = filter.do(word)

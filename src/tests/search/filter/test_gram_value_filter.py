@@ -10,10 +10,10 @@ from vocabulary.word.word import Word
 
 class GramValueFilterTest(unittest.TestCase):
     def test_gramValueFilter(self):
-        input_word = Word("<name1>", def_groups=["def_groups_in"], idiom_groups=["idiom_groups_in"],
+        input_word = Word("<name1>", definitions=["def_groups_in"], idiom_groups=["idiom_groups_in"],
                           derived_forms=DerivedForms(noun="yes"))
 
-        expected_word = Word("<name1>", def_groups=["output_def_group1", "output_def_group2"],
+        expected_word = Word("<name1>", definitions=["output_def_group1", "output_def_group2"],
                              idiom_groups=["output_idiom_group1"], derived_forms=DerivedForms(noun="yes"))
 
         gram_filter = GramValueFilter("<dummy>")
