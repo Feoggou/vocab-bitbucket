@@ -63,7 +63,7 @@ class Definition(Readable):
             styles=StyleReader("Styles ('is how')").read(),
 
             gram_value=GramValueReader("Gram Value").read(),
-            sense=NotEmptyItemReader("Definition").read(),
+            sense=NotEmptyItemReader("Sense").read(),
             examples=ListReader("Examples", ItemReader("Example")).read(),
 
             notes=ItemReader("Add Notes").read(),
