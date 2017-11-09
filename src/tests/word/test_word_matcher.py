@@ -16,7 +16,7 @@ def not_colored_text(text: str):
 
 
 class WordMatcherTest(unittest.TestCase):
-    def test_whenHaveDefGroups_returnMatchingDefGroups(self):
+    def test_whenHaveDefinitions_returnMatchingDefinitions(self):
         definitions = [
                 Definition(sense="I will just eat my breakfast"),
                 Definition(sense="this will be ignored"),

@@ -46,8 +46,8 @@ class WordLoaderTest(unittest.TestCase):
             with patch.object(WordBuilder, "build_forms", autospec=True) as mock_build_forms:
                 mock_build_forms.return_value = DerivedForms()
 
-                with patch.object(WordBuilder, "build_definitions", autospec=True) as mock_build_defs:
-                    mock_build_defs.return_value = ["<definition>"]
+                with patch.object(WordBuilder, "build_definitions", autospec=True) as mock_build_definitions:
+                    mock_build_definitions.return_value = ["<definition>"]
 
                     with patch.object(WordBuilder, "build_idiom_groups", autospec=True) as mock_build_idioms:
                         mock_build_idioms.return_value = ["<idiom_group>"]
@@ -56,7 +56,7 @@ class WordLoaderTest(unittest.TestCase):
 
         mock_build_info.assert_called_once_with(ANY, json_object)
         mock_build_forms.assert_called_once_with(ANY, json_object)
-        mock_build_defs.assert_called_once_with(ANY, json_object)
+        mock_build_definitions.assert_called_once_with(ANY, json_object)
         mock_build_idioms.assert_called_once_with(ANY, json_object)
 
         self.assertEqual(word, expected_word, "\n\nActual={}\nExpected={}\n".format(word, expected_word))

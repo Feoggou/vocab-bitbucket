@@ -19,12 +19,12 @@ class DefinitionCreatorTest(unittest.TestCase):
     def test_readDetails_calls_wordReaderFor_allGroups_and_returnsTheObjects(self,
                                                                              mock_derived_forms,
                                                                              mock_word_info,
-                                                                             mock_defgroup_reader):
+                                                                             mock_definition_reader):
         root_word = "<dummy>"
         cmd_new = DefinitionCreator(root_word)
         expected_word = Word(name=root_word, word_info=WordInfo(), derived_forms=DerivedForms(), definitions=[Definition()])
 
-        mock_defgroup_reader.return_value = expected_word.definitions[0]
+        mock_definition_reader.return_value = expected_word.definitions[0]
         mock_word_info.return_value = expected_word.word_info
         mock_derived_forms.return_value = expected_word.derived_forms
 

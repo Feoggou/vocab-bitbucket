@@ -9,7 +9,7 @@ from vocabulary.commands.add_idioms import AddIdiomsCommand
 
 
 class AddCommandTest(unittest.TestCase):
-    def test_addDef_whenWordDoesNotExist_useWordCreator(self):
+    def test_addDefinition_whenWordDoesNotExist_useWordCreator(self):
         word_name = "a"
         cmd_add = AddDefinitionCommand(word_name)
 
@@ -23,7 +23,7 @@ class AddCommandTest(unittest.TestCase):
         mock_exec.assert_called_once()
         self.assertEqual(type(cmd_add._impl), DefinitionCreator)
 
-    def test_addDef_whenWordExists_useWordUpdater(self):
+    def test_addDefinition_whenWordExists_useWordUpdater(self):
         word_name = "a"
         cmd_add = AddDefinitionCommand(word_name)
 

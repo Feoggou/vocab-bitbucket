@@ -36,14 +36,17 @@ class SearchTest(unittest.TestCase):
             with patch.object(WordLoader, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3, word4]
                 with patch.object(Search, "_search_in_word") as mock_search_in_word:
-                    mock_search_in_word.side_effect = [None, "match_def1", "match_def2", "match_def3", None]
+                    # or "match_sense{i}"?
+                    mock_search_in_word.side_effect = [
+                        None, "match_definition1", "match_definition2", "match_definition3", None
+                    ]
 
                     result = cmd_search.search_files()
 
         mock_enum.assert_called_once()
         mock_load.assert_has_calls([call("file1"), call("file2"), call("file3"), call("file4")])
         mock_search_in_word.assert_has_calls([call(word1), call(word2), call(word3), call(word4)])
-        self.assertEqual(result.get_items(), ["match_def1", "match_def2", "match_def3"])
+        self.assertEqual(result.get_items(), ["match_definition1", "match_definition2", "match_definition3"])
 
     def test_searchFiles_getsWords_searchesInEachWord(self):
         cmd_search = Search("<dummy_word>", filters=[])
