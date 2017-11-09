@@ -11,14 +11,14 @@ class DefGroupsEditorTest(unittest.TestCase):
         editor = DefGroupsEditor()
         what = "parents"
 
-        expected_def_groups = ["out_group1", "out_group2", "out_group3"]
+        expected_definitions = ["out_group1", "out_group2", "out_group3"]
 
         with patch.object(DefGroupEditor, "rename", autospec=True) as mock_rename:
-            mock_rename.side_effect = expected_def_groups
+            mock_rename.side_effect = expected_definitions
 
             result = editor.rename(what, definitions, "old_name", "new_name")
 
-        self.assertEqual(result, expected_def_groups)
+        self.assertEqual(result, expected_definitions)
 
     def test_editor_whenGroupsIsNone(self):
         definitions = None

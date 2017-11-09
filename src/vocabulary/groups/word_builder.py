@@ -15,7 +15,7 @@ class WordBuilder:
         derived_forms = DerivedForms(**json_forms)
         return derived_forms
 
-    def build_def_groups(self, json_object: dict):
+    def build_definitions(self, json_object: dict):
         if "definitions" not in json_object.keys():
             return None
 

@@ -14,7 +14,7 @@ class WordSaver:
 
         extractor.extract_info()
         extractor.extract_forms()
-        extractor.extract_def_groups()
+        extractor.extract_definitions()
         extractor.extract_idiom_groups()
 
         return extractor.fetch_result()

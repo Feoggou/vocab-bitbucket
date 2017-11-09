@@ -30,10 +30,10 @@ class DefGroupsMatcher:
         if self._definitions is None:
             return None
 
-        new_def_groups = [definition for definition in self._definitions if self._matches(gram_value, definition)]
+        new_definitions = [definition for definition in self._definitions if self._matches(gram_value, definition)]
 
-        if len(new_def_groups):
-            return new_def_groups
+        if len(new_definitions):
+            return new_definitions
         else:
             if forms is not None and self._have(gram_value, forms):
                 return self._definitions

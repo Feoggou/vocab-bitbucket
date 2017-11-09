@@ -16,7 +16,7 @@ class JsonExtractor:
         # TODO: try "{}.update"
         self._json_object["derived_forms"] = copy.deepcopy(self._word.derived_forms.__dict__)
 
-    def extract_def_groups(self):
+    def extract_definitions(self):
         if self._word.definitions is not None:
             self._json_object["definitions"] = [copy.deepcopy(x.__dict__) for x in self._word.definitions]
 

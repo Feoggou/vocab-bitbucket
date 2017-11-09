@@ -10,7 +10,7 @@ class WordDisplayer:
         self._word_name = word.word_name
         self._word_info = word.word_info
         self._derived_forms = word.derived_forms
-        self._def_groups = word.definitions
+        self._definitions = word.definitions
         self._idiom_groups = word.idiom_groups
 
     @staticmethod
@@ -124,8 +124,8 @@ class WordDisplayer:
         print("[frequency = " + self.makestr(self._word_info.frequency) + "/5]\n")
 
         # DEFINITIONS here
-        if self._def_groups is not None:
-            for group in self._def_groups:
+        if self._definitions is not None:
+            for group in self._definitions:
                 self.print_definition(group)
 
         # IDIOM_GROUPS here

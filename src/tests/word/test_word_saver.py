@@ -35,8 +35,8 @@ class WordSaverTest(unittest.TestCase):
             with patch.object(JsonExtractor, "extract_forms") as mock_forms:
                 mock_forms.return_value = "<dummy_forms>"
 
-                with patch.object(JsonExtractor, "extract_def_groups") as mock_def_groups:
-                    mock_def_groups.return_value = "<dummy_defs>"
+                with patch.object(JsonExtractor, "extract_definitions") as mock_definitions:
+                    mock_definitions.return_value = "<dummy_defs>"
 
                     with patch.object(JsonExtractor, "extract_idiom_groups") as mock_idiom_groups:
                         mock_idiom_groups.return_value = "<dummy_idioms>"
@@ -48,7 +48,7 @@ class WordSaverTest(unittest.TestCase):
 
         mock_info.assert_called_once()
         mock_forms.assert_called_once()
-        mock_def_groups.assert_called_once()
+        mock_definitions.assert_called_once()
         mock_idiom_groups.assert_called_once()
 
         self.assertEqual(json_object, expected_json_object)

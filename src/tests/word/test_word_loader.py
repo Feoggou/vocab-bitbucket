@@ -46,7 +46,7 @@ class WordLoaderTest(unittest.TestCase):
             with patch.object(WordBuilder, "build_forms", autospec=True) as mock_build_forms:
                 mock_build_forms.return_value = DerivedForms()
 
-                with patch.object(WordBuilder, "build_def_groups", autospec=True) as mock_build_defs:
+                with patch.object(WordBuilder, "build_definitions", autospec=True) as mock_build_defs:
                     mock_build_defs.return_value = ["<definition>"]
 
                     with patch.object(WordBuilder, "build_idiom_groups", autospec=True) as mock_build_idioms:

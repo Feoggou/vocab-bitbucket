@@ -8,11 +8,11 @@ from vocabulary.word.word import Word
 class WordDefUpdaterTest(unittest.TestCase):
 
     def setUp(self):
-        self.my_def_group = "<my_def_group>"
+        self.my_definition = "<my_definition>"
 
         self.patcher_create_group = patch.object(WordDefUpdater, "_create_group", autospec=True)
         self.mock_create_group = self.patcher_create_group.start()
-        self.mock_create_group.return_value = self.my_def_group
+        self.mock_create_group.return_value = self.my_definition
 
         self.patcher_save_word = patch.object(WordDefUpdater, "_save_word", autospec=True)
         self.mock_save_word = self.patcher_save_word.start()
@@ -31,7 +31,7 @@ class WordDefUpdaterTest(unittest.TestCase):
 
     def test_addDef_createsDefGroup_loadsJsonFile_updatesJson_andSavesFile(self):
         old_word = Word(self.word_name)
-        new_word = Word(self.word_name, definitions=[self.my_def_group])
+        new_word = Word(self.word_name, definitions=[self.my_definition])
 
         with patch.object(WordDefUpdater, "_load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
@@ -44,7 +44,7 @@ class WordDefUpdaterTest(unittest.TestCase):
 
     def test_addDef_whenOneItemExisted(self):
         old_word = Word(self.word_name, definitions=["dummy_defgroup"])
-        new_word = Word(self.word_name, definitions=["dummy_defgroup", self.my_def_group])
+        new_word = Word(self.word_name, definitions=["dummy_defgroup", self.my_definition])
 
         with patch.object(WordDefUpdater, "_load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
@@ -55,7 +55,7 @@ class WordDefUpdaterTest(unittest.TestCase):
 
     def test_addDef_hadNoDefGroup_returns_wordDataObject(self):
         old_word = Word(self.word_name)
-        new_word = Word(self.word_name, definitions=[self.my_def_group])
+        new_word = Word(self.word_name, definitions=[self.my_definition])
 
         with patch.object(WordDefUpdater, "_load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
