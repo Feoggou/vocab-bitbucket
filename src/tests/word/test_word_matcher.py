@@ -8,7 +8,7 @@ from vocabulary.search.as_expression import SearchAsExpression, SearchMethod
 from vocabulary.search.where import SearchNowhere, SearchInSense
 
 from vocabulary.groups.definition import Definition
-from vocabulary.groups.idiom import IdiomGroup
+from vocabulary.groups.idiom import Idiom
 
 
 def not_colored_text(text: str):
@@ -39,12 +39,12 @@ class WordMatcherTest(unittest.TestCase):
 
     def test_whenHaveIdiomGroups_returnMatchingIdiomGroups(self):
         idiom_groups = [
-            IdiomGroup(expression="dummy", sense="I will just eat my breakfast"),
-            IdiomGroup(expression="dummy", sense="this will be ignored"),
-            IdiomGroup(expression="dummy", sense="I will eat you!"),
-            IdiomGroup(expression="dummy", sense="Ignore me!"),
-            IdiomGroup(expression="dummy", sense="I have been eaten alive."),
-            IdiomGroup(expression="dummy", sense="have you ignored me?"),
+            Idiom(expression="dummy", sense="I will just eat my breakfast"),
+            Idiom(expression="dummy", sense="this will be ignored"),
+            Idiom(expression="dummy", sense="I will eat you!"),
+            Idiom(expression="dummy", sense="Ignore me!"),
+            Idiom(expression="dummy", sense="I have been eaten alive."),
+            Idiom(expression="dummy", sense="have you ignored me?"),
         ]
 
         found_word = Word("<root>", idiom_groups=idiom_groups)

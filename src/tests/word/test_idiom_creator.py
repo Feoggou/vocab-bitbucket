@@ -6,13 +6,13 @@ from vocabulary.word.word import Word
 
 from vocabulary.groups.word_info import WordInfo
 from vocabulary.groups.derived_forms import DerivedForms
-from vocabulary.groups.idiom import IdiomGroup
+from vocabulary.groups.idiom import Idiom
 
 from vocabulary.utilities import Printer
 
 
 class IdiomCreatorTest(unittest.TestCase):
-    @patch.object(IdiomGroup, "read")
+    @patch.object(Idiom, "read")
     @patch.object(WordInfo, "read")
     @patch.object(DerivedForms, "read")
     def test_readDetails_calls_wordReaderFor_allGroups_and_returnsTheObjects(self,
@@ -23,7 +23,7 @@ class IdiomCreatorTest(unittest.TestCase):
         cmd_new = IdiomCreator(root_word)
 
         expected_word = Word(name=root_word, word_info=WordInfo(), derived_forms=DerivedForms(),
-                             idiom_groups=[IdiomGroup(expression="dummy")])
+                             idiom_groups=[Idiom(expression="dummy")])
 
         mock_idiomgroup_reader.return_value = expected_word.idiom_groups[0]
         mock_word_info.return_value = expected_word.word_info

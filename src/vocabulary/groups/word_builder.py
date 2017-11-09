@@ -1,7 +1,7 @@
 from ..groups.word_info import WordInfo
 from ..groups.derived_forms import DerivedForms
 from vocabulary.groups.definition import Definition
-from ..groups.idiom import IdiomGroup
+from ..groups.idiom import Idiom
 
 
 # TODO: Add unit tests?
@@ -28,5 +28,5 @@ class WordBuilder:
             return None
 
         idiom_groups_json = json_object["idiom_groups"]
-        idiom_groups = [IdiomGroup(**item) for item in idiom_groups_json]
+        idiom_groups = [Idiom(**item) for item in idiom_groups_json]
         return idiom_groups

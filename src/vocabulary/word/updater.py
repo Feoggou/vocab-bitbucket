@@ -3,7 +3,7 @@ from .loader import WordLoader
 from .saver import WordSaver
 
 from vocabulary.groups.definition import Definition
-from ..groups.idiom import IdiomGroup
+from ..groups.idiom import Idiom
 
 from vocabulary.utilities import Printer
 
@@ -53,10 +53,10 @@ class IdiomUpdater(WordUpdater):
     def __init__(self, name):
         WordUpdater.__init__(self, name)
 
-    def _create_group(self) -> IdiomGroup:
+    def _create_group(self) -> Idiom:
         Printer.output_message("Adding Idiom...")
 
-        return IdiomGroup.read()
+        return Idiom.read()
 
     def _update_word(self, word: Word, group):
         if word.idiom_groups is None:

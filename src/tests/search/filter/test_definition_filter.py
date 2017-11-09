@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch, call
 
 from vocabulary.groups.definition import Definition
-from vocabulary.groups.idiom import IdiomGroup
+from vocabulary.groups.idiom import Idiom
 from vocabulary.word.word import Word
 
 from vocabulary.search.filter.definition import DefinitionFilter
@@ -11,7 +11,7 @@ from vocabulary.search.filter.definition import DefinitionFilter
 class DefinitionFilterTest(unittest.TestCase):
     def test_callsFilterGroups_forDefinitionsAndIdioms(self):
         definitions = [Definition(gram_value="vb")]
-        idiom_groups = [IdiomGroup(expression="my expression")]
+        idiom_groups = [Idiom(expression="my expression")]
 
         word = Word("<dummy name>", definitions=definitions, idiom_groups=idiom_groups)
         filter = DefinitionFilter("<dummy value>", lambda x: True)
@@ -56,10 +56,10 @@ class DefinitionFilterTest(unittest.TestCase):
         self.assertEqual(filtered_word, word)
 
     def test_definitionFilter_whenIdioms_isNotNone(self):
-        idiom_groups = [IdiomGroup(expression="dummy", sense="sense1"), IdiomGroup(expression="dummy", sense="sense2")]
+        idiom_groups = [Idiom(expression="dummy", sense="sense1"), Idiom(expression="dummy", sense="sense2")]
         word = Word("<dummy>", idiom_groups=idiom_groups)
 
-        expected_word = Word("<dummy>", idiom_groups=[IdiomGroup(expression="dummy", sense="sense2")])
+        expected_word = Word("<dummy>", idiom_groups=[Idiom(expression="dummy", sense="sense2")])
 
         filter = DefinitionFilter("4", lambda x: x.sense == "sense2")
         filtered_word = filter.do(word)
@@ -68,11 +68,11 @@ class DefinitionFilterTest(unittest.TestCase):
 
     def test_definitionFilter_whenDefinitionsAndIdiomGroups_areNotNone(self):
         definitions = [Definition(gram_value="vt"), Definition(gram_value="noun")]
-        idiom_groups = [IdiomGroup(expression="dummy", gram_value="noun"), IdiomGroup(expression="dummy", gram_value="vi")]
+        idiom_groups = [Idiom(expression="dummy", gram_value="noun"), Idiom(expression="dummy", gram_value="vi")]
         word = Word("<dummy>", definitions=definitions, idiom_groups=idiom_groups)
 
         expected_word = Word("<dummy>", definitions=[Definition(gram_value="noun")],
-                             idiom_groups=[IdiomGroup(expression="dummy", gram_value="noun")])
+                             idiom_groups=[Idiom(expression="dummy", gram_value="noun")])
 
         filter = DefinitionFilter("4", lambda x: x.gram_value == "noun")
         filtered_word = filter.do(word)

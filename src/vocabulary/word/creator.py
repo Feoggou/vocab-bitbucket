@@ -1,7 +1,7 @@
 from ..groups.word_info import WordInfo
 from ..groups.derived_forms import DerivedForms
 from vocabulary.groups.definition import Definition
-from ..groups.idiom import IdiomGroup
+from ..groups.idiom import Idiom
 
 from .saver import WordSaver
 from .word import Word
@@ -55,7 +55,7 @@ class IdiomCreator(WordCreator):
 
     def _read_specific_details(self, word: Word):
         Printer.output_message("\nAdding Idiom...")
-        word.idiom_groups = [IdiomGroup.read()]
+        word.idiom_groups = [Idiom.read()]
 
 
 class BareWordCreator(WordCreator):

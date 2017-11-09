@@ -3,7 +3,7 @@ from vocabulary.reader.not_empty_item import NotEmptyItemReader
 from ..groups.definition import Definition
 
 
-class IdiomGroup(Definition):
+class Idiom(Definition):
     def __init__(self, expression, **kwargs):
         self.expression = expression
 
@@ -23,8 +23,8 @@ class IdiomGroup(Definition):
 
     @staticmethod
     def read():
-        # TODO: IdiomGroup should take a Definition as argument
-        return IdiomGroup(
+        # TODO: Idiom should take a Definition as argument
+        return Idiom(
             expression=NotEmptyItemReader("Expression").read(),
             **Definition.read().__dict__
         )
