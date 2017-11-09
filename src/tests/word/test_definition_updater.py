@@ -29,7 +29,7 @@ class DefinitionUpdaterTest(unittest.TestCase):
     #       - check result = correct word
     #       - test against idioms
 
-    def test_addDef_createsDefGroup_loadsJsonFile_updatesJson_andSavesFile(self):
+    def test_addDefinition_createsDefinition_loadsJsonFile_updatesJson_andSavesFile(self):
         old_word = Word(self.word_name)
         new_word = Word(self.word_name, definitions=[self.my_definition])
 
@@ -42,7 +42,7 @@ class DefinitionUpdaterTest(unittest.TestCase):
         mock_load.assert_called_once()
         self.mock_save_word.assert_called_once_with(self.add_cmd, new_word)
 
-    def test_addDef_whenOneItemExisted(self):
+    def test_addDefinition_whenOneItemExisted(self):
         old_word = Word(self.word_name, definitions=["dummy_defgroup"])
         new_word = Word(self.word_name, definitions=["dummy_defgroup", self.my_definition])
 
@@ -53,7 +53,7 @@ class DefinitionUpdaterTest(unittest.TestCase):
 
         self.mock_save_word.assert_called_once_with(self.add_cmd, new_word)
 
-    def test_addDef_hadNoDefGroup_returns_wordDataObject(self):
+    def test_addDefinition_hadNoDefinition_returns_wordDataObject(self):
         old_word = Word(self.word_name)
         new_word = Word(self.word_name, definitions=[self.my_definition])
 
