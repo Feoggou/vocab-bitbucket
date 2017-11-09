@@ -8,12 +8,12 @@ from vocabulary.groups.definition import Definition
 
 class DefinitionsMatcherTest(unittest.TestCase):
     def setUp(self):
-        self.definition_adj = Definition(gram_value="adj", sense="def1")
-        self.definition_adv = Definition(gram_value="adv", sense="def2")
-        self.definition_noun = Definition(gram_value="noun", sense="def3")
-        self.definition_verb = Definition(gram_value="vb", sense="def4")
-        self.definition_vt = Definition(gram_value="vt", sense="def5")
-        self.definition_vi = Definition(gram_value="vi", sense="def6")
+        self.definition_adj = Definition(gram_value="adj", sense="sense1")
+        self.definition_adv = Definition(gram_value="adv", sense="sense2")
+        self.definition_noun = Definition(gram_value="noun", sense="sense3")
+        self.definition_verb = Definition(gram_value="vb", sense="sense4")
+        self.definition_vt = Definition(gram_value="vt", sense="sense5")
+        self.definition_vi = Definition(gram_value="vi", sense="sense6")
 
         self.full_definitions = [
             self.definition_adj,
@@ -57,7 +57,7 @@ class DefinitionsMatcherTest(unittest.TestCase):
         self.assertListEqual(result, expected_groups)
 
 
-class DefGroupMatcherWithDerivedFormsTest(unittest.TestCase):
+class DefinitionMatcherWithDerivedFormsTest(unittest.TestCase):
     @staticmethod
     def build_definitions(gram_values: list):
         definitions = [Definition(gram_value=value) for value in gram_values]
@@ -80,7 +80,7 @@ class DefGroupMatcherWithDerivedFormsTest(unittest.TestCase):
 
         self.assertListEqual(result, expected_groups)
 
-    def test_whenWeFindNoMatchAndDerivedFormsIsNone_defGroupBecomesEmpty(self):
+    def test_whenWeFindNoMatchAndDerivedFormsIsNone_definitionBecomesEmpty(self):
         expected_groups = self.build_definitions([])
         matcher = DefinitionsMatcher(self.build_definitions(["noun", "adj", "vt"]))
 
@@ -88,7 +88,7 @@ class DefGroupMatcherWithDerivedFormsTest(unittest.TestCase):
 
         self.assertListEqual(result, expected_groups)
 
-    def test_whenWeFindNoMatchAndDerivedFormsHasItems_defGroupBecomesEmpty(self):
+    def test_whenWeFindNoMatchAndDerivedFormsHasItems_definitionBecomesEmpty(self):
         expected_groups = self.build_definitions([])
         matcher = DefinitionsMatcher(self.build_definitions(["noun", "adj", "vt"]))
 
