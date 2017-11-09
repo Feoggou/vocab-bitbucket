@@ -25,36 +25,36 @@ class DefinitionsMatcherTest(unittest.TestCase):
         ]
 
     def test_filter_noun(self):
-        expected_groups = [self.definition_noun]
+        expected_definitions = [self.definition_noun]
         matcher = DefinitionsMatcher(self.full_definitions)
 
         result = matcher.find_matches("noun")
 
-        self.assertListEqual(result, expected_groups)
+        self.assertListEqual(result, expected_definitions)
 
     def test_filter_verb(self):
-        expected_groups = [self.definition_verb, self.definition_vt, self.definition_vi]
+        expected_definitions = [self.definition_verb, self.definition_vt, self.definition_vi]
         matcher = DefinitionsMatcher(self.full_definitions)
 
         result = matcher.find_matches("vb")
 
-        self.assertListEqual(result, expected_groups)
+        self.assertListEqual(result, expected_definitions)
 
     def test_filter_vt(self):
-        expected_groups = [self.definition_verb, self.definition_vt]
+        expected_definitions = [self.definition_verb, self.definition_vt]
         matcher = DefinitionsMatcher(self.full_definitions)
 
         result = matcher.find_matches("vt")
 
-        self.assertListEqual(result, expected_groups)
+        self.assertListEqual(result, expected_definitions)
 
     def test_filter_vi(self):
-        expected_groups = [self.definition_verb, self.definition_vi]
+        expected_definitions = [self.definition_verb, self.definition_vi]
         matcher = DefinitionsMatcher(self.full_definitions)
 
         result = matcher.find_matches("vi")
 
-        self.assertListEqual(result, expected_groups)
+        self.assertListEqual(result, expected_definitions)
 
 
 class DefinitionMatcherWithDerivedFormsTest(unittest.TestCase):
@@ -65,36 +65,36 @@ class DefinitionMatcherWithDerivedFormsTest(unittest.TestCase):
         return definitions
 
     def test_filter_noun_noMatchingGramValue(self):
-        expected_groups = self.build_definitions(["adj", "adv"])
+        expected_definitions = self.build_definitions(["adj", "adv"])
         matcher = DefinitionsMatcher(self.build_definitions(["adj", "adv"]))
 
         result = matcher.find_matches("noun", DerivedForms(noun="yes"))
 
-        self.assertListEqual(result, expected_groups)
+        self.assertListEqual(result, expected_definitions)
 
     def test_filter_noun_withMatchingGramValue(self):
-        expected_groups = self.build_definitions(["noun"])
+        expected_definitions = self.build_definitions(["noun"])
         matcher = DefinitionsMatcher(self.build_definitions(["adj", "adv", "noun"]))
 
         result = matcher.find_matches("noun", DerivedForms(noun="yes"))
 
-        self.assertListEqual(result, expected_groups)
+        self.assertListEqual(result, expected_definitions)
 
     def test_whenWeFindNoMatchAndDerivedFormsIsNone_definitionBecomesEmpty(self):
-        expected_groups = self.build_definitions([])
+        expected_definitions = self.build_definitions([])
         matcher = DefinitionsMatcher(self.build_definitions(["noun", "adj", "vt"]))
 
         result = matcher.find_matches("adv", forms=None)
 
-        self.assertListEqual(result, expected_groups)
+        self.assertListEqual(result, expected_definitions)
 
     def test_whenWeFindNoMatchAndDerivedFormsHasItems_definitionBecomesEmpty(self):
-        expected_groups = self.build_definitions([])
+        expected_definitions = self.build_definitions([])
         matcher = DefinitionsMatcher(self.build_definitions(["noun", "adj", "vt"]))
 
         result = matcher.find_matches("adv", DerivedForms(noun="yes"))
 
-        self.assertListEqual(result, expected_groups)
+        self.assertListEqual(result, expected_definitions)
 
 if __name__ == "__main__":
     unittest.main()

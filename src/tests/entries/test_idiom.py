@@ -16,9 +16,9 @@ class IdiomTest(unittest.TestCase):
         mock_definition.return_value = definition
         mock_idiom.return_value = expression
 
-        group = Idiom.read()
+        idiom = Idiom.read()
 
-        self.assertEqual(group, expected_idiom)
+        self.assertEqual(idiom, expected_idiom)
 
 
 if __name__ == '__main__':
