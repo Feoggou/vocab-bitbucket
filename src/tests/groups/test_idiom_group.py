@@ -9,12 +9,12 @@ class IdiomGroupTest(unittest.TestCase):
     @patch.object(DefGroup, "read")
     def test_defgroup(self, mock_def_group, mock_idiom):
         def_group = DefGroup(gram_value="vt")
-        idiom_name = "my idiom"
+        expression = "my expression"
 
-        expected_idiom_group = IdiomGroup(idiom=idiom_name, **def_group.__dict__)
+        expected_idiom_group = IdiomGroup(expression=expression, **def_group.__dict__)
 
         mock_def_group.return_value = def_group
-        mock_idiom.return_value = idiom_name
+        mock_idiom.return_value = expression
 
         group = IdiomGroup.read()
 

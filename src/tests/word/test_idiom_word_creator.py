@@ -23,7 +23,7 @@ class WordIdiomCreatorTest(unittest.TestCase):
         cmd_new = WordIdiomCreator(root_word)
 
         expected_word = Word(name=root_word, word_info=WordInfo(), derived_forms=DerivedForms(),
-                             idiom_groups=[IdiomGroup(idiom="dummy")])
+                             idiom_groups=[IdiomGroup(expression="dummy")])
 
         mock_idiomgroup_reader.return_value = expected_word.idiom_groups[0]
         mock_word_info.return_value = expected_word.word_info

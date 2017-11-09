@@ -6,7 +6,7 @@ class SearchIn:
 
     @staticmethod
     def search_in_idiom_expression(match_func, groups):
-        matches = [match_func(group.idiom) for group in groups]
+        matches = [match_func(group.expression) for group in groups]
         matches = [x for x in matches if x is not None]
 
         return matches

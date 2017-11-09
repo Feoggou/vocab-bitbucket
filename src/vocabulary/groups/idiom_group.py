@@ -4,27 +4,27 @@ from ..groups.def_group import DefGroup
 
 
 class IdiomGroup(DefGroup):
-    def __init__(self, idiom, **kwargs):
-        self.idiom = idiom
+    def __init__(self, expression, **kwargs):
+        self.expression = expression
 
         DefGroup.__init__(self, **kwargs)
 
     def __str__(self):
         text = super().__str__()
         result = text[0:2] + \
-            "idiom = " + self.idiom + "\n" + \
+            "expression = " + self.expression + "\n" + \
             text[2:-1]
 
         return result
 
     def __eq__(self, other):
         return super().__eq__(other) and \
-            self.idiom == other.idiom
+               self.expression == other.expression
 
     @staticmethod
     def read():
         # TODO: IdiomGroup should take a DefGroup as argument
         return IdiomGroup(
-            idiom=NotEmptyItemReader("Idiom").read(),
+            expression=NotEmptyItemReader("Idiom").read(),
             **DefGroup.read().__dict__
         )

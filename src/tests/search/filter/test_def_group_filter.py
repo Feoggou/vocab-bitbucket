@@ -11,7 +11,7 @@ from vocabulary.search.filter.def_group import DefGroupFilter
 class DefGroupFilterTest(unittest.TestCase):
     def test_callsFilterGroups_forDefsAndIdioms(self):
         def_groups = [DefGroup(gram_value="vb")]
-        idiom_groups = [IdiomGroup(idiom="my idiom")]
+        idiom_groups = [IdiomGroup(expression="my expression")]
 
         word = Word("<dummy name>", def_groups=def_groups, idiom_groups=idiom_groups)
         filter = DefGroupFilter("<dummy value>", lambda x: True)
@@ -56,10 +56,10 @@ class DefGroupFilterTest(unittest.TestCase):
         self.assertEqual(filtered_word, word)
 
     def test_defGroupFilter_whenIdiomsGroupsIsNotNone(self):
-        idiom_groups = [IdiomGroup(idiom="dummy", sense="sense1"), IdiomGroup(idiom="dummy", sense="sense2")]
+        idiom_groups = [IdiomGroup(expression="dummy", sense="sense1"), IdiomGroup(expression="dummy", sense="sense2")]
         word = Word("<dummy>", idiom_groups=idiom_groups)
 
-        expected_word = Word("<dummy>", idiom_groups=[IdiomGroup(idiom="dummy", sense="sense2")])
+        expected_word = Word("<dummy>", idiom_groups=[IdiomGroup(expression="dummy", sense="sense2")])
 
         filter = DefGroupFilter("4", lambda x: x.sense == "sense2")
         filtered_word = filter.do(word)
@@ -68,11 +68,11 @@ class DefGroupFilterTest(unittest.TestCase):
 
     def test_defGroupFilter_whenDefGroupsAndIdiomGroups_areNotNone(self):
         def_groups = [DefGroup(gram_value="vt"), DefGroup(gram_value="noun")]
-        idiom_groups = [IdiomGroup(idiom="dummy", gram_value="noun"), IdiomGroup(idiom="dummy", gram_value="vi")]
+        idiom_groups = [IdiomGroup(expression="dummy", gram_value="noun"), IdiomGroup(expression="dummy", gram_value="vi")]
         word = Word("<dummy>", def_groups=def_groups, idiom_groups=idiom_groups)
 
         expected_word = Word("<dummy>", def_groups=[DefGroup(gram_value="noun")],
-                             idiom_groups=[IdiomGroup(idiom="dummy", gram_value="noun")])
+                             idiom_groups=[IdiomGroup(expression="dummy", gram_value="noun")])
 
         filter = DefGroupFilter("4", lambda x: x.gram_value == "noun")
         filtered_word = filter.do(word)

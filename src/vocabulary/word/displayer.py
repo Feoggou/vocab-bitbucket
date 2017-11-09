@@ -107,7 +107,7 @@ class WordDisplayer:
         self.output_objects(idiom_group.objects)
         self.output_domains(idiom_group.domains)
 
-        print(idiom_group.idiom + " = " + self.makestr(idiom_group.sense))
+        print(idiom_group.expression + " = " + self.makestr(idiom_group.sense))
 
         self.output_examples(idiom_group.examples)
 
