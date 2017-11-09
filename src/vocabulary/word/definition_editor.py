@@ -3,7 +3,7 @@ import copy
 from vocabulary.groups.definition import Definition
 
 
-# TODO: DefGroupParentEditor?
+# TODO: DefinitionParentEditor?
 class DefinitionEditor:
     def rename(self, what: str, group: Definition, old: str, new: str):
         new_group = copy.deepcopy(group)

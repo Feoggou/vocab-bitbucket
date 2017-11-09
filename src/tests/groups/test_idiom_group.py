@@ -7,7 +7,7 @@ from vocabulary.groups.idiom_group import *
 class IdiomGroupTest(unittest.TestCase):
     @patch.object(NotEmptyItemReader, "read")
     @patch.object(Definition, "read")
-    def test_defgroup(self, mock_definition, mock_idiom):
+    def test_definition(self, mock_definition, mock_idiom):
         definition = Definition(gram_value="vt")
         expression = "my expression"
 
