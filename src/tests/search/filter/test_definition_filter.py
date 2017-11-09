@@ -9,7 +9,7 @@ from vocabulary.search.filter.definition import DefinitionFilter
 
 
 class DefinitionFilterTest(unittest.TestCase):
-    def test_callsFilterGroups_forDefsAndIdioms(self):
+    def test_callsFilterGroups_forDefinitionsAndIdioms(self):
         definitions = [Definition(gram_value="vb")]
         idiom_groups = [IdiomGroup(expression="my expression")]
 
@@ -38,8 +38,8 @@ class DefinitionFilterTest(unittest.TestCase):
 
         self.assertIsNone(result)
 
-    def test_defGroupFilter_whenDefGroupsIsNotNone_returnsWord(self):
-        definitions = [Definition(sense="def1")]
+    def test_definitionFilter_whenDefinitions_isNotNone_returnsWord(self):
+        definitions = [Definition(sense="sense1")]
         word = Word("<dummy>", definitions=definitions)
 
         filter = DefinitionFilter("4", lambda x: True)
@@ -47,7 +47,7 @@ class DefinitionFilterTest(unittest.TestCase):
 
         self.assertEqual(filtered_word, word)
 
-    def test_defGroupFilter_whenDefGroupsAndIdiomGroups_areNone_returnsWord(self):
+    def test_definitionFilter_whenDefinitionsAndIdiomGroups_areNone_returnsWord(self):
         word = Word("<dummy>", definitions=None)
 
         filter = DefinitionFilter("4", lambda x: True)
@@ -55,7 +55,7 @@ class DefinitionFilterTest(unittest.TestCase):
 
         self.assertEqual(filtered_word, word)
 
-    def test_defGroupFilter_whenIdiomsGroupsIsNotNone(self):
+    def test_definitionFilter_whenIdiomsGroupsIsNotNone(self):
         idiom_groups = [IdiomGroup(expression="dummy", sense="sense1"), IdiomGroup(expression="dummy", sense="sense2")]
         word = Word("<dummy>", idiom_groups=idiom_groups)
 
@@ -66,7 +66,7 @@ class DefinitionFilterTest(unittest.TestCase):
 
         self.assertEqual(filtered_word, expected_word)
 
-    def test_defGroupFilter_whenDefGroupsAndIdiomGroups_areNotNone(self):
+    def test_definitionFilter_whenDefinitionsAndIdiomGroups_areNotNone(self):
         definitions = [Definition(gram_value="vt"), Definition(gram_value="noun")]
         idiom_groups = [IdiomGroup(expression="dummy", gram_value="noun"), IdiomGroup(expression="dummy", gram_value="vi")]
         word = Word("<dummy>", definitions=definitions, idiom_groups=idiom_groups)
