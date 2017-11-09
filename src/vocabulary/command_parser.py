@@ -3,7 +3,7 @@ from vocabulary.errors import CommandNotFoundError, BadlyFormattedCommand
 from vocabulary.command import Command
 
 from vocabulary.commands.new_bare import NewBareCommand
-from vocabulary.commands.add_def import AddDefCommand
+from vocabulary.commands.add_definition import AddDefCommand
 from vocabulary.commands.add_idioms import AddIdiomsCommand
 
 from vocabulary.commands.add_domain import AddDomainCommand
