@@ -2,7 +2,7 @@ import os
 import json
 
 from .. import config
-from ..groups.word_builder import WordBuilder
+from ..entries.word_builder import WordBuilder
 
 from .word import Word
 

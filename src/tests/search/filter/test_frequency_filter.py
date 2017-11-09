@@ -2,8 +2,8 @@ import unittest
 
 from vocabulary.search.filter.filter import *
 
-from vocabulary.groups.definition import Definition
-from vocabulary.groups.word_info import WordInfo
+from vocabulary.entries.definition import Definition
+from vocabulary.entries.word_info import WordInfo
 
 from vocabulary.search.filter.frequency import FrequencyFilter
 

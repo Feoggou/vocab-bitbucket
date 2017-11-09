@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.groups.definition import *
+from vocabulary.entries.definition import *
 
 
 class DefinitionTest(unittest.TestCase):

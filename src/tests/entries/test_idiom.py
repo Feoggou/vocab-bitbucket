@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.groups.idiom import *
+from vocabulary.entries.idiom import *
 
 
 class IdiomTest(unittest.TestCase):

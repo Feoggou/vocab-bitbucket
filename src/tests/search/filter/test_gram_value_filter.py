@@ -4,7 +4,7 @@ from unittest.mock import patch
 from vocabulary.search.filter.gram_value import GramValueFilter
 from vocabulary.search.filter.definitions_matcher import DefinitionsMatcher
 
-from vocabulary.groups.derived_forms import DerivedForms
+from vocabulary.entries.derived_forms import DerivedForms
 from vocabulary.word.word import Word
 
 

@@ -1,7 +1,7 @@
-from ..groups.word_info import WordInfo
-from ..groups.derived_forms import DerivedForms
-from vocabulary.groups.definition import Definition
-from ..groups.idiom import Idiom
+from ..entries.word_info import WordInfo
+from ..entries.derived_forms import DerivedForms
+from vocabulary.entries.definition import Definition
+from ..entries.idiom import Idiom
 
 from .saver import WordSaver
 from .word import Word

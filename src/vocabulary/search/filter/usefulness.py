@@ -1,6 +1,6 @@
 from vocabulary.search.filter.definition import DefinitionFilter
 
-from vocabulary.groups.definition import Definition
+from vocabulary.entries.definition import Definition
 
 
 class UsefulnessFilter(DefinitionFilter):

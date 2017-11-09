@@ -1,5 +1,5 @@
 from vocabulary.reader.derived_forms_item_reader import DerivedFormsItemReader
-from vocabulary.groups.readable import Readable
+from vocabulary.entries.readable import Readable
 
 
 class DerivedForms(Readable):

@@ -1,6 +1,6 @@
 from vocabulary.reader.item import ItemReader
 from vocabulary.reader.frequency import FrequencyReader
-from vocabulary.groups.readable import Readable
+from vocabulary.entries.readable import Readable
 
 
 class WordInfo(Readable):

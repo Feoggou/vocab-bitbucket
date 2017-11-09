@@ -1,6 +1,6 @@
 from vocabulary.reader.not_empty_item import NotEmptyItemReader
 
-from ..groups.definition import Definition
+from ..entries.definition import Definition
 
 
 class Idiom(Definition):

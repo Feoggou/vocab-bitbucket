@@ -1,6 +1,6 @@
 from vocabulary.reader.list import ListReader
 from vocabulary.reader.item import ItemReader
-from vocabulary.groups.readable import Readable
+from vocabulary.entries.readable import Readable
 
 from vocabulary.reader.gram_value import GramValueReader
 from vocabulary.reader.not_empty_item import NotEmptyItemReader

@@ -1,6 +1,6 @@
 import unittest
 
-from vocabulary.groups.definition import Definition
+from vocabulary.entries.definition import Definition
 from vocabulary.search.filter.parent import ParentFilter
 
 

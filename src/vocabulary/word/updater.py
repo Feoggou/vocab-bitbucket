@@ -2,8 +2,8 @@ from .word import Word
 from .loader import WordLoader
 from .saver import WordSaver
 
-from vocabulary.groups.definition import Definition
-from ..groups.idiom import Idiom
+from vocabulary.entries.definition import Definition
+from ..entries.idiom import Idiom
 
 from vocabulary.utilities import Printer
 

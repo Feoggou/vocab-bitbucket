@@ -4,9 +4,9 @@ from unittest.mock import patch
 from vocabulary.word.creator import IdiomCreator
 from vocabulary.word.word import Word
 
-from vocabulary.groups.word_info import WordInfo
-from vocabulary.groups.derived_forms import DerivedForms
-from vocabulary.groups.idiom import Idiom
+from vocabulary.entries.word_info import WordInfo
+from vocabulary.entries.derived_forms import DerivedForms
+from vocabulary.entries.idiom import Idiom
 
 from vocabulary.utilities import Printer
 

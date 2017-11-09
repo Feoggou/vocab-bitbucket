@@ -1,5 +1,5 @@
-from vocabulary.groups.definition import Definition
-from vocabulary.groups.derived_forms import DerivedForms
+from vocabulary.entries.definition import Definition
+from vocabulary.entries.derived_forms import DerivedForms
 
 
 class DefinitionsMatcher:

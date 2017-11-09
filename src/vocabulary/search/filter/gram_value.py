@@ -2,7 +2,7 @@ from vocabulary.search.filter.definitions_matcher import DefinitionsMatcher
 from vocabulary.search.filter.filter import SearchFilter
 
 from vocabulary.word.word import Word
-from vocabulary.groups.derived_forms import DerivedForms
+from vocabulary.entries.derived_forms import DerivedForms
 
 
 class GramValueFilter(SearchFilter):
