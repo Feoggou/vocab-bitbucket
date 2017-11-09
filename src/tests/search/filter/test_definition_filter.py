@@ -9,7 +9,7 @@ from vocabulary.search.filter.definition import DefinitionFilter
 
 
 class DefinitionFilterTest(unittest.TestCase):
-    def test_callsFilterGroups_forDefinitionsAndIdioms(self):
+    def test_callsFilterEntries_forDefinitionsAndIdioms(self):
         definitions = [Definition(gram_value="vb")]
         idioms = [Idiom(expression="my expression")]
 
@@ -21,17 +21,17 @@ class DefinitionFilterTest(unittest.TestCase):
 
         mock_filter.assert_has_calls([call(definitions), call(idioms)])
 
-    def test_filterGroups_filtersOnEachElement_ofGroups(self):
+    def test_filterEntries_filtersOnEachElement_ofEntries(self):
         filter = DefinitionFilter("<dummy value>", lambda x: x % 2 == 0)
 
-        groups = [0, 1, 2, 3, 4, 5]
+        entries = [0, 1, 2, 3, 4, 5]
         expected = [0, 2, 4]
 
-        result = filter._filter_entries(groups)
+        result = filter._filter_entries(entries)
 
         self.assertListEqual(result, expected)
 
-    def test_whenGroupsIsNone_filterGroupsReturnsNone(self):
+    def test_whenEntries_isNone_filterEntriesReturnsNone(self):
         filter = DefinitionFilter("<dummy value>", lambda x: True)
 
         result = filter._filter_entries(entries=None)
