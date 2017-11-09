@@ -11,7 +11,7 @@ class SearchResultDisplayer:
     def _output_results_in_word(item: FoundInWord):
         print(config.COLOR_GREEN + item._word_name + config.COLOR_RESET + ":")
 
-        for sense in item._matching_defs:
+        for sense in item._matching_definitions:
             print(sense)
 
     def __call__(self):

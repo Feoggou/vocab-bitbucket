@@ -1,13 +1,13 @@
 
 
 class FoundInWord:
-    def __init__(self, word_name: str, matching_defs: list):
+    def __init__(self, word_name: str, matching_definitions: list):
         self._word_name = word_name
-        self._matching_defs = matching_defs
+        self._matching_definitions = matching_definitions
 
     def __eq__(self, other):
         return self._word_name == other._word_name and \
-               set(self._matching_defs) == set(other._matching_defs)
+               set(self._matching_definitions) == set(other._matching_defs)
 
 
 class SearchResult:
