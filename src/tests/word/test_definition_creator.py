@@ -12,11 +12,10 @@ from vocabulary.utilities import Printer
 
 
 class DefinitionCreatorTest(unittest.TestCase):
-
     @patch.object(Definition, "read")
     @patch.object(WordInfo, "read")
     @patch.object(DerivedForms, "read")
-    def test_readDetails_calls_wordReaderFor_allGroups_and_returnsTheObjects(self,
+    def test_readDetails_calls_wordReaderFor_allDefinitions_and_returnsTheObjects(self,
                                                                              mock_derived_forms,
                                                                              mock_word_info,
                                                                              mock_definition_reader):

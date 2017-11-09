@@ -8,17 +8,17 @@ from vocabulary.search.filter.domain import DomainFilter
 
 class DomainFilterTest(unittest.TestCase):
     def test_domainFilter(self):
-        groups = [
+        entries = [
             Definition(domains=["a", "b"], sense="sense1"),
             Definition(domains=["b", "c"], sense="sense2"),
             Definition(domains=["c", "d"], sense="sense3"),
         ]
-        filtered_groups = [
+        filtered_entries = [
             Definition(domains=["b", "c"], sense="sense2"),
             Definition(domains=["c", "d"], sense="sense3"),
         ]
-        word = Word("myword", definitions=groups)
-        expected_filtered = Word("myword", definitions=filtered_groups)
+        word = Word("myword", definitions=entries)
+        expected_filtered = Word("myword", definitions=filtered_entries)
 
         filter = DomainFilter("c")
         filtered_word = filter.do(word)
