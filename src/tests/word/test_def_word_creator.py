@@ -5,7 +5,7 @@ from vocabulary.word.creator import WordDefCreator
 from vocabulary.word.word import Word
 
 from vocabulary.groups.word_info import WordInfo
-from vocabulary.groups.def_group import Definition
+from vocabulary.groups.definition import Definition
 from vocabulary.groups.derived_forms import DerivedForms
 
 from vocabulary.utilities import Printer

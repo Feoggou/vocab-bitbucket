@@ -1,6 +1,6 @@
 import copy
 
-from vocabulary.groups.def_group import Definition
+from vocabulary.groups.definition import Definition
 
 
 # TODO: DefGroupParentEditor?

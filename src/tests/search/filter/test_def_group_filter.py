@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch, call
 
-from vocabulary.groups.def_group import Definition
+from vocabulary.groups.definition import Definition
 from vocabulary.groups.idiom_group import IdiomGroup
 from vocabulary.word.word import Word
 

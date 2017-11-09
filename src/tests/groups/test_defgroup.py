@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.groups.def_group import *
+from vocabulary.groups.definition import *
 
 
 class DefGroupTest(unittest.TestCase):

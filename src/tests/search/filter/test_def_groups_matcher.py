@@ -3,7 +3,7 @@ import unittest
 from vocabulary.search.filter.def_groups_matcher import DefGroupsMatcher
 
 from vocabulary.groups.derived_forms import DerivedForms
-from vocabulary.groups.def_group import Definition
+from vocabulary.groups.definition import Definition
 
 
 class DefGroupMatcherTest(unittest.TestCase):

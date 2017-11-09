@@ -1,4 +1,4 @@
-from vocabulary.groups.def_group import Definition
+from vocabulary.groups.definition import Definition
 from vocabulary.groups.derived_forms import DerivedForms
 
 

@@ -2,7 +2,7 @@ from .word import Word
 from .loader import WordLoader
 from .saver import WordSaver
 
-from ..groups.def_group import Definition
+from vocabulary.groups.definition import Definition
 from ..groups.idiom_group import IdiomGroup
 
 from vocabulary.utilities import Printer

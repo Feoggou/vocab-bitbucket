@@ -2,7 +2,7 @@ from vocabulary.search.filter.def_group import DefGroupFilter
 
 from vocabulary.tag.parent_catalog import ParentHierarchy
 
-from vocabulary.groups.def_group import Definition
+from vocabulary.groups.definition import Definition
 
 
 class ParentFilter(DefGroupFilter):

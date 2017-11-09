@@ -6,7 +6,7 @@ from vocabulary.word.updater import WordDefUpdater
 from vocabulary.word.loader import WordLoader
 from vocabulary.word.saver import WordSaver
 
-from vocabulary.groups.def_group import Definition
+from vocabulary.groups.definition import Definition
 from vocabulary.utilities import Printer
 
 

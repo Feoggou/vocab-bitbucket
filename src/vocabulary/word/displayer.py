@@ -2,7 +2,7 @@ from vocabulary import config
 
 from vocabulary.word.word import Word
 from vocabulary.tag.parent_catalog import ParentHierarchy
-from vocabulary.groups.def_group import Definition
+from vocabulary.groups.definition import Definition
 
 
 class WordDisplayer:

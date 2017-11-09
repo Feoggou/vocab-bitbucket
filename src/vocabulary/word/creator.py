@@ -1,6 +1,6 @@
 from ..groups.word_info import WordInfo
 from ..groups.derived_forms import DerivedForms
-from ..groups.def_group import Definition
+from vocabulary.groups.definition import Definition
 from ..groups.idiom_group import IdiomGroup
 
 from .saver import WordSaver

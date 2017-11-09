@@ -1,6 +1,6 @@
 from vocabulary.search.filter.def_group import DefGroupFilter
 
-from vocabulary.groups.def_group import Definition
+from vocabulary.groups.definition import Definition
 
 
 class UsefulnessFilter(DefGroupFilter):
