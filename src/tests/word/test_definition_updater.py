@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.word.updater import WordDefUpdater
+from vocabulary.word.updater import DefinitionUpdater
 from vocabulary.word.word import Word
 
 
@@ -10,15 +10,15 @@ class DefinitionUpdaterTest(unittest.TestCase):
     def setUp(self):
         self.my_definition = "<my_definition>"
 
-        self.patcher_create_group = patch.object(WordDefUpdater, "_create_group", autospec=True)
+        self.patcher_create_group = patch.object(DefinitionUpdater, "_create_group", autospec=True)
         self.mock_create_group = self.patcher_create_group.start()
         self.mock_create_group.return_value = self.my_definition
 
-        self.patcher_save_word = patch.object(WordDefUpdater, "_save_word", autospec=True)
+        self.patcher_save_word = patch.object(DefinitionUpdater, "_save_word", autospec=True)
         self.mock_save_word = self.patcher_save_word.start()
 
         self.word_name = "myword"
-        self.add_cmd = WordDefUpdater(self.word_name)
+        self.add_cmd = DefinitionUpdater(self.word_name)
 
     def tearDown(self):
         self.patcher_create_group.stop()
@@ -33,7 +33,7 @@ class DefinitionUpdaterTest(unittest.TestCase):
         old_word = Word(self.word_name)
         new_word = Word(self.word_name, definitions=[self.my_definition])
 
-        with patch.object(WordDefUpdater, "_load_word", autospec=True) as mock_load:
+        with patch.object(DefinitionUpdater, "_load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
 
             self.add_cmd.execute()
@@ -46,7 +46,7 @@ class DefinitionUpdaterTest(unittest.TestCase):
         old_word = Word(self.word_name, definitions=["dummy_defgroup"])
         new_word = Word(self.word_name, definitions=["dummy_defgroup", self.my_definition])
 
-        with patch.object(WordDefUpdater, "_load_word", autospec=True) as mock_load:
+        with patch.object(DefinitionUpdater, "_load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
 
             self.add_cmd.execute()
@@ -57,7 +57,7 @@ class DefinitionUpdaterTest(unittest.TestCase):
         old_word = Word(self.word_name)
         new_word = Word(self.word_name, definitions=[self.my_definition])
 
-        with patch.object(WordDefUpdater, "_load_word", autospec=True) as mock_load:
+        with patch.object(DefinitionUpdater, "_load_word", autospec=True) as mock_load:
             mock_load.return_value = old_word
 
             result = self.add_cmd.execute()

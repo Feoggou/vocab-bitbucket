@@ -34,7 +34,7 @@ class WordUpdater:
         return word
 
 
-class WordDefUpdater(WordUpdater):
+class DefinitionUpdater(WordUpdater):
     def __init__(self, name):
         WordUpdater.__init__(self, name)
 

@@ -1,6 +1,6 @@
 from ..command import Command
 
-from ..word.updater import WordDefUpdater
+from ..word.updater import DefinitionUpdater
 from ..word.creator import WordDefCreator
 
 from .. import utilities
@@ -14,7 +14,7 @@ class AddDefCommand(Command):
     def _initialize(self, target):
         all_words = utilities.get_vocab_words()
         if self.target in all_words:
-            self._impl = WordDefUpdater(target)
+            self._impl = DefinitionUpdater(target)
         else:
             self._impl = WordDefCreator(target)
 
