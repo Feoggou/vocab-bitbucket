@@ -1,4 +1,4 @@
-from vocabulary.word.def_group_editor import DefGroupEditor
+from vocabulary.word.definition_editor import DefGroupEditor
 
 
 class DefGroupsEditor:

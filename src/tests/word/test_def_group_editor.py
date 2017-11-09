@@ -1,7 +1,7 @@
 import unittest
 
 from vocabulary.groups.definition import Definition
-from vocabulary.word.def_group_editor import DefGroupEditor
+from vocabulary.word.definition_editor import DefGroupEditor
 
 
 class DefGroupEditorTest(unittest.TestCase):

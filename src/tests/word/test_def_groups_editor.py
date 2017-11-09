@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from vocabulary.word.def_groups_editor import DefGroupsEditor
-from vocabulary.word.def_group_editor import DefGroupEditor
+from vocabulary.word.definition_editor import DefGroupEditor
 
 
 class DefGroupsEditorTest(unittest.TestCase):
