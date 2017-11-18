@@ -4,6 +4,7 @@ from vocabulary.entries.definition import Definition
 from ..entries.idiom import Idiom
 
 
+# TODO: move each method to its specific class
 # TODO: Add unit tests?
 class WordBuilder:
     def build_metadata(self, json_object: dict):

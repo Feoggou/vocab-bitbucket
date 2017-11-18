@@ -4,6 +4,8 @@ from .word.word import Word
 
 
 # TODO: REVIEW
+# TODO: use "metadata" the same as you use derived forms or definitions.
+# TODO: Also, could put extractor methods in specific classes.
 class JsonExtractor:
     def __init__(self, word: Word):
         self._json_object = {"root_word": word.word_name}
