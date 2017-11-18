@@ -3,7 +3,7 @@ from setuptools import setup, find_packages
 
 setup(
     name='vocabulary',
-    version='0.5.0',
+    version='0.5.1',
     packages=find_packages(),
     description='Vocabulary for the CLI',
     author='Samuel Ghinet',

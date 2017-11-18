@@ -107,7 +107,7 @@ class WordDisplayer:
         self.output_objects(idiom.objects)
         self.output_domains(idiom.domains)
 
-        print(idiom.expression + ": ")
+        self.output_colored(idiom.expression + ": ", config.COLOR_BLUE)
         self.output_explanations(idiom.explanations)
 
         self.output_examples(idiom.examples)
