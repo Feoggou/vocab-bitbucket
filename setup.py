@@ -16,11 +16,9 @@ setup(
     setup_requires=[
         'setuptools',
         'pytest-runner'
-        # nose2?
     ],
     python_requires='>=3.6',
     test_requires=[
         'pytest'
-        #nose2?
     ]
 )
