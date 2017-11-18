@@ -1,4 +1,3 @@
-PROJECT_PATH = ""
 OUTPUT_JSON_DIR = ""
 
 COLOR_RESET = "\033[0m"
