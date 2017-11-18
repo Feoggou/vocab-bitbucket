@@ -9,7 +9,7 @@ class JsonExtractor:
         self._json_object = {"root_word": word.word_name}
         self._word = word
 
-    def extract_info(self):
+    def extract_metadata(self):
         self._json_object.update(self._word.metadata.__dict__)
 
     def extract_forms(self):

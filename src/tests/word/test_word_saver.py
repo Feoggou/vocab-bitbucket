@@ -29,7 +29,7 @@ class WordSaverTest(unittest.TestCase):
 
         expected_json_object = "<dummy_json_object>"
 
-        with patch.object(JsonExtractor, "extract_info") as mock_info:
+        with patch.object(JsonExtractor, "extract_metadata") as mock_info:
             mock_info.return_value = "<dummy_info>"
 
             with patch.object(JsonExtractor, "extract_forms") as mock_forms:

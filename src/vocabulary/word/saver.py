@@ -12,7 +12,7 @@ class WordSaver:
     def _extract_json(self, word: Word) -> dict:
         extractor = JsonExtractor(word)
 
-        extractor.extract_info()
+        extractor.extract_metadata()
         extractor.extract_forms()
         extractor.extract_definitions()
         extractor.extract_idioms()
