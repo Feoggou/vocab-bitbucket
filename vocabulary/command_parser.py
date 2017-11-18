@@ -12,7 +12,7 @@ from vocabulary.commands.add_object import AddObjectCommand
 from vocabulary.commands.add_parent import AddParentCommand
 from vocabulary.commands.add_subject import AddSubjectCommand
 
-from vocabulary.commands.search_sense import SearchExplanationCommand
+from vocabulary.commands.search_explanation import SearchExplanationCommand
 from vocabulary.commands.usage import UsageCommand
 
 from vocabulary.commands.show_domains import ShowDomainsCommand
