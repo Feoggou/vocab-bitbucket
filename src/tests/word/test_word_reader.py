@@ -13,7 +13,7 @@ class WordReaderTest(unittest.TestCase):
     def test_read_word(self):
         """
         Input: an empty metadata and a WordReader()
-        Output: The metadata is filled with info
+        Output: The metadata is filled in
         Expected behavior: must call the 'read' method on each attribute of metadata
         """
 

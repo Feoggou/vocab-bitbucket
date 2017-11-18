@@ -40,8 +40,8 @@ class WordLoaderTest(unittest.TestCase):
         expected_word = Word(name=word_name, metadata=Metadata(origin="<origin>", frequency=3),
                              derived_forms=DerivedForms(), definitions=["<definition>"], idioms=["<idiom>"])
 
-        with patch.object(WordBuilder, "build_metadata", autospec=True) as mock_build_info:
-            mock_build_info.return_value = Metadata(origin="<origin>", frequency=3)
+        with patch.object(WordBuilder, "build_metadata", autospec=True) as mock_build_metadata:
+            mock_build_metadata.return_value = Metadata(origin="<origin>", frequency=3)
 
             with patch.object(WordBuilder, "build_forms", autospec=True) as mock_build_forms:
                 mock_build_forms.return_value = DerivedForms()
@@ -54,7 +54,7 @@ class WordLoaderTest(unittest.TestCase):
 
                         word = word_loader._build(word_name, json_object)
 
-        mock_build_info.assert_called_once_with(ANY, json_object)
+        mock_build_metadata.assert_called_once_with(ANY, json_object)
         mock_build_forms.assert_called_once_with(ANY, json_object)
         mock_build_definitions.assert_called_once_with(ANY, json_object)
         mock_build_idioms.assert_called_once_with(ANY, json_object)
