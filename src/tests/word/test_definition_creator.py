@@ -21,16 +21,16 @@ class DefinitionCreatorTest(unittest.TestCase):
                                                                              mock_definition_reader):
         root_word = "<dummy>"
         cmd_new = DefinitionCreator(root_word)
-        expected_word = Word(name=root_word, word_info=Metadata(), derived_forms=DerivedForms(), definitions=[Definition()])
+        expected_word = Word(name=root_word, metadata=Metadata(), derived_forms=DerivedForms(), definitions=[Definition()])
 
         mock_definition_reader.return_value = expected_word.definitions[0]
-        mock_word_info.return_value = expected_word.word_info
+        mock_word_info.return_value = expected_word.metadata
         mock_derived_forms.return_value = expected_word.derived_forms
 
         with patch.object(Printer, "output_message"):
             word = cmd_new._read_details()
 
-        self.assertEqual(word.word_info, expected_word.word_info)
+        self.assertEqual(word.word_info, expected_word.metadata)
         self.assertEqual(word.definitions, expected_word.definitions)
         self.assertEqual(word.derived_forms, expected_word.derived_forms)
 

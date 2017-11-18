@@ -8,7 +8,7 @@ from vocabulary.entries.definition import Definition
 class WordDisplayer:
     def __init__(self, word: Word):
         self._word_name = word.word_name
-        self._word_info = word.word_info
+        self._word_info = word.metadata
         self._derived_forms = word.derived_forms
         self._definitions = word.definitions
         self._idioms = word.idioms

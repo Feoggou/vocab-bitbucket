@@ -21,7 +21,7 @@ class WordCreator:
 
         self._read_specific_details(word)
 
-        word.word_info = Metadata.read()
+        word.metadata = Metadata.read()
 
         Printer.output_message("Derived Forms...")
         word.derived_forms = DerivedForms.read()

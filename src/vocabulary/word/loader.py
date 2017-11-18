@@ -24,7 +24,7 @@ class WordLoader:
         word = Word(word_name)
         word_builder = WordBuilder()
 
-        word.word_info = word_builder.build_info(json_object)
+        word.metadata = word_builder.build_info(json_object)
         word.derived_forms = word_builder.build_forms(json_object)
         word.definitions = word_builder.build_definitions(json_object)
         word.idioms = word_builder.build_idioms(json_object)

@@ -37,7 +37,7 @@ class WordLoaderTest(unittest.TestCase):
         json_object = {"dummy": "object"}
         word_name = "myword"
 
-        expected_word = Word(name=word_name, word_info=Metadata(origin="<origin>", frequency=3),
+        expected_word = Word(name=word_name, metadata=Metadata(origin="<origin>", frequency=3),
                              derived_forms=DerivedForms(), definitions=["<definition>"], idioms=["<idiom>"])
 
         with patch.object(WordBuilder, "build_info", autospec=True) as mock_build_info:
