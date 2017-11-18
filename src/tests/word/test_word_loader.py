@@ -40,7 +40,7 @@ class WordLoaderTest(unittest.TestCase):
         expected_word = Word(name=word_name, metadata=Metadata(origin="<origin>", frequency=3),
                              derived_forms=DerivedForms(), definitions=["<definition>"], idioms=["<idiom>"])
 
-        with patch.object(WordBuilder, "build_info", autospec=True) as mock_build_info:
+        with patch.object(WordBuilder, "build_metadata", autospec=True) as mock_build_info:
             mock_build_info.return_value = Metadata(origin="<origin>", frequency=3)
 
             with patch.object(WordBuilder, "build_forms", autospec=True) as mock_build_forms:

@@ -6,7 +6,7 @@ from ..entries.idiom import Idiom
 
 # TODO: Add unit tests?
 class WordBuilder:
-    def build_info(self, json_object: dict):
+    def build_metadata(self, json_object: dict):
         metadata = Metadata(**json_object)
         return metadata
 
