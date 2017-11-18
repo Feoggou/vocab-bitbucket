@@ -17,7 +17,8 @@ class SearchNowhere(SearchIn):
         pass
 
 
-class SearchInSense(SearchIn):
+# TODO: refactor & unit test - same as SearchInExamples
+class SearchInExplanations(SearchIn):
     def search(self, match_func, entries) -> list:
         matches = []
 

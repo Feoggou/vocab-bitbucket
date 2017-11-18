@@ -5,7 +5,7 @@ from vocabulary.word.matcher import DefinitionContentMatcher
 from vocabulary.word.word import Word
 
 from vocabulary.search.as_expression import SearchAsExpression, SearchMethod
-from vocabulary.search.where import SearchNowhere, SearchInSense
+from vocabulary.search.where import SearchNowhere, SearchInExplanations
 
 from vocabulary.entries.definition import Definition
 from vocabulary.entries.idiom import Idiom
@@ -29,7 +29,7 @@ class WordMatcherTest(unittest.TestCase):
         found_word = Word("<root>", definitions=definitions)
 
         with patch.object(SearchMethod, "_colored", new=not_colored_text):
-            matcher = DefinitionContentMatcher(found_word, SearchAsExpression("eat", SearchInSense()))
+            matcher = DefinitionContentMatcher(found_word, SearchAsExpression("eat", SearchInExplanations()))
             matches = matcher.find_matches()
 
         self.assertEqual(set(matches), {
@@ -52,7 +52,7 @@ class WordMatcherTest(unittest.TestCase):
         with patch.object(DefinitionContentMatcher, "_find_matches_in_idiom_expression") as mock_idiom_expr:
             mock_idiom_expr.return_value = []
             with patch.object(SearchMethod, "_colored", new=not_colored_text):
-                matcher = DefinitionContentMatcher(found_word, SearchAsExpression("eat", SearchInSense()))
+                matcher = DefinitionContentMatcher(found_word, SearchAsExpression("eat", SearchInExplanations()))
                 matches = matcher.find_matches()
 
         self.assertEqual(set(matches), {
