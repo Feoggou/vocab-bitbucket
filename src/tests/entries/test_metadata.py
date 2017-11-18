@@ -7,16 +7,16 @@ from vocabulary.entries.metadata import *
 class MetadataTest(unittest.TestCase):
     @patch.object(ItemReader, "read")
     @patch.object(FrequencyReader, "read")
-    def test_word_info(self, mock_frequency, mock_origin):
+    def test_metadata(self, mock_frequency, mock_origin):
 
-        expected_word_info = Metadata(origin="an origin", frequency=3)
+        expected_metadata = Metadata(origin="an origin", frequency=3)
 
-        mock_origin.return_value = expected_word_info.origin
-        mock_frequency.return_value = expected_word_info.frequency
+        mock_origin.return_value = expected_metadata.origin
+        mock_frequency.return_value = expected_metadata.frequency
 
-        word_info = Metadata.read()
+        metadata = Metadata.read()
 
-        self.assertEqual(word_info, expected_word_info)
+        self.assertEqual(metadata, expected_metadata)
 
 
 if __name__ == '__main__':

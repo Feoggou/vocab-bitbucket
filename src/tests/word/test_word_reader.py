@@ -12,12 +12,12 @@ class WordReaderTest(unittest.TestCase):
 
     def test_read_word(self):
         """
-        Input: an empty word_info and a WordReader()
-        Output: The word_info is filled with info
-        Expected behavior: must call the 'read' method on each attribute of word_info
+        Input: an empty metadata and a WordReader()
+        Output: The metadata is filled with info
+        Expected behavior: must call the 'read' method on each attribute of metadata
         """
 
-        expected_word_info = Metadata(origin="origin", frequency=4)
+        expected_metadata = Metadata(origin="origin", frequency=4)
 
         with patch.object(Printer, "output_message"):
             with patch.object(ItemReader, "read", autospec=True) as mock_item:
@@ -27,8 +27,8 @@ class WordReaderTest(unittest.TestCase):
 
                     result = Metadata.read()
 
-        self.assertEqual(result, expected_word_info,
-                         "\n\nexpected={}\nactual={}\n\n".format(str(expected_word_info), str(result)))
+        self.assertEqual(result, expected_metadata,
+                         "\n\nexpected={}\nactual={}\n\n".format(str(expected_metadata), str(result)))
 
     def test_whenInputIs_emptyLine_ItemReaderReturns_None(self):
         item_reader = ItemReader("")
