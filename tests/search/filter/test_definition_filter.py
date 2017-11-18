@@ -39,7 +39,7 @@ class DefinitionFilterTest(unittest.TestCase):
         self.assertIsNone(result)
 
     def test_definitionFilter_whenDefinitions_isNotNone_returnsWord(self):
-        definitions = [Definition(explanations=["sense1"])]
+        definitions = [Definition(explanations=["explanation1"])]
         word = Word("<dummy>", definitions=definitions)
 
         filter = DefinitionFilter("4", lambda x: True)
@@ -56,13 +56,16 @@ class DefinitionFilterTest(unittest.TestCase):
         self.assertEqual(filtered_word, word)
 
     def test_definitionFilter_whenIdioms_isNotNone(self):
-        idioms = [Idiom(expression="dummy", explanations=["sense1"]), Idiom(expression="dummy", explanations=["sense2"])]
+        idioms = [
+            Idiom(expression="dummy", explanations=["explanation1"]),
+            Idiom(expression="dummy", explanations=["explanation2"])
+        ]
         word = Word("<dummy>", idioms=idioms)
 
-        expected_word = Word("<dummy>", idioms=[Idiom(expression="dummy", explanations=["sense2"])])
+        expected_word = Word("<dummy>", idioms=[Idiom(expression="dummy", explanations=["explanation2"])])
 
         # for the purpose of testing, any condition would do
-        condition = lambda x: "sense2" in x.explanations
+        condition = lambda x: "explanation2" in x.explanations
         filter = DefinitionFilter("4", condition)
         filtered_word = filter.do(word)
 

@@ -36,7 +36,7 @@ class SearchTest(unittest.TestCase):
             with patch.object(WordLoader, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3, word4]
                 with patch.object(Search, "_search_in_word") as mock_search_in_word:
-                    # or "match_sense{i}"?
+                    # or "match_explanation{i}"?
                     mock_search_in_word.side_effect = [
                         None, "match_definition1", "match_definition2", "match_definition3", None
                     ]
@@ -71,11 +71,11 @@ class SearchTest(unittest.TestCase):
         cmd_search = Search("<dummy>", filters=[])
         found_word = Word("word1")
 
-        matching_senses = ["dummy_sense1", "dummy_sense2"]
-        expected = FoundInWord(found_word.word_name, matching_senses)
+        matching_explanations = ["dummy_explanation1", "dummy_explanation2"]
+        expected = FoundInWord(found_word.word_name, matching_explanations)
 
         with patch.object(DefinitionContentMatcher, "find_matches") as mock_matches:
-            mock_matches.return_value = matching_senses
+            mock_matches.return_value = matching_explanations
 
             result = cmd_search._search_in_word(found_word)
 

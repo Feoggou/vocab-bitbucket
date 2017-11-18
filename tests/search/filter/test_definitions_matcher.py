@@ -8,12 +8,12 @@ from vocabulary.entries.definition import Definition
 
 class DefinitionsMatcherTest(unittest.TestCase):
     def setUp(self):
-        self.definition_adj = Definition(gram_value="adj", explanations=["sense1"])
-        self.definition_adv = Definition(gram_value="adv", explanations=["sense2"])
-        self.definition_noun = Definition(gram_value="noun", explanations=["sense3"])
-        self.definition_verb = Definition(gram_value="vb", explanations=["sense4"])
-        self.definition_vt = Definition(gram_value="vt", explanations=["sense5"])
-        self.definition_vi = Definition(gram_value="vi", explanations=["sense6"])
+        self.definition_adj = Definition(gram_value="adj", explanations=["explanation1"])
+        self.definition_adv = Definition(gram_value="adv", explanations=["explanation2"])
+        self.definition_noun = Definition(gram_value="noun", explanations=["explanation3"])
+        self.definition_verb = Definition(gram_value="vb", explanations=["explanation4"])
+        self.definition_vt = Definition(gram_value="vt", explanations=["explanation5"])
+        self.definition_vi = Definition(gram_value="vi", explanations=["explanation6"])
 
         self.full_definitions = [
             self.definition_adj,

@@ -15,7 +15,7 @@ class DefinitionTest(unittest.TestCase):
     @patch.object(ListReader, "read")
     @patch.object(NotEmptyListReader, "read")
     @patch.object(GramValueReader, "read")
-    def test_definition(self, mock_gram, mock_sense, mock_examples, mock_domain,
+    def test_definition(self, mock_gram, mock_explanations, mock_examples, mock_domain,
                         mock_subject, mock_parent, mock_object, mock_style, mock_notes, mock_usefulness):
 
         expected_definition = Definition(gram_value="verb", explanations=["my explanation"], notes="my notes",
@@ -24,7 +24,7 @@ class DefinitionTest(unittest.TestCase):
                                          objects=["obj1", "obj2"], parents=["p1"], styles=["s1", "s2", "s3"])
 
         mock_gram.return_value = expected_definition.gram_value
-        mock_sense.return_value = expected_definition.explanations
+        mock_explanations.return_value = expected_definition.explanations
         mock_examples.return_value = expected_definition.examples
         mock_domain.return_value = expected_definition.domains
         mock_subject.return_value = expected_definition.subjects

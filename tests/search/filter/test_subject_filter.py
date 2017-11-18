@@ -9,13 +9,13 @@ from vocabulary.search.filter.subject import SubjectFilter
 class SubjectFilterTest(unittest.TestCase):
     def test_subjectFilter(self):
         definitions = [
-            Definition(subjects=["a", "b"], explanations=["sense1"]),
-            Definition(subjects=["b", "c"], explanations=["sense2"]),
-            Definition(subjects=["c", "d"], explanations=["sense3"]),
+            Definition(subjects=["a", "b"], explanations=["explanation1"]),
+            Definition(subjects=["b", "c"], explanations=["explanation2"]),
+            Definition(subjects=["c", "d"], explanations=["explanation3"]),
         ]
         filtered_definitions = [
-            Definition(subjects=["b", "c"], explanations=["sense2"]),
-            Definition(subjects=["c", "d"], explanations=["sense3"]),
+            Definition(subjects=["b", "c"], explanations=["explanation2"]),
+            Definition(subjects=["c", "d"], explanations=["explanation3"]),
         ]
         word = Word("myword", definitions=definitions)
         expected_filtered = Word("myword", definitions=filtered_definitions)
