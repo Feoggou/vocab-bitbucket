@@ -5,8 +5,8 @@ class SearchWithoutWord(SearchMethod):
     def __init__(self, search_in: SearchIn):
         SearchMethod.__init__(self, "", search_in)
 
-    def match(self, sense: str):
-        return sense
+    def match(self, text: str):
+        return text
 
     def find_matches_in_entries(self, entries):
         matches = self._search_in.search(self.match, entries)

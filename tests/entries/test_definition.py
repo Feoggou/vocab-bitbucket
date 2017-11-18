@@ -18,7 +18,8 @@ class DefinitionTest(unittest.TestCase):
     def test_definition(self, mock_gram, mock_sense, mock_examples, mock_domain,
                         mock_subject, mock_parent, mock_object, mock_style, mock_notes, mock_usefulness):
 
-        expected_definition = Definition(gram_value="verb", explanations=["my sense"], notes="my notes", usefulness=3,
+        expected_definition = Definition(gram_value="verb", explanations=["my explanation"], notes="my notes",
+                                         usefulness=3,
                                          examples=["ex1", "ex2"], domains=["c1", "c2"], subjects=["subj1", "subj2"],
                                          objects=["obj1", "obj2"], parents=["p1"], styles=["s1", "s2", "s3"])
 

@@ -8,7 +8,7 @@ class SearchMethod:
         self._what = what
         self._search_in = search_in
 
-    def match(self, sense: str):
+    def match(self, text: str):
         raise NotImplementedError()
 
     @property
@@ -34,5 +34,5 @@ class NoSearchMethod(SearchMethod):
     def find_matches_in_idiom_expression(self, entries):
         return None
 
-    def match(self, sense: str):
+    def match(self, text: str):
         return None
