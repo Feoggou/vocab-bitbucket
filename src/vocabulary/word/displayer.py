@@ -8,7 +8,7 @@ from vocabulary.entries.definition import Definition
 class WordDisplayer:
     def __init__(self, word: Word):
         self._word_name = word.word_name
-        self._word_info = word.metadata
+        self._metadata = word.metadata
         self._derived_forms = word.derived_forms
         self._definitions = word.definitions
         self._idioms = word.idioms
@@ -119,9 +119,9 @@ class WordDisplayer:
         print("\n")
         self.output_colored(self._word_name, config.COLOR_BOLDBLACK)
 
-        self.output_if_not_none("[origin = ", self._word_info.origin, "]")
+        self.output_if_not_none("[origin = ", self._metadata.origin, "]")
 
-        print("[frequency = " + self.makestr(self._word_info.frequency) + "/5]\n")
+        print("[frequency = " + self.makestr(self._metadata.frequency) + "/5]\n")
 
         # DEFINITIONS here
         if self._definitions is not None:

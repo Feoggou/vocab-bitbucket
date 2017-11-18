@@ -10,7 +10,7 @@ from vocabulary.word.word import Word
 
 
 class WordLoaderTest(unittest.TestCase):
-    # must: find file, read json, create Word, load word_info (metadata?), load definitions, load forms,
+    # must: find file, read json, create Word, load metadata, load definitions, load forms,
     #       load idioms, return word
     #   TODO: Should rename "Word" -> "Word" and Metadata -> WordMetadata
     def test_load_readsFile_buildsWord_returnsWord(self):

@@ -7,8 +7,8 @@ from ..entries.idiom import Idiom
 # TODO: Add unit tests?
 class WordBuilder:
     def build_info(self, json_object: dict):
-        word_info = Metadata(**json_object)
-        return word_info
+        metadata = Metadata(**json_object)
+        return metadata
 
     def build_forms(self, json_object: dict):
         json_forms = json_object["derived_forms"]

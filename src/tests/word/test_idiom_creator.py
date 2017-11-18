@@ -16,9 +16,9 @@ class IdiomCreatorTest(unittest.TestCase):
     @patch.object(Metadata, "read")
     @patch.object(DerivedForms, "read")
     def test_readDetails_calls_wordReaderFor_allEntries_and_returnsTheObjects(self,
-                                                                             mock_derived_forms,
-                                                                             mock_word_info,
-                                                                             mock_idiom_reader):
+                                                                              mock_derived_forms,
+                                                                              mock_metadata,
+                                                                              mock_idiom_reader):
         root_word = "<dummy"
         cmd_new = IdiomCreator(root_word)
 
@@ -26,13 +26,13 @@ class IdiomCreatorTest(unittest.TestCase):
                              idioms=[Idiom(expression="dummy")])
 
         mock_idiom_reader.return_value = expected_word.idioms[0]
-        mock_word_info.return_value = expected_word.metadata
+        mock_metadata.return_value = expected_word.metadata
         mock_derived_forms.return_value = expected_word.derived_forms
 
         with patch.object(Printer, "output_message"):
             word = cmd_new._read_details()
 
-        self.assertEqual(word.word_info, expected_word.metadata)
+        self.assertEqual(word.metadata, expected_word.metadata)
         self.assertEqual(word.derived_forms, expected_word.derived_forms)
         self.assertEqual(word.idioms, expected_word.idioms)
 
