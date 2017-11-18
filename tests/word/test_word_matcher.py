@@ -18,12 +18,12 @@ def not_colored_text(text: str):
 class WordMatcherTest(unittest.TestCase):
     def test_whenHaveDefinitions_returnMatchingDefinitions(self):
         definitions = [
-                Definition(sense="I will just eat my breakfast"),
-                Definition(sense="this will be ignored"),
-                Definition(sense="I will eat you!"),
-                Definition(sense="Ignore me!"),
-                Definition(sense="I have been eaten alive."),
-                Definition(sense="have you ignored me?"),
+                Definition(explanations=["I will just eat my breakfast"]),
+                Definition(explanations=["this will be ignored"]),
+                Definition(explanations=["I will eat you!"]),
+                Definition(explanations=["Ignore me!"]),
+                Definition(explanations=["I have been eaten alive."]),
+                Definition(explanations=["have you ignored me?"]),
         ]
 
         found_word = Word("<root>", definitions=definitions)
@@ -39,12 +39,12 @@ class WordMatcherTest(unittest.TestCase):
 
     def test_whenHaveIdioms_returnMatchingIdioms(self):
         idioms = [
-            Idiom(expression="dummy", sense="I will just eat my breakfast"),
-            Idiom(expression="dummy", sense="this will be ignored"),
-            Idiom(expression="dummy", sense="I will eat you!"),
-            Idiom(expression="dummy", sense="Ignore me!"),
-            Idiom(expression="dummy", sense="I have been eaten alive."),
-            Idiom(expression="dummy", sense="have you ignored me?"),
+            Idiom(expression="dummy", explanations=["I will just eat my breakfast"]),
+            Idiom(expression="dummy", explanations=["this will be ignored"]),
+            Idiom(expression="dummy", explanations=["I will eat you!"]),
+            Idiom(expression="dummy", explanations=["Ignore me!"]),
+            Idiom(expression="dummy", explanations=["I have been eaten alive."]),
+            Idiom(expression="dummy", explanations=["have you ignored me?"]),
         ]
 
         found_word = Word("<root>", idioms=idioms)

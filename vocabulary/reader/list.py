@@ -21,3 +21,14 @@ class ListReader(Reader):
             items.append(value)
 
         return items
+
+
+# TODO: unit test
+class NotEmptyListReader(ListReader):
+    def read(self):
+        items = []
+
+        while len(items) == 0:
+            items = super().read()
+
+        return items

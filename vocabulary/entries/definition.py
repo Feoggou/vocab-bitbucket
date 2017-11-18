@@ -1,9 +1,8 @@
-from vocabulary.reader.list import ListReader
+from vocabulary.reader.list import ListReader, NotEmptyListReader
 from vocabulary.reader.item import ItemReader
 from vocabulary.entries.readable import Readable
 
 from vocabulary.reader.gram_value import GramValueReader
-from vocabulary.reader.not_empty_item import NotEmptyItemReader
 from vocabulary.reader.usefulness import UsefulnessReader
 from vocabulary.reader.domain import DomainReader
 from vocabulary.reader.parent import ParentReader
@@ -13,11 +12,11 @@ from vocabulary.reader.object import ObjectReader
 
 
 class Definition(Readable):
-    def __init__(self, gram_value="", sense="", notes="", usefulness=-1,
+    def __init__(self, gram_value="", explanations=list(), notes="", usefulness=-1,
                  examples=list(), domains=list(), subjects=list(), objects=list(), parents=list(), styles=list()):
         Readable.__init__(self)
         self.gram_value = gram_value
-        self.sense = sense
+        self.explanations = explanations
         self.examples = examples
         self.domains = domains
         self.subjects = subjects
@@ -30,7 +29,7 @@ class Definition(Readable):
     def __str__(self):
         return "{\n" + \
                "gram_value = " + self.gram_value + "\n" + \
-               "sense = " + self.sense + "\n" + \
+               "sense = " + str(self.explanations) + "\n" + \
                "examples = " + str(self.examples) + "\n" + \
                "domains = " + str(self.domains) + "\n" + \
                "subjects = " + str(self.subjects) + "\n" + \
@@ -43,7 +42,7 @@ class Definition(Readable):
 
     def __eq__(self, other):
         return self.gram_value == other.gram_value and \
-               self.sense == other.sense and \
+               set(self.explanations) == set(other.explanations) and \
                set(self.examples) == set(other.examples) and \
                set(self.domains) == set(other.domains) and \
                set(self.subjects) == set(other.subjects) and \
@@ -63,7 +62,7 @@ class Definition(Readable):
             styles=StyleReader("Styles ('is how')").read(),
 
             gram_value=GramValueReader("Gram Value").read(),
-            sense=NotEmptyItemReader("Sense").read(),
+            explanations=NotEmptyListReader("Explanations", ItemReader("Explanation")).read(),
             examples=ListReader("Examples", ItemReader("Example")).read(),
 
             notes=ItemReader("Add Notes").read(),

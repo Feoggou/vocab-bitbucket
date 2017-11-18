@@ -19,9 +19,12 @@ class SearchNowhere(SearchIn):
 
 class SearchInSense(SearchIn):
     def search(self, match_func, entries) -> list:
-        # TODO: how do you test this method?
-        matches = [match_func(entry.sense) for entry in entries]
-        matches = [x for x in matches if x is not None]
+        matches = []
+
+        for entry in entries:
+            new_matches = [match_func(explanation) for explanation in entry.explanations]
+            new_matches = [x for x in new_matches if x is not None]
+            matches += new_matches
 
         return matches
 

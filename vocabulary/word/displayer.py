@@ -91,7 +91,7 @@ class WordDisplayer:
         self.output_objects(definition.objects)
         self.output_domains(definition.domains)
 
-        self.output_sense(definition.sense)
+        self.output_sense(definition.explanations)
         self.output_examples(definition.examples)
 
         self.output_if_not_none("\nNOTE: ", definition.notes)
