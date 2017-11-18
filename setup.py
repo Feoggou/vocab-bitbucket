@@ -3,7 +3,7 @@ from setuptools import setup, find_packages
 
 setup(
     name='vocabulary',
-    version='0.4.0',
+    version='0.4.1',
     packages=find_packages(),
     description='Vocabulary for the CLI',
     author='Samuel Ghinet',
@@ -18,7 +18,7 @@ setup(
         'pytest-runner'
     ],
     python_requires='>=3.6',
-    test_requires=[
+    tests_require=[
         'pytest'
     ]
 )
