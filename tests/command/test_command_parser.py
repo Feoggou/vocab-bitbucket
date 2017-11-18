@@ -79,7 +79,7 @@ class CommandParserTest(unittest.TestCase):
         with patch.object(SearchMethodStrategy, "pick_method_for"):
             cmd = parser.parse("search gram=vb: target")
 
-        self.assertIsInstance(cmd, SearchSenseCommand)
+        self.assertIsInstance(cmd, SearchExplanationCommand)
         self.assertEqual(cmd.options, {"gram": "vb"})
         self.assertEqual(cmd.target, "target")
 
@@ -203,7 +203,7 @@ class CommandParserTest(unittest.TestCase):
         with patch.object(SearchMethodStrategy, "pick_method_for"):
             command = parser.parse("search: myword")
 
-        self.assertIsInstance(command, SearchSenseCommand)
+        self.assertIsInstance(command, SearchExplanationCommand)
         self.assertEqual(command.target, "myword")
 
     def test_interpretInput_usageWord_createsCommand_usage(self):
