@@ -1,4 +1,4 @@
-from ..entries.word_info import Metadata
+from ..entries.metadata import Metadata
 from ..entries.derived_forms import DerivedForms
 
 

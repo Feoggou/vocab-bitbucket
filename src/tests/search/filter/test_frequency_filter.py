@@ -3,7 +3,7 @@ import unittest
 from vocabulary.search.filter.filter import *
 
 from vocabulary.entries.definition import Definition
-from vocabulary.entries.word_info import Metadata
+from vocabulary.entries.metadata import Metadata
 
 from vocabulary.search.filter.frequency import FrequencyFilter
 

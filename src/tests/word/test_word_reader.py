@@ -4,7 +4,7 @@ from unittest.mock import patch
 from vocabulary.reader.item import ItemReader
 from vocabulary.reader.frequency import FrequencyReader
 
-from vocabulary.entries.word_info import Metadata
+from vocabulary.entries.metadata import Metadata
 from vocabulary.utilities import Printer
 
 

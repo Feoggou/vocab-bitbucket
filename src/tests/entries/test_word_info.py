@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.entries.word_info import *
+from vocabulary.entries.metadata import *
 
 
 class WordInfoTest(unittest.TestCase):
