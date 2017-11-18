@@ -6,4 +6,5 @@ build/
 vocabulary.egg-info/
 .eggs/
 dist/
+vocab_files/
 
