@@ -4,7 +4,7 @@ from unittest.mock import patch
 from vocabulary.word.creator import IdiomCreator
 from vocabulary.word.word import Word
 
-from vocabulary.entries.word_info import WordInfo
+from vocabulary.entries.word_info import Metadata
 from vocabulary.entries.derived_forms import DerivedForms
 from vocabulary.entries.idiom import Idiom
 
@@ -13,7 +13,7 @@ from vocabulary.utilities import Printer
 
 class IdiomCreatorTest(unittest.TestCase):
     @patch.object(Idiom, "read")
-    @patch.object(WordInfo, "read")
+    @patch.object(Metadata, "read")
     @patch.object(DerivedForms, "read")
     def test_readDetails_calls_wordReaderFor_allEntries_and_returnsTheObjects(self,
                                                                              mock_derived_forms,
@@ -22,7 +22,7 @@ class IdiomCreatorTest(unittest.TestCase):
         root_word = "<dummy"
         cmd_new = IdiomCreator(root_word)
 
-        expected_word = Word(name=root_word, word_info=WordInfo(), derived_forms=DerivedForms(),
+        expected_word = Word(name=root_word, word_info=Metadata(), derived_forms=DerivedForms(),
                              idioms=[Idiom(expression="dummy")])
 
         mock_idiom_reader.return_value = expected_word.idioms[0]

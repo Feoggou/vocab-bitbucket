@@ -1,4 +1,4 @@
-from ..entries.word_info import WordInfo
+from ..entries.word_info import Metadata
 from ..entries.derived_forms import DerivedForms
 from vocabulary.entries.definition import Definition
 from ..entries.idiom import Idiom
@@ -21,7 +21,7 @@ class WordCreator:
 
         self._read_specific_details(word)
 
-        word.word_info = WordInfo.read()
+        word.word_info = Metadata.read()
 
         Printer.output_message("Derived Forms...")
         word.derived_forms = DerivedForms.read()

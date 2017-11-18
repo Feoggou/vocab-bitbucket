@@ -3,10 +3,10 @@ from vocabulary.reader.frequency import FrequencyReader
 from vocabulary.entries.readable import Readable
 
 
-class WordInfo(Readable):
+class Metadata(Readable):
     def __init__(self, origin: str="", frequency: int=-1, **kwargs):
         Readable.__init__(self)
-        # NOTE: need kwargs because of how the WordInfo is created when reading from word json
+        # NOTE: need kwargs because of how the Metadata is created when reading from word json
         self.origin = origin
         self.frequency = frequency
 
@@ -22,7 +22,7 @@ class WordInfo(Readable):
 
     @staticmethod
     def read():
-        return WordInfo(
+        return Metadata(
             origin=ItemReader("Origin").read(),
             frequency=FrequencyReader("Frequency").read()
         )

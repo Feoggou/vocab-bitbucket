@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch, ANY
 
 from vocabulary.entries.word_builder import WordBuilder
-from vocabulary.entries.word_info import WordInfo
+from vocabulary.entries.word_info import Metadata
 from vocabulary.entries.derived_forms import DerivedForms
 
 from vocabulary.word.loader import WordLoader
@@ -12,7 +12,7 @@ from vocabulary.word.word import Word
 class WordLoaderTest(unittest.TestCase):
     # must: find file, read json, create Word, load word_info (metadata?), load definitions, load forms,
     #       load idioms, return word
-    #   TODO: Should rename "Word" -> "Word" and WordInfo -> WordMetadata
+    #   TODO: Should rename "Word" -> "Word" and Metadata -> WordMetadata
     def test_load_readsFile_buildsWord_returnsWord(self):
         word_name = "myword"
         loaded_json = {"root_word": word_name, "definitions": ["<definition>"]}
@@ -37,11 +37,11 @@ class WordLoaderTest(unittest.TestCase):
         json_object = {"dummy": "object"}
         word_name = "myword"
 
-        expected_word = Word(name=word_name, word_info=WordInfo(origin="<origin>", frequency=3),
+        expected_word = Word(name=word_name, word_info=Metadata(origin="<origin>", frequency=3),
                              derived_forms=DerivedForms(), definitions=["<definition>"], idioms=["<idiom>"])
 
         with patch.object(WordBuilder, "build_info", autospec=True) as mock_build_info:
-            mock_build_info.return_value = WordInfo(origin="<origin>", frequency=3)
+            mock_build_info.return_value = Metadata(origin="<origin>", frequency=3)
 
             with patch.object(WordBuilder, "build_forms", autospec=True) as mock_build_forms:
                 mock_build_forms.return_value = DerivedForms()

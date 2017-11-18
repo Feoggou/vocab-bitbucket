@@ -1,9 +1,9 @@
-from ..entries.word_info import WordInfo
+from ..entries.word_info import Metadata
 from ..entries.derived_forms import DerivedForms
 
 
 class Word:
-    def __init__(self, name: str, word_info: WordInfo=None, derived_forms: DerivedForms=None,
+    def __init__(self, name: str, word_info: Metadata=None, derived_forms: DerivedForms=None,
                  definitions: list=None, idioms: list=None):
         self._word_name = name
         self.word_info = word_info

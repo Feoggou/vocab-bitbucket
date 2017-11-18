@@ -4,7 +4,7 @@ from unittest.mock import patch
 from vocabulary.word.creator import WordCreator
 from vocabulary.word.word import Word
 
-from vocabulary.entries.word_info import WordInfo
+from vocabulary.entries.word_info import Metadata
 from vocabulary.entries.derived_forms import DerivedForms
 
 from tests.deep_copy_mock import DeepCopyMock
@@ -16,7 +16,7 @@ class WordCreatorTest(unittest.TestCase):
         word_name = "<dummy_word>"
         newCmd = WordCreator(word_name)
 
-        expected_word = Word(name=word_name, word_info=WordInfo(), derived_forms=DerivedForms(),
+        expected_word = Word(name=word_name, word_info=Metadata(), derived_forms=DerivedForms(),
                              definitions=["definition"], idioms=["idiom"])
 
         with patch.object(WordCreator, "_read_details", autospec=True) as mock_read:
@@ -35,7 +35,7 @@ class WordCreatorTest(unittest.TestCase):
         newCmd = WordCreator(expected_root_word)
 
         with patch.object(WordCreator, "_read_specific_details"):
-            with patch.object(WordInfo, "read"):
+            with patch.object(Metadata, "read"):
                 with patch.object(DerivedForms, "read"):
                     word = newCmd._read_details()
 
