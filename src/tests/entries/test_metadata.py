@@ -4,7 +4,7 @@ from unittest.mock import patch
 from vocabulary.entries.metadata import *
 
 
-class WordInfoTest(unittest.TestCase):
+class MetadataTest(unittest.TestCase):
     @patch.object(ItemReader, "read")
     @patch.object(FrequencyReader, "read")
     def test_word_info(self, mock_frequency, mock_origin):
