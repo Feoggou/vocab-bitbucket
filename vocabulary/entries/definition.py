@@ -29,7 +29,7 @@ class Definition(Readable):
     def __str__(self):
         return "{\n" + \
                "gram_value = " + self.gram_value + "\n" + \
-               "sense = " + str(self.explanations) + "\n" + \
+               "explanations = " + str(self.explanations) + "\n" + \
                "examples = " + str(self.examples) + "\n" + \
                "domains = " + str(self.domains) + "\n" + \
                "subjects = " + str(self.subjects) + "\n" + \

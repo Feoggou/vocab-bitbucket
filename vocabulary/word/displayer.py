@@ -27,9 +27,9 @@ class WordDisplayer:
             print(prefix + WordDisplayer.makestr(value) + suffix)
 
     @staticmethod
-    def output_sense(sense):
-        text = "o) " + WordDisplayer.makestr(sense)
-        print(text)
+    def output_explanations(explanations):
+        formatted_explanations = ["o) " + WordDisplayer.makestr(x) for x in explanations]
+        print("\n".join(formatted_explanations))
 
     @staticmethod
     def output_examples(examples: list):
@@ -91,7 +91,7 @@ class WordDisplayer:
         self.output_objects(definition.objects)
         self.output_domains(definition.domains)
 
-        self.output_sense(definition.explanations)
+        self.output_explanations(definition.explanations)
         self.output_examples(definition.examples)
 
         self.output_if_not_none("\nNOTE: ", definition.notes)
@@ -107,7 +107,8 @@ class WordDisplayer:
         self.output_objects(idiom.objects)
         self.output_domains(idiom.domains)
 
-        print(idiom.expression + " = " + self.makestr(idiom.sense))
+        print(idiom.expression + ": ")
+        self.output_explanations(idiom.explanations)
 
         self.output_examples(idiom.examples)
 
