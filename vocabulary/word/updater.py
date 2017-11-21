@@ -1,6 +1,5 @@
 from .word import Word
 from .loader import WordLoader
-from .saver import WordSaver
 
 from vocabulary.entries.definition import Definition
 from ..entries.idiom import Idiom
@@ -19,7 +18,7 @@ class WordUpdater:
         return WordLoader().load(self._word_name)
 
     def _save_word(self, word: Word):
-        WordSaver().save(word)
+        word.save()
 
     def _update_word(self, word: Word, entry):
         raise NotImplementedError()

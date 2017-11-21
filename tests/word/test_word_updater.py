@@ -4,7 +4,6 @@ from unittest.mock import patch, ANY
 from vocabulary.word.word import Word
 from vocabulary.word.updater import DefinitionUpdater
 from vocabulary.word.loader import WordLoader
-from vocabulary.word.saver import WordSaver
 
 from vocabulary.entries.definition import Definition
 from vocabulary.utilities import Printer
@@ -42,10 +41,10 @@ class WordUpdaterTest(unittest.TestCase):
         updater = DefinitionUpdater(word_name)
         word = Word(word_name)
 
-        with patch.object(WordSaver, "save", autospec=True) as mock_save:
+        with patch.object(Word, "save") as mock_save:
             updater._save_word(word)
 
-        mock_save.assert_called_once_with(ANY, word)
+        mock_save.assert_called_once_with()
 
 
 if __name__ == "__main__":
