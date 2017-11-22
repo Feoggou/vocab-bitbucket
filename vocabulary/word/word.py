@@ -12,14 +12,32 @@ import os
 import json
 
 
+class DefinitionList:
+    def __init__(self, definitions: list):
+        self._definitions = definitions
+
+    def rename_tags(self, what: str, old_parent: str, new_parent: str) -> list:
+        if self._definitions is None:
+            return []
+
+        new_definitions = [definition.rename_tags(what, old_parent, new_parent) for definition in self._definitions]
+        return new_definitions
+
+
 class Word:
     def __init__(self, root_word: str, metadata: Metadata=None, derived_forms: DerivedForms=None,
-                 definitions=list(), idioms=list()):
+                 definitions: list=None, idioms: list=None):
         self.root_word = root_word
         self.metadata = metadata
         self.derived_forms = derived_forms
         self.definitions = definitions
         self.idioms = idioms
+
+        if self.definitions is None:
+            self.definitions = []
+
+        if self.idioms is None:
+            self.idioms = []
 
     def __eq__(self, other):
         return other is not None and self.__dict__ == other.__dict__
@@ -77,3 +95,12 @@ class Word:
         json_object = WordFile(file_path).read()
 
         return Word._from_json(json_object)
+
+    def rename_tags(self, what: str, old_name: str, new_name: str):
+        new_word = copy.deepcopy(self)
+
+        definition_list = DefinitionList(self.definitions)
+        idiom_list = DefinitionList(self.idioms)
+
+        new_word.definitions = definition_list.rename_tags(what, old_name, new_name)
+        new_word.idioms = idiom_list.rename_tags(what, old_name, new_name)

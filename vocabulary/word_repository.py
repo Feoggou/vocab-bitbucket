@@ -1,11 +1,4 @@
 from vocabulary.word.iterator import WordIterator
-from vocabulary.word.editor import WordEditor
-from vocabulary.word.file import WordFile
-from vocabulary.word.word import Word
-
-from vocabulary import config
-
-import os
 
 
 class WordRepository:
@@ -17,9 +10,8 @@ class WordRepository:
         iterator = iter(self)
 
         for word in next(iterator):
-            editor = WordEditor(word)
 
-            new_word = editor.rename(what, old_name, new_name)
+            new_word = word.rename_tags(what, old_name, new_name)
             if new_word != word:
                 new_word.save()
 

@@ -10,6 +10,8 @@ from vocabulary.reader.style import StyleReader
 from vocabulary.reader.subject import SubjectReader
 from vocabulary.reader.object import ObjectReader
 
+import copy
+
 
 class Definition(Readable):
     def __init__(self, gram_value="", explanations=list(), notes="", usefulness=-1,
@@ -68,3 +70,15 @@ class Definition(Readable):
             notes=ItemReader("Add Notes").read(),
             usefulness=UsefulnessReader("How useful you think this def will be").read()
         )
+
+    @staticmethod
+    def _replace(container: list, old, new):
+        return [x if x != old else new for x in container]
+
+    def rename_tags(self, tags_name: str, old: str, new: str):
+        new_definition = copy.deepcopy(self)
+
+        new_items = self._replace(getattr(self, tags_name), old, new)
+        setattr(new_definition, tags_name, new_items)
+
+        return new_definition

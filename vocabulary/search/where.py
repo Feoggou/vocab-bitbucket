@@ -14,7 +14,7 @@ class SearchIn:
 
 class SearchNowhere(SearchIn):
     def search(self, match_func, entries) -> list:
-        pass
+        return []
 
 
 # TODO: refactor & unit test - same as SearchInExamples

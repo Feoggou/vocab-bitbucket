@@ -68,5 +68,6 @@ class WordMatcherTest(unittest.TestCase):
 
         self.assertEqual(matches, [])
 
+
 if __name__ == "__main__":
     unittest.main()
