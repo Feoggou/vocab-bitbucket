@@ -1,6 +1,10 @@
 from ..entries.metadata import Metadata
 from ..entries.derived_forms import DerivedForms
 
+from vocabulary.entries.definition import Definition
+from vocabulary.entries.idiom import Idiom
+from vocabulary.word.file import WordFile
+
 from vocabulary import config
 
 import copy
@@ -10,7 +14,7 @@ import json
 
 class Word:
     def __init__(self, root_word: str, metadata: Metadata=None, derived_forms: DerivedForms=None,
-                 definitions: list=None, idioms: list=None):
+                 definitions=list(), idioms=list()):
         self.root_word = root_word
         self.metadata = metadata
         self.derived_forms = derived_forms
@@ -28,7 +32,15 @@ class Word:
         return self.root_word
 
     def _to_json(self):
-        return copy.deepcopy(vars(self))
+        json_object = {
+            "root_word": self.word_name,
+            "metadata": copy.deepcopy(vars(self.metadata)),
+            "derived_forms": copy.deepcopy(vars(self.derived_forms)),
+            "definitions": [copy.deepcopy(vars(x)) for x in self.definitions],
+            "idioms": [copy.deepcopy(x.__dict__) for x in self.idioms]
+        }
+
+        return json_object
 
     def _save_json(self, json_object):
         file_name = self.word_name + ".word"
@@ -40,3 +52,28 @@ class Word:
     def save(self):
         json_object = self._to_json()
         self._save_json(json_object)
+
+    @staticmethod
+    def _from_json(json_object: dict):
+        return Word(
+            root_word=json_object["root_word"],
+            metadata=Metadata(**json_object["metadata"]),
+            derived_forms=DerivedForms(**json_object["derived_forms"]),
+            definitions=[Definition(**item) for item in json_object.get("definitions", [])],
+            idioms=[Idiom(**item) for item in json_object.get("idioms", [])]
+        )
+
+    @staticmethod
+    def compute_path(word_name):
+        file_name = word_name + ".word"
+        file_path = os.path.join(config.OUTPUT_JSON_DIR, file_name)
+
+        return file_path
+
+    @staticmethod
+    def load(word_name: str):
+        file_path = Word.compute_path(word_name)
+
+        json_object = WordFile(file_path).read()
+
+        return Word._from_json(json_object)

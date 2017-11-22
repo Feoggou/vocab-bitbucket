@@ -1,5 +1,4 @@
 from .word import Word
-from .loader import WordLoader
 
 from vocabulary.entries.definition import Definition
 from ..entries.idiom import Idiom
@@ -15,7 +14,7 @@ class WordUpdater:
         raise NotImplementedError()
 
     def _load_word(self) -> Word:
-        return WordLoader().load(self._word_name)
+        return Word.load(self._word_name)
 
     def _save_word(self, word: Word):
         word.save()

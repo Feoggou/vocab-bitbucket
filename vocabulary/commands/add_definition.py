@@ -5,6 +5,8 @@ from ..word.creator import DefinitionCreator
 
 from .. import utilities
 
+from vocabulary.utilities import Printer
+
 
 class AddDefinitionCommand(Command):
     def __init__(self, target: str, opts: dict=None):
@@ -26,3 +28,5 @@ class AddDefinitionCommand(Command):
             self._initialize(self.target)
 
         self._execute()
+
+        Printer.output_message("\nAdded word: {}\n\n".format(self.target))

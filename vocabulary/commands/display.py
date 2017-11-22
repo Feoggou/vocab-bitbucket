@@ -1,5 +1,5 @@
 from ..command import Command
-from ..word.loader import WordLoader
+from vocabulary.word.word import Word
 
 
 class DisplayCommand(Command):
@@ -8,7 +8,6 @@ class DisplayCommand(Command):
 
     def execute(self):
         # TODO: I want to load the "root word" from the file also -- and check it against file name?
-        loader = WordLoader()
-        word = loader.load(self.target)
+        word = Word.load(self.target)
 
         return word

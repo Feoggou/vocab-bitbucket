@@ -29,8 +29,7 @@ class WordCreator:
 
     def _save_json(self, word: Word):
         # TODO: I want to save root_word in the json file also
-        saver = WordSaver()
-        saver.save(word)
+        word.save()
 
     def execute(self):
         word = self._read_details()

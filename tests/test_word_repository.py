@@ -46,18 +46,6 @@ class WordRepositoryTest(unittest.TestCase):
         mock_rename.assert_called_with(what, "old_name", "new_name")
         mock_save.assert_not_called()
 
-    @patch.object(Word, "from_json")
-    @patch.object(WordFile, "read")
-    def test_loadWord(self, mock_read, mock_from_json):
-        expected_word = Word(root_word="<root>")
-        mock_read.return_value = {"json": "word"}
-        mock_from_json.return_value = expected_word
-        repository = WordRepository()
-
-        result = repository.load("<word-name>")
-
-        self.assertIs(result, expected_word)
-
 
 if __name__ == '__main__':
     unittest.main()

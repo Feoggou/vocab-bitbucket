@@ -1,9 +1,8 @@
 import unittest
-from unittest.mock import patch, ANY
+from unittest.mock import patch
 
 from vocabulary.word.word import Word
 from vocabulary.word.updater import DefinitionUpdater
-from vocabulary.word.loader import WordLoader
 
 from vocabulary.entries.definition import Definition
 from vocabulary.utilities import Printer
@@ -28,7 +27,7 @@ class WordUpdaterTest(unittest.TestCase):
         updater = DefinitionUpdater(word_name)
         word = Word(word_name)
 
-        with patch.object(WordLoader, "load") as mock_load:
+        with patch.object(Word, "load") as mock_load:
             mock_load.return_value = word
 
             result = updater._load_word()

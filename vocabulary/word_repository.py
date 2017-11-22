@@ -3,6 +3,10 @@ from vocabulary.word.editor import WordEditor
 from vocabulary.word.file import WordFile
 from vocabulary.word.word import Word
 
+from vocabulary import config
+
+import os
+
 
 class WordRepository:
     def __iter__(self):
@@ -21,7 +25,4 @@ class WordRepository:
 
         return None
 
-    def load(self, word_name: str) -> Word:
-        json_object = WordFile(word_name).read()
 
-        return Word.from_json(json_object)

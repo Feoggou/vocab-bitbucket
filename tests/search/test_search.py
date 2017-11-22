@@ -2,7 +2,6 @@ import unittest
 from unittest.mock import patch, call
 
 from vocabulary.commands.search import Search
-from vocabulary.word.loader import WordLoader
 from vocabulary.word.matcher import DefinitionContentMatcher
 from vocabulary.word.word import Word
 
@@ -33,7 +32,7 @@ class SearchTest(unittest.TestCase):
 
         with patch("vocabulary.utilities.get_vocab_words", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1", "file2", "file3", "file4"]
-            with patch.object(WordLoader, "load") as mock_load:
+            with patch.object(Word, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3, word4]
                 with patch.object(Search, "_search_in_word") as mock_search_in_word:
                     # or "match_explanation{i}"?
@@ -58,7 +57,7 @@ class SearchTest(unittest.TestCase):
 
         with patch("vocabulary.utilities.get_vocab_words", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1", "file2", "file3", "file4"]
-            with patch.object(WordLoader, "load") as mock_load:
+            with patch.object(Word, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3, word4]
                 with patch.object(cmd_search, "_search_in_word", autospec=True) as mock_search:
                     cmd_search.search_files()

@@ -127,12 +127,12 @@ class WordDisplayer:
         self.output_metadata()
 
         # DEFINITIONS here
-        if self._definitions is not None:
+        if self._definitions is not None and len(self._definitions):
             for definition in self._definitions:
                 self.print_definition(definition)
 
         # IDIOMS here
-        if self._idioms is not None:
+        if self._idioms is not None and len(self._idioms):
             self.output_colored("Idioms", config.COLOR_BOLDBLACK)
 
             for definition in self._idioms:

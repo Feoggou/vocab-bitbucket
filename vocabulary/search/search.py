@@ -2,7 +2,6 @@ from vocabulary.search.result import SearchResult, FoundInWord
 from vocabulary.search.method import NoSearchMethod, SearchMethod
 
 from vocabulary.word.word import Word
-from vocabulary.word.loader import WordLoader
 from vocabulary.word.matcher import DefinitionContentMatcher
 
 from vocabulary import utilities
@@ -44,7 +43,7 @@ class Search:
         results = []
 
         for f in utilities.get_vocab_words():
-            found_word = WordLoader().load(f)
+            found_word = Word.load(f)
 
             new_item = self._search_in_word(found_word)
             if new_item is not None:
