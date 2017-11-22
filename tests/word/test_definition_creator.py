@@ -21,7 +21,7 @@ class DefinitionCreatorTest(unittest.TestCase):
                                                                                   mock_definition_reader):
         root_word = "<dummy>"
         cmd_new = DefinitionCreator(root_word)
-        expected_word = Word(name=root_word, metadata=Metadata(), derived_forms=DerivedForms(), definitions=[Definition()])
+        expected_word = Word(root_word=root_word, metadata=Metadata(), derived_forms=DerivedForms(), definitions=[Definition()])
 
         mock_definition_reader.return_value = expected_word.definitions[0]
         mock_metadata.return_value = expected_word.metadata

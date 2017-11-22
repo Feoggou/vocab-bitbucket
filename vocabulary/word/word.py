@@ -9,9 +9,9 @@ import json
 
 
 class Word:
-    def __init__(self, name: str, metadata: Metadata=None, derived_forms: DerivedForms=None,
+    def __init__(self, root_word: str, metadata: Metadata=None, derived_forms: DerivedForms=None,
                  definitions: list=None, idioms: list=None):
-        self.root_word = name
+        self.root_word = root_word
         self.metadata = metadata
         self.derived_forms = derived_forms
         self.definitions = definitions

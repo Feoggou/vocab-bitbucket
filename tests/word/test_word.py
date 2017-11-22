@@ -7,7 +7,7 @@ from unittest.mock import patch
 class WordTest(unittest.TestCase):
     def test_save(self):
         word_name = "myword"
-        word = Word(name=word_name)
+        word = Word(root_word=word_name)
 
         json_object = "<dummy>"
 
