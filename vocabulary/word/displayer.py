@@ -120,7 +120,7 @@ class WordDisplayer:
         self.output_if_not_none("[origin = ", self._metadata.origin, "]")
         print("[frequency = " + self.makestr(self._metadata.frequency) + "/5]\n")
 
-    def __call__(self):
+    def execute(self):
         print("\n")
         self.output_colored(self._word_name, config.COLOR_BOLDBLACK)
 

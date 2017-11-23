@@ -10,9 +10,8 @@ from vocabulary.tag.tags_result_displayer import TagsResultDisplayer
 from vocabulary.command_parser import CommandParser
 
 
-class Application:
-    @staticmethod
-    def _display(result):
+class DisplayerFactory:
+    def create(self, result):
         displayer = None
 
         if isinstance(result, Word):
@@ -22,10 +21,20 @@ class Application:
         elif isinstance(result, TagsResult):
             displayer = TagsResultDisplayer(result)
 
-        displayer()
+        return displayer
+
+
+class Application:
+    def __init__(self, parser=CommandParser(), factory=DisplayerFactory()):
+        self._parser = parser
+        self._factory = factory
+
+    def _display(self, result):
+        displayer = self._factory.create(result)
+        displayer.execute()
 
     def process(self, input_text: str):
-        cmd_object = CommandParser().parse(input_text)
+        cmd_object = self._parser.parse(input_text)
         result = cmd_object.execute()
 
         if result is not None:

@@ -14,7 +14,7 @@ class SearchResultDisplayer:
         for explanation in item._matching_definitions:
             print(explanation)
 
-    def __call__(self):
+    def execute(self):
         for item in self._result.get_items():
             self._output_results_in_word(item)
 

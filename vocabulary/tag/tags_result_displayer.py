@@ -5,7 +5,7 @@ class TagsResultDisplayer:
     def __init__(self, result: TagsResult):
         self._result = result
 
-    def __call__(self):
+    def execute(self):
         text = "\n".join(self._result.all())
 
         print(text, "\n")
