@@ -1,6 +1,7 @@
+import abc
 
 
-class Command:
+class Command(metaclass=abc.ABCMeta):
     def __init__(self, target: str="", opts: dict=None):
         self._target = target
         self._options = opts
@@ -13,5 +14,6 @@ class Command:
     def target(self):
         return self._target
 
+    @abc.abstractmethod
     def execute(self):
-        raise NotImplementedError()
+        pass
