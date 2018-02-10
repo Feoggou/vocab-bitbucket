@@ -7,33 +7,59 @@ from vocabulary.application import Application, DisplayerFactory
 
 
 class ApplicationTest(unittest.TestCase):
-    def setUp(self):
-        self.mock_parser = create_autospec(spec=CommandParser)
-        self.mock_command = create_autospec(spec=Command)
-        self.mock_parser.parse.return_value = self.mock_command
+    @staticmethod
+    def mockDisplayerCreator(returned_displayer=Mock()):
+        mock_displayer_factory = create_autospec(spec=DisplayerFactory)
+        mock_displayer_factory.create.return_value = returned_displayer
 
-        self.mock_displayer_factory = create_autospec(spec=DisplayerFactory)
-        self.mock_displayer = Mock()
-        self.mock_displayer_factory.create.return_value = self.mock_displayer
+        return mock_displayer_factory
+
+    @staticmethod
+    def mockCommand(command_result: str=None):
+        mock_command = create_autospec(spec=Command)
+        mock_command.execute.return_value = command_result
+
+        return mock_command
+
+    @staticmethod
+    def mockParserReturningCommand(returned_command):
+        mock_parser = create_autospec(spec=CommandParser)
+        mock_parser.parse.return_value = returned_command
+
+        return mock_parser
 
     def test_givenTextAsInput_interpretsAndExecutesCommand_thenDisplaysResult(self):
-        self.mock_command.execute.return_value = "<dummy command result>"
+        mock_command = self.mockCommand()
+        mock_parser = self.mockParserReturningCommand(mock_command)
 
-        app = Application(self.mock_parser, self.mock_displayer_factory)
+        app = Application(mock_parser, self.mockDisplayerCreator())
         app.process("<dummy read input>")
 
-        self.mock_displayer_factory.create.assert_called_once_with("<dummy command result>")
-        self.mock_parser.parse.assert_called_once_with("<dummy read input>")
-        self.mock_command.execute.assert_called_once_with()
-        self.mock_displayer.execute.assert_called_once_with()
+        mock_parser.parse.assert_called_once_with("<dummy read input>")
+        mock_command.execute.assert_called_once_with()
+
+    def test_whenCommandYieldsResult_willDisplayIt(self):
+        mock_displayer = Mock()
+        mock_command = self.mockCommand(command_result="a command result")
+        mock_parser = self.mockParserReturningCommand(mock_command)
+        mock_displayer_creator = self.mockDisplayerCreator(returned_displayer=mock_displayer)
+
+        app = Application(mock_parser, mock_displayer_creator)
+        app.process("a read input")
+
+        mock_displayer_creator.create.assert_called_once_with("a command result")
+        mock_displayer.execute.assert_called_once()
 
     def test_whenCommandYieldsNoResult_triesNotToDisplayIt(self):
-        self.mock_command.execute.return_value = None
+        mock_displayer = Mock()
+        mock_command = self.mockCommand(command_result=None)
+        mock_parser = self.mockParserReturningCommand(returned_command=mock_command)
+        mock_displayer_creator = self.mockDisplayerCreator(returned_displayer=mock_displayer)
 
-        app = Application(self.mock_parser, self.mock_displayer_factory)
+        app = Application(mock_parser, mock_displayer_creator)
         app.process("<dummy read input>")
 
-        self.mock_displayer.execute.assert_not_called()
+        mock_displayer.execute.assert_not_called()
 
 
 if __name__ == '__main__':
