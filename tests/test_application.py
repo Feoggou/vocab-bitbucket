@@ -7,28 +7,7 @@ from vocabulary.application import Application, DisplayerFactory
 
 
 class ApplicationTest(unittest.TestCase):
-    @staticmethod
-    def mockDisplayerCreator(returned_displayer=Mock()):
-        mock_displayer_factory = create_autospec(spec=DisplayerFactory)
-        mock_displayer_factory.create.return_value = returned_displayer
-
-        return mock_displayer_factory
-
-    @staticmethod
-    def mockCommand(command_result: str=None):
-        mock_command = create_autospec(spec=Command)
-        mock_command.execute.return_value = command_result
-
-        return mock_command
-
-    @staticmethod
-    def mockParserReturningCommand(returned_command):
-        mock_parser = create_autospec(spec=CommandParser)
-        mock_parser.parse.return_value = returned_command
-
-        return mock_parser
-
-    def test_givenTextAsInput_interpretsAndExecutesCommand_thenDisplaysResult(self):
+    def test_givenTextAsInput_interpretsAndExecutesCommand(self):
         mock_command = self.mockCommand()
         mock_parser = self.mockParserReturningCommand(mock_command)
 
@@ -60,6 +39,27 @@ class ApplicationTest(unittest.TestCase):
         app.process("<dummy read input>")
 
         mock_displayer.execute.assert_not_called()
+
+    @staticmethod
+    def mockDisplayerCreator(returned_displayer=Mock()):
+        mock_displayer_factory = create_autospec(spec=DisplayerFactory)
+        mock_displayer_factory.create.return_value = returned_displayer
+
+        return mock_displayer_factory
+
+    @staticmethod
+    def mockCommand(command_result: str = None):
+        mock_command = create_autospec(spec=Command)
+        mock_command.execute.return_value = command_result
+
+        return mock_command
+
+    @staticmethod
+    def mockParserReturningCommand(returned_command):
+        mock_parser = create_autospec(spec=CommandParser)
+        mock_parser.parse.return_value = returned_command
+
+        return mock_parser
 
 
 if __name__ == '__main__':
