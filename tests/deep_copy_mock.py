@@ -1,9 +1,9 @@
-from unittest.mock import MagicMock
-from copy import deepcopy
+import copy
+from unittest import mock
 
 
-class DeepCopyMock(MagicMock):
+class DeepCopyMock(mock.MagicMock):
     def __call__(self, *args, **kwargs):
-        args = deepcopy(args)
-        kwargs = deepcopy(kwargs)
+        args = copy.deepcopy(args)
+        kwargs = copy.deepcopy(kwargs)
         return super(DeepCopyMock, self).__call__(*args, **kwargs)
