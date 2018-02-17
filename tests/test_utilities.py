@@ -24,5 +24,6 @@ class UtilitiesTest(unittest.TestCase):
         mock_list.assert_called_once_with(config.OUTPUT_JSON_DIR)
         self.assertEqual(found_files, ["a", "c"])
 
+
 if __name__ == "__main__":
     unittest.main()
