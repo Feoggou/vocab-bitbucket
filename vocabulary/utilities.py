@@ -2,6 +2,7 @@ import os
 from vocabulary import config
 
 
+# NOTE: Could use a WordRepository and a WordIterator, but perhaps it would be over-engineering.
 def get_vocab_words() -> list:
     return sorted([x.replace(".word", "") for x in os.listdir(config.OUTPUT_JSON_DIR) if x.endswith(".word")])
 
