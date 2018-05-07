@@ -16,7 +16,7 @@ class RenameParentCommandTest(unittest.TestCase):
         with patch.object(RenameCommandParser, "parse_expression") as mock_parse:
             mock_parse.return_value = ["old_parent", "new_parent"]
             with patch.object(ParentCatalog, "rename_item") as mock_rename_parent:
-                with patch.object(WordRepository, "rename") as mock_rename_word:
+                with patch.object(WordRepository, "rename_tag") as mock_rename_word:
                     cmd.execute()
 
         mock_parse.assert_called_once_with("old_parent -> new_parent")

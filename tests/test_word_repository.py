@@ -21,7 +21,7 @@ class WordRepositoryTest(unittest.TestCase):
                 mock_rename.side_effect = words_out
                 with patch.object(Word, "save") as mock_save:
 
-                    repository.rename(what, "old_name", "new_name")
+                    repository.rename_tag(what, "old_name", "new_name")
 
         mock_rename.assert_called_with(what, "old_name", "new_name")
         mock_save.assert_has_calls(expected_calls)
@@ -38,7 +38,7 @@ class WordRepositoryTest(unittest.TestCase):
             with patch.object(Word, "rename_tags") as mock_rename:
                 mock_rename.side_effect = words_out
                 with patch.object(Word, "save") as mock_save:
-                    repository.rename(what, "old_name", "new_name")
+                    repository.rename_tag(what, "old_name", "new_name")
 
         mock_rename.assert_called_with(what, "old_name", "new_name")
         mock_save.assert_not_called()
