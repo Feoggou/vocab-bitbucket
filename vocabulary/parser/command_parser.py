@@ -5,6 +5,14 @@ from vocabulary.parser.line_parser import LineParser
 
 
 class CommandParser:
+    """ Class Kind: UseCase / Entity
+        Critical Business Rule: Can't have a CLI for this application without a Command Parser
+        But... it feels more like Application Specific, rather than Business specific.
+
+        Responsibility: Construct a Command object, based on the input text.
+
+    """
+
     COMMAND_MAP = {
         "add": NewBareCommand,
         "add def": AddDefinitionCommand,
