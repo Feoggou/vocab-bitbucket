@@ -25,6 +25,12 @@ class DisplayerFactory:
 
 
 class Application:
+    """
+    Responsibility: Read an input from stdin, operate on it, and display a result.
+
+    Class kind: UseCase / Entity. It embodies the entire application.
+    """
+
     def __init__(self, parser=CommandParser(), factory=DisplayerFactory()):
         self._parser = parser
         self._factory = factory
