@@ -1,7 +1,7 @@
 from vocabulary.tag.add_tag import AddTag
 
 from vocabulary.tag.parent_catalog import ParentCatalog, ParentHierarchy
-from vocabulary.errors import *
+from vocabulary.utils.errors import *
 
 
 class AddParentTag(AddTag):

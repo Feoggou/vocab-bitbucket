@@ -3,7 +3,7 @@ import re
 
 from vocabulary.tag.catalog import Catalog
 
-from vocabulary import config
+from vocabulary.utils import config
 
 
 class ParentHierarchy:

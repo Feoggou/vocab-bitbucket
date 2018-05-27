@@ -1,4 +1,4 @@
-from vocabulary import utilities
+from vocabulary.utils import utilities
 from vocabulary.word.word import Word
 
 

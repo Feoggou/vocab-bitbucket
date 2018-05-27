@@ -3,9 +3,9 @@ from ..command import Command
 from ..word.updater import DefinitionUpdater
 from ..word.creator import DefinitionCreator
 
-from .. import utilities
+from vocabulary.utils import utilities
 
-from vocabulary.utilities import Printer
+from vocabulary.utils.utilities import Printer
 
 
 class AddDefinitionCommand(Command):

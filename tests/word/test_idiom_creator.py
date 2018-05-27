@@ -8,7 +8,7 @@ from vocabulary.entries.metadata import Metadata
 from vocabulary.entries.derived_forms import DerivedForms
 from vocabulary.entries.idiom import Idiom
 
-from vocabulary.utilities import Printer
+from vocabulary.utils.utilities import Printer
 
 
 class IdiomCreatorTest(unittest.TestCase):

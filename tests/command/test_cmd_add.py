@@ -13,7 +13,7 @@ class AddCommandTest(unittest.TestCase):
         word_name = "a"
         cmd_add = AddDefinitionCommand(word_name)
 
-        with patch("vocabulary.utilities.get_vocab_words", autospec=True) as mock_get_words:
+        with patch("vocabulary.utils.utilities.get_vocab_words", autospec=True) as mock_get_words:
             mock_get_words.return_value = ["b", "c", "d"]
             with patch.object(cmd_add, "_execute") as mock_exec:
 
@@ -27,7 +27,7 @@ class AddCommandTest(unittest.TestCase):
         word_name = "a"
         cmd_add = AddDefinitionCommand(word_name)
 
-        with patch("vocabulary.utilities.get_vocab_words", autospec=True) as mock_get_words:
+        with patch("vocabulary.utils.utilities.get_vocab_words", autospec=True) as mock_get_words:
             mock_get_words.return_value = ["b", "a", "d"]
             with patch.object(cmd_add, "_execute") as mock_exec:
 
@@ -41,7 +41,7 @@ class AddCommandTest(unittest.TestCase):
         word_name = "a"
         cmd_add = AddIdiomCommand(word_name)
 
-        with patch("vocabulary.utilities.get_vocab_words", autospec=True) as mock_get_words:
+        with patch("vocabulary.utils.utilities.get_vocab_words", autospec=True) as mock_get_words:
             mock_get_words.return_value = ["b", "c", "d"]
             with patch.object(cmd_add, "_execute") as mock_exec:
 
@@ -55,7 +55,7 @@ class AddCommandTest(unittest.TestCase):
         word_name = "a"
         cmd_add = AddIdiomCommand(word_name)
 
-        with patch("vocabulary.utilities.get_vocab_words", autospec=True) as mock_get_words:
+        with patch("vocabulary.utils.utilities.get_vocab_words", autospec=True) as mock_get_words:
             mock_get_words.return_value = ["b", "a", "d"]
             with patch.object(cmd_add, "_execute") as mock_exec:
 

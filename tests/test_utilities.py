@@ -1,8 +1,7 @@
 import unittest
 from unittest import mock
 
-from vocabulary import utilities
-from vocabulary import config
+from vocabulary.utils import config, utilities
 
 
 class UtilitiesTest(unittest.TestCase):

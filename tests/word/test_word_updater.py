@@ -5,7 +5,7 @@ from vocabulary.word.word import Word
 from vocabulary.word.updater import DefinitionUpdater
 
 from vocabulary.entries.definition import Definition
-from vocabulary.utilities import Printer
+from vocabulary.utils.utilities import Printer
 
 
 class WordUpdaterTest(unittest.TestCase):

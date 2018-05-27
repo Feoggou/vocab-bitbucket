@@ -1,8 +1,8 @@
 import os
 import subprocess
 
-from .. import config
-from ..errors import *
+from vocabulary.utils import config
+from vocabulary.utils.errors import *
 
 from ..command import Command
 

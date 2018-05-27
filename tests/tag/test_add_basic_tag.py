@@ -4,7 +4,7 @@ from unittest.mock import patch
 from vocabulary.tag.add_basic_tag import AddBasicTag
 
 from vocabulary.tag.catalog import NullCatalog
-from vocabulary.errors import *
+from vocabulary.utils.errors import *
 
 
 class AddBasicTagTest(unittest.TestCase):

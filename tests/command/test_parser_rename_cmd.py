@@ -1,7 +1,7 @@
 import unittest
 
 from vocabulary.commands.rename_parser import RenameCommandParser
-from vocabulary.errors import *
+from vocabulary.utils.errors import *
 
 
 class RenameCommandParserTest(unittest.TestCase):

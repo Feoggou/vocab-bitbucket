@@ -1,5 +1,5 @@
 import os
-from vocabulary import config
+from vocabulary.utils import config
 
 
 # NOTE: Could use a WordRepository and a WordIterator, but perhaps it would be over-engineering.

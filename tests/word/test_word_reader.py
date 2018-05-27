@@ -5,7 +5,7 @@ from vocabulary.reader.item import ItemReader
 from vocabulary.reader.frequency import FrequencyReader
 
 from vocabulary.entries.metadata import Metadata
-from vocabulary.utilities import Printer
+from vocabulary.utils.utilities import Printer
 
 
 class WordReaderTest(unittest.TestCase):

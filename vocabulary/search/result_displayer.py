@@ -1,6 +1,6 @@
 from .result import SearchResult, FoundInWord
 
-from .. import config
+from vocabulary.utils import config
 
 
 class SearchResultDisplayer:

@@ -4,7 +4,7 @@ from vocabulary.search.method import NoSearchMethod, SearchMethod
 from vocabulary.word.word import Word
 from vocabulary.word.matcher import DefinitionContentMatcher
 
-from vocabulary import utilities
+from vocabulary.utils import utilities
 
 
 class Search:

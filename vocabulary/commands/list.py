@@ -1,7 +1,7 @@
 import os
 import re
 
-from .. import config
+from vocabulary.utils import config
 
 from ..command import Command
 

@@ -1,7 +1,7 @@
 import unittest
 import os
 
-from vocabulary import config
+from vocabulary.utils import config
 from vocabulary.tag.domain_catalog import DomainCatalog
 
 

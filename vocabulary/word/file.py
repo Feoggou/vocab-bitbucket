@@ -1,7 +1,7 @@
 import json
 import os
 
-from vocabulary.errors import WordNotFoundError
+from vocabulary.utils.errors import WordNotFoundError
 
 
 class WordFile:

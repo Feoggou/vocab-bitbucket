@@ -1,4 +1,4 @@
-from vocabulary.errors import *
+from vocabulary.utils.errors import *
 
 
 class RenameCommandParser:

@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 import os
 
-from vocabulary import config
+from vocabulary.utils import config
 from vocabulary.tag.parent_catalog import ParentCatalog
 
 

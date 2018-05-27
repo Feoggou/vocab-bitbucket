@@ -5,7 +5,7 @@ from ..entries.idiom import Idiom
 
 from .word import Word
 
-from vocabulary.utilities import Printer
+from vocabulary.utils.utilities import Printer
 
 
 class WordCreator:

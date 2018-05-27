@@ -1,4 +1,4 @@
-from ..command_with_options_parser import CommandWithOptionsParser
+from vocabulary.utils.command_with_options_parser import CommandWithOptionsParser
 
 
 class LineParser:

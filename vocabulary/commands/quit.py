@@ -1,6 +1,6 @@
 from ..command import Command
 
-from ..errors import QuitException
+from vocabulary.utils.errors import QuitException
 
 
 class QuitCommand(Command):

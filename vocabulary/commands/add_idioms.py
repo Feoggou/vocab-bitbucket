@@ -3,7 +3,7 @@ from ..command import Command
 from ..word.updater import IdiomUpdater
 from ..word.creator import IdiomCreator
 
-from .. import utilities
+from vocabulary.utils import utilities
 
 
 class AddIdiomCommand(Command):

@@ -1,4 +1,4 @@
-from vocabulary import config
+from vocabulary.utils import config
 
 from vocabulary.word.word import Word
 from vocabulary.tag.parent_catalog import ParentHierarchy

@@ -1,4 +1,4 @@
-from vocabulary.errors import CommandNotFoundError, BadlyFormattedCommand
+from vocabulary.utils.errors import CommandNotFoundError, BadlyFormattedCommand
 
 from vocabulary.command import Command
 

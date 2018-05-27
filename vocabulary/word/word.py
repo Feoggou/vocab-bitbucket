@@ -5,7 +5,7 @@ from vocabulary.entries.definition import Definition
 from vocabulary.entries.idiom import Idiom
 from vocabulary.word.file import WordFile
 
-from vocabulary import config
+from vocabulary.utils import config
 
 import copy
 import os

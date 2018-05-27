@@ -17,7 +17,7 @@ def setup_readline():
 
 
 def setup_json_dir():
-    from vocabulary import config
+    from vocabulary.utils import config
     from pathlib import Path
 
     if __name__ == "__main__":
@@ -32,7 +32,7 @@ def setup_json_dir():
 
 def run_app():
     from vocabulary.application import Application
-    from vocabulary.errors import WordNotFoundError, CommandNotFoundError, QuitException
+    from vocabulary.utils.errors import WordNotFoundError, CommandNotFoundError, QuitException
 
     setup_readline()
     setup_json_dir()

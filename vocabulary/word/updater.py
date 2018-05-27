@@ -3,7 +3,7 @@ from .word import Word
 from vocabulary.entries.definition import Definition
 from ..entries.idiom import Idiom
 
-from vocabulary.utilities import Printer
+from vocabulary.utils.utilities import Printer
 
 
 class WordUpdater:

@@ -1,4 +1,4 @@
-from .. import config
+from vocabulary.utils import config
 
 from .where import SearchIn
 

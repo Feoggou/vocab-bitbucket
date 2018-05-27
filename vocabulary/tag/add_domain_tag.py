@@ -1,7 +1,7 @@
 from vocabulary.tag.add_basic_tag import AddBasicTag
 
 from vocabulary.tag.domain_catalog import DomainCatalog
-from vocabulary.errors import *
+from vocabulary.utils.errors import *
 
 
 class AddDomainTag(AddBasicTag):

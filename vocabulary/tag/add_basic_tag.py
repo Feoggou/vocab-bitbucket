@@ -1,6 +1,6 @@
 from vocabulary.tag.add_tag import AddTag
 
-from vocabulary.errors import *
+from vocabulary.utils.errors import *
 
 
 class AddBasicTag(AddTag):

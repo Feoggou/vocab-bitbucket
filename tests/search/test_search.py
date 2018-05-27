@@ -30,7 +30,7 @@ class SearchTest(unittest.TestCase):
         word3 = Word("word3")
         word4 = Word("word4")
 
-        with patch("vocabulary.utilities.get_vocab_words", autospec=True) as mock_enum:
+        with patch("vocabulary.utils.utilities.get_vocab_words", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1", "file2", "file3", "file4"]
             with patch.object(Word, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3, word4]
@@ -55,7 +55,7 @@ class SearchTest(unittest.TestCase):
         word3 = Word("word3")
         word4 = Word("word4")
 
-        with patch("vocabulary.utilities.get_vocab_words", autospec=True) as mock_enum:
+        with patch("vocabulary.utils.utilities.get_vocab_words", autospec=True) as mock_enum:
             mock_enum.return_value = ["file1", "file2", "file3", "file4"]
             with patch.object(Word, "load") as mock_load:
                 mock_load.side_effect = [word1, word2, word3, word4]

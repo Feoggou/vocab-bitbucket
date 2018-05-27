@@ -4,7 +4,7 @@ from unittest.mock import patch
 from vocabulary.tag.add_parent_tag import AddParentTag
 
 from vocabulary.tag.parent_catalog import ParentCatalog
-from vocabulary.errors import *
+from vocabulary.utils.errors import *
 
 
 class AddParentTagTest(unittest.TestCase):

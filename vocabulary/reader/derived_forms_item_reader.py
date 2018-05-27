@@ -1,6 +1,6 @@
 from vocabulary.reader.item_reader_with_set_of_possible_values import ItemReaderWithSetOfPossibleValues
 
-from vocabulary.utilities import Printer
+from vocabulary.utils.utilities import Printer
 
 
 class DerivedFormsItemReader(ItemReaderWithSetOfPossibleValues):

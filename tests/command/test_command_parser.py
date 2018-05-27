@@ -2,8 +2,8 @@ import unittest
 from unittest.mock import patch
 
 
-from vocabulary.command_parser import *
-from vocabulary.errors import *
+from vocabulary.utils.command_parser import *
+from vocabulary.utils.errors import *
 
 from vocabulary.search.method_strategy import SearchMethodStrategy
 
