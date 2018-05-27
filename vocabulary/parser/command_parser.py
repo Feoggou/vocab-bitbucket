@@ -33,35 +33,34 @@ from vocabulary.parser.line_parser import LineParser
 
 
 class CommandParser:
+    COMMAND_MAP = {
+        "add": NewBareCommand,
+        "add def": AddDefinitionCommand,
+        "add idiom": AddIdiomCommand,
+        "add domain": AddDomainCommand,
+        "add style": AddStyleCommand,
+        "add object": AddObjectCommand,
+        "add parent": AddParentCommand,
+        "add subject": AddSubjectCommand,
+        "search": SearchExplanationCommand,
+        "usage": UsageCommand,
+        "show domains": ShowDomainsCommand,
+        "show styles": ShowStylesCommand,
+        "show parents": ShowParentCommand,
+        "show subjects": ShowSubjectsCommand,
+        "show objects": ShowObjectsCommand,
+        "rename parent": RenameParentCommand,
+        "display": DisplayCommand,
+        "print": DisplayCommand,
+        "p": DisplayCommand,
+        "help": HelpCommand,
+        "list": ListCommand,
+        "quit": QuitCommand,
+        "exit": QuitCommand,
+        "vim": VimCommand,
+    }
 
     def parse(self, text_line: str) -> Command:
-        COMMAND_MAP = {
-            "add": NewBareCommand,
-            "add def": AddDefinitionCommand,
-            "add idiom": AddIdiomCommand,
-            "add domain": AddDomainCommand,
-            "add style": AddStyleCommand,
-            "add object": AddObjectCommand,
-            "add parent": AddParentCommand,
-            "add subject": AddSubjectCommand,
-            "search": SearchExplanationCommand,
-            "usage": UsageCommand,
-            "show domains": ShowDomainsCommand,
-            "show styles": ShowStylesCommand,
-            "show parents": ShowParentCommand,
-            "show subjects": ShowSubjectsCommand,
-            "show objects": ShowObjectsCommand,
-            "rename parent": RenameParentCommand,
-            "display": DisplayCommand,
-            "print": DisplayCommand,
-            "p": DisplayCommand,
-            "help": HelpCommand,
-            "list": ListCommand,
-            "quit": QuitCommand,
-            "exit": QuitCommand,
-            "vim": VimCommand,
-        }
-
         line = LineParser(text_line)
 
         if line.have_too_many_colons():
@@ -71,10 +70,10 @@ class CommandParser:
         target = line.get_object_name()
         options = line.get_options()
 
-        if cmd_name not in COMMAND_MAP.keys():
+        if cmd_name not in self.COMMAND_MAP.keys():
             raise CommandNotFoundError(cmd_name)
 
         # TODO: what if we don't provide a target to a command that requires one, or inverse?
-        cmd = COMMAND_MAP[cmd_name](target=target, opts=options)
+        cmd = self.COMMAND_MAP[cmd_name](target=target, opts=options)
 
         return cmd
