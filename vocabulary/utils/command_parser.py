@@ -29,7 +29,7 @@ from vocabulary.commands.quit import QuitCommand
 from vocabulary.commands.list import ListCommand
 
 from vocabulary.commands.vim import VimCommand
-from vocabulary.commands.line_parser import LineParser
+from vocabulary.parser.line_parser import LineParser
 
 
 class CommandParser:
