@@ -1,4 +1,4 @@
-from vocabulary.command import Command
+from vocabulary.commands.command import Command
 
 from vocabulary.tag.add_object_tag import AddObjectTag
 

@@ -1,4 +1,4 @@
-from vocabulary.command import Command
+from vocabulary.commands.command import Command
 
 from vocabulary.tag.show_subjects import ShowSubjects
 

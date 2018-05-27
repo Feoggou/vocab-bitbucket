@@ -1,7 +1,7 @@
-from vocabulary.command import Command
+from vocabulary.commands.command import Command
 
 from vocabulary.tag.parent_catalog import ParentCatalog
-from vocabulary.word_repository import WordRepository
+from vocabulary.word.word_repository import WordRepository
 
 from vocabulary.commands.rename_parser import RenameCommandParser
 

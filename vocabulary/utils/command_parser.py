@@ -1,6 +1,6 @@
 from vocabulary.utils.errors import CommandNotFoundError, BadlyFormattedCommand
 
-from vocabulary.command import Command
+from vocabulary.commands.command import Command
 
 from vocabulary.commands.new_bare import NewBareCommand
 from vocabulary.commands.add_definition import AddDefinitionCommand

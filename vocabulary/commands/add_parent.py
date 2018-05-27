@@ -1,4 +1,4 @@
-from vocabulary.command import Command
+from vocabulary.commands.command import Command
 
 from vocabulary.tag.add_parent_tag import AddParentTag
 

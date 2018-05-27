@@ -1,4 +1,4 @@
-from ..command import Command
+from vocabulary.commands.command import Command
 from vocabulary.word.word import Word
 
 

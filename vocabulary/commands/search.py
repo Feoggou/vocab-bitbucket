@@ -1,4 +1,4 @@
-from vocabulary.command import Command
+from vocabulary.commands.command import Command
 
 from vocabulary.search.filter.gram_value import GramValueFilter
 from vocabulary.search.filter.domain import DomainFilter

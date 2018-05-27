@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch, call
 
-from vocabulary.word_repository import WordRepository
+from vocabulary.word.word_repository import WordRepository
 from vocabulary.word.word import Word
 from vocabulary.word.iterator import WordIterator
 

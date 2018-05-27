@@ -3,7 +3,7 @@ import re
 
 from vocabulary.utils import config
 
-from ..command import Command
+from vocabulary.commands.command import Command
 
 
 class ListCommand(Command):

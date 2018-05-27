@@ -1,4 +1,4 @@
-from ..command import Command
+from vocabulary.commands.command import Command
 
 from ..word.updater import IdiomUpdater
 from ..word.creator import IdiomCreator

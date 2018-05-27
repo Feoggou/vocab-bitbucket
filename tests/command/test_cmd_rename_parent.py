@@ -4,7 +4,7 @@ from unittest.mock import patch
 from vocabulary.commands.rename_parent import RenameParentCommand
 
 from vocabulary.tag.parent_catalog import ParentCatalog
-from vocabulary.word_repository import WordRepository
+from vocabulary.word.word_repository import WordRepository
 
 from vocabulary.commands.rename_parser import RenameCommandParser
 
