@@ -1,34 +1,6 @@
 from vocabulary.utils.errors import CommandNotFoundError, BadlyFormattedCommand
 
-from vocabulary.commands.command import Command
-
-from vocabulary.commands.new_bare import NewBareCommand
-from vocabulary.commands.add_definition import AddDefinitionCommand
-from vocabulary.commands.add_idioms import AddIdiomCommand
-
-from vocabulary.commands.add_domain import AddDomainCommand
-from vocabulary.commands.add_style import AddStyleCommand
-from vocabulary.commands.add_object import AddObjectCommand
-from vocabulary.commands.add_parent import AddParentCommand
-from vocabulary.commands.add_subject import AddSubjectCommand
-
-from vocabulary.commands.search_explanation import SearchExplanationCommand
-from vocabulary.commands.usage import UsageCommand
-
-from vocabulary.commands.show_domains import ShowDomainsCommand
-from vocabulary.commands.show_styles import ShowStylesCommand
-from vocabulary.commands.show_parents import ShowParentCommand
-from vocabulary.commands.show_subjects import ShowSubjectsCommand
-from vocabulary.commands.show_objects import ShowObjectsCommand
-
-from vocabulary.commands.rename_parent import RenameParentCommand
-
-from vocabulary.commands.display import DisplayCommand
-from vocabulary.commands.help import HelpCommand
-from vocabulary.commands.quit import QuitCommand
-from vocabulary.commands.list import ListCommand
-
-from vocabulary.commands.vim import VimCommand
+from vocabulary.commands import *
 from vocabulary.parser.line_parser import LineParser
 
 
