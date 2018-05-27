@@ -1,7 +1,6 @@
 import unittest
 from unittest.mock import patch
 
-
 from vocabulary.parser.command_parser import *
 from vocabulary.utils.errors import *
 
@@ -15,7 +14,7 @@ class CommandParserTest(unittest.TestCase):
         cmd = parser.parse("quit")
 
         self.assertIsInstance(cmd, QuitCommand)
-        self.assertEqual(cmd.options, None)
+        self.assertEqual(cmd.options, {})
         self.assertEqual(cmd.target, "")
 
     def test_canParseCommand_help(self):
@@ -24,7 +23,7 @@ class CommandParserTest(unittest.TestCase):
         cmd = parser.parse("help")
 
         self.assertIsInstance(cmd, HelpCommand)
-        self.assertEqual(cmd.options, None)
+        self.assertEqual(cmd.options, {})
         self.assertEqual(cmd.target, "")
 
     def test_canParseCommand_withColon(self):
@@ -33,7 +32,7 @@ class CommandParserTest(unittest.TestCase):
         cmd = parser.parse("quit:")
 
         self.assertIsInstance(cmd, QuitCommand)
-        self.assertEqual(cmd.options, None)
+        self.assertEqual(cmd.options, {})
         self.assertEqual(cmd.target, "")
 
     def test_canParsecommand_withTarget(self):
@@ -42,7 +41,7 @@ class CommandParserTest(unittest.TestCase):
         cmd = parser.parse("add: target")
 
         self.assertIsInstance(cmd, NewBareCommand)
-        self.assertEqual(cmd.options, None)
+        self.assertEqual(cmd.options, {})
         self.assertEqual(cmd.target, "target")
 
     def test_canParseAnUnknownCommand(self):
@@ -245,6 +244,20 @@ class CommandParserTest(unittest.TestCase):
             parser.parse("<invalid-command>: target")
 
         self.assertEqual(e.exception.cmd_name, '<invalid-command>')
+
+    def test_whenTargetIsNotGiven_targetPropertyOfAttributeWillBeEmpty(self):
+        parser = CommandParser()
+
+        command = parser.parse("print:")
+
+        self.assertEqual(command.target, "")
+
+    def test_whenOptionsAreNotGiven_optionsPropertyOfAttributeWillBeEmpty(self):
+        parser = CommandParser()
+
+        command = parser.parse("print:")
+
+        self.assertEqual(command.options, {})
 
 
 if __name__ == "__main__":

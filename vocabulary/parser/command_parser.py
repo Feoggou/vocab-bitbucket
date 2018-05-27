@@ -73,7 +73,7 @@ class CommandParser:
         if cmd_name not in self.COMMAND_MAP.keys():
             raise CommandNotFoundError(cmd_name)
 
-        # TODO: what if we don't provide a target to a command that requires one, or inverse?
+        # NOTE: if we don't provide a target to a command that requires one, or inverse, then that will be set to empty.
         cmd = self.COMMAND_MAP[cmd_name](target=target, opts=options)
 
         return cmd

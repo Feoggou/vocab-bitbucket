@@ -24,7 +24,7 @@ class LineParser:
         parser = CommandWithOptionsParser(self._items[0])
         parser.parse()
 
-        return parser.options
+        return {} if parser.options is None else parser.options
 
     def get_object_name(self) -> str:
         if self._have_item_object():
