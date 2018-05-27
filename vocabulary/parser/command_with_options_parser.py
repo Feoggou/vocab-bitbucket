@@ -1,6 +1,6 @@
 import re
 
-from .errors import *
+from vocabulary.utils.errors import *
 
 
 # TODO: REVIEW

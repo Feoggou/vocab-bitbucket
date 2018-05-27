@@ -1,7 +1,7 @@
 import unittest
 from unittest import mock
 
-from vocabulary.utils.command_parser import CommandParser
+from vocabulary.parser.command_parser import CommandParser
 from vocabulary.commands.command import Command
 from vocabulary.application import Application, DisplayerFactory
 
