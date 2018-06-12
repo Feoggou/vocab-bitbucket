@@ -1,7 +1,7 @@
 from vocabulary.utils.errors import CommandNotFoundError, BadlyFormattedCommand
 
 from vocabulary.commands import *
-from vocabulary.parser.line_parser import LineParser
+from vocabulary.parser.command_attributes_extractor import CommandAttributesExtractor
 
 
 class CommandParser:
@@ -41,14 +41,14 @@ class CommandParser:
     }
 
     def parse(self, text_line: str) -> Command:
-        line = LineParser(text_line)
+        extractor = CommandAttributesExtractor(text_line)
 
-        if line.have_too_many_colons():
+        if extractor.line_has_too_many_colons():
             raise BadlyFormattedCommand(msg="Too many colons")
 
-        cmd_name = line.get_command_name()
-        target = line.get_object_name()
-        options = line.get_options()
+        cmd_name = extractor.get_command_name()
+        target = extractor.get_object_name()
+        options = extractor.get_options()
 
         if cmd_name not in self.COMMAND_MAP.keys():
             raise CommandNotFoundError(cmd_name)

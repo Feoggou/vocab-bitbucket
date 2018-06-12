@@ -1,18 +1,18 @@
 from vocabulary.parser.command_with_options_parser import CommandWithOptionsParser
 
 
-class LineParser:
+class CommandAttributesExtractor:
+    """
+    Class Kind: UseCase
+
+    Responsibility: Extract components of a command (name, options, etc) from an input line
+    """
+
     def __init__(self, line: str):
         self._items = line.split(":")
 
-    def have_too_many_colons(self) -> bool:
+    def line_has_too_many_colons(self) -> bool:
         return len(self._items) > 2
-
-    def _have_item_object(self) -> bool:
-        return len(self._items) > 1
-
-    def _get_item(self, index: int):
-        return self._items[index].strip()
 
     def get_command_name(self) -> str:
         parser = CommandWithOptionsParser(self._items[0])
@@ -31,3 +31,9 @@ class LineParser:
             return self._get_item(1)
 
         return ""
+
+    def _have_item_object(self) -> bool:
+        return len(self._items) > 1
+
+    def _get_item(self, index: int):
+        return self._items[index].strip()
