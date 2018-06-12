@@ -46,9 +46,9 @@ class CommandParser:
         if extractor.line_has_too_many_colons():
             raise BadlyFormattedCommand(msg="Too many colons")
 
-        cmd_name = extractor.get_command_name()
-        target = extractor.get_object_name()
-        options = extractor.get_options()
+        cmd_name = extractor.command_name
+        target = extractor.target_name
+        options = extractor.options
 
         if cmd_name not in self.COMMAND_MAP.keys():
             raise CommandNotFoundError(cmd_name)

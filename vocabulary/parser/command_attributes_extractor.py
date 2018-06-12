@@ -14,25 +14,28 @@ class CommandAttributesExtractor:
     def line_has_too_many_colons(self) -> bool:
         return len(self._items) > 2
 
-    def get_command_name(self) -> str:
+    @property
+    def command_name(self) -> str:
         parser = CommandWithOptionsParser(self._items[0])
         parser.parse()
 
         return parser.command
 
-    def get_options(self):
+    @property
+    def options(self):
         parser = CommandWithOptionsParser(self._items[0])
         parser.parse()
 
         return {} if parser.options is None else parser.options
 
-    def get_object_name(self) -> str:
-        if self._have_item_object():
+    @property
+    def target_name(self) -> str:
+        if self._have_item_target():
             return self._get_item(1)
 
         return ""
 
-    def _have_item_object(self) -> bool:
+    def _have_item_target(self) -> bool:
         return len(self._items) > 1
 
     def _get_item(self, index: int):
