@@ -43,9 +43,6 @@ class CommandParser:
     def parse(self, text_line: str) -> Command:
         extractor = CommandAttributesExtractor(text_line)
 
-        if extractor.line_has_too_many_colons():
-            raise BadlyFormattedCommand(msg="Too many colons")
-
         extractor.parse()
 
         cmd_name = extractor.command

@@ -19,10 +19,13 @@ class CommandAttributesExtractor:
         self._command = None
         self._options = None
 
-    def line_has_too_many_colons(self) -> bool:
+    def _line_has_too_many_colons(self) -> bool:
         return len(self._items) > 2
 
     def parse(self):
+        if self._line_has_too_many_colons():
+            raise BadlyFormattedCommand(msg="Too many colons")
+
         self._options = {}
         command_with_options = self._command_with_options()
 
