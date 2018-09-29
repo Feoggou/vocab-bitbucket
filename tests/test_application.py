@@ -1,7 +1,7 @@
 import unittest
 from unittest import mock
 
-from vocabulary.parser.command_parser import CommandParser
+from vocabulary.parser.cmd_builder import CommandBuilder
 from vocabulary.commands.command import Command
 from vocabulary.application import Application, DisplayerFactory
 
@@ -14,7 +14,7 @@ class ApplicationTest(unittest.TestCase):
         app = Application(mock_parser, self.mockDisplayerCreator())
         app.process("<dummy read input>")
 
-        mock_parser.parse.assert_called_once_with("<dummy read input>")
+        mock_parser.build_from_line.assert_called_once_with("<dummy read input>")
         mock_command.execute.assert_called_once_with()
 
     def test_whenCommandYieldsResult_willDisplayIt(self):
@@ -56,8 +56,8 @@ class ApplicationTest(unittest.TestCase):
 
     @staticmethod
     def mockParserReturningCommand(returned_command):
-        mock_parser = mock.create_autospec(spec=CommandParser)
-        mock_parser.parse.return_value = returned_command
+        mock_parser = mock.create_autospec(spec=CommandBuilder)
+        mock_parser.build_from_line.return_value = returned_command
 
         return mock_parser
 

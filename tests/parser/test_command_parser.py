@@ -1,263 +1,182 @@
 import unittest
-from unittest.mock import patch
 
-from vocabulary.parser.command_parser import *
+
+from vocabulary.parser.cmd_parser import CommandParser
 from vocabulary.utils.errors import *
-
-from vocabulary.search.method_strategy import SearchMethodStrategy
 
 
 class CommandParserTest(unittest.TestCase):
-    def test_canParserCommand_quit(self):
+    def test_whenNoInputIsGiven_returnsNone(self):
         parser = CommandParser()
 
-        cmd = parser.parse("quit")
+        command = parser.parse("")
 
-        self.assertIsInstance(cmd, QuitCommand)
-        self.assertEqual(cmd.options, {})
-        self.assertEqual(cmd.target, "")
+        self.assertIsNone(command)
 
-    def test_canParseCommand_help(self):
+    def test_canExtractAttributesOfCommand_withNoOption(self):
         parser = CommandParser()
 
-        cmd = parser.parse("help")
+        command = parser.parse("search")
 
-        self.assertIsInstance(cmd, HelpCommand)
-        self.assertEqual(cmd.options, {})
-        self.assertEqual(cmd.target, "")
+        self.assertEqual(command["name"], "search")
+        self.assertEqual(command["options"], {})
+        self.assertEqual(command["target"], "")
+
+    def test_canExtractAttributesOfCommand_withOneOption(self):
+        parser = CommandParser()
+
+        command = parser.parse("search gram=vb")
+
+        self.assertEqual(command["name"], "search")
+        self.assertEqual(command["options"], {"gram": "vb"})
+
+    def test_canExtractAttributesOfComplexCommand_withOneOption(self):
+        parser = CommandParser()
+
+        command = parser.parse("search with subcommand gram=vb gram2=x")
+
+        self.assertEqual(command["name"], "search with subcommand")
+        self.assertEqual(command["options"], {"gram": "vb", "gram2": "x"})
+
+    def test_canExtractAttributesOfCommand_withTwoOptions(self):
+        parser = CommandParser()
+
+        command = parser.parse("search gram=vb domain=mydomain")
+
+        self.assertEqual(command["name"], "search")
+        self.assertEqual(command["options"], {"gram": "vb", "domain": "mydomain"})
+
+    def test_canExtractAttributesOfCommand_withThreeOptions(self):
+        parser = CommandParser()
+
+        command = parser.parse("search gram=vb domain=mydomain parent=myparent")
+
+        self.assertEqual(command["name"], "search")
+        self.assertEqual(command["options"], {"gram": "vb", "domain": "mydomain", "parent": "myparent"})
+
+    def test_whenExtractingAttributesOfCommand_withOptionWithoutValue_raisesError(self):
+        parser = CommandParser()
+
+        with self.assertRaisesRegex(BadlyFormattedCommand, 'gram'):
+            parser.parse("search gram=")
+
+    def test_whenExtractingAttributesOfCommand_withOptionWithoutKey_raisesError(self):
+        parser = CommandParser()
+
+        with self.assertRaisesRegex(BadlyFormattedCommand, 'vb'):
+            parser.parse("search =vb")
+
+    def test_canExtractFullCommandName_whenCommandHasMultipleWords(self):
+        parser = CommandParser()
+
+        command = parser.parse("add def")
+
+        self.assertEqual(command["name"], "add def")
+        self.assertEqual(command["options"], {})
+
+    def test_whenCommandNameIsMissing_raisesError(self):
+        parser = CommandParser()
+
+        with self.assertRaises(BadlyFormattedCommand):
+            parser.parse("option=value")
+
+    def test_canExtractOptionValue_whenItsQuoted(self):
+        parser = CommandParser()
+
+        command = parser.parse("search gram=\"vb\"")
+
+        self.assertEqual(command["name"], "search")
+        self.assertEqual(command["options"], {"gram": "vb"})
+
+    def test_canExtractOptionValueInMultiword_whenItsQuoted(self):
+        parser = CommandParser()
+
+        command = parser.parse("search domain=\"my domain\"")
+
+        self.assertEqual(command["name"], "search")
+        self.assertEqual(command["options"], {"domain": "my domain"})
+
+    def test_whenExtractionOptionValueInMultiwordQuoted_whitespacesArePreserved(self):
+        parser = CommandParser()
+
+        command = parser.parse("search domain=\"my   domain\"")
+
+        self.assertEqual(command["name"], "search")
+        self.assertEqual(command["options"], {"domain": "my   domain"})
 
     def test_canParseCommand_withColon(self):
         parser = CommandParser()
 
-        cmd = parser.parse("quit:")
+        command = parser.parse("quit:")
 
-        self.assertIsInstance(cmd, QuitCommand)
-        self.assertEqual(cmd.options, {})
-        self.assertEqual(cmd.target, "")
+        self.assertEqual(command["name"], "quit")
+        self.assertEqual(command["target"], "")
 
-    def test_canParsecommand_withTarget(self):
+    def test_optionsAndTargetAreEmpty_ifNotGiven(self):
         parser = CommandParser()
 
-        cmd = parser.parse("add: target")
+        command = parser.parse("add:")
 
-        self.assertIsInstance(cmd, NewBareCommand)
-        self.assertEqual(cmd.options, {})
-        self.assertEqual(cmd.target, "target")
+        self.assertEqual(command["options"], {})
+        self.assertEqual(command["target"], "")
 
-    def test_canParseAnUnknownCommand(self):
+    def test_ifColonIsMissing_thenTargetIsEmpty(self):
         parser = CommandParser()
 
-        bad_command_name = "sdfsfdr"
+        command = parser.parse("add")
 
-        with self.assertRaises(CommandNotFoundError) as e:
-            parser.parse(bad_command_name)
+        self.assertEqual(command["target"], "")
 
-        self.assertEqual(e.exception.cmd_name, "sdfsfdr")
-
-    def test_canParseAnUnknownCommand_withTarget(self):
+    def test_canParseCommand_withTarget(self):
         parser = CommandParser()
 
-        bad_command_name = "sdfsfdr: target"
+        command = parser.parse("add: target")
 
-        with self.assertRaises(CommandNotFoundError) as e:
-            parser.parse(bad_command_name)
+        self.assertEqual(command["name"], "add")
+        self.assertEqual(command["target"], "target")
 
-        self.assertEqual(e.exception.cmd_name, "sdfsfdr")
-
-    def test_whenParsingACommandWithtooManyColons_raisesError(self):
+    def test_canParseCommandWithTarget_whenThereIsSpaceBeforeColon(self):
         parser = CommandParser()
 
-        bad_command_name = "add def: target:"
+        command = parser.parse("add : target")
 
-        with self.assertRaises(BadlyFormattedCommand) as e:
-            parser.parse(bad_command_name)
+        self.assertEqual(command["name"], "add")
+        self.assertEqual(command["target"], "target")
 
     def test_canParsecommandWithTargetAndOneOption(self):
         parser = CommandParser()
 
-        with patch.object(SearchMethodStrategy, "pick_method_for"):
-            cmd = parser.parse("search gram=vb: target")
+        command = parser.parse("search gram=vb: a target")
 
-        self.assertEqual(cmd.options, {"gram": "vb"})
-        self.assertEqual(cmd.target, "target")
+        self.assertEqual(command["name"], "search")
+        self.assertEqual(command["options"], {"gram": "vb"})
+        self.assertEqual(command["target"], "a target")
 
-    def test_canParseCommand_display(self):
+    def test_canParseCommandWithEmptySubcommandName(self):
         parser = CommandParser()
 
-        command = parser.parse("display: myword")
+        command = parser.parse('add "" key=value')
 
-        self.assertIsInstance(command, DisplayCommand)
-        self.assertEqual(command.target, "myword")
+        self.assertEqual(command["name"], "add")
+        self.assertEqual(command["options"], {"key": "value"})
 
-    def test_canParseCommand_addDefinition(self):
+    def test_whenTargetHasQuotes_allQuotesAreRemoved(self):
         parser = CommandParser()
 
-        command = parser.parse("add def: myword")
+        command = parser.parse('add: I think "def: target:" should be')
 
-        self.assertIsInstance(command, AddDefinitionCommand)
-        self.assertEqual(command.target, "myword")
+        self.assertEqual(command["name"], "add")
+        self.assertEqual(command["target"], 'I think def: target: should be')
 
-    def test_canParseCommand_newBare(self):
+    @unittest.skip("")
+    def test_canParse_whenAdditionalColonResidesInQuotesAsValue(self):
         parser = CommandParser()
 
-        command = parser.parse("add: myword")
+        command = parser.parse("add def an_option=\"colon: a colon here\" option2=3: a target")
 
-        self.assertIsInstance(command, NewBareCommand)
-        self.assertEqual(command.target, "myword")
-
-    def test_canParseCommand_addIdiom(self):
-        parser = CommandParser()
-
-        command = parser.parse("add idiom: myword")
-
-        self.assertIsInstance(command, AddIdiomCommand)
-        self.assertEqual(command.target, "myword")
-
-    def test_canParseCommand_addDomain(self):
-        parser = CommandParser()
-
-        command = parser.parse("add domain: new-domain-item")
-
-        self.assertIsInstance(command, AddDomainCommand)
-        self.assertEqual(command.target, "new-domain-item")
-
-    def test_canParseCommand_addStyle(self):
-        parser = CommandParser()
-
-        command = parser.parse("add style: new-style-item")
-
-        self.assertIsInstance(command, AddStyleCommand)
-        self.assertEqual(command.target, "new-style-item")
-
-    def test_canParseCommand_addObject(self):
-        parser = CommandParser()
-
-        command = parser.parse("add object: new-object")
-
-        self.assertIsInstance(command, AddObjectCommand)
-        self.assertEqual(command.target, "new-object")
-
-    def test_canParseCommand_addParent(self):
-        parser = CommandParser()
-
-        command = parser.parse("add parent: add-parent")
-
-        self.assertIsInstance(command, AddParentCommand)
-        self.assertEqual(command.target, "add-parent")
-
-    def test_canParseCommand_addSubject(self):
-        parser = CommandParser()
-
-        command = parser.parse("add subject: subject-name")
-
-        self.assertIsInstance(command, AddSubjectCommand)
-        self.assertEqual(command.target, "subject-name")
-
-    def test_canParseCommand_showDomains(self):
-        parser = CommandParser()
-
-        command = parser.parse("show domains:")
-
-        self.assertIsInstance(command, ShowDomainsCommand)
-
-    def test_canParseCommand_showStyles(self):
-        parser = CommandParser()
-
-        command = parser.parse("show styles:")
-
-        self.assertIsInstance(command, ShowStylesCommand)
-
-    def test_canParseCommand_showObjects(self):
-        parser = CommandParser()
-
-        command = parser.parse("show objects:")
-
-        self.assertIsInstance(command, ShowObjectsCommand)
-
-    def test_canParseCommand_showParents(self):
-        parser = CommandParser()
-
-        command = parser.parse("show parents:")
-
-        self.assertIsInstance(command, ShowParentCommand)
-
-    def test_canParseCommand_showSubjects(self):
-        parser = CommandParser()
-
-        command = parser.parse("show subjects:")
-
-        self.assertIsInstance(command, ShowSubjectsCommand)
-
-    def test_canParseCommand_search(self):
-        parser = CommandParser()
-
-        with patch.object(SearchMethodStrategy, "pick_method_for"):
-            command = parser.parse("search: myword")
-
-        self.assertIsInstance(command, SearchExplanationCommand)
-        self.assertEqual(command.target, "myword")
-
-    def test_canParseCommand_usage(self):
-        parser = CommandParser()
-
-        with patch.object(SearchMethodStrategy, "pick_method_for"):
-            command = parser.parse("usage: myword")
-
-        self.assertIsInstance(command, UsageCommand)
-        self.assertEqual(command.target, "myword")
-
-    def test_canParseCommand_list(self):
-        parser = CommandParser()
-
-        command = parser.parse("list:")
-
-        self.assertIsInstance(command, ListCommand)
-
-    def test_canParseCommand_list_withTarget(self):
-        parser = CommandParser()
-
-        command = parser.parse("list: myword")
-
-        self.assertIsInstance(command, ListCommand)
-        self.assertEqual(command.target, "myword")
-
-    def test_canParseCommand_vim(self):
-        parser = CommandParser()
-
-        command = parser.parse("vim: myword")
-
-        self.assertIsInstance(command, VimCommand)
-        self.assertEqual(command.target, "myword")
-
-    def test_canParseCommand_renameParent(self):
-        parser = CommandParser()
-
-        command = parser.parse("rename parent: parent_old -> parent_new")
-
-        self.assertIsInstance(command, RenameParentCommand)
-        self.assertEqual(command.target, "parent_old -> parent_new")
-
-    def test_whenCommandIsNotRecognized_raisesError(self):
-        parser = CommandParser()
-
-        with self.assertRaises(CommandNotFoundError) as e:
-            parser.parse("<invalid-command>: target")
-
-        self.assertEqual(e.exception.cmd_name, '<invalid-command>')
-
-    def test_whenTargetIsNotGiven_targetPropertyOfAttributeWillBeEmpty(self):
-        parser = CommandParser()
-
-        command = parser.parse("print:")
-
-        self.assertEqual(command.target, "")
-
-    def test_whenOptionsAreNotGiven_optionsPropertyOfAttributeWillBeEmpty(self):
-        parser = CommandParser()
-
-        command = parser.parse("print:")
-
-        self.assertEqual(command.options, {})
+        self.assertEqual(command["name"], "add def")
+        self.assertEqual(command["options"], {"an_option": "colon: a colon here"})
+        self.assertEqual(command["target"], "a target")
 
 
 if __name__ == "__main__":

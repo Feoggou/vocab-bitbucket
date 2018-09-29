@@ -7,7 +7,7 @@ from vocabulary.search.result_displayer import SearchResultDisplayer
 from vocabulary.tag.tags_result import TagsResult
 from vocabulary.tag.tags_result_displayer import TagsResultDisplayer
 
-from vocabulary.parser.command_parser import CommandParser
+from vocabulary.parser.cmd_builder import CommandBuilder
 
 
 class DisplayerFactory:
@@ -31,7 +31,7 @@ class Application:
     Class kind: UseCase / Entity. It embodies the entire application.
     """
 
-    def __init__(self, parser=CommandParser(), factory=DisplayerFactory()):
+    def __init__(self, parser: CommandBuilder, factory=DisplayerFactory()):
         self._parser = parser
         self._factory = factory
 
@@ -40,7 +40,7 @@ class Application:
         displayer.execute()
 
     def process(self, input_text: str):
-        cmd_object = self._parser.parse(input_text)
+        cmd_object = self._parser.build_from_line(input_text)
         result = cmd_object.execute()
 
         if result is not None:
