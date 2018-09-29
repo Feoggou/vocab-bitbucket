@@ -1,5 +1,10 @@
 import os
 
+from vocabulary.application import DisplayerFactory
+from vocabulary.parser.cmd_builder import CommandBuilder
+from vocabulary.parser.cmd_finder import CommandFinder
+from vocabulary.parser.cmd_parser import CommandParser
+
 
 def setup_readline():
     import readline
@@ -37,7 +42,10 @@ def run_app():
     setup_readline()
     setup_json_dir()
 
-    app = Application()
+    command_builder = CommandBuilder(CommandFinder(), CommandParser())
+
+    app = Application(command_builder, DisplayerFactory())
+
     try:
         while True:
             try:

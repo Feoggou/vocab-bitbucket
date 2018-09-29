@@ -31,9 +31,9 @@ class Application:
     Class kind: UseCase / Entity. It embodies the entire application.
     """
 
-    def __init__(self, parser: CommandBuilder, factory=DisplayerFactory()):
+    def __init__(self, parser: CommandBuilder, display_factory: DisplayerFactory):
         self._parser = parser
-        self._factory = factory
+        self._factory = display_factory
 
     def _display(self, result):
         displayer = self._factory.create(result)
