@@ -29,7 +29,7 @@ class ApplicationTest(unittest.TestCase):
         mock_displayer_creator.create.assert_called_once_with("a command result")
         mock_displayer.execute.assert_called_once()
 
-    def test_whenCommandYieldsNoResult_triesNotToDisplayIt(self):
+    def test_whenCommandYieldsNoResult_doesNotDisplayIt(self):
         mock_displayer = mock.Mock()
         mock_command = self.mockCommand(command_result=None)
         mock_parser = self.mockParserReturningCommand(returned_command=mock_command)

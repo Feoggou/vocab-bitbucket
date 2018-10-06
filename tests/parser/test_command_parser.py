@@ -168,14 +168,13 @@ class CommandParserTest(unittest.TestCase):
         self.assertEqual(command["name"], "add")
         self.assertEqual(command["target"], 'I think def: target: should be')
 
-    @unittest.skip("")
     def test_canParse_whenAdditionalColonResidesInQuotesAsValue(self):
         parser = CommandParser()
 
         command = parser.parse("add def an_option=\"colon: a colon here\" option2=3: a target")
 
         self.assertEqual(command["name"], "add def")
-        self.assertEqual(command["options"], {"an_option": "colon: a colon here"})
+        self.assertEqual(command["options"], {"an_option": "colon: a colon here", "option2": "3"})
         self.assertEqual(command["target"], "a target")
 
 

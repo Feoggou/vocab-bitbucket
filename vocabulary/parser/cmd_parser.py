@@ -1,7 +1,6 @@
 import itertools
 import shlex
 from typing import Optional
-from functools import partial
 
 from vocabulary.utils.errors import *
 

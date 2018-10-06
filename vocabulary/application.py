@@ -33,15 +33,15 @@ class Application:
 
     def __init__(self, parser: CommandBuilder, display_factory: DisplayerFactory):
         self._parser = parser
-        self._factory = display_factory
+        self._display_factory = display_factory
 
     def _display(self, result):
-        displayer = self._factory.create(result)
+        displayer = self._display_factory.create(result)
         displayer.execute()
 
     def process(self, input_text: str):
         cmd_object = self._parser.build_from_line(input_text)
         result = cmd_object.execute()
 
-        if result is not None:
+        if result:
             self._display(result)
