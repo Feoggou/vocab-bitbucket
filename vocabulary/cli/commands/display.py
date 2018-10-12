@@ -1,5 +1,5 @@
 from .command import Command
-from vocabulary.word.word import Word
+from vocabulary.entries.word import Word
 
 
 class DisplayCommand(Command):

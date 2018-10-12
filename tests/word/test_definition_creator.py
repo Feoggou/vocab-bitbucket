@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from vocabulary.word.creator import DefinitionCreator
-from vocabulary.word.word import Word
+from vocabulary.entries.word import Word
 
 from vocabulary.entries.metadata import Metadata
 from vocabulary.entries.definition import Definition

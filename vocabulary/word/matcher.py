@@ -1,4 +1,4 @@
-from .word import Word
+from vocabulary.entries.word import Word
 
 from vocabulary.app.search.method import SearchMethod
 

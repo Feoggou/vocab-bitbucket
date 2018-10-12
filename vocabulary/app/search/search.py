@@ -1,7 +1,7 @@
 from vocabulary.app.search.result import SearchResult, FoundInWord
 from vocabulary.app.search.method import NoSearchMethod, SearchMethod
 
-from vocabulary.word.word import Word
+from vocabulary.entries.word import Word
 from vocabulary.word.matcher import DefinitionContentMatcher
 
 from vocabulary.utils import utilities

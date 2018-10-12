@@ -3,7 +3,7 @@ from unittest.mock import patch, call
 
 from vocabulary.entries.definition import Definition
 from vocabulary.entries.idiom import Idiom
-from vocabulary.word.word import Word
+from vocabulary.entries.word import Word
 
 from vocabulary.app.search.filter.definition import DefinitionFilter
 

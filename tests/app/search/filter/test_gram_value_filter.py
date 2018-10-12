@@ -5,7 +5,7 @@ from vocabulary.app.search.filter.gram_value import GramValueFilter
 from vocabulary.app.search.filter.definitions_matcher import DefinitionsMatcher
 
 from vocabulary.entries.derived_forms import DerivedForms
-from vocabulary.word.word import Word
+from vocabulary.entries.word import Word
 
 
 class GramValueFilterTest(unittest.TestCase):

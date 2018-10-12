@@ -1,6 +1,6 @@
 from vocabulary.app.search.filter.filter import SearchFilter
 
-from vocabulary.word.word import Word
+from vocabulary.entries.word import Word
 
 
 class FrequencyFilter(SearchFilter):

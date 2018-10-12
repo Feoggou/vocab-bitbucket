@@ -3,7 +3,7 @@ from ..entries.derived_forms import DerivedForms
 from vocabulary.entries.definition import Definition
 from ..entries.idiom import Idiom
 
-from .word import Word
+from vocabulary.entries.word import Word
 
 from vocabulary.utils.utilities import Printer
 

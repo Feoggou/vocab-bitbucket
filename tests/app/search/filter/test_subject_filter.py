@@ -1,7 +1,7 @@
 import unittest
 
 from vocabulary.entries.definition import Definition
-from vocabulary.word.word import Word
+from vocabulary.entries.word import Word
 
 from vocabulary.app.search.filter.subject import SubjectFilter
 

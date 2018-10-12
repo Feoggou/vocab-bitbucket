@@ -1,4 +1,4 @@
-from vocabulary.word.word import Word
+from vocabulary.entries.word import Word
 from vocabulary.word.displayer import WordDisplayer
 
 from vocabulary.app.search.result import SearchResult

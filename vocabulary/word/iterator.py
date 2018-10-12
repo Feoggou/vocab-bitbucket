@@ -1,5 +1,5 @@
 from vocabulary.utils import utilities
-from vocabulary.word.word import Word
+from vocabulary.entries.word import Word
 
 
 class WordIterator:

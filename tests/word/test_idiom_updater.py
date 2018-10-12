@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from vocabulary.word.updater import IdiomUpdater
-from vocabulary.word.word import Word
+from vocabulary.entries.word import Word
 
 
 class IdiomUpdaterTest(unittest.TestCase):
