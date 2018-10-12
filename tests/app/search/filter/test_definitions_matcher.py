@@ -1,6 +1,6 @@
 import unittest
 
-from vocabulary.search.filter.definitions_matcher import DefinitionsMatcher
+from vocabulary.app.search.filter.definitions_matcher import DefinitionsMatcher
 
 from vocabulary.entries.derived_forms import DerivedForms
 from vocabulary.entries.definition import Definition

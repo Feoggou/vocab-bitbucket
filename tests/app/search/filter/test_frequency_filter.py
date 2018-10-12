@@ -1,11 +1,11 @@
 import unittest
 
-from vocabulary.search.filter.filter import *
+from vocabulary.app.search.filter.filter import *
 
 from vocabulary.entries.definition import Definition
 from vocabulary.entries.metadata import Metadata
 
-from vocabulary.search.filter.frequency import FrequencyFilter
+from vocabulary.app.search.filter.frequency import FrequencyFilter
 
 
 class FrequencyFilterTest(unittest.TestCase):

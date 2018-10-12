@@ -1,7 +1,7 @@
 import unittest
 
-from vocabulary.search.as_expression import SearchAsExpression
-from vocabulary.search.where import SearchNowhere
+from vocabulary.app.search.as_expression import SearchAsExpression
+from vocabulary.app.search.where import SearchNowhere
 
 
 # TODO: Where in code can I check for quoted text in "to search"? I need to put a test there.

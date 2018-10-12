@@ -1,7 +1,7 @@
 import unittest
 
 from vocabulary.entries.definition import Definition
-from vocabulary.search.filter.parent import ParentFilter
+from vocabulary.app.search.filter.parent import ParentFilter
 
 
 class ParentFilterTest(unittest.TestCase):

@@ -3,7 +3,7 @@ from unittest import mock
 
 from vocabulary.cli.parser.cmd_builder import CommandBuilder
 from vocabulary.cli.commands.command import Command
-from vocabulary.application import Application, DisplayerFactory
+from vocabulary.app.application import Application, DisplayerFactory
 
 
 class ApplicationTest(unittest.TestCase):

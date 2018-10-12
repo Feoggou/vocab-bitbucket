@@ -1,6 +1,6 @@
 from vocabulary.word.word import Word
 
-from vocabulary.search.filter.filter import SearchFilter
+from vocabulary.app.search.filter.filter import SearchFilter
 
 
 class DefinitionFilter(SearchFilter):

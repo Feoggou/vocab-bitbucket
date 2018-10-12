@@ -5,7 +5,7 @@ from vocabulary.entries.definition import Definition
 from vocabulary.entries.idiom import Idiom
 from vocabulary.word.word import Word
 
-from vocabulary.search.filter.definition import DefinitionFilter
+from vocabulary.app.search.filter.definition import DefinitionFilter
 
 
 class DefinitionFilterTest(unittest.TestCase):

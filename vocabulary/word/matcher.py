@@ -1,6 +1,6 @@
 from .word import Word
 
-from ..search.method import SearchMethod
+from vocabulary.app.search.method import SearchMethod
 
 
 # TODO: REVIEW

@@ -1,4 +1,4 @@
-from vocabulary.search.filter.definition import DefinitionFilter
+from vocabulary.app.search.filter.definition import DefinitionFilter
 
 from vocabulary.entries.definition import Definition
 

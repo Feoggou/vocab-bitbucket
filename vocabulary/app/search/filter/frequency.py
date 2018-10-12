@@ -1,4 +1,4 @@
-from vocabulary.search.filter.filter import SearchFilter
+from vocabulary.app.search.filter.filter import SearchFilter
 
 from vocabulary.word.word import Word
 

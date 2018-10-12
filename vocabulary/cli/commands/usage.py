@@ -1,7 +1,7 @@
 
 from ..commands.search import SearchCommand
 
-from vocabulary.search.where import SearchInExamples
+from vocabulary.app.search.where import SearchInExamples
 
 
 class UsageCommand(SearchCommand):

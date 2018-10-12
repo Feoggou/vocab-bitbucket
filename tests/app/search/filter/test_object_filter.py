@@ -3,7 +3,7 @@ import unittest
 from vocabulary.entries.definition import Definition
 from vocabulary.word.word import Word
 
-from vocabulary.search.filter.object import ObjectFilter
+from vocabulary.app.search.filter.object import ObjectFilter
 
 
 class ObjectFilterTest(unittest.TestCase):

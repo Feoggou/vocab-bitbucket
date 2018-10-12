@@ -1,18 +1,18 @@
-from .command import Command
+from vocabulary.cli.commands.command import Command
 
-from vocabulary.search.filter.gram_value import GramValueFilter
-from vocabulary.search.filter.domain import DomainFilter
-from vocabulary.search.filter.subject import SubjectFilter
-from vocabulary.search.filter.object import ObjectFilter
-from vocabulary.search.filter.parent import ParentFilter
-from vocabulary.search.filter.usefulness import UsefulnessFilter
-from vocabulary.search.filter.frequency import FrequencyFilter
-from vocabulary.search.filter.style import StyleFilter
+from vocabulary.app.search.filter.gram_value import GramValueFilter
+from vocabulary.app.search.filter.domain import DomainFilter
+from vocabulary.app.search.filter.subject import SubjectFilter
+from vocabulary.app.search.filter.object import ObjectFilter
+from vocabulary.app.search.filter.parent import ParentFilter
+from vocabulary.app.search.filter.usefulness import UsefulnessFilter
+from vocabulary.app.search.filter.frequency import FrequencyFilter
+from vocabulary.app.search.filter.style import StyleFilter
 
 # from ..search.filter import *
-from vocabulary.search.method_strategy import SearchMethodStrategy
-from vocabulary.search.where import SearchIn
-from vocabulary.search.search import Search
+from vocabulary.app.search.method_strategy import SearchMethodStrategy
+from vocabulary.app.search.where import SearchIn
+from vocabulary.app.search.search import Search
 
 
 class SearchCommand(Command):

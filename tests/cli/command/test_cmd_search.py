@@ -3,9 +3,9 @@ from unittest.mock import patch
 
 from vocabulary.cli.commands.search import SearchCommand
 
-from vocabulary.search.filter.gram_value import GramValueFilter
-from vocabulary.search.method_strategy import SearchMethodStrategy
-from vocabulary.search.where import SearchNowhere
+from vocabulary.app.search.filter.gram_value import GramValueFilter
+from vocabulary.app.search.method_strategy import SearchMethodStrategy
+from vocabulary.app.search.where import SearchNowhere
 
 
 class SearchCommandTest(unittest.TestCase):

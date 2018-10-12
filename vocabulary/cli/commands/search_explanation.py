@@ -1,7 +1,7 @@
 
 from ..commands.search import SearchCommand
 
-from vocabulary.search.where import SearchInExplanations
+from vocabulary.app.search.where import SearchInExplanations
 
 
 class SearchExplanationCommand(SearchCommand):

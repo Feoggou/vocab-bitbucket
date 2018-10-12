@@ -3,7 +3,7 @@ import unittest
 from vocabulary.entries.definition import Definition
 from vocabulary.word.word import Word
 
-from vocabulary.search.filter.style import StyleFilter
+from vocabulary.app.search.filter.style import StyleFilter
 
 
 class StyleFilterTest(unittest.TestCase):

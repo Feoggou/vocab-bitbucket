@@ -1,6 +1,6 @@
 import os
 
-from vocabulary.application import DisplayerFactory
+from vocabulary.app.application import DisplayerFactory
 from vocabulary.cli.parser.cmd_builder import CommandBuilder
 from vocabulary.cli.parser import CommandFinder
 from vocabulary.cli.parser import CommandParser
@@ -36,7 +36,7 @@ def setup_json_dir():
 
 
 def run_app():
-    from vocabulary.application import Application
+    from vocabulary.app.application import Application
     from vocabulary.utils.errors import WordNotFoundError, CommandNotFoundError, QuitException
 
     setup_readline()

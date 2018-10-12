@@ -5,7 +5,7 @@ from vocabulary.cli.commands.search import Search
 from vocabulary.word.matcher import DefinitionContentMatcher
 from vocabulary.word.word import Word
 
-from vocabulary.search.result import FoundInWord
+from vocabulary.app.search.result import FoundInWord
 
 
 class SearchTest(unittest.TestCase):
