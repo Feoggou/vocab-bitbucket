@@ -1,4 +1,4 @@
-from vocabulary.tag.domain_catalog import DomainCatalog
+from vocabulary.app.tag.domain_catalog import DomainCatalog
 from vocabulary.entries.reader.tag import TagReader
 
 

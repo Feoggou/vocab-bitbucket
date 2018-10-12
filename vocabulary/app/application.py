@@ -4,8 +4,8 @@ from vocabulary.word.displayer import WordDisplayer
 from vocabulary.app.search.result import SearchResult
 from vocabulary.app.search.result_displayer import SearchResultDisplayer
 
-from vocabulary.tag.tags_result import TagsResult
-from vocabulary.tag.tags_result_displayer import TagsResultDisplayer
+from vocabulary.app.tag.tags_result import TagsResult
+from vocabulary.app.tag.tags_result_displayer import TagsResultDisplayer
 
 from vocabulary.cli.parser.cmd_builder import CommandBuilder
 

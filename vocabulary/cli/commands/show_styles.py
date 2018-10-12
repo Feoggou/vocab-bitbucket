@@ -1,6 +1,6 @@
 from .command import Command
 
-from vocabulary.tag.show_styles import ShowStyles
+from vocabulary.app.tag.show_styles import ShowStyles
 
 
 class ShowStylesCommand(Command):

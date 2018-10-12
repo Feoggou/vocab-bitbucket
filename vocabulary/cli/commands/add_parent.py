@@ -1,6 +1,6 @@
 from .command import Command
 
-from vocabulary.tag.add_parent_tag import AddParentTag
+from vocabulary.app.tag.add_parent_tag import AddParentTag
 
 
 class AddParentCommand(Command):

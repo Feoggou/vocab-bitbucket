@@ -1,7 +1,7 @@
 import unittest
 
 from vocabulary.entries.reader.style import StyleReader
-from vocabulary.tag.style_catalog import StyleCatalog
+from vocabulary.app.tag.style_catalog import StyleCatalog
 
 
 class StyleReaderTest(unittest.TestCase):

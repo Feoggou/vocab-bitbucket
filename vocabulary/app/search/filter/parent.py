@@ -1,6 +1,6 @@
 from vocabulary.app.search.filter.definition import DefinitionFilter
 
-from vocabulary.tag.parent_catalog import ParentHierarchy
+from vocabulary.app.tag.parent_catalog import ParentHierarchy
 
 from vocabulary.entries.definition import Definition
 

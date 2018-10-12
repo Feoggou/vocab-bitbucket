@@ -4,7 +4,7 @@ from unittest.mock import patch
 from vocabulary.entries.reader.line_list import LineListReader
 from vocabulary.entries.reader.tag import TagReader
 
-from vocabulary.tag.catalog import Catalog
+from vocabulary.app.tag.catalog import Catalog
 
 
 class TagReaderTest(unittest.TestCase):

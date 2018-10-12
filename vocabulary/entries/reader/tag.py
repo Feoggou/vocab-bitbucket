@@ -1,6 +1,6 @@
 from vocabulary.entries.reader.line_list import LineListReader
 
-from vocabulary.tag.catalog import Catalog
+from vocabulary.app.tag.catalog import Catalog
 
 
 class TagReader(LineListReader):

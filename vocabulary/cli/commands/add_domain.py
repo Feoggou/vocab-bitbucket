@@ -1,6 +1,6 @@
 from .command import Command
 
-from vocabulary.tag.add_domain_tag import AddDomainTag
+from vocabulary.app.tag.add_domain_tag import AddDomainTag
 
 
 class AddDomainCommand(Command):

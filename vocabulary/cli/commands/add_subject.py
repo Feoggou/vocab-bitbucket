@@ -1,6 +1,6 @@
 from .command import Command
 
-from vocabulary.tag.add_subject_tag import AddSubjectTag
+from vocabulary.app.tag.add_subject_tag import AddSubjectTag
 
 
 class AddSubjectCommand(Command):

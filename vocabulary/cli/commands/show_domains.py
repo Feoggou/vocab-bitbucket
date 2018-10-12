@@ -1,6 +1,6 @@
 from .command import Command
 
-from vocabulary.tag.show_domains import ShowDomains
+from vocabulary.app.tag.show_domains import ShowDomains
 
 
 class ShowDomainsCommand(Command):

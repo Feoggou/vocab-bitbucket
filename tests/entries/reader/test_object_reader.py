@@ -1,7 +1,7 @@
 import unittest
 
 from vocabulary.entries.reader.object import ObjectReader
-from vocabulary.tag.object_catalog import ObjectCatalog
+from vocabulary.app.tag.object_catalog import ObjectCatalog
 
 
 class ObjectReaderTest(unittest.TestCase):

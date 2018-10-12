@@ -1,4 +1,4 @@
-from vocabulary.tag.parent_catalog import ParentCatalog
+from vocabulary.app.tag.parent_catalog import ParentCatalog
 from vocabulary.entries.reader.tag import TagReader
 
 

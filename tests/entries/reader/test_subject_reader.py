@@ -1,7 +1,7 @@
 import unittest
 
 from vocabulary.entries.reader.subject import SubjectReader
-from vocabulary.tag.subject_catalog import SubjectCatalog
+from vocabulary.app.tag.subject_catalog import SubjectCatalog
 
 
 class SubjectReaderTest(unittest.TestCase):

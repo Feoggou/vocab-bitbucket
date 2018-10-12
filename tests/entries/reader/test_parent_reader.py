@@ -1,7 +1,7 @@
 import unittest
 from vocabulary.entries.reader.parent import ParentReader
 
-from vocabulary.tag.parent_catalog import ParentCatalog
+from vocabulary.app.tag.parent_catalog import ParentCatalog
 
 
 class ParentReaderTest(unittest.TestCase):

@@ -1,4 +1,4 @@
-from vocabulary.tag.style_catalog import StyleCatalog
+from vocabulary.app.tag.style_catalog import StyleCatalog
 from vocabulary.entries.reader.tag import TagReader
 
 

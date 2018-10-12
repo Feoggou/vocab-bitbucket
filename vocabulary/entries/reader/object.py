@@ -1,4 +1,4 @@
-from vocabulary.tag.object_catalog import ObjectCatalog
+from vocabulary.app.tag.object_catalog import ObjectCatalog
 from vocabulary.entries.reader.tag import TagReader
 
 

@@ -1,7 +1,7 @@
 import unittest
 
 from vocabulary.entries.reader.domain import DomainReader
-from vocabulary.tag.domain_catalog import DomainCatalog
+from vocabulary.app.tag.domain_catalog import DomainCatalog
 
 
 class DomainReaderTest(unittest.TestCase):

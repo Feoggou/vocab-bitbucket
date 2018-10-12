@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 from vocabulary.cli.commands.rename_parent import RenameParentCommand
 
-from vocabulary.tag.parent_catalog import ParentCatalog
+from vocabulary.app.tag.parent_catalog import ParentCatalog
 from vocabulary.word.word_repository import WordRepository
 
 from vocabulary.cli.commands.rename_parser import RenameCommandParser

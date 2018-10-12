@@ -1,6 +1,6 @@
 from .command import Command
 
-from vocabulary.tag.add_style_tag import AddStyleTag
+from vocabulary.app.tag.add_style_tag import AddStyleTag
 
 
 class AddStyleCommand(Command):
