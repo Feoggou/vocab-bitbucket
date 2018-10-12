@@ -1,8 +1,8 @@
 import unittest
 from unittest.mock import patch, call
 
-from vocabulary.entries.definition import Definition
-from vocabulary.entries.idiom import Idiom
+from vocabulary.domain.entries.definition import Definition
+from vocabulary.domain.entries.idiom import Idiom
 from vocabulary.domain.word import Word
 
 from vocabulary.app.search.filter.definition import DefinitionFilter

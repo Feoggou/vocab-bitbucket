@@ -7,8 +7,8 @@ from vocabulary.domain.word import Word
 from vocabulary.app.search.as_expression import SearchAsExpression, SearchMethod
 from vocabulary.app.search.where import SearchNowhere, SearchInExplanations
 
-from vocabulary.entries.definition import Definition
-from vocabulary.entries.idiom import Idiom
+from vocabulary.domain.entries.definition import Definition
+from vocabulary.domain.entries.idiom import Idiom
 
 
 def not_colored_text(text: str):

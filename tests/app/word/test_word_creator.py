@@ -4,8 +4,8 @@ from unittest.mock import patch
 from vocabulary.app.word.creator import WordCreator
 from vocabulary.domain.word import Word
 
-from vocabulary.entries.metadata import Metadata
-from vocabulary.entries.derived_forms import DerivedForms
+from vocabulary.domain.entries.metadata import Metadata
+from vocabulary.domain.entries.derived_forms import DerivedForms
 
 from tests.deep_copy_mock import DeepCopyMock
 

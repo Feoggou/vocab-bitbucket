@@ -1,7 +1,7 @@
 from vocabulary.domain.word import Word, DefinitionList
 from vocabulary.app.word.file import WordFile
-from vocabulary.entries.definition import Definition
-from vocabulary.entries.idiom import Idiom
+from vocabulary.domain.entries.definition import Definition
+from vocabulary.domain.entries.idiom import Idiom
 
 import unittest
 from unittest.mock import patch, call, Mock

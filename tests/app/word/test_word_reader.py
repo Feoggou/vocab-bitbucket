@@ -1,10 +1,10 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.entries.reader.item import ItemReader
-from vocabulary.entries.reader.frequency import FrequencyReader
+from vocabulary.domain.entries.reader.item import ItemReader
+from vocabulary.domain.entries.reader.frequency import FrequencyReader
 
-from vocabulary.entries.metadata import Metadata
+from vocabulary.domain.entries.metadata import Metadata
 from vocabulary.utils.utilities import Printer
 
 
@@ -33,7 +33,7 @@ class WordReaderTest(unittest.TestCase):
     def test_whenInputIs_emptyLine_ItemReaderReturns_None(self):
         item_reader = ItemReader("")
 
-        with patch('vocabulary.entries.reader.item.input') as mock_input:
+        with patch('vocabulary.domain.entries.reader.item.input') as mock_input:
             mock_input.return_value = ""
 
             actual = item_reader.read()

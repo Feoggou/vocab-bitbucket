@@ -1,6 +1,6 @@
 import unittest
 
-from vocabulary.entries.definition import Definition
+from vocabulary.domain.entries.definition import Definition
 from vocabulary.domain.word import Word
 
 from vocabulary.app.search.filter.usefulness import UsefulnessFilter

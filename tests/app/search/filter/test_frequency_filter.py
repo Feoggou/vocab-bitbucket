@@ -2,8 +2,8 @@ import unittest
 
 from vocabulary.app.search.filter.filter import *
 
-from vocabulary.entries.definition import Definition
-from vocabulary.entries.metadata import Metadata
+from vocabulary.domain.entries.definition import Definition
+from vocabulary.domain.entries.metadata import Metadata
 
 from vocabulary.app.search.filter.frequency import FrequencyFilter
 

@@ -2,8 +2,8 @@ import unittest
 
 from vocabulary.app.search.filter.definitions_matcher import DefinitionsMatcher
 
-from vocabulary.entries.derived_forms import DerivedForms
-from vocabulary.entries.definition import Definition
+from vocabulary.domain.entries.derived_forms import DerivedForms
+from vocabulary.domain.entries.definition import Definition
 
 
 class DefinitionsMatcherTest(unittest.TestCase):

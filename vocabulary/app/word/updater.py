@@ -1,7 +1,7 @@
 from vocabulary.domain.word import Word
 
-from vocabulary.entries.definition import Definition
-from vocabulary.entries.idiom import Idiom
+from vocabulary.domain.entries.definition import Definition
+from vocabulary.domain.entries.idiom import Idiom
 
 from vocabulary.utils.utilities import Printer
 

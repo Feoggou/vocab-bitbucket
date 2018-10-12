@@ -4,7 +4,7 @@ from unittest.mock import patch
 from vocabulary.domain.word import Word
 from vocabulary.app.word.updater import DefinitionUpdater
 
-from vocabulary.entries.definition import Definition
+from vocabulary.domain.entries.definition import Definition
 from vocabulary.utils.utilities import Printer
 
 
