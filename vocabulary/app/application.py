@@ -1,5 +1,5 @@
 from vocabulary.entries.word import Word
-from vocabulary.word.displayer import WordDisplayer
+from vocabulary.app.word.displayer import WordDisplayer
 
 from vocabulary.app.search.result import SearchResult
 from vocabulary.app.search.result_displayer import SearchResultDisplayer

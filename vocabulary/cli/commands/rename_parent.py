@@ -2,7 +2,7 @@ from .command import Command
 from .rename_parser import RenameCommandParser
 
 from vocabulary.app.tag.parent_catalog import ParentCatalog
-from vocabulary.word.word_repository import WordRepository
+from vocabulary.app.word.word_repository import WordRepository
 
 
 class RenameParentCommand(Command):

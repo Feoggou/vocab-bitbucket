@@ -1,9 +1,9 @@
 import unittest
 from unittest.mock import patch, call
 
-from vocabulary.word.word_repository import WordRepository
+from vocabulary.app.word.word_repository import WordRepository
 from vocabulary.entries.word import Word
-from vocabulary.word.iterator import WordIterator
+from vocabulary.app.word.iterator import WordIterator
 
 
 class WordRepositoryTest(unittest.TestCase):

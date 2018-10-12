@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.word.matcher import DefinitionContentMatcher
+from vocabulary.app.word.matcher import DefinitionContentMatcher
 from vocabulary.entries.word import Word
 
 from vocabulary.app.search.as_expression import SearchAsExpression, SearchMethod

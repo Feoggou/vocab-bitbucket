@@ -1,7 +1,7 @@
-from ..entries.metadata import Metadata
-from ..entries.derived_forms import DerivedForms
+from vocabulary.entries.metadata import Metadata
+from vocabulary.entries.derived_forms import DerivedForms
 from vocabulary.entries.definition import Definition
-from ..entries.idiom import Idiom
+from vocabulary.entries.idiom import Idiom
 
 from vocabulary.entries.word import Word
 

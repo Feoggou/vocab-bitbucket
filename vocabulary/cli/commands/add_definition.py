@@ -1,7 +1,7 @@
 from .command import Command
 
-from vocabulary.word.updater import DefinitionUpdater
-from vocabulary.word.creator import DefinitionCreator
+from vocabulary.app.word.updater import DefinitionUpdater
+from vocabulary.app.word.creator import DefinitionCreator
 
 from vocabulary.utils import utilities
 

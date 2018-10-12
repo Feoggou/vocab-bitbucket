@@ -1,5 +1,5 @@
 from vocabulary.entries.word import Word, DefinitionList
-from vocabulary.word.file import WordFile
+from vocabulary.app.word.file import WordFile
 from vocabulary.entries.definition import Definition
 from vocabulary.entries.idiom import Idiom
 

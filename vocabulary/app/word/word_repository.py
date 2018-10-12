@@ -1,4 +1,4 @@
-from vocabulary.word.iterator import WordIterator
+from vocabulary.app.word.iterator import WordIterator
 
 
 class WordRepository:

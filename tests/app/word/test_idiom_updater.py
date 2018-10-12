@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.word.updater import IdiomUpdater
+from vocabulary.app.word.updater import IdiomUpdater
 from vocabulary.entries.word import Word
 
 

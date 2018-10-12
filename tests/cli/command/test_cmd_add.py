@@ -1,8 +1,8 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.word.creator import DefinitionCreator, IdiomCreator
-from vocabulary.word.updater import DefinitionUpdater, IdiomUpdater
+from vocabulary.app.word.creator import DefinitionCreator, IdiomCreator
+from vocabulary.app.word.updater import DefinitionUpdater, IdiomUpdater
 
 from vocabulary.cli.commands.add_definition import AddDefinitionCommand
 from vocabulary.cli.commands.add_idioms import AddIdiomCommand
