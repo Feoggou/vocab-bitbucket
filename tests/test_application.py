@@ -1,8 +1,8 @@
 import unittest
 from unittest import mock
 
-from vocabulary.parser.cmd_builder import CommandBuilder
-from vocabulary.commands.command import Command
+from vocabulary.cli.parser.cmd_builder import CommandBuilder
+from vocabulary.cli.commands.command import Command
 from vocabulary.application import Application, DisplayerFactory
 
 

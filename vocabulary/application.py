@@ -7,7 +7,7 @@ from vocabulary.search.result_displayer import SearchResultDisplayer
 from vocabulary.tag.tags_result import TagsResult
 from vocabulary.tag.tags_result_displayer import TagsResultDisplayer
 
-from vocabulary.parser.cmd_builder import CommandBuilder
+from vocabulary.cli.parser.cmd_builder import CommandBuilder
 
 
 class DisplayerFactory:
