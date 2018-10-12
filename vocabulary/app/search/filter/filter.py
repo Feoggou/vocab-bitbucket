@@ -1,4 +1,4 @@
-from vocabulary.entries.word import Word
+from vocabulary.domain.word import Word
 
 
 class SearchFilter:

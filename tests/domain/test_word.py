@@ -1,4 +1,4 @@
-from vocabulary.entries.word import Word, DefinitionList
+from vocabulary.domain.word import Word, DefinitionList
 from vocabulary.app.word.file import WordFile
 from vocabulary.entries.definition import Definition
 from vocabulary.entries.idiom import Idiom
@@ -65,7 +65,7 @@ class RenameWordTest(unittest.TestCase):
         defs_mock = Mock(spec=Definition)
         idioms_mock = Mock(spec=Idiom)
 
-        with patch("vocabulary.entries.word.DefinitionList") as mock_class:
+        with patch("vocabulary.domain.word.DefinitionList") as mock_class:
             mock_class.side_effect = [defs_mock, idioms_mock]
 
             defs_mock.rename_tags.return_value = "new_definitions"

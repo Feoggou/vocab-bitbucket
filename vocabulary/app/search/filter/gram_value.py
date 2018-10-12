@@ -1,7 +1,7 @@
 from vocabulary.app.search.filter.definitions_matcher import DefinitionsMatcher
 from vocabulary.app.search.filter.filter import SearchFilter
 
-from vocabulary.entries.word import Word
+from vocabulary.domain.word import Word
 from vocabulary.entries.derived_forms import DerivedForms
 
 

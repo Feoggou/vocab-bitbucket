@@ -3,7 +3,7 @@ from unittest.mock import patch, call
 
 from vocabulary.cli.commands.search import Search
 from vocabulary.app.word.matcher import DefinitionContentMatcher
-from vocabulary.entries.word import Word
+from vocabulary.domain.word import Word
 
 from vocabulary.app.search.result import FoundInWord
 

@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from vocabulary.app.word.matcher import DefinitionContentMatcher
-from vocabulary.entries.word import Word
+from vocabulary.domain.word import Word
 
 from vocabulary.app.search.as_expression import SearchAsExpression, SearchMethod
 from vocabulary.app.search.where import SearchNowhere, SearchInExplanations
