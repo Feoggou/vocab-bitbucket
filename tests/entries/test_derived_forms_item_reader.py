@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.reader.derived_forms_item_reader import DerivedFormsItemReader, ItemReaderWithSetOfPossibleValues
+from vocabulary.entries.reader.derived_forms_item_reader import DerivedFormsItemReader, ItemReaderWithSetOfPossibleValues
 
 
 class DerivedFormsItemReaderTest(unittest.TestCase):

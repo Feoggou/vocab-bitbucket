@@ -1,4 +1,4 @@
-from vocabulary.reader.item_reader_with_set_of_possible_values import ItemReaderWithSetOfPossibleValues
+from vocabulary.entries.reader.item_reader_with_set_of_possible_values import ItemReaderWithSetOfPossibleValues
 
 
 class MarkerReader(ItemReaderWithSetOfPossibleValues):

@@ -1,8 +1,8 @@
 import unittest
 from unittest.mock import patch, call
 
-from vocabulary.reader.marker_reader import MarkerReader
-from vocabulary.reader.item import ItemReader
+from vocabulary.entries.reader.marker_reader import MarkerReader
+from vocabulary.entries.reader.item import ItemReader
 
 
 class MarkerReaderTest(unittest.TestCase):

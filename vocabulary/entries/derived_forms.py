@@ -1,4 +1,4 @@
-from vocabulary.reader.derived_forms_item_reader import DerivedFormsItemReader
+from vocabulary.entries.reader.derived_forms_item_reader import DerivedFormsItemReader
 from vocabulary.entries.readable import Readable
 
 

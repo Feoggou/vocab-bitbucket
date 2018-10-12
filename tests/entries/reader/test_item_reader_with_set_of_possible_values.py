@@ -1,8 +1,8 @@
 import unittest
 from unittest.mock import patch, call
 
-from vocabulary.reader.item_reader_with_set_of_possible_values import ItemReaderWithSetOfPossibleValues
-from vocabulary.reader.item import ItemReader
+from vocabulary.entries.reader.item_reader_with_set_of_possible_values import ItemReaderWithSetOfPossibleValues
+from vocabulary.entries.reader.item import ItemReader
 
 
 class ValidatableItemReaderTest(unittest.TestCase):

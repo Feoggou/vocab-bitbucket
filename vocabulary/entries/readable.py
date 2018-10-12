@@ -1,6 +1,3 @@
-from vocabulary.reader.reader import Reader
-
-
 class Readable:
     def __init__(self):
         pass

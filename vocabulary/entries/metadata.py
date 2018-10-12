@@ -1,5 +1,5 @@
-from vocabulary.reader.item import ItemReader
-from vocabulary.reader.frequency import FrequencyReader
+from vocabulary.entries.reader.item import ItemReader
+from vocabulary.entries.reader.frequency import FrequencyReader
 from vocabulary.entries.readable import Readable
 
 

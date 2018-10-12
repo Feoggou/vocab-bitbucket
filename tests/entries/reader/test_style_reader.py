@@ -1,6 +1,6 @@
 import unittest
 
-from vocabulary.reader.style import StyleReader
+from vocabulary.entries.reader.style import StyleReader
 from vocabulary.tag.style_catalog import StyleCatalog
 
 

@@ -1,6 +1,6 @@
 import unittest
 
-from vocabulary.reader.object import ObjectReader
+from vocabulary.entries.reader.object import ObjectReader
 from vocabulary.tag.object_catalog import ObjectCatalog
 
 

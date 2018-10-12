@@ -1,5 +1,5 @@
 import unittest
-from vocabulary.reader.parent import ParentReader
+from vocabulary.entries.reader.parent import ParentReader
 
 from vocabulary.tag.parent_catalog import ParentCatalog
 

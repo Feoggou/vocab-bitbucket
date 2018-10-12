@@ -1,14 +1,14 @@
-from vocabulary.reader.list import ListReader, NotEmptyListReader
-from vocabulary.reader.item import ItemReader
+from vocabulary.entries.reader.list import ListReader, NotEmptyListReader
+from vocabulary.entries.reader.item import ItemReader
 from vocabulary.entries.readable import Readable
 
-from vocabulary.reader.gram_value import GramValueReader
-from vocabulary.reader.usefulness import UsefulnessReader
-from vocabulary.reader.domain import DomainReader
-from vocabulary.reader.parent import ParentReader
-from vocabulary.reader.style import StyleReader
-from vocabulary.reader.subject import SubjectReader
-from vocabulary.reader.object import ObjectReader
+from vocabulary.entries.reader.gram_value import GramValueReader
+from vocabulary.entries.reader.usefulness import UsefulnessReader
+from vocabulary.entries.reader.domain import DomainReader
+from vocabulary.entries.reader.parent import ParentReader
+from vocabulary.entries.reader.style import StyleReader
+from vocabulary.entries.reader.subject import SubjectReader
+from vocabulary.entries.reader.object import ObjectReader
 
 import copy
 

@@ -1,6 +1,6 @@
 import unittest
 
-from vocabulary.reader.domain import DomainReader
+from vocabulary.entries.reader.domain import DomainReader
 from vocabulary.tag.domain_catalog import DomainCatalog
 
 

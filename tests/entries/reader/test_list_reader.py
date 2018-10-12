@@ -1,13 +1,13 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.reader.line_list import LineListReader
-from vocabulary.reader.item import ItemReader
+from vocabulary.entries.reader.list import ListReader
+from vocabulary.entries.reader.item import ItemReader
 
 
-class LineListReaderTest(unittest.TestCase):
+class ListReaderTest(unittest.TestCase):
     def setUp(self):
-        self.reader = LineListReader("dummy")
+        self.reader = ListReader("dummy", ItemReader(msg="dummy"))
         self.patcher_read = patch.object(ItemReader, "read")
 
         self.mock_read = self.patcher_read.start()
@@ -16,14 +16,14 @@ class LineListReaderTest(unittest.TestCase):
         self.patcher_read.stop()
 
     def test_read_oneItem(self):
-        self.mock_read.return_value = "item"
+        self.mock_read.side_effect = ["item", None]
 
         result = self.reader.read()
 
         self.assertListEqual(result, ["item"])
 
     def test_read_twoItems(self):
-        self.mock_read.return_value = "item1, item2"
+        self.mock_read.side_effect = ["item1", "item2", None]
 
         result = self.reader.read()
 

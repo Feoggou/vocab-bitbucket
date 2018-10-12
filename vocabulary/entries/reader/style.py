@@ -1,5 +1,5 @@
 from vocabulary.tag.style_catalog import StyleCatalog
-from vocabulary.reader.tag import TagReader
+from vocabulary.entries.reader.tag import TagReader
 
 
 class StyleReader(TagReader):

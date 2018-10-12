@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.reader.item import ItemReader
+from vocabulary.entries.reader.item import ItemReader
 
 
 class ItemReaderTest(unittest.TestCase):

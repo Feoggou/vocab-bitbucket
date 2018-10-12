@@ -1,4 +1,4 @@
-from vocabulary.reader.marker_reader import MarkerReader
+from vocabulary.entries.reader.marker_reader import MarkerReader
 
 
 class FrequencyReader(MarkerReader):

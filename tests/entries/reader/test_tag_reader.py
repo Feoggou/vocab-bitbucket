@@ -1,8 +1,8 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.reader.line_list import LineListReader
-from vocabulary.reader.tag import TagReader
+from vocabulary.entries.reader.line_list import LineListReader
+from vocabulary.entries.reader.tag import TagReader
 
 from vocabulary.tag.catalog import Catalog
 

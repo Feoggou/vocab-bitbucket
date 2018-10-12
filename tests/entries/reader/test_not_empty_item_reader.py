@@ -1,8 +1,8 @@
 import unittest
 from unittest.mock import patch, call
 
-from vocabulary.reader.not_empty_item import NotEmptyItemReader
-from vocabulary.reader.item import ItemReader
+from vocabulary.entries.reader.not_empty_item import NotEmptyItemReader
+from vocabulary.entries.reader.item import ItemReader
 
 
 class NotEmptyItemReaderTest(unittest.TestCase):

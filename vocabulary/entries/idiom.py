@@ -1,4 +1,4 @@
-from vocabulary.reader.not_empty_item import NotEmptyItemReader
+from vocabulary.entries.reader.not_empty_item import NotEmptyItemReader
 
 from ..entries.definition import Definition
 

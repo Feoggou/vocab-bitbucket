@@ -1,4 +1,4 @@
-from vocabulary.reader.item import ItemReader
+from vocabulary.entries.reader.item import ItemReader
 
 
 class NotEmptyItemReader(ItemReader):

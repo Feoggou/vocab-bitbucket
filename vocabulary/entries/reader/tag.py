@@ -1,4 +1,4 @@
-from vocabulary.reader.line_list import LineListReader
+from vocabulary.entries.reader.line_list import LineListReader
 
 from vocabulary.tag.catalog import Catalog
 

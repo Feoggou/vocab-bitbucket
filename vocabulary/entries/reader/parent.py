@@ -1,5 +1,5 @@
 from vocabulary.tag.parent_catalog import ParentCatalog
-from vocabulary.reader.tag import TagReader
+from vocabulary.entries.reader.tag import TagReader
 
 
 class ParentReader(TagReader):

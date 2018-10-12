@@ -1,5 +1,5 @@
 from vocabulary.tag.subject_catalog import SubjectCatalog
-from vocabulary.reader.tag import TagReader
+from vocabulary.entries.reader.tag import TagReader
 
 
 class SubjectReader(TagReader):

@@ -1,5 +1,5 @@
 from vocabulary.tag.domain_catalog import DomainCatalog
-from vocabulary.reader.tag import TagReader
+from vocabulary.entries.reader.tag import TagReader
 
 
 class DomainReader(TagReader):
