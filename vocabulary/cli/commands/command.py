@@ -1,10 +1,17 @@
 import abc
 
+from vocabulary.app.word.word_repository import WordRepository
+
 
 class Command(metaclass=abc.ABCMeta):
-    def __init__(self, target: str="", opts: dict=None):
+    def __init__(self, repo: WordRepository, target: str="", opts: dict=None):
+        self._repo = repo
         self._target = target
         self._options = opts
+
+    @property
+    def repository(self):
+        return self._repo
 
     @property
     def options(self):

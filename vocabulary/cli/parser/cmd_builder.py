@@ -1,3 +1,4 @@
+from vocabulary.app.word.word_repository import WordRepository
 from vocabulary.cli.parser.cmd_finder import CommandFinder
 from vocabulary.cli.commands import Command
 
@@ -13,7 +14,8 @@ class CommandBuilder:
         Responsibility: Construct a Command object, based on the input text.
 
     """
-    def __init__(self, finder: CommandFinder, parser: CommandParser):
+    def __init__(self, repo: WordRepository, finder: CommandFinder, parser: CommandParser):
+        self._repo = repo
         self._command_finder = finder
         self._command_parser = parser
 
@@ -21,4 +23,4 @@ class CommandBuilder:
         command = self._command_parser.parse(text_line)
 
         command_class = self._command_finder.find_class(command["name"])
-        return command_class(target=command["target"], opts=command["options"])
+        return command_class(repo=self._repo, target=command["target"], opts=command["options"])

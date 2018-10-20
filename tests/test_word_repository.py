@@ -1,5 +1,5 @@
 import unittest
-from unittest.mock import patch, call
+from unittest.mock import patch, call, Mock
 
 from vocabulary.app.word.word_repository import WordRepository
 from vocabulary.domain.word import Word
@@ -8,7 +8,7 @@ from vocabulary.app.word.iterator import WordIterator
 
 class WordRepositoryTest(unittest.TestCase):
     def test_rename_parents(self):
-        repository = WordRepository()
+        repository = WordRepository(cache=Mock())
         what = "parents"
 
         words_in = [Word("word1_in"), Word("word2_in"), Word("word3_in")]
@@ -27,7 +27,7 @@ class WordRepositoryTest(unittest.TestCase):
         mock_save.assert_has_calls(expected_calls)
 
     def test_rename_parents_ifNothingChanged_doNotSave(self):
-        repository = WordRepository()
+        repository = WordRepository(cache=Mock())
         what = "parents"
 
         words_in = [Word("word")]
@@ -42,6 +42,24 @@ class WordRepositoryTest(unittest.TestCase):
 
         mock_rename.assert_called_with(what, "old_name", "new_name")
         mock_save.assert_not_called()
+
+    def test_can_find_that_has_a_word(self):
+        cache = Mock()
+        cache.all = ["word1", "word2", "the_word", "word3"]
+        repo = WordRepository(cache)
+
+        have = repo.have_word("the_word")
+
+        self.assertTrue(have)
+
+    def test_can_find_that_it_does_not_a_word(self):
+        cache = Mock()
+        cache.all = ["word1", "word2", "word3", "word4"]
+        repo = WordRepository(cache)
+
+        have = repo.have_word("nonexisting-word")
+
+        self.assertFalse(have)
 
 
 if __name__ == '__main__':

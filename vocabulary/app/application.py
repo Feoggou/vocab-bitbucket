@@ -31,8 +31,8 @@ class Application:
     Class kind: UseCase / Entity. It embodies the entire application.
     """
 
-    def __init__(self, parser: CommandBuilder, display_factory: DisplayerFactory):
-        self._parser = parser
+    def __init__(self, builder: CommandBuilder, display_factory: DisplayerFactory):
+        self._builder = builder
         self._display_factory = display_factory
 
     def _display(self, result):
@@ -40,7 +40,7 @@ class Application:
         displayer.execute()
 
     def process(self, input_text: str):
-        cmd_object = self._parser.build_from_line(input_text)
+        cmd_object = self._builder.build_from_line(input_text)
         result = cmd_object.execute()
 
         if result:

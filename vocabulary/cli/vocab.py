@@ -1,9 +1,12 @@
 import os
 
 from vocabulary.app.application import DisplayerFactory
+from vocabulary.app.word.word_repository import WordRepository
 from vocabulary.cli.parser.cmd_builder import CommandBuilder
-from vocabulary.cli.parser import CommandFinder
-from vocabulary.cli.parser import CommandParser
+from vocabulary.cli.parser.cmd_finder import CommandFinder
+from vocabulary.cli.parser.cmd_parser import CommandParser
+from vocabulary.utils import config
+from vocabulary.utils.cache import WordCache
 
 
 def setup_readline():
@@ -42,7 +45,8 @@ def run_app():
     setup_readline()
     setup_json_dir()
 
-    command_builder = CommandBuilder(CommandFinder(), CommandParser())
+    cache = WordCache(words_location=config.OUTPUT_JSON_DIR)
+    command_builder = CommandBuilder(repo=WordRepository(cache), finder=CommandFinder(), parser=CommandParser())
 
     app = Application(command_builder, DisplayerFactory())
 

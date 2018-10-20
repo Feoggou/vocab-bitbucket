@@ -6,8 +6,8 @@ from vocabulary.app.word.word_repository import WordRepository
 
 
 class RenameParentCommand(Command):
-    def __init__(self, target: str, opts: dict=None):
-        Command.__init__(self, target, opts)
+    def __init__(self, repo: WordRepository, target: str, opts: dict=None):
+        Command.__init__(self, repo, target, opts)
 
     def execute(self):
         parser = RenameCommandParser()
@@ -17,5 +17,4 @@ class RenameParentCommand(Command):
         catalog = ParentCatalog()
         catalog.rename_item(old, new)
 
-        repository = WordRepository()
-        repository.rename_tag("parents", old, new)
+        self.repository.rename_tag("parents", old, new)

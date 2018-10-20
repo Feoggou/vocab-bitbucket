@@ -1,3 +1,4 @@
+from vocabulary.app.word.word_repository import WordRepository
 from .command import Command
 
 from vocabulary.app.word.updater import IdiomUpdater
@@ -7,8 +8,8 @@ from vocabulary.utils import utilities
 
 
 class AddIdiomCommand(Command):
-    def __init__(self, target: str, opts: dict=None):
-        Command.__init__(self, target, opts)
+    def __init__(self, repo: WordRepository, target: str, opts: dict=None):
+        Command.__init__(self, repo, target, opts)
         self._impl = None
 
     def _initialize(self, target):

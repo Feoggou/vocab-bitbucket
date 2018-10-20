@@ -1,27 +1,19 @@
 from .command import Command
 
+from vocabulary.app.word.word_repository import WordRepository
 from vocabulary.app.word.updater import DefinitionUpdater
 from vocabulary.app.word.creator import DefinitionCreator
-
-from vocabulary.utils import utilities
 
 from vocabulary.utils.utilities import Printer
 
 
 class AddDefinitionCommand(Command):
-    # TODO: Add a WordCache so we would not always use 'from disk'?
-    # TODO: Add a WordRepository collaboorator.
-    def __init__(self, target: str, opts: dict=None):
-        Command.__init__(self, target, opts)
+    def __init__(self, repo: WordRepository, target: str, opts: dict=None):
+        Command.__init__(self, repo, target, opts)
         self._impl = None
 
     def _initialize(self, target):
-        # TODO: return DefinitionUpdater(target) if word_repo.have_word(target) else DefinitionCreator(target)
-        all_words = utilities.get_vocab_words()
-        if self.target in all_words:
-            self._impl = DefinitionUpdater(target)
-        else:
-            self._impl = DefinitionCreator(target)
+        self._impl = DefinitionUpdater(target) if self.repository.have_word(target) else DefinitionCreator(target)
 
     def _execute(self):
         self._impl.execute()
