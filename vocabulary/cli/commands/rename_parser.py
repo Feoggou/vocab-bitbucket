@@ -1,6 +1,7 @@
 from vocabulary.utils.errors import *
 
 
+# TODO: refactor
 class RenameCommandParser:
     @staticmethod
     def _validate(expression: str):

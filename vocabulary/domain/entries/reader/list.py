@@ -1,6 +1,7 @@
 from vocabulary.domain.entries.reader.reader import Reader
 
 
+# TODO: refactor & test
 class ListReader(Reader):
     def __init__(self, msg, reader: Reader):
         self._msg = msg + "... "

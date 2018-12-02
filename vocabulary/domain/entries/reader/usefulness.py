@@ -1,6 +1,7 @@
 from vocabulary.domain.entries.reader.marker_reader import MarkerReader
 
 
+# TODO: refactor & test
 class UsefulnessReader(MarkerReader):
     def __init__(self, msg):
         MarkerReader.__init__(self, msg, {

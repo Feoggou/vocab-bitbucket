@@ -3,6 +3,7 @@ from vocabulary.domain.word import Word
 from vocabulary.app.search.method import SearchMethod
 
 
+# TODO: refactor & test
 # TODO: REVIEW
 class DefinitionContentMatcher:
     def __init__(self, found_word: Word, search_method: SearchMethod):

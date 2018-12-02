@@ -3,6 +3,7 @@ from vocabulary.domain.entries.reader.frequency import FrequencyReader
 from vocabulary.domain.entries.readable import Readable
 
 
+# TODO: refactor & test
 class Metadata(Readable):
     def __init__(self, origin: str="", frequency: int=-1, **kwargs):
         Readable.__init__(self)

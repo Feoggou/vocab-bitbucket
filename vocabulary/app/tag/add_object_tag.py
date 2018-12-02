@@ -4,6 +4,7 @@ from vocabulary.app.tag.object_catalog import ObjectCatalog
 from vocabulary.utils.errors import *
 
 
+# TODO: refactor & test
 class AddObjectTag(AddBasicTag):
     def __init__(self, tag: str):
         AddBasicTag.__init__(self, tag, ObjectCatalog())

@@ -1,5 +1,6 @@
 
 
+# TODO: refactor & test
 class SearchIn:
     def search(self, match_func, entries) -> list:
         raise NotImplementedError()
@@ -12,6 +13,7 @@ class SearchIn:
         return matches
 
 
+# TODO: refactor & test
 class SearchNowhere(SearchIn):
     def search(self, match_func, entries) -> list:
         return []
@@ -30,6 +32,7 @@ class SearchInExplanations(SearchIn):
         return matches
 
 
+# TODO: refactor & test
 class SearchInExamples(SearchIn):
     def search(self, match_func, entries) -> list:
         matches = []

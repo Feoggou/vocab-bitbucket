@@ -10,6 +10,7 @@ from vocabulary.app.tag.tags_result_displayer import TagsResultDisplayer
 from vocabulary.cli.parser.cmd_builder import CommandBuilder
 
 
+# TODO: just a callback would do?
 class DisplayerFactory:
     def create(self, result):
         displayer = None

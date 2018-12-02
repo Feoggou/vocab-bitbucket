@@ -3,6 +3,7 @@ from vocabulary.domain.entries.reader.item_reader_with_set_of_possible_values im
 from vocabulary.utils.utilities import Printer
 
 
+# TODO: refactor & test
 class DerivedFormsItemReader(ItemReaderWithSetOfPossibleValues):
     def __init__(self, msg):
         # TODO: None is not in the list of possible values, and was not tested against

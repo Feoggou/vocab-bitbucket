@@ -2,6 +2,7 @@ from pathlib import Path
 from typing import List
 
 
+# TODO: refactor & test
 class WordCache:
     def __init__(self, words_location: Path):
         self._all_words = None

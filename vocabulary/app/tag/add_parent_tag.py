@@ -4,6 +4,7 @@ from vocabulary.app.tag.parent_catalog import ParentCatalog, ParentHierarchy
 from vocabulary.utils.errors import *
 
 
+# TODO: refactor & test
 class AddParentTag(AddTag):
     def __init__(self, tag: str):
         AddTag.__init__(self, tag, ParentCatalog())

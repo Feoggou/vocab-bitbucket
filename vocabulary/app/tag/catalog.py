@@ -1,6 +1,7 @@
 from vocabulary.app.tag.text_file import TextFile
 
 
+# TODO: refactor & test
 class Catalog:
     def __init__(self, path: str):
         self._file_path = path
@@ -52,6 +53,7 @@ class Catalog:
         self.replace_all_with(new_items)
 
 
+# TODO: refactor & test
 class NullCatalog(Catalog):
     def __init__(self):
         Catalog.__init__(self, "")

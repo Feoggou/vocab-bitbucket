@@ -6,6 +6,7 @@ from vocabulary.domain.entries.idiom import Idiom
 from vocabulary.utils.utilities import Printer
 
 
+# TODO: refactor & test
 class WordUpdater:
     def __init__(self, name):
         self._word_name = name
@@ -32,6 +33,7 @@ class WordUpdater:
         return word
 
 
+# TODO: refactor & test
 class DefinitionUpdater(WordUpdater):
     def __init__(self, name):
         WordUpdater.__init__(self, name)

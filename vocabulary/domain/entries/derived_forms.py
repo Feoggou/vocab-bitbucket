@@ -2,6 +2,7 @@ from vocabulary.domain.entries.reader.derived_forms_item_reader import DerivedFo
 from vocabulary.domain.entries.readable import Readable
 
 
+# TODO: refactor & test
 class DerivedForms(Readable):
     def __init__(self, noun="no", adj="no", verb="no", adv="no", others="no"):
         Readable.__init__(self)

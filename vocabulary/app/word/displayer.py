@@ -5,6 +5,7 @@ from vocabulary.app.tag.parent_catalog import ParentHierarchy
 from vocabulary.domain.entries.definition import Definition
 
 
+# TODO: refactor & test
 class WordDisplayer:
     def __init__(self, word: Word):
         self._word_name = word.word_name

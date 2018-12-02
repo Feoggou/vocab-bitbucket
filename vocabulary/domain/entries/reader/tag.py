@@ -3,6 +3,7 @@ from vocabulary.domain.entries.reader.line_list import LineListReader
 from vocabulary.app.tag.catalog import Catalog
 
 
+# TODO: refactor & test
 class TagReader(LineListReader):
     def __init__(self, msg, catalog: Catalog):
         LineListReader.__init__(self, msg)

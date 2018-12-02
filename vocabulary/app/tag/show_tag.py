@@ -3,6 +3,7 @@ from vocabulary.app.tag.tags_result import TagsResult
 from vocabulary.app.tag.catalog import Catalog
 
 
+# TODO: refactor & test
 class ShowTag:
     def __init__(self, catalog: Catalog=None):
         self._catalog = catalog

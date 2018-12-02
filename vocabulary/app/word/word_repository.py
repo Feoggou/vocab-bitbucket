@@ -2,6 +2,7 @@ from vocabulary.app.word.iterator import WordIterator
 from vocabulary.utils.cache import WordCache
 
 
+# TODO: refactor & test
 class WordRepository:
     """
     Can access (load, store, search through, etc.) and operate upon persisted Word objects.

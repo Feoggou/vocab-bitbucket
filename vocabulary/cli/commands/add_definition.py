@@ -7,6 +7,7 @@ from vocabulary.app.word.creator import DefinitionCreator
 from vocabulary.utils.utilities import Printer
 
 
+# TODO: refactor
 class AddDefinitionCommand(Command):
     def __init__(self, repo: WordRepository, target: str, opts: dict=None):
         Command.__init__(self, repo, target, opts)

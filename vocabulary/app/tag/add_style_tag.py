@@ -4,6 +4,7 @@ from vocabulary.app.tag.style_catalog import StyleCatalog
 from vocabulary.utils.errors import *
 
 
+# TODO: refactor & test
 class AddStyleTag(AddBasicTag):
     def __init__(self, tag: str):
         AddBasicTag.__init__(self, tag, StyleCatalog())

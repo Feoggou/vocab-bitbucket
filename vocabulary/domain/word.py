@@ -12,6 +12,7 @@ import os
 import json
 
 
+# TODO: refactor & test
 class DefinitionList:
     def __init__(self, definitions: list):
         self._definitions = definitions
@@ -24,6 +25,7 @@ class DefinitionList:
         return new_definitions
 
 
+# TODO: refactor & test
 class Word:
     def __init__(self, root_word: str, metadata: Metadata=None, derived_forms: DerivedForms=None,
                  definitions: list=None, idioms: list=None):

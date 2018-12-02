@@ -1,6 +1,7 @@
 from .method import SearchMethod, SearchIn
 
 
+# TODO: refactor & test
 class SearchWithoutWord(SearchMethod):
     def __init__(self, search_in: SearchIn):
         SearchMethod.__init__(self, "", search_in)

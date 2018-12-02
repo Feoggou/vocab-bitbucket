@@ -15,6 +15,7 @@ from vocabulary.app.search.where import SearchIn
 from vocabulary.app.search.search import Search
 
 
+# TODO: refactor
 class SearchCommand(Command):
     def __init__(self, target: str, opts: dict, search_in: SearchIn):
         Command.__init__(self, target, opts)

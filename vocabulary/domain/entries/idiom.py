@@ -3,6 +3,7 @@ from vocabulary.domain.entries.reader.not_empty_item import NotEmptyItemReader
 from ..entries.definition import Definition
 
 
+# TODO: refactor & test
 class Idiom(Definition):
     def __init__(self, expression, **kwargs):
         self.expression = expression

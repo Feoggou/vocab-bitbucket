@@ -6,6 +6,7 @@ from vocabulary.utils import config
 from .command import Command
 
 
+# TODO: refactor
 class ListCommand(Command):
     def __init__(self, target: str="", opts: dict=None):
         Command.__init__(self, target, opts)

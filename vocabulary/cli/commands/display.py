@@ -2,6 +2,7 @@ from .command import Command
 from vocabulary.domain.word import Word
 
 
+# TODO: refactor
 class DisplayCommand(Command):
     def __init__(self, target: str, opts: dict=None):
         Command.__init__(self, target, opts)

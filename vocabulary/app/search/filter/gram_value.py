@@ -5,6 +5,7 @@ from vocabulary.domain.word import Word
 from vocabulary.domain.entries.derived_forms import DerivedForms
 
 
+# TODO: refactor & test
 class GramValueFilter(SearchFilter):
     def __init__(self, value: str):
         SearchFilter.__init__(self, value)

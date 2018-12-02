@@ -6,6 +6,7 @@ from vocabulary.app.tag.catalog import Catalog
 from vocabulary.utils import config
 
 
+# TODO: refactor & test
 class ParentHierarchy:
     def __init__(self, item: str):
         self.parent_hierarchy = item
@@ -27,6 +28,7 @@ class ParentHierarchy:
         return matcher.search(self.parent_hierarchy) is not None
 
 
+# TODO: refactor & test
 class ParentCatalog(Catalog):
     def __init__(self):
         file_path = os.path.join(config.OUTPUT_JSON_DIR, ".parent")

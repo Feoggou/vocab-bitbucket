@@ -13,6 +13,7 @@ from vocabulary.domain.entries.reader.object import ObjectReader
 import copy
 
 
+# TODO: refactor & test
 class Definition(Readable):
     def __init__(self, gram_value="", explanations=list(), notes="", usefulness=-1,
                  examples=list(), domains=list(), subjects=list(), objects=list(), parents=list(), styles=list()):

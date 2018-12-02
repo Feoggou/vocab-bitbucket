@@ -3,6 +3,7 @@ from vocabulary.app.search.filter.filter import SearchFilter
 from vocabulary.domain.word import Word
 
 
+# TODO: refactor & test
 class FrequencyFilter(SearchFilter):
     def __init__(self, value: str):
         SearchFilter.__init__(self, value)

@@ -4,6 +4,7 @@ import os
 from vocabulary.utils.errors import WordNotFoundError
 
 
+# TODO: refactor & test
 class WordFile:
     def __init__(self, file_path: str):
         self._file_path = file_path

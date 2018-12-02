@@ -1,6 +1,7 @@
 from vocabulary.domain.entries.reader.item import ItemReader
 
 
+# TODO: refactor & test
 class LineListReader(ItemReader):
     def __init__(self, msg):
         ItemReader.__init__(self, msg)

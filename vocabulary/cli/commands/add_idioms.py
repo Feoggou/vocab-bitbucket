@@ -7,6 +7,7 @@ from vocabulary.app.word.creator import IdiomCreator
 from vocabulary.utils import utilities
 
 
+# TODO: refactor
 class AddIdiomCommand(Command):
     def __init__(self, repo: WordRepository, target: str, opts: dict=None):
         Command.__init__(self, repo, target, opts)

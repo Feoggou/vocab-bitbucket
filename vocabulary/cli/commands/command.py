@@ -3,6 +3,7 @@ import abc
 from vocabulary.app.word.word_repository import WordRepository
 
 
+# TODO: refactor
 class Command(metaclass=abc.ABCMeta):
     def __init__(self, repo: WordRepository, target: str="", opts: dict=None):
         self._repo = repo

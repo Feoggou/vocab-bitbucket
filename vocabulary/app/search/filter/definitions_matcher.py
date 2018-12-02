@@ -2,6 +2,7 @@ from vocabulary.domain.entries.definition import Definition
 from vocabulary.domain.entries.derived_forms import DerivedForms
 
 
+# TODO: refactor & test
 class DefinitionsMatcher:
     def __init__(self, definitions: list):
         self._definitions = definitions

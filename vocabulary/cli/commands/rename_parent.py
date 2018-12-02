@@ -5,6 +5,7 @@ from vocabulary.app.tag.parent_catalog import ParentCatalog
 from vocabulary.app.word.word_repository import WordRepository
 
 
+# TODO: refactor
 class RenameParentCommand(Command):
     def __init__(self, repo: WordRepository, target: str, opts: dict=None):
         Command.__init__(self, repo, target, opts)

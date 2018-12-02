@@ -1,6 +1,7 @@
 from vocabulary.app.tag.catalog import Catalog
 
 
+# TODO: refactor & test
 class AddTag:
     def __init__(self, tag: str, catalog: Catalog=None):
         self._new_tag = tag

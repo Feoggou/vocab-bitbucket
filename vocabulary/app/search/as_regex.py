@@ -3,6 +3,7 @@ import re
 from .method import SearchMethod, SearchIn
 
 
+# TODO: refactor & test
 class SearchAsRegex(SearchMethod):
     def __init__(self, expression: str, search_in: SearchIn):
         SearchMethod.__init__(self, expression, search_in)

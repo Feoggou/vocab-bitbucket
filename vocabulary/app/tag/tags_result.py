@@ -1,5 +1,6 @@
 
 
+# TODO: refactor & test
 class TagsResult:
     def __init__(self, tags: list):
         self._tags = tags

@@ -3,6 +3,7 @@ from .result import SearchResult, FoundInWord
 from vocabulary.utils import config
 
 
+# TODO: refactor & test
 class SearchResultDisplayer:
     def __init__(self, search_result: SearchResult):
         self._result = search_result

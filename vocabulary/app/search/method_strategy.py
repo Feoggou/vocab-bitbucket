@@ -6,6 +6,7 @@ from .where import SearchIn
 from .without_word import SearchWithoutWord
 
 
+# TODO: refactor & test
 class SearchMethodStrategy:
     def __init__(self, search_in: SearchIn):
         self._search_in = search_in

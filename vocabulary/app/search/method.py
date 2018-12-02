@@ -3,6 +3,7 @@ from vocabulary.utils import config
 from .where import SearchIn
 
 
+# TODO: refactor & test
 class SearchMethod:
     def __init__(self, what, search_in: SearchIn):
         self._what = what
@@ -27,6 +28,7 @@ class SearchMethod:
         raise NotImplementedError()
 
 
+# TODO: refactor & test
 class NoSearchMethod(SearchMethod):
     def find_matches_in_entries(self, entries):
         return None

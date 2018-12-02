@@ -1,6 +1,7 @@
 from vocabulary.domain.word import Word
 
 
+# TODO: refactor & test
 class SearchFilter:
     def __init__(self, value: str):
         self._value = value

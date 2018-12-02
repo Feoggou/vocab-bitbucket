@@ -4,6 +4,7 @@ from vocabulary.app.tag.domain_catalog import DomainCatalog
 from vocabulary.utils.errors import *
 
 
+# TODO: refactor & test
 class AddDomainTag(AddBasicTag):
     def __init__(self, tag: str):
         AddBasicTag.__init__(self, tag, DomainCatalog())

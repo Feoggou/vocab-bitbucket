@@ -7,6 +7,7 @@ from vocabulary.app.word.matcher import DefinitionContentMatcher
 from vocabulary.utils import utilities
 
 
+# TODO: refactor & test
 class Search:
     def __init__(self, word: str, filters: list, search_method: SearchMethod=NoSearchMethod):
         # TODO: word or expression

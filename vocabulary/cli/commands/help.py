@@ -21,6 +21,7 @@ COMMAND_HELP = {
         }
 
 
+# TODO: refactor
 class HelpCommand(Command):
     def execute(self):
         text_items = ["{:20}{}".format(cmd, COMMAND_HELP[cmd]) for cmd in COMMAND_HELP.keys()]

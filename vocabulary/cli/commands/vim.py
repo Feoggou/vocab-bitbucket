@@ -7,6 +7,7 @@ from vocabulary.utils.errors import *
 from .command import Command
 
 
+# TODO: refactor
 class VimCommand(Command):
     def __init__(self, target: str, opts: dict=None):
         Command.__init__(self, target, opts)

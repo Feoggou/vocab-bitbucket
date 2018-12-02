@@ -8,6 +8,7 @@ from vocabulary.domain.word import Word
 from vocabulary.utils.utilities import Printer
 
 
+# TODO: refactor & test
 class WordCreator:
     def __init__(self, root_word: str):
         self._root_word = root_word
@@ -38,6 +39,7 @@ class WordCreator:
         return word
 
 
+# TODO: refactor & test
 class DefinitionCreator(WordCreator):
     def __init__(self, root_word: str):
         WordCreator.__init__(self, root_word)
@@ -47,6 +49,7 @@ class DefinitionCreator(WordCreator):
         word.definitions = [Definition.read()]
 
 
+# TODO: refactor & test
 class IdiomCreator(WordCreator):
     def __init__(self, root_word: str):
         WordCreator.__init__(self, root_word)
@@ -56,6 +59,7 @@ class IdiomCreator(WordCreator):
         word.idioms = [Idiom.read()]
 
 
+# TODO: refactor & test
 class BareWordCreator(WordCreator):
     def __init__(self, root_word: str):
         WordCreator.__init__(self, root_word)

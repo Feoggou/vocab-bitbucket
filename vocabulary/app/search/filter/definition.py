@@ -3,6 +3,7 @@ from vocabulary.domain.word import Word
 from vocabulary.app.search.filter.filter import SearchFilter
 
 
+# TODO: refactor & test
 class DefinitionFilter(SearchFilter):
     def __init__(self, value: str, condition):
         SearchFilter.__init__(self, value)
