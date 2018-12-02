@@ -3,7 +3,7 @@ from unittest import mock
 
 from vocabulary.cli.parser.cmd_builder import CommandBuilder
 from vocabulary.cli.commands.command import Command
-from vocabulary.app.application import Application, DisplayerFactory
+from vocabulary.app.application import Application, create_displayer
 
 
 class ApplicationTest(unittest.TestCase):
@@ -26,7 +26,7 @@ class ApplicationTest(unittest.TestCase):
         app = Application(mock_parser, mock_displayer_creator)
         app.process("a read input")
 
-        mock_displayer_creator.create.assert_called_once_with("a command result")
+        mock_displayer_creator.assert_called_once_with("a command result")
         mock_displayer.execute.assert_called_once()
 
     def test_whenCommandYieldsNoResult_doesNotDisplayIt(self):
@@ -42,10 +42,10 @@ class ApplicationTest(unittest.TestCase):
 
     @staticmethod
     def mockDisplayerCreator(returned_displayer=mock.Mock()):
-        mock_displayer_factory = mock.create_autospec(spec=DisplayerFactory)
-        mock_displayer_factory.create.return_value = returned_displayer
+        mock_displayer_creator = mock.create_autospec(spec=create_displayer)
+        mock_displayer_creator.return_value = returned_displayer
 
-        return mock_displayer_factory
+        return mock_displayer_creator
 
     @staticmethod
     def mockCommand(command_result: str = None):

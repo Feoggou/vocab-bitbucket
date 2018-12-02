@@ -10,19 +10,17 @@ from vocabulary.app.tag.tags_result_displayer import TagsResultDisplayer
 from vocabulary.cli.parser.cmd_builder import CommandBuilder
 
 
-# TODO: just a callback would do?
-class DisplayerFactory:
-    def create(self, result):
-        displayer = None
+def create_displayer(result):
+    displayer = None
 
-        if isinstance(result, Word):
-            displayer = WordDisplayer(result)
-        elif isinstance(result, SearchResult):
-            displayer = SearchResultDisplayer(result)
-        elif isinstance(result, TagsResult):
-            displayer = TagsResultDisplayer(result)
+    if isinstance(result, Word):
+        displayer = WordDisplayer(result)
+    elif isinstance(result, SearchResult):
+        displayer = SearchResultDisplayer(result)
+    elif isinstance(result, TagsResult):
+        displayer = TagsResultDisplayer(result)
 
-        return displayer
+    return displayer
 
 
 class Application:
@@ -32,12 +30,12 @@ class Application:
     Class kind: UseCase / Entity. It embodies the entire application.
     """
 
-    def __init__(self, builder: CommandBuilder, display_factory: DisplayerFactory):
+    def __init__(self, builder: CommandBuilder, make_displayer: callable):
         self._builder = builder
-        self._display_factory = display_factory
+        self._make_displayer_for = make_displayer
 
     def _display(self, result):
-        displayer = self._display_factory.create(result)
+        displayer = self._make_displayer_for(result)
         displayer.execute()
 
     def process(self, input_text: str):
