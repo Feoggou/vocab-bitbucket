@@ -2,7 +2,7 @@ from vocabulary.app.word.word_repository import WordRepository
 from .command import Command
 
 from vocabulary.app.word.updater import IdiomUpdater
-from vocabulary.app.word.creator import IdiomCreator
+from vocabulary.app.operations.create import IdiomCreator
 
 from vocabulary.utils import utilities
 

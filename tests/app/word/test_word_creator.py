@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from vocabulary.app.word.creator import WordCreator
+from vocabulary.app.operations.create import WordCreator
 from vocabulary.domain.word import Word
 
 from vocabulary.domain.entries.metadata import Metadata

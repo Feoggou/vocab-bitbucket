@@ -1,6 +1,6 @@
 from .command import Command
 
-from vocabulary.app.word.creator import BareWordCreator
+from vocabulary.app.operations.create import BareWordCreator
 
 
 # TODO: refactor

@@ -2,7 +2,7 @@ from .command import Command
 
 from vocabulary.app.word.word_repository import WordRepository
 from vocabulary.app.word.updater import DefinitionUpdater
-from vocabulary.app.word.creator import DefinitionCreator
+from vocabulary.app.operations.create import DefinitionCreator
 
 from vocabulary.utils.utilities import Printer
 
