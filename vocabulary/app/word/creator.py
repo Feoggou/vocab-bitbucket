@@ -13,8 +13,11 @@ class WordCreator:
     def __init__(self, root_word: str):
         self._root_word = root_word
 
-    def _read_specific_details(self, word):
-        raise NotImplementedError()
+    def execute(self):
+        word = self._read_details()
+        self._save_json(word)
+
+        return word
 
     def _read_details(self):
         word = Word(self._root_word)
@@ -28,15 +31,13 @@ class WordCreator:
 
         return word
 
-    def _save_json(self, word: Word):
+    def _read_specific_details(self, word):
+        raise NotImplementedError()
+
+    @staticmethod
+    def _save_json(word: Word):
         # TODO: I want to save root_word in the json file also
         word.save()
-
-    def execute(self):
-        word = self._read_details()
-        self._save_json(word)
-
-        return word
 
 
 # TODO: refactor & test
