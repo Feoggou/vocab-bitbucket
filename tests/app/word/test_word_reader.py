@@ -4,7 +4,7 @@ from unittest.mock import patch
 from vocabulary.domain.entries.reader.item import ItemReader
 from vocabulary.domain.entries.reader.frequency import FrequencyReader
 
-from vocabulary.domain.entries.metadata import Metadata
+from vocabulary.domain.entries.metadata import Metadata, MetadataReader
 from vocabulary.utils.utilities import Printer
 
 
@@ -25,7 +25,7 @@ class WordReaderTest(unittest.TestCase):
                 with patch.object(FrequencyReader, "read", autospec=True) as mock_frequency:
                     mock_frequency.return_value = 4
 
-                    result = Metadata.read()
+                    result = MetadataReader.read()
 
         self.assertEqual(result, expected_metadata,
                          "\n\nexpected={}\nactual={}\n\n".format(str(expected_metadata), str(result)))

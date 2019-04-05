@@ -12,7 +12,7 @@ class FrequencyFilterTest(unittest.TestCase):
     def test_frequencyFilter_seekUknown_haveUnknown(self):
         definitions = [Definition(explanations=["explanation1"]), Definition(explanations=["explanation2"])]
 
-        word = Word("<dummy>", definitions=definitions, metadata=Metadata(frequency="-1"))
+        word = Word("<dummy>", definitions=definitions, metadata=self.a_metadata(frequency=-1))
 
         filter = FrequencyFilter("-1")
         filtered_word = filter.do(word)
@@ -22,8 +22,8 @@ class FrequencyFilterTest(unittest.TestCase):
     def test_frequencyFilter_seekUknown_haveUseless(self):
         definitions = [Definition(explanations=["explanation1"]), Definition(explanations=["explanation2"])]
 
-        word = Word("<dummy>", definitions=definitions, metadata=Metadata(frequency="0"))
-        expected_word = Word("<dummy>", definitions=[], metadata=Metadata(frequency="0"))
+        word = Word("<dummy>", definitions=definitions, metadata=self.a_metadata(frequency="0"))
+        expected_word = Word("<dummy>", definitions=[], metadata=self.a_metadata(frequency="0"))
 
         filter = FrequencyFilter("-1")
         filtered_word = filter.do(word)
@@ -33,8 +33,8 @@ class FrequencyFilterTest(unittest.TestCase):
     def test_frequencyFilter_seekUknown_haveGreaterThanZero(self):
         definitions = [Definition(explanations=["explanation1"]), Definition(explanations=["explanation2"])]
 
-        word = Word("<dummy>", definitions=definitions, metadata=Metadata(frequency="3"))
-        expected_word = Word("<dummy>", definitions=[], metadata=Metadata(frequency="3"))
+        word = Word("<dummy>", definitions=definitions, metadata=self.a_metadata(frequency="3"))
+        expected_word = Word("<dummy>", definitions=[], metadata=self.a_metadata(frequency="3"))
 
         filter = FrequencyFilter("-1")
         filtered_word = filter.do(word)
@@ -44,8 +44,8 @@ class FrequencyFilterTest(unittest.TestCase):
     def test_frequencyFilter_seekUseless_haveUnknown(self):
         definitions = [Definition(explanations=["explanation1"]), Definition(explanations=["explanation2"])]
 
-        word = Word("<dummy>", definitions=definitions, metadata=Metadata(frequency="-1"))
-        expected_filtered_word = Word("<dummy>", definitions=[], metadata=Metadata(frequency="-1"))
+        word = Word("<dummy>", definitions=definitions, metadata=self.a_metadata(frequency="-1"))
+        expected_filtered_word = Word("<dummy>", definitions=[], metadata=self.a_metadata(frequency="-1"))
 
         filter = FrequencyFilter("0")
         filtered_word = filter.do(word)
@@ -55,7 +55,7 @@ class FrequencyFilterTest(unittest.TestCase):
     def test_frequencyFilter_seekUseless_haveUseless(self):
         definitions = [Definition(explanations=["explanation1"]), Definition(explanations=["explanation2"])]
 
-        word = Word("<dummy>", definitions=definitions, metadata=Metadata(frequency="0"))
+        word = Word("<dummy>", definitions=definitions, metadata=self.a_metadata(frequency="0"))
 
         filter = FrequencyFilter("0")
         filtered_word = filter.do(word)
@@ -65,8 +65,8 @@ class FrequencyFilterTest(unittest.TestCase):
     def test_frequencyFilter_seekUseless_haveGreaterThanZero(self):
         definitions = [Definition(explanations=["explanation1"]), Definition(explanations=["explanation2"])]
 
-        word = Word("<dummy>", definitions=definitions, metadata=Metadata(frequency="3"))
-        expected_word = Word("<dummy>", definitions=[], metadata=Metadata(frequency="3"))
+        word = Word("<dummy>", definitions=definitions, metadata=self.a_metadata(frequency="3"))
+        expected_word = Word("<dummy>", definitions=[], metadata=self.a_metadata(frequency="3"))
 
         filter = FrequencyFilter("0")
         filtered_word = filter.do(word)
@@ -76,8 +76,8 @@ class FrequencyFilterTest(unittest.TestCase):
     def test_frequencyFilter_seekUseful_haveUnknown(self):
         definitions = [Definition(explanations=["explanation1"]), Definition(explanations=["explanation2"])]
 
-        word = Word("<dummy>", definitions=definitions, metadata=Metadata(frequency="-1"))
-        expected_filtered_word = Word("<dummy>", definitions=[], metadata=Metadata(frequency="-1"))
+        word = Word("<dummy>", definitions=definitions, metadata=self.a_metadata(frequency="-1"))
+        expected_filtered_word = Word("<dummy>", definitions=[], metadata=self.a_metadata(frequency="-1"))
 
         filter = FrequencyFilter("2")
         filtered_word = filter.do(word)
@@ -87,8 +87,8 @@ class FrequencyFilterTest(unittest.TestCase):
     def test_frequencyFilter_seekUsefull_haveSmaller(self):
         definitions = [Definition(explanations=["explanation1"]), Definition(explanations=["explanation2"])]
 
-        word = Word("<dummy>", definitions=definitions, metadata=Metadata(frequency="1"))
-        expected_filtered_word = Word("<dummy>", definitions=[], metadata=Metadata(frequency="1"))
+        word = Word("<dummy>", definitions=definitions, metadata=self.a_metadata(frequency="1"))
+        expected_filtered_word = Word("<dummy>", definitions=[], metadata=self.a_metadata(frequency="1"))
 
         filter = FrequencyFilter("2")
         filtered_word = filter.do(word)
@@ -98,7 +98,7 @@ class FrequencyFilterTest(unittest.TestCase):
     def test_frequencyFilter_seekUsefull_haveEqual(self):
         definitions = [Definition(explanations=["explanation1"]), Definition(explanations=["explanation2"])]
 
-        word = Word("<dummy>", definitions=definitions, metadata=Metadata(frequency="2"))
+        word = Word("<dummy>", definitions=definitions, metadata=self.a_metadata(frequency="2"))
 
         filter = FrequencyFilter("2")
         filtered_word = filter.do(word)
@@ -108,12 +108,16 @@ class FrequencyFilterTest(unittest.TestCase):
     def test_frequencyFilter_seekUsefull_haveGreater(self):
         definitions = [Definition(explanations=["explanation1"]), Definition(explanations=["explanation2"])]
 
-        word = Word("<dummy>", definitions=definitions, metadata=Metadata(frequency="4"))
+        word = Word("<dummy>", definitions=definitions, metadata=self.a_metadata(frequency="4"))
 
         filter = FrequencyFilter("2")
         filtered_word = filter.do(word)
 
         self.assertEqual(filtered_word, word)
+
+    @staticmethod
+    def a_metadata(frequency):
+        return Metadata(origin='an_origin', frequency=frequency)
 
 
 if __name__ == "__main__":
