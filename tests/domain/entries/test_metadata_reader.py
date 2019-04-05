@@ -7,7 +7,7 @@ from vocabulary.domain.entries.metadata import *
 class MetadataReaderTest(unittest.TestCase):
     @patch.object(ItemReader, "read")
     @patch.object(FrequencyReader, "read")
-    def test_metadata(self, frequency_read, origin_read):
+    def test_can_read_metadata(self, frequency_read, origin_read):
         expected_metadata = self.a_metadata(frequency_read, origin_read)
 
         actual = MetadataReader.read()
