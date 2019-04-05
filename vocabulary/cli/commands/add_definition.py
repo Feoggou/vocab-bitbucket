@@ -4,7 +4,7 @@ from vocabulary.app.word.word_repository import WordRepository
 from vocabulary.app.word.updater import DefinitionUpdater
 from vocabulary.app.operations.create import DefinitionCreator
 
-from vocabulary.utils.utilities import Printer
+from vocabulary.utils.utilities import ConsolePrinter
 
 
 class AddDefinitionCommand(Command):
@@ -17,7 +17,7 @@ class AddDefinitionCommand(Command):
             self._initialize(self.target)
 
         self._execute()
-        Printer.output_message("\nAdded word: {}\n\n".format(self.target))
+        ConsolePrinter.output_message("\nAdded word: {}\n\n".format(self.target))
 
     def _initialize(self, target):
         self._impl = DefinitionUpdater(target) if self.repository.have_word(target) else DefinitionCreator(target)

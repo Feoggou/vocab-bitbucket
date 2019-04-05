@@ -1,6 +1,6 @@
 from vocabulary.domain.entries.reader.item_reader_with_set_of_possible_values import ItemReaderWithSetOfPossibleValues
 
-from vocabulary.utils.utilities import Printer
+from vocabulary.utils.utilities import ConsolePrinter
 
 
 # TODO: refactor & test
@@ -11,7 +11,7 @@ class DerivedFormsItemReader(ItemReaderWithSetOfPossibleValues):
 
     def output_valid(self):
         message = "valid values are: " + ", ".join(self._valid_values)
-        Printer.output_message(message)
+        ConsolePrinter.output_message(message)
 
     def read(self):
         value = super().read()

@@ -5,7 +5,7 @@ from vocabulary.domain.entries.idiom import Idiom, IdiomReader
 
 from vocabulary.domain.word import Word
 
-from vocabulary.utils.utilities import Printer
+from vocabulary.utils.utilities import ConsolePrinter
 
 
 # TODO: refactor & test
@@ -26,7 +26,7 @@ class WordCreator:
 
         word.metadata = MetadataReader.read()
 
-        Printer.output_message("Derived Forms...")
+        ConsolePrinter.output_message("Derived Forms...")
         word.derived_forms = DerivedFormsReader.read()
 
         return word
@@ -46,7 +46,7 @@ class DefinitionCreator(WordCreator):
         WordCreator.__init__(self, root_word)
 
     def _read_specific_details(self, word: Word):
-        Printer.output_message("\nAdding Definition...\n")
+        ConsolePrinter.output_message("\nAdding Definition...\n")
         word.definitions = [DefinitionReader.read()]
 
 
@@ -56,7 +56,7 @@ class IdiomCreator(WordCreator):
         WordCreator.__init__(self, root_word)
 
     def _read_specific_details(self, word: Word):
-        Printer.output_message("\nAdding Idiom...")
+        ConsolePrinter.output_message("\nAdding Idiom...")
         word.idioms = [IdiomReader.read()]
 
 

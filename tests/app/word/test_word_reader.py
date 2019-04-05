@@ -5,7 +5,7 @@ from vocabulary.domain.entries.reader.item import ItemReader
 from vocabulary.domain.entries.reader.frequency import FrequencyReader
 
 from vocabulary.domain.entries.metadata import Metadata, MetadataReader
-from vocabulary.utils.utilities import Printer
+from vocabulary.utils.utilities import ConsolePrinter
 
 
 class WordReaderTest(unittest.TestCase):
@@ -19,7 +19,7 @@ class WordReaderTest(unittest.TestCase):
 
         expected_metadata = Metadata(origin="origin", frequency=4)
 
-        with patch.object(Printer, "output_message"):
+        with patch.object(ConsolePrinter, "output_message"):
             with patch.object(ItemReader, "read", autospec=True) as mock_item:
                 mock_item.return_value = "origin"
                 with patch.object(FrequencyReader, "read", autospec=True) as mock_frequency:

@@ -3,7 +3,7 @@ from vocabulary.domain.word import Word
 from vocabulary.domain.entries.definition import Definition, DefinitionReader
 from vocabulary.domain.entries.idiom import Idiom
 
-from vocabulary.utils.utilities import Printer
+from vocabulary.utils.utilities import ConsolePrinter
 
 
 # TODO: refactor & test
@@ -39,7 +39,7 @@ class DefinitionUpdater(WordUpdater):
         WordUpdater.__init__(self, name)
 
     def _create_entry(self) -> Definition:
-        Printer.output_message("Adding Definition...")
+        ConsolePrinter.output_message("Adding Definition...")
         return DefinitionReader.read()
 
     def _update_word(self, word: Word, entry):
@@ -54,7 +54,7 @@ class IdiomUpdater(WordUpdater):
         WordUpdater.__init__(self, name)
 
     def _create_entry(self) -> Idiom:
-        Printer.output_message("Adding Idiom...")
+        ConsolePrinter.output_message("Adding Idiom...")
 
         return Idiom.read()
 

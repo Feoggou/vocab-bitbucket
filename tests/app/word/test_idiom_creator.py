@@ -9,7 +9,7 @@ from vocabulary.domain.entries.metadata import Metadata, MetadataReader
 from vocabulary.domain.entries.derived_forms import DerivedForms, DerivedFormsReader
 from vocabulary.domain.entries.idiom import Idiom, IdiomReader
 
-from vocabulary.utils.utilities import Printer
+from vocabulary.utils.utilities import ConsolePrinter
 
 
 class IdiomCreatorTest(unittest.TestCase):
@@ -33,7 +33,7 @@ class IdiomCreatorTest(unittest.TestCase):
         mock_metadata.return_value = expected_word.metadata
         mock_derived_forms.return_value = expected_word.derived_forms
 
-        with patch.object(Printer, "output_message"):
+        with patch.object(ConsolePrinter, "output_message"):
             word = cmd_new._read_details()
 
         self.assertEqual(word.metadata, expected_word.metadata)

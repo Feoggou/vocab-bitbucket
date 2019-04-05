@@ -5,7 +5,7 @@ from vocabulary.domain.word import Word
 from vocabulary.app.word.updater import DefinitionUpdater
 
 from vocabulary.domain.entries.definition import DefinitionReader
-from vocabulary.utils.utilities import Printer
+from vocabulary.utils.utilities import ConsolePrinter
 
 
 class WordUpdaterTest(unittest.TestCase):
@@ -13,7 +13,7 @@ class WordUpdaterTest(unittest.TestCase):
         updater = DefinitionUpdater("root_word")
         expected_read = "<dummy>"
 
-        with patch.object(Printer, "output_message"):
+        with patch.object(ConsolePrinter, "output_message"):
             with patch.object(DefinitionReader, "read") as mock_read:
                 mock_read.return_value = expected_read
 

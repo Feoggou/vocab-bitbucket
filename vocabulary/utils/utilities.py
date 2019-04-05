@@ -9,7 +9,7 @@ def get_vocab_words() -> list:
 
 
 # TODO: refactor & test
-class Printer:
+class ConsolePrinter:
     @staticmethod
     def output(arg, *args):
         print(arg, *args)
