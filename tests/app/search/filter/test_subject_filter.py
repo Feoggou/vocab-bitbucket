@@ -1,6 +1,6 @@
 import unittest
 
-from vocabulary.domain.entries.definition import Definition
+from tests.utils import a_definition
 from vocabulary.domain.word import Word
 
 from vocabulary.app.search.filter.subject import SubjectFilter
@@ -9,13 +9,13 @@ from vocabulary.app.search.filter.subject import SubjectFilter
 class SubjectFilterTest(unittest.TestCase):
     def test_subjectFilter(self):
         definitions = [
-            Definition(subjects=["a", "b"], explanations=["explanation1"]),
-            Definition(subjects=["b", "c"], explanations=["explanation2"]),
-            Definition(subjects=["c", "d"], explanations=["explanation3"]),
+            a_definition(subjects=["a", "b"], explanations=["explanation1"]),
+            a_definition(subjects=["b", "c"], explanations=["explanation2"]),
+            a_definition(subjects=["c", "d"], explanations=["explanation3"]),
         ]
         filtered_definitions = [
-            Definition(subjects=["b", "c"], explanations=["explanation2"]),
-            Definition(subjects=["c", "d"], explanations=["explanation3"]),
+            a_definition(subjects=["b", "c"], explanations=["explanation2"]),
+            a_definition(subjects=["c", "d"], explanations=["explanation3"]),
         ]
         word = Word("myword", definitions=definitions)
         expected_filtered = Word("myword", definitions=filtered_definitions)

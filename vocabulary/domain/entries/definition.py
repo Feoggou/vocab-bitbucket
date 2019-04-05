@@ -3,7 +3,6 @@ from typing import List
 
 from vocabulary.domain.entries.reader.list import ListReader, NotEmptyListReader
 from vocabulary.domain.entries.reader.item import ItemReader
-from vocabulary.domain.entries.readable import Readable
 
 from vocabulary.domain.entries.reader.gram_value import GramValueReader
 from vocabulary.domain.entries.reader.usefulness import UsefulnessReader
@@ -42,9 +41,14 @@ class Definition:
         return new_definition
 
 
+# TODO:
+class DefinitionEditor:
+    pass
+
+
 class DefinitionReader:
     @staticmethod
-    def read():
+    def read() -> Definition:
         return Definition(
             subjects=SubjectReader("Subjects").read(),
             objects=ObjectReader("Objects ('is what' - not the subject, but objects)").read(),

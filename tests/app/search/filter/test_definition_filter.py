@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import patch, call
 
+from tests.utils import a_definition, an_idiom
 from vocabulary.domain.entries.definition import Definition
 from vocabulary.domain.entries.idiom import Idiom
 from vocabulary.domain.word import Word
@@ -10,8 +11,8 @@ from vocabulary.app.search.filter.definition import DefinitionFilter
 
 class DefinitionFilterTest(unittest.TestCase):
     def test_callsFilterEntries_forDefinitionsAndIdioms(self):
-        definitions = [Definition(gram_value="vb")]
-        idioms = [Idiom(expression="my expression")]
+        definitions = [a_definition(gram_value="vb")]
+        idioms = [an_idiom(expression="my expression")]
 
         word = Word("<dummy name>", definitions=definitions, idioms=idioms)
         filter = DefinitionFilter("<dummy value>", lambda x: True)
@@ -39,7 +40,7 @@ class DefinitionFilterTest(unittest.TestCase):
         self.assertIsNone(result)
 
     def test_definitionFilter_whenDefinitions_isNotNone_returnsWord(self):
-        definitions = [Definition(explanations=["explanation1"])]
+        definitions = [a_definition(explanations=["explanation1"])]
         word = Word("<dummy>", definitions=definitions)
 
         filter = DefinitionFilter("4", lambda x: True)
@@ -57,12 +58,12 @@ class DefinitionFilterTest(unittest.TestCase):
 
     def test_definitionFilter_whenIdioms_isNotNone(self):
         idioms = [
-            Idiom(expression="dummy", explanations=["explanation1"]),
-            Idiom(expression="dummy", explanations=["explanation2"])
+            an_idiom(expression="dummy", explanations=["explanation1"]),
+            an_idiom(expression="dummy", explanations=["explanation2"])
         ]
         word = Word("<dummy>", idioms=idioms)
 
-        expected_word = Word("<dummy>", idioms=[Idiom(expression="dummy", explanations=["explanation2"])])
+        expected_word = Word("<dummy>", idioms=[an_idiom(expression="dummy", explanations=["explanation2"])])
 
         # for the purpose of testing, any condition would do
         condition = lambda x: "explanation2" in x.explanations
@@ -72,12 +73,12 @@ class DefinitionFilterTest(unittest.TestCase):
         self.assertEqual(filtered_word, expected_word)
 
     def test_definitionFilter_whenDefinitionsAndIdioms_areNotNone(self):
-        definitions = [Definition(gram_value="vt"), Definition(gram_value="noun")]
-        idioms = [Idiom(expression="dummy", gram_value="noun"), Idiom(expression="dummy", gram_value="vi")]
+        definitions = [a_definition(gram_value="vt"), a_definition(gram_value="noun")]
+        idioms = [an_idiom(expression="dummy", gram_value="noun"), an_idiom(expression="dummy", gram_value="vi")]
         word = Word("<dummy>", definitions=definitions, idioms=idioms)
 
-        expected_word = Word("<dummy>", definitions=[Definition(gram_value="noun")],
-                             idioms=[Idiom(expression="dummy", gram_value="noun")])
+        expected_word = Word("<dummy>", definitions=[a_definition(gram_value="noun")],
+                             idioms=[an_idiom(expression="dummy", gram_value="noun")])
 
         filter = DefinitionFilter("4", lambda x: x.gram_value == "noun")
         filtered_word = filter.do(word)

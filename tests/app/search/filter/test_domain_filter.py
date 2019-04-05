@@ -1,6 +1,6 @@
 import unittest
 
-from vocabulary.domain.entries.definition import Definition
+from tests.utils import a_definition
 from vocabulary.domain.word import Word
 
 from vocabulary.app.search.filter.domain import DomainFilter
@@ -9,13 +9,13 @@ from vocabulary.app.search.filter.domain import DomainFilter
 class DomainFilterTest(unittest.TestCase):
     def test_domainFilter(self):
         entries = [
-            Definition(domains=["a", "b"], explanations=["explanation1"]),
-            Definition(domains=["b", "c"], explanations=["explanation2"]),
-            Definition(domains=["c", "d"], explanations=["explanation3"]),
+            a_definition(domains=["a", "b"], explanations=["explanation1"]),
+            a_definition(domains=["b", "c"], explanations=["explanation2"]),
+            a_definition(domains=["c", "d"], explanations=["explanation3"]),
         ]
         filtered_entries = [
-            Definition(domains=["b", "c"], explanations=["explanation2"]),
-            Definition(domains=["c", "d"], explanations=["explanation3"]),
+            a_definition(domains=["b", "c"], explanations=["explanation2"]),
+            a_definition(domains=["c", "d"], explanations=["explanation3"]),
         ]
         word = Word("myword", definitions=entries)
         expected_filtered = Word("myword", definitions=filtered_entries)

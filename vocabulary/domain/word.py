@@ -1,3 +1,6 @@
+from dataclasses import dataclass
+from typing import List
+
 from vocabulary.domain.entries.metadata import Metadata
 from vocabulary.domain.entries.derived_forms import DerivedForms
 
@@ -12,16 +15,15 @@ import os
 import json
 
 
-# TODO: refactor & test
+@dataclass
 class DefinitionList:
-    def __init__(self, definitions: list):
-        self._definitions = definitions
+    definitions: List[Definition]
 
     def rename_tags(self, what: str, old_parent: str, new_parent: str) -> list:
-        if self._definitions is None:
+        if self.definitions is None:
             return []
 
-        new_definitions = [definition.rename_tags(what, old_parent, new_parent) for definition in self._definitions]
+        new_definitions = [definition.rename_tags(what, old_parent, new_parent) for definition in self.definitions]
         return new_definitions
 
 

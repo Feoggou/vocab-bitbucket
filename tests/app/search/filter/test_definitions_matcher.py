@@ -1,19 +1,19 @@
 import unittest
 
+from tests.utils import a_definition
 from vocabulary.app.search.filter.definitions_matcher import DefinitionsMatcher
 
 from vocabulary.domain.entries.derived_forms import DerivedForms
-from vocabulary.domain.entries.definition import Definition
 
 
 class DefinitionsMatcherTest(unittest.TestCase):
     def setUp(self):
-        self.definition_adj = Definition(gram_value="adj", explanations=["explanation1"])
-        self.definition_adv = Definition(gram_value="adv", explanations=["explanation2"])
-        self.definition_noun = Definition(gram_value="noun", explanations=["explanation3"])
-        self.definition_verb = Definition(gram_value="vb", explanations=["explanation4"])
-        self.definition_vt = Definition(gram_value="vt", explanations=["explanation5"])
-        self.definition_vi = Definition(gram_value="vi", explanations=["explanation6"])
+        self.definition_adj = a_definition(gram_value="adj", explanations=["explanation1"])
+        self.definition_adv = a_definition(gram_value="adv", explanations=["explanation2"])
+        self.definition_noun = a_definition(gram_value="noun", explanations=["explanation3"])
+        self.definition_verb = a_definition(gram_value="vb", explanations=["explanation4"])
+        self.definition_vt = a_definition(gram_value="vt", explanations=["explanation5"])
+        self.definition_vi = a_definition(gram_value="vi", explanations=["explanation6"])
 
         self.full_definitions = [
             self.definition_adj,
@@ -60,7 +60,7 @@ class DefinitionsMatcherTest(unittest.TestCase):
 class DefinitionMatcherWithDerivedFormsTest(unittest.TestCase):
     @staticmethod
     def build_definitions(gram_values: list):
-        definitions = [Definition(gram_value=value) for value in gram_values]
+        definitions = [a_definition(gram_value=value) for value in gram_values]
 
         return definitions
 

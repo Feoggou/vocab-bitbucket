@@ -1,11 +1,12 @@
 import unittest
 from unittest.mock import patch
 
+from tests.utils import a_definition
 from vocabulary.app.operations.create import DefinitionCreator
 from vocabulary.domain.word import Word
 
 from vocabulary.domain.entries.metadata import Metadata, MetadataReader
-from vocabulary.domain.entries.definition import Definition
+from vocabulary.domain.entries.definition import Definition, DefinitionReader
 from vocabulary.domain.entries.derived_forms import DerivedForms, DerivedFormsReader
 
 from vocabulary.utils.utilities import Printer
@@ -15,7 +16,7 @@ class DefinitionCreatorTest(unittest.TestCase):
     def setUp(self):
         self.a_metadata = Metadata(origin='an_origin', frequency=-1)
 
-    @patch.object(Definition, "read")
+    @patch.object(DefinitionReader, "read")
     @patch.object(MetadataReader, "read")
     @patch.object(DerivedFormsReader, "read")
     def test_readDetails_calls_wordReaderFor_allDefinitions_and_returnsTheObjects(self,
@@ -24,7 +25,8 @@ class DefinitionCreatorTest(unittest.TestCase):
                                                                                   mock_definition_reader):
         root_word = "<dummy>"
         cmd_new = DefinitionCreator(root_word)
-        expected_word = Word(root_word=root_word, metadata=self.a_metadata, derived_forms=DerivedForms(), definitions=[Definition()])
+        expected_word = Word(root_word=root_word, metadata=self.a_metadata, derived_forms=DerivedForms(),
+                             definitions=[a_definition()])
 
         mock_definition_reader.return_value = expected_word.definitions[0]
         mock_metadata.return_value = expected_word.metadata

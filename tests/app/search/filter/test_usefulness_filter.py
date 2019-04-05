@@ -1,5 +1,6 @@
 import unittest
 
+from tests.utils import a_definition
 from vocabulary.domain.entries.definition import Definition
 from vocabulary.domain.word import Word
 
@@ -9,12 +10,12 @@ from vocabulary.app.search.filter.usefulness import UsefulnessFilter
 class UsefulnessFilterTest(unittest.TestCase):
     def test_usefulnessFilter_seekUknown(self):
         entries = [
-            Definition(usefulness="-1", explanations=["explanation1"]),
-            Definition(usefulness="0", explanations=["explanation2"]),
-            Definition(usefulness="1", explanations=["explanation3"]),
+            a_definition(usefulness="-1", explanations=["explanation1"]),
+            a_definition(usefulness="0", explanations=["explanation2"]),
+            a_definition(usefulness="1", explanations=["explanation3"]),
         ]
         filtered_entries = [
-            Definition(usefulness="-1", explanations=["explanation1"]),
+            a_definition(usefulness="-1", explanations=["explanation1"]),
         ]
         word = Word("myword", definitions=entries)
         expected_filtered = Word("myword", definitions=filtered_entries)
@@ -26,12 +27,12 @@ class UsefulnessFilterTest(unittest.TestCase):
 
     def test_usefulnessFilter_seekUseless(self):
         entries = [
-            Definition(usefulness="-1", explanations=["explanation1"]),
-            Definition(usefulness="0", explanations=["explanation2"]),
-            Definition(usefulness="1", explanations=["explanation3"]),
+            a_definition(usefulness="-1", explanations=["explanation1"]),
+            a_definition(usefulness="0", explanations=["explanation2"]),
+            a_definition(usefulness="1", explanations=["explanation3"]),
         ]
         filtered_entries = [
-            Definition(usefulness="0", explanations=["explanation2"]),
+            a_definition(usefulness="0", explanations=["explanation2"]),
         ]
         word = Word("myword", definitions=entries)
         expected_filtered = Word("myword", definitions=filtered_entries)
@@ -43,13 +44,13 @@ class UsefulnessFilterTest(unittest.TestCase):
 
     def test_usefulnessFilter_seekUseful(self):
         entries = [
-            Definition(usefulness="-1", explanations=["explanation1"]),
-            Definition(usefulness="2", explanations=["explanation2"]),
-            Definition(usefulness="1", explanations=["explanation3"]),
+            a_definition(usefulness="-1", explanations=["explanation1"]),
+            a_definition(usefulness="2", explanations=["explanation2"]),
+            a_definition(usefulness="1", explanations=["explanation3"]),
         ]
         filtered_entries = [
-            Definition(usefulness="2", explanations=["explanation2"]),
-            Definition(usefulness="1", explanations=["explanation3"]),
+            a_definition(usefulness="2", explanations=["explanation2"]),
+            a_definition(usefulness="1", explanations=["explanation3"]),
         ]
         word = Word("myword", definitions=entries)
         expected_filtered = Word("myword", definitions=filtered_entries)

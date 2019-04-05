@@ -4,7 +4,7 @@ from unittest.mock import patch
 from vocabulary.domain.word import Word
 from vocabulary.app.word.updater import DefinitionUpdater
 
-from vocabulary.domain.entries.definition import Definition
+from vocabulary.domain.entries.definition import DefinitionReader
 from vocabulary.utils.utilities import Printer
 
 
@@ -14,7 +14,7 @@ class WordUpdaterTest(unittest.TestCase):
         expected_read = "<dummy>"
 
         with patch.object(Printer, "output_message"):
-            with patch.object(Definition, "read") as mock_read:
+            with patch.object(DefinitionReader, "read") as mock_read:
                 mock_read.return_value = expected_read
 
                 result = updater._create_entry()

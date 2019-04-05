@@ -6,6 +6,8 @@ from vocabulary.domain.entries.idiom import Idiom
 import unittest
 from unittest.mock import patch, call, Mock
 
+from tests import utils
+
 
 class WordTest(unittest.TestCase):
     def test_save(self):
@@ -36,7 +38,9 @@ class WordTest(unittest.TestCase):
 
 class DefinitionListTest(unittest.TestCase):
     def test_rename_tags(self):
-        definition_list = DefinitionList([Definition("in_1"), Definition("in_2"), Definition("in_3")])
+        definition_list = DefinitionList([
+            utils.a_definition("in_1"), utils.a_definition("in_2"), utils.a_definition("in_3")
+        ])
         what = "parents"
 
         expected_definitions = ["out_definition1", "out_definition2", "out_definition3"]

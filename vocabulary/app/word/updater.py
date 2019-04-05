@@ -1,6 +1,6 @@
 from vocabulary.domain.word import Word
 
-from vocabulary.domain.entries.definition import Definition
+from vocabulary.domain.entries.definition import Definition, DefinitionReader
 from vocabulary.domain.entries.idiom import Idiom
 
 from vocabulary.utils.utilities import Printer
@@ -40,7 +40,7 @@ class DefinitionUpdater(WordUpdater):
 
     def _create_entry(self) -> Definition:
         Printer.output_message("Adding Definition...")
-        return Definition.read()
+        return DefinitionReader.read()
 
     def _update_word(self, word: Word, entry):
         if word.definitions is None:

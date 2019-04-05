@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import patch
 
+from tests.utils import a_definition, an_idiom
 from vocabulary.app.word.matcher import DefinitionContentMatcher
 from vocabulary.domain.word import Word
 
@@ -18,12 +19,12 @@ def not_colored_text(text: str):
 class WordMatcherTest(unittest.TestCase):
     def test_whenHaveDefinitions_returnMatchingDefinitions(self):
         definitions = [
-                Definition(explanations=["I will just eat my breakfast"]),
-                Definition(explanations=["this will be ignored"]),
-                Definition(explanations=["I will eat you!"]),
-                Definition(explanations=["Ignore me!"]),
-                Definition(explanations=["I have been eaten alive."]),
-                Definition(explanations=["have you ignored me?"]),
+            a_definition(explanations=["I will just eat my breakfast"]),
+            a_definition(explanations=["this will be ignored"]),
+            a_definition(explanations=["I will eat you!"]),
+            a_definition(explanations=["Ignore me!"]),
+            a_definition(explanations=["I have been eaten alive."]),
+            a_definition(explanations=["have you ignored me?"]),
         ]
 
         found_word = Word("<root>", definitions=definitions)
@@ -39,12 +40,12 @@ class WordMatcherTest(unittest.TestCase):
 
     def test_whenHaveIdioms_returnMatchingIdioms(self):
         idioms = [
-            Idiom(expression="dummy", explanations=["I will just eat my breakfast"]),
-            Idiom(expression="dummy", explanations=["this will be ignored"]),
-            Idiom(expression="dummy", explanations=["I will eat you!"]),
-            Idiom(expression="dummy", explanations=["Ignore me!"]),
-            Idiom(expression="dummy", explanations=["I have been eaten alive."]),
-            Idiom(expression="dummy", explanations=["have you ignored me?"]),
+            an_idiom(expression="dummy", explanations=["I will just eat my breakfast"]),
+            an_idiom(expression="dummy", explanations=["this will be ignored"]),
+            an_idiom(expression="dummy", explanations=["I will eat you!"]),
+            an_idiom(expression="dummy", explanations=["Ignore me!"]),
+            an_idiom(expression="dummy", explanations=["I have been eaten alive."]),
+            an_idiom(expression="dummy", explanations=["have you ignored me?"]),
         ]
 
         found_word = Word("<root>", idioms=idioms)

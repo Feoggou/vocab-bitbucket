@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from vocabulary.domain.entries.definition import *
+from tests import utils
 
 
 class DefinitionReaderTest(unittest.TestCase):
@@ -39,33 +40,26 @@ class DefinitionReaderTest(unittest.TestCase):
         self.assertEqual(definition, expected_definition)
 
     def test_rename_parents(self):
-        in_definition = self.a_definition(gram_value="verb", explanations=["my-explanation"],
-                                          parents=["p1", "p2", "old", "p3"])
+        in_definition = utils.a_definition(gram_value="verb", explanations=["my-explanation"],
+                                           parents=["p1", "p2", "old", "p3"])
         what = "parents"
 
-        expected_definition = self.a_definition(gram_value="verb", explanations=["my-explanation"],
-                                                parents=["p1", "p2", "new", "p3"])
+        expected_definition = utils.a_definition(gram_value="verb", explanations=["my-explanation"],
+                                                 parents=["p1", "p2", "new", "p3"])
         result = in_definition.rename_tags(what, "old", "new")
 
         self.assertEqual(result, expected_definition)
 
     def test_rename_domains(self):
-        in_definition = self.a_definition(gram_value="verb", explanations=["my-explanation"],
-                                          domains=["c1", "c2", "old", "c3"])
+        in_definition = utils.a_definition(gram_value="verb", explanations=["my-explanation"],
+                                           domains=["c1", "c2", "old", "c3"])
         what = "domains"
 
-        expected_definition = self.a_definition(gram_value="verb", explanations=["my-explanation"],
-                                                domains=["c1", "c2", "new", "c3"])
+        expected_definition = utils.a_definition(gram_value="verb", explanations=["my-explanation"],
+                                                 domains=["c1", "c2", "new", "c3"])
         result = in_definition.rename_tags(what, "old", "new")
 
         self.assertEqual(result, expected_definition)
-
-    @staticmethod
-    def a_definition(gram_value, explanations, notes="", usefulness=-1, examples=list(), domains=list(), subjects=list(),
-                    objects=list(), parents=list(), styles=list()):
-        return Definition(gram_value=gram_value, explanations=explanations, notes=notes, usefulness=usefulness,
-                          examples=examples, domains=domains, subjects=subjects, objects=objects, parents=parents,
-                          styles=styles)
 
 
 if __name__ == '__main__':

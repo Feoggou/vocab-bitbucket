@@ -1,12 +1,13 @@
 import unittest
 from unittest.mock import patch
 
+from tests.utils import an_idiom
 from vocabulary.app.operations.create import IdiomCreator
 from vocabulary.domain.word import Word
 
 from vocabulary.domain.entries.metadata import Metadata, MetadataReader
 from vocabulary.domain.entries.derived_forms import DerivedForms, DerivedFormsReader
-from vocabulary.domain.entries.idiom import Idiom
+from vocabulary.domain.entries.idiom import Idiom, IdiomReader
 
 from vocabulary.utils.utilities import Printer
 
@@ -15,7 +16,7 @@ class IdiomCreatorTest(unittest.TestCase):
     def setUp(self):
         self.a_metadata = Metadata(origin='an_origin', frequency=-1)
 
-    @patch.object(Idiom, "read")
+    @patch.object(IdiomReader, "read")
     @patch.object(MetadataReader, "read")
     @patch.object(DerivedFormsReader, "read")
     def test_readDetails_calls_wordReaderFor_allEntries_and_returnsTheObjects(self,
@@ -26,7 +27,7 @@ class IdiomCreatorTest(unittest.TestCase):
         cmd_new = IdiomCreator(root_word)
 
         expected_word = Word(root_word=root_word, metadata=self.a_metadata, derived_forms=DerivedForms(),
-                             idioms=[Idiom(expression="dummy")])
+                             idioms=[an_idiom(expression="dummy")])
 
         mock_idiom_reader.return_value = expected_word.idioms[0]
         mock_metadata.return_value = expected_word.metadata

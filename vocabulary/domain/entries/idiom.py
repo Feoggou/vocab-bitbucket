@@ -1,31 +1,22 @@
+from dataclasses import dataclass, asdict
+
 from vocabulary.domain.entries.reader.not_empty_item import NotEmptyItemReader
 
-from ..entries.definition import Definition
+from ..entries.definition import Definition, DefinitionReader
 
 
-# TODO: refactor & test
+@dataclass
 class Idiom(Definition):
-    def __init__(self, expression, **kwargs):
-        self.expression = expression
+    expression: str
 
-        Definition.__init__(self, **kwargs)
 
-    def __str__(self):
-        text = super().__str__()
-        result = text[0:2] + \
-            "expression = " + self.expression + "\n" + \
-            text[2:-1]
-
-        return result
-
-    def __eq__(self, other):
-        return super().__eq__(other) and \
-               self.expression == other.expression
-
+class IdiomReader:
     @staticmethod
-    def read():
+    def read() -> Idiom:
         # TODO: Idiom should take a Definition as argument
+        definition = DefinitionReader.read()
+        kwargs = asdict(definition)
         return Idiom(
             expression=NotEmptyItemReader("Expression").read(),
-            **Definition.read().__dict__
+            **kwargs,
         )

@@ -1,7 +1,7 @@
 from vocabulary.domain.entries.metadata import Metadata, MetadataReader
 from vocabulary.domain.entries.derived_forms import DerivedForms, DerivedFormsReader
-from vocabulary.domain.entries.definition import Definition
-from vocabulary.domain.entries.idiom import Idiom
+from vocabulary.domain.entries.definition import Definition, DefinitionReader
+from vocabulary.domain.entries.idiom import Idiom, IdiomReader
 
 from vocabulary.domain.word import Word
 
@@ -47,7 +47,7 @@ class DefinitionCreator(WordCreator):
 
     def _read_specific_details(self, word: Word):
         Printer.output_message("\nAdding Definition...\n")
-        word.definitions = [Definition.read()]
+        word.definitions = [DefinitionReader.read()]
 
 
 # TODO: refactor & test
@@ -57,7 +57,7 @@ class IdiomCreator(WordCreator):
 
     def _read_specific_details(self, word: Word):
         Printer.output_message("\nAdding Idiom...")
-        word.idioms = [Idiom.read()]
+        word.idioms = [IdiomReader.read()]
 
 
 # TODO: refactor & test

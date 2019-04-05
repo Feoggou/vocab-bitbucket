@@ -1,6 +1,6 @@
 import unittest
 
-from vocabulary.domain.entries.definition import Definition
+from tests.utils import a_definition
 from vocabulary.domain.word import Word
 
 from vocabulary.app.search.filter.object import ObjectFilter
@@ -9,13 +9,13 @@ from vocabulary.app.search.filter.object import ObjectFilter
 class ObjectFilterTest(unittest.TestCase):
     def test_objectFilter(self):
         definitions = [
-            Definition(objects=["a", "b"], explanations=["explanation1"]),
-            Definition(objects=["b", "c"], explanations=["explanation2"]),
-            Definition(objects=["c", "d"], explanations=["explanation3"]),
+            a_definition(objects=["a", "b"], explanations=["explanation1"]),
+            a_definition(objects=["b", "c"], explanations=["explanation2"]),
+            a_definition(objects=["c", "d"], explanations=["explanation3"]),
         ]
         filtered_definitions = [
-            Definition(objects=["b", "c"], explanations=["explanation2"]),
-            Definition(objects=["c", "d"], explanations=["explanation3"]),
+            a_definition(objects=["b", "c"], explanations=["explanation2"]),
+            a_definition(objects=["c", "d"], explanations=["explanation3"]),
         ]
         word = Word("myword", definitions=definitions)
         expected_filtered = Word("myword", definitions=filtered_definitions)
