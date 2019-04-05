@@ -10,7 +10,5 @@ def a_definition(gram_value="", explanations=list(), notes="", usefulness=-1, ex
 
 
 def an_idiom(expression: str, **kwargs):
-    from dataclasses import asdict
-
     definition = a_definition(**kwargs)
-    return Idiom(expression=expression, **asdict(definition))
+    return Idiom.from_definition(expression=expression, definition=definition)

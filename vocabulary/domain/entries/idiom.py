@@ -9,14 +9,13 @@ from ..entries.definition import Definition, DefinitionReader
 class Idiom(Definition):
     expression: str
 
+    @staticmethod
+    def from_definition(expression: str, definition: Definition):
+        return Idiom(expression=expression, **asdict(definition))
+
 
 class IdiomReader:
     @staticmethod
     def read() -> Idiom:
-        # TODO: Idiom should take a Definition as argument
         definition = DefinitionReader.read()
-        kwargs = asdict(definition)
-        return Idiom(
-            expression=NotEmptyItemReader("Expression").read(),
-            **kwargs,
-        )
+        return Idiom.from_definition(expression=NotEmptyItemReader("Expression").read(), definition=definition)
