@@ -28,26 +28,13 @@ class DefinitionList:
 
 
 # TODO: refactor & test
+@dataclass
 class Word:
-    def __init__(self, root_word: str, metadata: Metadata=None, derived_forms: DerivedForms=None,
-                 definitions: list=None, idioms: list=None):
-        self.root_word = root_word
-        self.metadata = metadata
-        self.derived_forms = derived_forms
-        self.definitions = definitions
-        self.idioms = idioms
-
-        if self.definitions is None:
-            self.definitions = []
-
-        if self.idioms is None:
-            self.idioms = []
-
-    def __eq__(self, other):
-        return other is not None and self.__dict__ == other.__dict__
-
-    def __str__(self):
-        return str(self.__dict__)
+    root_word: str
+    definitions: List[Definition]=None
+    idioms: List[Idiom]=None
+    metadata: Metadata = None
+    derived_forms: DerivedForms = None
 
     @property
     def word_name(self):
@@ -108,3 +95,11 @@ class Word:
 
         new_word.definitions = definition_list.rename_tags(what, old_name, new_name)
         new_word.idioms = idiom_list.rename_tags(what, old_name, new_name)
+
+
+class WordEditor:
+    pass
+
+
+class WordPersistence:
+    pass

@@ -12,7 +12,7 @@ from tests import utils
 class WordTest(unittest.TestCase):
     def test_save(self):
         word_name = "myword"
-        word = Word(root_word=word_name)
+        word = Word(word_name)
 
         json_object = "<dummy>"
 
@@ -27,7 +27,7 @@ class WordTest(unittest.TestCase):
     @patch.object(Word, "_from_json")
     @patch.object(WordFile, "read")
     def test_loadWord(self, mock_read, mock_from_json):
-        expected_word = Word(root_word="<root>")
+        expected_word = Word("<root>")
         mock_read.return_value = {"json": "word"}
         mock_from_json.return_value = expected_word
 

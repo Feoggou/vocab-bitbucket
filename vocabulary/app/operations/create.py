@@ -20,7 +20,7 @@ class WordCreator:
         return word
 
     def _read_details(self):
-        word = Word(self._root_word)
+        word = Word(self._root_word, definitions=[], idioms=[])
 
         self._read_specific_details(word)
 
