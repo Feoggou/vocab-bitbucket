@@ -1,5 +1,5 @@
 from vocabulary.domain.entries.metadata import Metadata, MetadataReader
-from vocabulary.domain.entries.derived_forms import DerivedForms
+from vocabulary.domain.entries.derived_forms import DerivedForms, DerivedFormsReader
 from vocabulary.domain.entries.definition import Definition
 from vocabulary.domain.entries.idiom import Idiom
 
@@ -27,7 +27,7 @@ class WordCreator:
         word.metadata = MetadataReader.read()
 
         Printer.output_message("Derived Forms...")
-        word.derived_forms = DerivedForms.read()
+        word.derived_forms = DerivedFormsReader.read()
 
         return word
 

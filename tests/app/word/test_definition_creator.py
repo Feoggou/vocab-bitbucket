@@ -6,7 +6,7 @@ from vocabulary.domain.word import Word
 
 from vocabulary.domain.entries.metadata import Metadata, MetadataReader
 from vocabulary.domain.entries.definition import Definition
-from vocabulary.domain.entries.derived_forms import DerivedForms
+from vocabulary.domain.entries.derived_forms import DerivedForms, DerivedFormsReader
 
 from vocabulary.utils.utilities import Printer
 
@@ -17,7 +17,7 @@ class DefinitionCreatorTest(unittest.TestCase):
 
     @patch.object(Definition, "read")
     @patch.object(MetadataReader, "read")
-    @patch.object(DerivedForms, "read")
+    @patch.object(DerivedFormsReader, "read")
     def test_readDetails_calls_wordReaderFor_allDefinitions_and_returnsTheObjects(self,
                                                                                   mock_derived_forms,
                                                                                   mock_metadata,

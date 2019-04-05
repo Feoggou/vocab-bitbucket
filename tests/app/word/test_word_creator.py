@@ -5,7 +5,7 @@ from vocabulary.app.operations.create import WordCreator
 from vocabulary.domain.word import Word
 
 from vocabulary.domain.entries.metadata import Metadata, MetadataReader
-from vocabulary.domain.entries.derived_forms import DerivedForms
+from vocabulary.domain.entries.derived_forms import DerivedForms, DerivedFormsReader
 
 from tests.deep_copy_mock import DeepCopyMock
 
@@ -38,7 +38,7 @@ class WordCreatorTest(unittest.TestCase):
 
         with patch.object(WordCreator, "_read_specific_details"):
             with patch.object(MetadataReader, "read"):
-                with patch.object(DerivedForms, "read"):
+                with patch.object(DerivedFormsReader, "read"):
                     word = newCmd._read_details()
 
         self.assertEqual(word.word_name, expected_root_word)
