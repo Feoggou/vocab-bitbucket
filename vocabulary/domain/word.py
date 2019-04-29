@@ -40,7 +40,8 @@ class Word:
     def word_name(self):
         return self.root_word
 
-    def _to_json(self):
+    # TODO: perhaps dataclass supports this
+    def to_json(self):
         json_object = {
             "root_word": self.word_name,
             "metadata": copy.deepcopy(vars(self.metadata)),
@@ -51,19 +52,9 @@ class Word:
 
         return json_object
 
-    def _save_json(self, json_object):
-        file_name = self.word_name + ".word"
-        full_name = os.path.join(config.OUTPUT_JSON_DIR, file_name)
-
-        with open(full_name, "w", encoding="utf-8") as f:
-            json.dump(json_object, f, indent=4, sort_keys=True, ensure_ascii=False)
-
-    def save(self):
-        json_object = self._to_json()
-        self._save_json(json_object)
-
+    # TODO: perhaps dataclass supports this
     @staticmethod
-    def _from_json(json_object: dict):
+    def from_json(json_object: dict):
         return Word(
             root_word=json_object["root_word"],
             metadata=Metadata(**json_object["metadata"]),
@@ -78,14 +69,6 @@ class Word:
         file_path = os.path.join(config.OUTPUT_JSON_DIR, file_name)
 
         return file_path
-
-    @staticmethod
-    def load(word_name: str):
-        file_path = Word.compute_path(word_name)
-
-        json_object = WordFile(file_path).read()
-
-        return Word._from_json(json_object)
 
     def rename_tags(self, what: str, old_name: str, new_name: str):
         new_word = copy.deepcopy(self)

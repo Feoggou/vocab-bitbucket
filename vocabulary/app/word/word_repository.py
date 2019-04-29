@@ -1,3 +1,4 @@
+from vocabulary.app.word.io import WordIO
 from vocabulary.app.word.iterator import WordIterator
 from vocabulary.utils.cache import WordCache
 
@@ -11,6 +12,7 @@ class WordRepository:
 
     def __init__(self, cache: WordCache):
         self._cache = cache
+        self._io = WordIO()
 
     def __iter__(self):
         iterator = WordIterator()
@@ -25,6 +27,6 @@ class WordRepository:
         for word in next(iterator):
             new_word = word.rename_tags(what, old_name, new_name)
             if new_word != word:
-                new_word.save()
+                self._io.save(new_word)
 
         return None
