@@ -1,6 +1,6 @@
 import os
 
-from vocabulary.app.application import DisplayerFactory
+from vocabulary.app.application import create_displayer
 from vocabulary.app.word.word_repository import WordRepository
 from vocabulary.cli.parser.cmd_builder import CommandBuilder
 from vocabulary.cli.parser.cmd_finder import CommandFinder
@@ -48,7 +48,7 @@ def run_app():
     cache = WordCache(words_location=config.OUTPUT_JSON_DIR)
     command_builder = CommandBuilder(repo=WordRepository(cache), finder=CommandFinder(), parser=CommandParser())
 
-    app = Application(command_builder, DisplayerFactory())
+    app = Application(command_builder, create_displayer)
 
     try:
         while True:
