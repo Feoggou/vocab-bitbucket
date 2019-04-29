@@ -10,6 +10,9 @@ from vocabulary.utils.utilities import ConsolePrinter
 
 # TODO: refactor & test
 class WordCreator:
+    """
+    UseCase class: Given a word, read all info about it and persist it.
+    """
     def __init__(self, root_word: str):
         self._root_word = root_word
 

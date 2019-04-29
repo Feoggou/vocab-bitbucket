@@ -15,10 +15,6 @@ setup(
     },
     setup_requires=[
         'setuptools',
-        'pytest-runner'
     ],
     python_requires='>=3.6',
-    tests_require=[
-        'pytest'
-    ]
 )

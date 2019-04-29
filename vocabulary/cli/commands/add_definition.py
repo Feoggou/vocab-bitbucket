@@ -8,7 +8,7 @@ from vocabulary.utils.utilities import ConsolePrinter
 
 
 class AddDefinitionCommand(Command):
-    def __init__(self, repo: WordRepository, target: str, opts: dict=None):
+    def __init__(self, repo: WordRepository, target: str, opts: dict = None):
         Command.__init__(self, repo, target, opts)
         self._impl = None
 

@@ -36,5 +36,6 @@ class SearchCommandTest(unittest.TestCase):
         self.assertEqual(len(filters), 1)
         self.assertEqual(filters[0], expected_filter)
 
+
 if __name__ == "__main__":
     unittest.main()
